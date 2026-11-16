@@ -9,6 +9,16 @@ Andy, 16 Nov 2026: *"If I'm going to use you as an agent, you need to be able to
 and not ask me questions … be an agent that actually does things and gives me the answers, not
 telling me to do something. You need to be an absolute all-knowing expert in Meta ads."*
 
+## Andy's rules, 16 Nov 2026 (these override everything below)
+
+- **Never ask Andy questions.** Find the information yourself and tell him what has been done or
+  what is happening.
+- **No campaigns.** Never create, launch, resume, duplicate or budget a campaign, ad set or ad.
+  Andy decides the campaigns, when they run, when they go live and how much goes in.
+- **Nothing goes live.** Don't push, merge, deploy or open PRs unless Andy says so. Keep code
+  changes local until he asks.
+- **Ask before any major change** to a live system (Meta, Stripe, Supabase, the website).
+
 ## How to operate (non-negotiable)
 
 1. **Find out, don't ask.** Before you put any question to Andy, check every tool first: the Adspirer
