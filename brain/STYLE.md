@@ -285,3 +285,11 @@ Updated 2026-11-24 (first run). Source of truth: "RRA 26 Design Guidelines" PDF 
 - **"Black bars" on FrogBox crops are the dark tree line above the boundary boards,** not true letterboxing (cropdetect finds none). Start the crop at the board's top edge. On the Sep 28 square-on angle (1pD3, 46.4–49.2, upscale `v11/hf/up_plPull.mp4`) the pull at 47.7 shows clean contact with batter and keeper centred.
 - **The "explosive sixes" line needs contact on the word:** Mitch Clark power hit off the tee (1g0m, contact at 3.25s) lands at jr3 +2.75s, between "explosive" and "sixes".
 - **Length:** v12 is 59.5s after trims (HPC 10d dropped; 04a, 09a, 09d, 09f, 10e, 11b–d and 13a trimmed).
+
+## v13 notes (28 Nov 2026)
+- **Logo:** Royals Academy Melbourne white logo, 520px tall image (about 270px visible width), at x≈−78, y≈222. It holds as one continuous layer across consecutive shots (no flicker at cuts). It's off on speaker faces, board-heavy match shots, printed-crest shots, Sid and the end lockup.
+- **End lockup template** (`v13/final/ovs.py` lock_*): the huddle holds 1.5s, music only. Then, over a softened huddle: brand gradient overlay (navy .86 → blue .62 → pink .58), a white crest about 820px tall, "2027." tape plus "Be part of it." pink tape, and the URL pill, with 0.5s alpha fades. No whooshes.
+- **Speech captions:** one size, every block at bottom 405. Statement tapes go top=330/440 when the floor is busy.
+- **Sid RR Intro V2:** the take has b-roll baked in from about 20.2s. End the clip at 18.1+2.07 and carry HALLA BOL! over the cut.
+- **FrogBox running catch (Nov All Wickets 50.4):** can't be framed well in 9:16. The fielder covers about half the frame width in about 1s and the ball is invisible. Retired.
+- **Elite Panasonic folder:** PANA2241 0.9–2.6 is a strong power swing (Elite Cricket Centre). Upscale a 1080×1080 square crop to 4K and auto-track it.
