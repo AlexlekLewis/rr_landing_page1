@@ -293,3 +293,4 @@ Updated 2026-11-24 (first run). Source of truth: "RRA 26 Design Guidelines" PDF 
 - **Sid RR Intro V2:** the take has b-roll baked in from about 20.2s. End the clip at 18.1+2.07 and carry HALLA BOL! over the cut.
 - **FrogBox running catch (Nov All Wickets 50.4):** can't be framed well in 9:16. The fielder covers about half the frame width in about 1s and the ball is invisible. Retired.
 - **Elite Panasonic folder:** PANA2241 0.9–2.6 is a strong power swing (Elite Cricket Centre). Upscale a 1080×1080 square crop to 4K and auto-track it.
+- **(v13 revision) Logo/type system:** one anchor for all type (bottom 405, left). Overlay logo only where no printed RR crest or board is in view; the backdrop is the branding where it's visible. White logo with a soft navy glow (`drop-shadow(0 0 14px rgba(0,20,60,.55))`) for white nets. Never type over the logo.
