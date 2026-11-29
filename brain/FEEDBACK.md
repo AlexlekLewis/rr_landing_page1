@@ -138,3 +138,10 @@ Newest wins. Update an old line instead of keeping both.
   UNCONFIRMED until Andy or a coach confirms it; record every correction and the cue we missed. Before a shot is used to illustrate a named stroke (in a caption, a script, or under a
   line such as Kumar's "reverse sweeps"), show Andy the frames and get the name from him. Record confirmed names in
   library/assets.csv.
+
+## 30 Nov 2026 (flagship rebuild, after the no-graphics preview)
+- [2026-11-30] RULE: Frame the action in the middle band of the frame (about 30-65% of height), never in the top third with empty grass below. When the action sits high in the source, move the crop to the top of the frame and widen it rather than zoom in. WHY: "The action is at the top of the screen." FROM: flagship rebuild, shot 06 (Power League LBW).
+- [2026-11-30] RULE: Coaching shots must show the coach's face, even briefly. Pick the window where his face is visible for most of the shot. WHY: "This needs to show the coach's face, even just a little." FROM: flagship rebuild, shot 15.
+- [2026-11-30] RULE: Every shot needs a reason to be there. A coach walking past with no teaching point gets cut. WHY: "I don't see the point of this shot." FROM: flagship rebuild, shot 16 (removed).
+- [2026-11-30] RULE: Use the widest crop that keeps the subject clear: show headroom above heads, bats and the ball. Don't zoom in when the original has spare frame. WHY: "We need to see more of the top of the screen and the action needs to move down", "It zooms in too much." FROM: flagship rebuild framing pass (shots 02, 04, 06, 07, 11, 20, 22, 30, 39).
+- [2026-11-30] RULE: Keep captions and lower thirds off faces. If a speaker sits low in the frame, widen or move the crop, or put the name label under the caption. FROM: flagship rebuild, shot 39 (Sid).
