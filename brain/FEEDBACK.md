@@ -124,3 +124,12 @@ Newest wins. Update an old line instead of keeping both.
   retimed or re-cropped. Each difference must trace to a specific Andy note; otherwise revert it. Put the diff in the report.
 - PROCESS: micro-check every shot before Andy sees a version: first and last frame of each shot, the action completes,
   subject centred, no text on faces, captions match the words, audio lines complete.
+
+## [2026-11-29] Andy: we mislabel cricket shots
+- FACT: the young player at the big crest (up_rRev / flagship shot 03b) is NOT a reverse sweep. Andy: "That's somebody
+  just nudging the ball down to third man ... like a late cut." We called it a reverse sweep in the flagship notes and in
+  the breakdown test.
+- RULE: never name a cricket shot (reverse sweep, ramp, late cut, pull ...) from our own reading of the footage. Shot
+  names come from Andy or a coach. Before a shot is used to illustrate a named stroke (in a caption, a script, or under a
+  line such as Kumar's "reverse sweeps"), show Andy the frames and get the name from him. Record confirmed names in
+  library/assets.csv.
