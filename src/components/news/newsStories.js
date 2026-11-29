@@ -47,6 +47,28 @@ const IMG = '/assets/news';
 
 export const NEWS_STORIES = [
     {
+        slug: 'weekend-wrap-27-29-november',
+        sites: ['rra-melbourne'],
+        brand: 'Weekend Wrap',
+        type: 'article',
+        publishedAt: '2026-11-30',
+        title: 'Goel and Yadev fifties shine through a rain-hit weekend',
+        excerpt:
+            'Rain washed out much of the weekend’s club cricket, but Siddhant Goel made 68 in a First XI win and Yamun Yadev hit 60 for Eastern Rebels.',
+        heroImage: `${IMG}/weekend-wrap-27-29-nov-header.jpg`,
+        heroAlt: 'Weekend Wrap, 27 to 29 November: Siddhant Goel 68 and Yamun Yadev 60',
+        gallery: [
+            { src: `${IMG}/weekend-wrap-27-29-nov-goel.jpg`, alt: 'Siddhant Goel, 68 off 84 balls' },
+            { src: `${IMG}/weekend-wrap-27-29-nov-yadev.jpg`, alt: 'Yamun Yadev, 60 off 72 balls' },
+        ],
+        galleryAspect: '4/5',
+        body: paragraphs(
+            'Rain washed out much of Melbourne’s club cricket from Friday 27 to Sunday 29 November, but two of our players still found time to make fifties.',
+            'Siddhant Goel followed last weekend’s unbeaten 86 with 68 off 84 balls, including four fours, in a First XI one-dayer on Sunday. His side made 6/214 and won by 47 runs.',
+            'Yamun Yadev was just as productive for Eastern Rebels in Grade 4B on Sunday, making 60 off 72 balls as they posted 7/237 and beat United Stars by 58 runs.',
+        ),
+    },
+    {
         // RRA Melbourne only (Andy, 27 Nov 2026): Academy games outside the Power League are not on Power Cricket.
         // Quotes approved by Andy. Hero: still from Drive "Every 6 from 28th September" (banner behind).
         slug: 'rra-melbourne-xi-v-fitzroy-doncaster-showcase',
