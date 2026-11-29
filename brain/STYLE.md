@@ -294,3 +294,8 @@ Updated 2026-11-24 (first run). Source of truth: "RRA 26 Design Guidelines" PDF 
 - **FrogBox running catch (Nov All Wickets 50.4):** can't be framed well in 9:16. The fielder covers about half the frame width in about 1s and the ball is invisible. Retired.
 - **Elite Panasonic folder:** PANA2241 0.9–2.6 is a strong power swing (Elite Cricket Centre). Upscale a 1080×1080 square crop to 4K and auto-track it.
 - **(v13 revision) Logo/type system:** one anchor for all type (bottom 405, left). Overlay logo only where no printed RR crest or board is in view; the backdrop is the branding where it's visible. White logo with a soft navy glow (`drop-shadow(0 0 14px rgba(0,20,60,.55))`) for white nets. Never type over the logo.
+
+## v15 notes (29 Nov 2026)
+- **Frame-count check before every render.** If a shot's in-point + duration runs past the end of its source, the shot comes out short. Every later cut then drifts against the audio and overlays (v13/v14 drifted 3 frames: 03c up_bRamp is 1.833s, 10b up_hpcCoach is 1.533s). Compare `nb_read_frames` of each shot with round(dur×30), and the base total with TOTAL×30.
+- **Narrator / Andy VO:** ElevenLabs files in scratchpad/el (Andy's own voice). Trim leading and trailing silence only; never time-stretch. The voice chain adds +2.5dB at 3.5kHz and +1.5dB at 180Hz to the standard voice chain. Label it "ANDY CROOK · RRA MELBOURNE".
+- **Board fragments on FrogBox crops:** a soft, slightly darkened boxblur over just the fragment area (`topblur=(height_frac, width_frac)` in the EDL). Keep it above the players' heads; never crop tighter.
