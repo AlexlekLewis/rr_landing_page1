@@ -1,7 +1,32 @@
 [
- {"file":"01-feet","art":"feet1","text":"Most batters who struggle against pace blame their bat. The fix is usually lower down. Move your <b>feet</b> first, then the bat."},
- {"file":"02-still-head","art":"head2","text":"Keep your head <b>still</b> and your eyes level as the bowler runs in. A still head picks up the ball earlier."},
- {"file":"03-under-your-eyes","art":"eyes1","text":"Play the ball late, right <b>under your eyes</b>. Get your head over the ball and it stays on the ground."},
- {"file":"04-bottom-hand","art":"grip1","text":"Hitting too many catches? Check your bottom hand. Control the bat with your top hand and keep the bottom hand <b>soft</b>."},
- {"file":"05-balance","art":"balance1","text":"If you finish a shot falling over, you've lost control of it. Hold your finish for two seconds. <b>Balance</b> beats power."}
+ {
+  "file": "01-feet",
+  "art": "feet1",
+  "text": "Most batters who struggle against pace blame their bat. The fix is usually lower down. Move your <b>feet</b> first, then the bat.",
+  "series": "JUNIOR ROYALS"
+ },
+ {
+  "file": "02-still-head",
+  "art": "head2",
+  "text": "Keep your head <b>still</b> and your eyes level as the bowler runs in. A still head picks up the ball earlier.",
+  "series": "JUNIOR ROYALS"
+ },
+ {
+  "file": "03-under-your-eyes",
+  "art": "eyes1",
+  "text": "Play the ball late, right <b>under your eyes</b>. Get your head over the ball and it stays on the ground.",
+  "series": "JUNIOR ROYALS"
+ },
+ {
+  "file": "04-bottom-hand",
+  "art": "grip1",
+  "text": "Hitting too many catches? Check your bottom hand. Control the bat with your top hand and keep the bottom hand <b>soft</b>.",
+  "series": "JUNIOR ROYALS"
+ },
+ {
+  "file": "05-balance",
+  "art": "balance1",
+  "text": "If you finish a shot falling over, you've lost control of it. Hold your finish for two seconds. <b>Balance</b> beats power.",
+  "series": "JUNIOR ROYALS"
+ }
 ]

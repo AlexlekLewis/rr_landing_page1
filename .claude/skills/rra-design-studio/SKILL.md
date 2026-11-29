@@ -259,6 +259,11 @@ Name the unzipped pack folders as in `PACKS` in build_pieces.py (03-feed, elite-
   gradient backgrounds where pink would not show, use the white version and tell Andy.
 - Doodle tip posts (white background, bold text with one pink word, ink doodle): template
   `brand/templates/doodle-tips/`. Andy wants simple batting technique tips there, not seasonal themes.
+- **Junior Royals (Andy, 29 Nov 2026):** the basic, fundamentals content is branded **Junior Royals**
+  and uses the **Rajasthan Royals Academy Melbourne** logo in pink (`brand/logos/rra-melbourne-pink.png`),
+  bottom right, with "JUNIOR ROYALS" spaced in pink as the footer. In the doodle template set
+  `"series": "JUNIOR ROYALS"` in the post data. Performance and rep content stays Academy-branded.
+  No Junior Royals logo file exists yet; don't invent one.
 
 ## 6. Build and render
 

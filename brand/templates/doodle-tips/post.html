@@ -11,10 +11,10 @@ body{width:1080px;height:1350px;background:#fff;font-family:M;color:#111;positio
 .f{position:absolute;left:0;right:0;bottom:70px;text-align:center;font-weight:500;font-size:24px;letter-spacing:.42em;padding-left:.42em}
 </style></head><body><script>
 const P=window.P;
-document.body.innerHTML=`<div class="t" id="t">${P.text}</div><img class="art" id="a" src="art/${P.art}.png"><div class="f">RAJASTHAN ROYALS ACADEMY</div><img src="../../logos/rra-academy-blue.png" style="position:absolute;right:64px;bottom:40px;height:128px">`;
+document.body.innerHTML=`<div class="t" id="t">${P.text}</div><img class="art" id="a" src="art/${P.art}.png">${P.series?`<div class="f" style="bottom:82px;color:#E11F8F;font-weight:800;font-size:34px;letter-spacing:.32em;padding-left:.32em">${P.series}</div><img src="../../logos/rra-melbourne-pink.png" style="position:absolute;right:56px;bottom:36px;height:168px">`:`<div class="f">RAJASTHAN ROYALS ACADEMY</div><img src="../../logos/rra-academy-blue.png" style="position:absolute;right:64px;bottom:40px;height:128px">`}`;
 Promise.all([...document.images].map(i=>i.decode())).then(()=>document.fonts.ready).then(()=>{
  const t=document.getElementById('t'),a=document.getElementById('a');let fs=58;
  while(t.getBoundingClientRect().bottom>640&&fs>40){fs-=1;t.style.fontSize=fs+'px'}
- const top=t.getBoundingClientRect().bottom+50,bot=1350-190;a.style.top=top+'px';a.style.maxHeight=(bot-top)+'px';a.style.maxWidth='900px';
+ const top=t.getBoundingClientRect().bottom+50,bot=1350-(P.series?220:190);a.style.top=top+'px';a.style.maxHeight=(bot-top)+'px';a.style.maxWidth='900px';
  document.body.dataset.ready='1'});
 </script></body></html>
