@@ -2,6 +2,10 @@
 
 ## STANDING ORDERS (read first, every time; Andy, 29 Nov 2026: "commit this to memory")
 
+0. THE VIDEO STUDIO RULES in `brain/RULES.md` come first and override anything in this file that conflicts with them
+   (in particular: no Higgsfield or any processing of real footage beyond trim, join, crop/scale, volume and simple fades;
+   plan and get Andy's yes before assembling; stop and ask instead of improvising).
+
 1. THE BAR: elite-agency-level video for a world-class brand. "I am wanting elite agency level video for a world class
    brand." If a top agency would not sign it off for the Rajasthan Royals, it does not go to Andy.
 2. ALWAYS CHECK. "You should always check." Nothing reaches Andy unchecked: every version, every sample, every still.
