@@ -129,7 +129,8 @@ Newest wins. Update an old line instead of keeping both.
 - FACT: the young player at the big crest (up_rRev / flagship shot 03b) is NOT a reverse sweep. Andy: "That's somebody
   just nudging the ball down to third man ... like a late cut." We called it a reverse sweep in the flagship notes and in
   the breakdown test.
-- RULE: never name a cricket shot (reverse sweep, ramp, late cut, pull ...) from our own reading of the footage. Shot
-  names come from Andy or a coach. Before a shot is used to illustrate a named stroke (in a caption, a script, or under a
+- RULE (updated same day, Andy: "I'm okay if you try and do it and you learn to identify shots"): make our own call on
+  every shot, with confidence and evidence, and log it in brain/SHOTS.md (the shot knowledge bank). A call stays
+  UNCONFIRMED until Andy or a coach confirms it; record every correction and the cue we missed. Before a shot is used to illustrate a named stroke (in a caption, a script, or under a
   line such as Kumar's "reverse sweeps"), show Andy the frames and get the name from him. Record confirmed names in
   library/assets.csv.
