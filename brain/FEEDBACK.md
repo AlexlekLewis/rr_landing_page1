@@ -97,3 +97,17 @@ Newest wins. Update an old line instead of keeping both.
   (bm_daniel, bm_george, bm_lewis, bf_emma). Use it for narrator VO by default; verify every line with Whisper.
 - Narrator VO is an anonymous narrator, never a synthetic copy of a real coach's voice.
 - No parent voice is required in the flagship.
+
+## [2026-11-29] Andy on v15: STOP changing footage he has not complained about
+- RULE (top priority): A shot Andy has seen and not criticised is LOCKED. Never remove, swap, shorten or re-crop it
+  unless Andy specifically asks. Each new version changes ONLY what Andy asked for. Andy: "Unless I specifically ask
+  for something to be changed, don't change it." / "You keep changing things all the time."
+- If a requested change needs room (a longer voice line, a new beat), let the film run longer. Do not pay for it by
+  cutting approved shots. Our own self-review may flag problems, but removing an approved shot needs Andy's OK with a frame.
+- What went wrong: between v13 and v14 we removed, without being asked, the mid-film hitting/training shots Andy liked:
+  06b racquet feeds, 06c dive, 07b Elite power swing (PANA2241), 09c power hit at the RR crest, 09e velocity bat,
+  09f weighted ball, 10c young quick + HPC coach, 10e HPC group with coach. All are restored in v16.
+- PROCESS: before every render, diff the new EDL against the last version Andy saw and list every shot added, removed,
+  retimed or re-cropped. Each difference must trace to a specific Andy note; otherwise revert it. Put the diff in the report.
+- PROCESS: micro-check every shot before Andy sees a version: first and last frame of each shot, the action completes,
+  subject centred, no text on faces, captions match the words, audio lines complete.
