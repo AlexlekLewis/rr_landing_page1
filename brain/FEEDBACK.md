@@ -1,5 +1,18 @@
 # Andy's feedback, as rules
 
+## STANDING ORDERS (read first, every time; Andy, 29 Nov 2026: "commit this to memory")
+
+1. THE BAR: elite-agency-level video for a world-class brand. "I am wanting elite agency level video for a world class
+   brand." If a top agency would not sign it off for the Rajasthan Royals, it does not go to Andy.
+2. ALWAYS CHECK. "You should always check." Nothing reaches Andy unchecked: every version, every sample, every still.
+   The main session checks the studio's work itself; the studio's own QC is not a substitute. The check covers:
+   - every shot: first frame, last frame, action point; the action completes; subject centred; crisp; RRA kit; no third-party logos
+   - every caption: wording matches the spoken words exactly; timed to the words; no overlaps; never over a face, the action or the logo
+   - every voice line: complete, clear above the music, never cut off
+   - a shot-by-shot diff against the last version Andy saw: every change traces to a specific Andy note
+3. LOCKED SHOTS. Change only what Andy asked for. A shot he has seen and not criticised stays exactly as it was.
+4. BE INDEPENDENT. Exhaust every route before saying "can't" or handing Andy a job.
+
 Newest wins. Update an old line instead of keeping both.
 
 - [2026-11-24] RULE: Our own content needs only Andy's approval, not the Royals'. Don't flag Royals approval in briefs unless Andy asks. WHY: "no approval needed if its our content". FROM: 2026 Recap → 2027 Launch
