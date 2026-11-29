@@ -265,6 +265,30 @@ Name the unzipped pack folders as in `PACKS` in build_pieces.py (03-feed, elite-
   `"series": "JUNIOR ROYALS"` in the post data. Performance and rep content stays Academy-branded.
   No Junior Royals logo file exists yet; don't invent one.
 
+## 5i. Doodle tip series: the 10 themes (Andy asked to keep these, 29 Nov 2026)
+
+Five posts per theme, one theme at a time, built when Andy asks. Post data lives in
+`brand/templates/doodle-tips/<theme>-tips.json`; art in `art/`. Branding per 5h (Junior Royals for
+basics, Academy for performance).
+
+| # | Theme | Branding | Status |
+|---|---|---|---|
+| - | Batting technique (feet, still head, under your eyes, bottom hand, balance) | Junior Royals | Built (`posts.json`) |
+| - | Rep cricket performance, next 8 weeks (sleep, water, fuel, target, routine) | Academy | Built (`rep-tips.json`) |
+| 1 | Bowling technique (run-up rhythm, eyes on target, front arm, seam, follow through) | Junior Royals | Built 29 Nov (`bowling-tips.json`) |
+| 2 | Spin bowling | Academy (suggested) | Not started |
+| 3 | Fielding | Junior Royals (suggested) | Not started |
+| 4 | Catching | Junior Royals (suggested) | Not started |
+| 5 | Wicketkeeping | Ask Andy | Not started |
+| 6 | Mindset under pressure | Academy (suggested) | Not started |
+| 7 | Batting against spin | Academy (suggested) | Not started |
+| 8 | Running between the wickets | Junior Royals (suggested) | Not started |
+| 9 | Practising at home | Junior Royals (suggested) | Not started |
+| 10 | For parents | Ask Andy | Not started |
+
+"Suggested" branding is not yet confirmed by Andy. Doodles: Higgsfield soul/v2, two per tip, pick
+the best; never a bat in a bowler's hand. Cricket balls white with a black seam.
+
 ## 6. Build and render
 
 Build each frame as static HTML at exact pixel size, local images and embedded Montserrat,
