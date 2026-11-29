@@ -252,6 +252,14 @@ Name the unzipped pack folders as in `PACKS` in build_pieces.py (03-feed, elite-
 - Wording: Rajasthan Royals Academy · BREAK THE BOUNDARY · FESTIVAL. Nothing else unless Andy adds it.
 - Template: `brand/templates/break-the-boundary/` (`btb-logo.js`, `event-logo.html`, `hero.html`).
 
+## 5h. Academy logo on every creative (Andy, 29 Nov 2026)
+
+- **Always put the Royals Academy logo in pink on every creative**, bottom right by default
+  (`brand/logos/rra-academy-blue.png`, which is the pink crest without "Melbourne"). On dark or
+  gradient backgrounds where pink would not show, use the white version and tell Andy.
+- Doodle tip posts (white background, bold text with one pink word, ink doodle): template
+  `brand/templates/doodle-tips/`. Andy wants simple batting technique tips there, not seasonal themes.
+
 ## 6. Build and render
 
 Build each frame as static HTML at exact pixel size, local images and embedded Montserrat,
