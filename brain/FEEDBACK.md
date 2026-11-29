@@ -88,3 +88,12 @@ Newest wins. Update an old line instead of keeping both.
 - [2026-11-29] RULE: Never cut a speaker off mid-thought. Every voice line runs to its natural full stop with a breath of tail. Whisper the source either side of the line, and hold the speaker on camera until the point lands; b-roll only after that. WHY: Andy on v13: the kid's "explosive sixes" answer and Alex Lewis's line were clipped. FROM: v13
 - [2026-11-29] RULE: Balance the offer. T20 Elite leads 2027 but is not every shot. Private coaching (1-on-1, 1-to-2), Junior Royals, holiday camps, fundamentals, coaching and analysis, girls and boys each get real screen time (2–3 shots per program beat). WHY: "too T20-heavy". FROM: v13
 - [2026-11-29] RULE: Composition and duration on every shot: the action sits properly in frame (centred, headroom, nothing important at an edge), and the shot is held through setup → action → outcome (+ reaction) before the cut. Prefer wider, cleaner crops; cap scale about 1.3× unless it's a 4K original. On match shots show the delivery through to the outcome (appeal, umpire, where the ball goes). WHY: "There's a lot of things in here you don't position correctly on the screen, or you cut out of it too quickly." FROM: v13
+
+## [2026-11-29] Andy on v14 / voice-overs
+- RULE: Be independent. Before telling Andy something can't be done or asking him to do it, exhaust every route ourselves
+  (APIs, connectors, open-source models, other hosts). Andy: "You need to be independent and look deeply at this type of thing."
+  Example: narrator VO. The Higgsfield API key has no TTS (the app does), ElevenLabs needs a key, and HF/Bing are blocked,
+  but Kokoro-82M (open weights from GitHub releases, kokoro-onnx via pip) runs locally with natural British voices
+  (bm_daniel, bm_george, bm_lewis, bf_emma). Use it for narrator VO by default; verify every line with Whisper.
+- Narrator VO is an anonymous narrator, never a synthetic copy of a real coach's voice.
+- No parent voice is required in the flagship.
