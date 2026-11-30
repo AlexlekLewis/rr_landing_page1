@@ -63,9 +63,9 @@ export const NEWS_STORIES = [
         ],
         galleryAspect: '4/5',
         body: paragraphs(
-            'Rain washed out much of Melbourne’s club cricket from Friday 27 to Sunday 29 November, but two of our players still found time to make fifties.',
-            'Siddhant Goel followed last weekend’s unbeaten 86 with 68 off 84 balls, including four fours, in a First XI one-dayer on Sunday. His side made 6/214 and won by 47 runs.',
-            'Yamun Yadev was just as productive for Eastern Rebels in Grade 4B on Sunday, making 60 off 72 balls as they posted 7/237 and beat United Stars by 58 runs.',
+            'Rain washed out much of Melbourne’s club cricket over the weekend of 27 to 29 November, but two of our players still found time to make fifties.',
+            'Siddhant Goel followed last weekend’s unbeaten 86 with 68 off 84 balls, including four fours, in a First XI one-dayer. His side made 6/214 and won by 47 runs.',
+            'Yamun Yadev was just as productive for Eastern Rebels in Grade 4B, making 60 off 72 balls as they posted 7/237 and beat United Stars by 58 runs.',
         ),
     },
     {
