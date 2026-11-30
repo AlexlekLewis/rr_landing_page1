@@ -92,10 +92,10 @@ export const PROOF = [
 // Andy's five message pillars. Headings are his words.
 export const PILLARS_HEADING = ['Five things the', 'modern', 'game demands.'];
 export const PILLARS = [
-    { key: 'power', title: 'Learn power.', body: 'Hitting with power is a skill, and it can be taught. Players learn where power comes from and how to use it.', img: '/assets/t20-elite/bat-raised.webp', alt: 'T20 Elite batter at the top of the backlift in the nets', pos: '20% 40%' },
+    { key: 'power', title: 'Learn power.', body: 'Hitting with power is a skill, and it can be taught. Players learn where power comes from and how to use it.', img: '/assets/t20-elite/power-hit.webp', alt: 'T20 Elite batter finishing a lofted drive in lane one', pos: '40% 40%' },
     { key: 'situations', title: 'Score in all situations.', body: 'Powerplay, middle overs, the last overs, a chase. Players train for the situations they will meet in a match.', img: '/assets/t20-elite/batting-lane-3.webp', alt: 'T20 Elite batter facing up in lane three', pos: '45% 50%' },
-    { key: '360', title: 'Score 360.', body: 'Every part of the ground is a scoring area. Players learn the shots, and when to play them.', img: '/assets/t20-elite/waiting-to-bat.webp', alt: 'T20 Elite player in a helmet waiting to bat', pos: '30% 40%' },
-    { key: 'skills', title: 'Develop the modern skill set.', body: 'T20, T10, 100-ball and whatever comes next ask for the same things: power, range, clear plans and fielding that changes games.', img: '/assets/t20-elite/catching-drill.webp', alt: 'T20 Elite players in a catching drill', pos: '60% 40%' },
+    { key: '360', title: 'Score 360.', body: 'Every part of the ground is a scoring area. Players learn the shots, and when to play them.', img: '/assets/t20-elite/score-360-sweep.webp', alt: 'T20 Elite batter down on one knee sweeping, the ball at the bat', pos: '50% 55%' },
+    { key: 'skills', title: 'Develop the modern skill set.', body: 'T20, T10, 100-ball and whatever comes next ask for the same things: power, range, skill with the ball and fielding that changes games.', img: '/assets/t20-elite/bowler-delivery.webp', alt: 'T20 Elite fast bowler at the point of delivery', pos: '55% 30%' },
     { key: 'environment', title: 'Learn in the world\u2019s environment.', body: 'Coached the Rajasthan Royals way, at Rajasthan Royals Academy Melbourne.', img: '/assets/t20-elite/coach-briefing.webp', alt: 'T20 Elite coach briefing players in the nets', pos: '40% 35%' },
 ];
 
@@ -126,14 +126,16 @@ export const INSIDE = {
 // Videos: all from the T20 Elite shoot (Drive: Content / General 2026 Content /
 // 23/04/26 RR Filming / Raw videos, walkaround). `ready: false` = the clip still has to be
 // cut from the raw file; the card shows its still until it is.
+// Clips cut 30 Nov 2026 from working copies in Drive: T20 Elite Program /
+// Website working copies (Claude, safe to delete).
 export const VIDEOS = [
-    { key: 'andy-qa', title: 'Andy Crook on T20 Elite', note: 'Interview', poster: '/assets/t20-elite/video-andy-qa.webp', src: '/assets/t20-elite/video-andy-qa.mp4', ready: false, sound: true },
-    { key: 'drill', title: 'Fielding drill', poster: '/assets/t20-elite/drill-low-five.webp', src: '/assets/t20-elite/clip-drill.mp4', ready: false },
-    { key: 'batting', title: 'Batting in the nets', poster: '/assets/t20-elite/batting-lane-3.webp', src: '/assets/t20-elite/clip-batting.mp4', ready: false },
-    { key: 'catching', title: 'Catching under pressure', poster: '/assets/t20-elite/catching-drill.webp', src: '/assets/t20-elite/clip-catching.mp4', ready: false },
-    { key: 'power', title: 'Power hitting', poster: '/assets/t20-elite/bat-raised.webp', src: '/assets/t20-elite/clip-power.mp4', ready: false },
-    { key: 'andy-alex', title: 'Andy Crook and Alex Lewis', note: 'Interview', poster: '/assets/t20-elite/video-andy-alex.webp', src: '/assets/t20-elite/video-andy-alex.mp4', ready: false, sound: true },
-    { key: 'bowler', title: 'Bowling', poster: '/assets/t20-elite/bowler.webp', src: '/assets/t20-elite/clip-bowler.mp4', ready: false },
+    { key: 'andy-qa', title: 'Andy Crook on T20 Elite', note: 'Interview', poster: '/assets/t20-elite/video-andy-qa.webp', src: '/assets/t20-elite/video-andy-qa.mp4', ready: true, sound: true },
+    { key: 'power', title: 'Power hitting', poster: '/assets/t20-elite/power-hit.webp', src: '/assets/t20-elite/clip-power.mp4', ready: true },
+    { key: 'sweep', title: 'Sweeping to score 360', poster: '/assets/t20-elite/score-360-sweep.webp', src: '/assets/t20-elite/clip-sweep.mp4', ready: true },
+    { key: 'bowler', title: 'Fast bowling', poster: '/assets/t20-elite/bowler-delivery.webp', src: '/assets/t20-elite/clip-bowler.mp4', ready: true },
+    { key: 'drill', title: 'Fielding drill', poster: '/assets/t20-elite/drill-low-five.webp', src: '/assets/t20-elite/clip-drill.mp4', ready: true },
+    { key: 'catching', title: 'Catching in the nets', poster: '/assets/t20-elite/catching-drill.webp', src: '/assets/t20-elite/clip-catching.mp4', ready: true },
+    { key: 'andy-alex', title: 'Andy Crook and Alex Lewis', note: 'Interview', poster: '/assets/t20-elite/video-andy-alex.webp', src: '/assets/t20-elite/video-andy-alex.mp4', ready: true, sound: true },
 ];
 
 export const COACHES = {
@@ -158,6 +160,9 @@ export const COACHES = {
 // Photos: all stills from the T20 Elite shoot. Consent for each player to be checked
 // before the page goes live.
 export const GALLERY = [
+    { img: '/assets/t20-elite/power-hit.webp', alt: 'Batter finishing a lofted drive' },
+    { img: '/assets/t20-elite/score-360-sweep.webp', alt: 'Batter sweeping from one knee' },
+    { img: '/assets/t20-elite/bowler-delivery.webp', alt: 'Fast bowler at the point of delivery' },
     { img: '/assets/t20-elite/drill-low-five.webp', alt: 'Players in a fielding drill, coach crouching with them' },
     { img: '/assets/t20-elite/coach-briefing.webp', alt: 'Coach in a pink cap briefing players' },
     { img: '/assets/t20-elite/batting-lane-3.webp', alt: 'Batter facing up in lane three' },
@@ -168,7 +173,6 @@ export const GALLERY = [
     { img: '/assets/t20-elite/coach-talk.webp', alt: 'Coach talking to the group' },
     { img: '/assets/t20-elite/waiting-to-bat.webp', alt: 'Player in a helmet waiting to bat' },
     { img: '/assets/t20-elite/padded-up.webp', alt: 'Players padded up, heading into the nets' },
-    { img: '/assets/t20-elite/bowler.webp', alt: 'Player walking back to his mark' },
 ];
 
 export const INCLUDED = [
