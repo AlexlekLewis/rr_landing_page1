@@ -188,6 +188,8 @@ export const PAGE_SEO = {
     description:
       '1-to-1 and training partner cricket coaching with Royals Academy coaches and tech: Match Centre, bowling maps, heat maps. Cranbourne North, Hallam, Mickleham, Ravenhall.',
   },
+  // DRAFT (30 Nov 2026): awaiting Andy's approval. noindex and out of the sitemap until it is.
+  '/t20-elite': { title: 'T20 Elite 2027 | Rajasthan Royals Academy Melbourne', description: 'T20 Elite 2027: twelve weeks of T20 training in Melbourne on the Rajasthan Royals method. Term 2, from April 2027.', noindex: true },
   '/private-coaching/success': { title: 'Booking Confirmed | Royals Private Coaching', noindex: true },
   '/private-coaching/partner': { title: 'Training Partner Form | Royals Private Coaching', noindex: true },
   '/private-coaching/pay': { title: 'Confirm and Pay | Royals Private Coaching', noindex: true },

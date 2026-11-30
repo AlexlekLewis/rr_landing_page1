@@ -82,6 +82,7 @@ const OpenAgeTrial = React.lazy(() => import('./components/open-age-trial/OpenAg
 // Every fact and unconfirmed default lives in components/sid-juniors/sidJuniorsData.js.
 // /success only exists for pay-to-book; until a payment link is set it
 // redirects back to the booking page.
+const T20Elite = React.lazy(() => import('./components/t20-elite/T20Elite'));
 const SidJuniors = React.lazy(() => import('./components/sid-juniors/SidJuniors'));
 const SidJuniorsSuccess = React.lazy(() => import('./components/sid-juniors/SidJuniorsSuccess'));
 // Junior Royals are coming to Lower Plenty — $10 (Stripe Payment Link), Sun 25 Oct 2026, 9–11am, ages 7–12.
@@ -296,6 +297,8 @@ function App() {
 
         {/* Junior sessions with Siddhartha Lahiri at Cranbourne North (Sun 4 Oct)
             and Mickleham (Mon 5 Oct). Public, linked from the all-families email. */}
+        {/* T20 Elite 2027: DRAFT, awaiting Andy's approval. Not linked from any page, noindex. */}
+        <Route path="/t20-elite" element={<React.Suspense fallback={<div className="min-h-screen bg-rr-navy" />}><T20Elite /></React.Suspense>} />
         <Route path="/sid-juniors" element={<React.Suspense fallback={<div className="min-h-screen bg-rr-dark" />}><SidJuniors /></React.Suspense>} />
         <Route path="/sid-juniors/success" element={<React.Suspense fallback={<div className="min-h-screen bg-rr-dark" />}><SidJuniorsSuccess /></React.Suspense>} />
 
