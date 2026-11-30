@@ -20,8 +20,8 @@ export const LOCAL_WRAP = {
     storySlug: 'weekend-wrap-27-29-november',
     headline: 'Goel and Yadev fifties shine through a rain-hit weekend',
     knocks: [
-        { name: 'Siddhant Goel', figure: '68', detail: 'off 84 · First XI · Sun' },
-        { name: 'Yamun Yadev', figure: '60', detail: 'off 72 · Eastern Rebels Grade 4B · Sun' },
+        { name: 'Siddhant Goel', figure: '68', detail: 'off 84 · First XI' },
+        { name: 'Yamun Yadev', figure: '60', detail: 'off 72 · Eastern Rebels Grade 4B' },
     ],
     spells: [],
     fielding: [],
