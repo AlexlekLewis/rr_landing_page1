@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ChevronDown, Check } from 'lucide-react';
+import { ChevronDown, Check, Play } from 'lucide-react';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
 import PartnerStack from '../power-game/PartnerStack';
@@ -7,17 +7,19 @@ import StickyCTA from '../performance-squads/StickyCTA';
 import usePageAnalytics from '../../hooks/usePageAnalytics';
 import T20EliteForm from './T20EliteForm';
 import Tbc from './ui';
+import Carousel from './Carousel';
 import {
-    ROUTE, DRAFT, PROGRAM, CTA, VENUES, PRICE, OFFER, offerLive, money, HERO, PROOF, PILLARS,
-    WHY_TERM_2, INSIDE, VIDEO, COACHES, GALLERY, INCLUDED, FAQS, FINAL,
+    ROUTE, DRAFT, PROGRAM, CTA, VENUES, PRICE, OFFER, offerLive, money, HERO, STORY, PROOF, PILLARS,
+    PILLARS_HEADING, INSIDE, VIDEOS, COACHES, GALLERY, INCLUDED, FAQS, FINAL,
 } from './t20EliteData';
 
 // ─────────────────────────────────────────────────────────────
 // T20 ELITE 2027 — /t20-elite (DRAFT, not linked from anywhere)
 //
-// Order (mobile first): hero → proof → five message pillars → why Term 2 →
-// inside the program → video → coaches and the Royals pathway → gallery →
-// price and offer → sign-up → FAQs → final call. All copy and facts are in
+// Order (mobile first), told as one story: hero → the game has changed →
+// five things the modern game demands → inside the program → video carousel →
+// coaches → photo carousel → price and offer → sign-up → FAQs → final call.
+// Every photo and video is from the T20 Elite shoot. All copy and facts are in
 // ./t20EliteData.js.
 //
 // Look: dark navy with the navy → blue → pink gradient, solid white type with
@@ -25,7 +27,7 @@ import {
 // runs behind every section.
 // ─────────────────────────────────────────────────────────────
 
-const SECTIONS = ['hero', 'proof', 'pillars', 'why', 'inside', 'video', 'coaches', 'gallery', 'price', 'register-pay', 'faq', 'final'];
+const SECTIONS = ['hero', 'proof', 'story', 'pillars', 'inside', 'videos', 'coaches', 'photos', 'price', 'register-pay', 'faq', 'final'];
 const GRADIENT = { backgroundImage: 'var(--image-gradient-rr)' };
 const LION = '/assets/rr-rampant-lion-white.png';
 
@@ -92,10 +94,30 @@ const Proof = () => (
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-y-8 px-5 py-10 sm:grid-cols-4 sm:px-8">
             {PROOF.map((p) => (
                 <div key={p.label}>
-                    <p className="text-4xl font-black leading-none text-white sm:text-5xl">{p.big}</p>
+                    <p className="text-4xl font-black leading-none text-white sm:text-5xl">{p.big}<Tbc when={p.tbc} /></p>
                     <p className="mt-2 max-w-[11rem] text-xs font-bold uppercase tracking-wider text-white/85">{p.label}</p>
                 </div>
             ))}
+        </div>
+    </section>
+);
+
+const Story = () => (
+    <section className="relative overflow-hidden bg-rr-dark py-24 sm:py-32">
+        <img src={LION} alt="" aria-hidden="true" className="pointer-events-none absolute -right-20 top-1/2 h-[125%] w-auto -translate-y-1/2 opacity-[0.07]" />
+        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+            <Eyebrow>{STORY.eyebrow}</Eyebrow>
+            <h2 className="mt-5 max-w-4xl text-4xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-7xl">
+                {STORY.title[0]} <span className="text-rr-pink">{STORY.title[1]}</span>
+            </h2>
+            <div className="mt-8 max-w-2xl space-y-4">
+                {STORY.body.map((t) => <p key={t} className="text-lg font-semibold leading-relaxed text-white/85 sm:text-xl">{t}</p>)}
+            </div>
+            <ul className="mt-12 flex flex-wrap gap-3">
+                {STORY.formats.map((f, i) => (
+                    <li key={f} className={`rounded-full border-2 px-5 py-2.5 text-sm font-black uppercase tracking-widest ${i === STORY.formats.length - 1 ? 'border-rr-pink text-rr-pink' : 'border-white/25 text-white'}`}>{f}</li>
+                ))}
+            </ul>
         </div>
     </section>
 );
@@ -104,8 +126,8 @@ const Pillars = () => (
     <section className="relative bg-rr-navy py-20 sm:py-28">
         <Line flip />
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-            <Eyebrow>What players learn</Eyebrow>
-            <H2 className="mt-4 max-w-3xl">Five things the <span className="text-rr-pink">modern</span> game asks for.</H2>
+            <Eyebrow>What T20 Elite trains</Eyebrow>
+            <H2 className="mt-4 max-w-3xl">{PILLARS_HEADING[0]} <span className="text-rr-pink">{PILLARS_HEADING[1]}</span> {PILLARS_HEADING[2]}</H2>
             <div className="mt-14 space-y-16 sm:space-y-24">
                 {PILLARS.map((p, i) => (
                     <article key={p.key} className={`grid items-center gap-6 sm:grid-cols-12 sm:gap-10 ${i % 2 ? 'sm:[&>*:first-child]:order-2' : ''}`}>
@@ -124,25 +146,6 @@ const Pillars = () => (
     </section>
 );
 
-const Why = () => (
-    <section className="relative overflow-hidden py-20 sm:py-28" style={GRADIENT}>
-        <img src={LION} alt="" aria-hidden="true" className="pointer-events-none absolute -right-16 top-1/2 h-[120%] w-auto -translate-y-1/2 opacity-[0.12]" />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-            <H2>{WHY_TERM_2.title}</H2>
-            <p className="mt-4 max-w-md text-lg font-semibold text-white/90">{WHY_TERM_2.intro}</p>
-            <div className="mt-12 grid gap-5 sm:grid-cols-3">
-                {WHY_TERM_2.items.map((it) => (
-                    <div key={it.n} className="rounded-2xl border border-white/15 bg-rr-navy/60 p-7">
-                        <p className="text-sm font-black tracking-widest text-rr-light-pink">{it.n}</p>
-                        <h3 className="mt-3 text-2xl font-black uppercase leading-tight text-white">{it.title}</h3>
-                        <p className="mt-3 text-sm font-medium leading-relaxed text-white/85">{it.body}</p>
-                    </div>
-                ))}
-            </div>
-        </div>
-    </section>
-);
-
 const Inside = () => (
     <section className="relative bg-rr-navy py-20 sm:py-28">
         <Line />
@@ -154,7 +157,6 @@ const Inside = () => (
                 {INSIDE.pillars.map((p) => (
                     <div key={p.name} className="border-t-2 border-rr-pink pt-5">
                         <h3 className="text-2xl font-black uppercase text-white">{p.name}<Tbc when={p.tbc} /></h3>
-                        <p className="mt-2 text-base font-medium leading-relaxed text-white/80">{p.body}</p>
                     </div>
                 ))}
             </div>
@@ -181,14 +183,42 @@ const Inside = () => (
     </section>
 );
 
-const Video = () => (
+// One video plays at a time; starting one pauses the rest.
+const VideoCard = ({ v }) => {
+    const play = (e) => document.querySelectorAll('[data-t20-video]').forEach((el) => { if (el !== e.currentTarget) el.pause(); });
+    return (
+        <figure>
+            <div className="relative aspect-video overflow-hidden rounded-2xl bg-black">
+                {v.ready ? (
+                    <video data-t20-video className="h-full w-full object-cover" controls playsInline preload="none" poster={v.poster} muted={!v.sound} onPlay={play}>
+                        <source src={v.src} type="video/mp4" />
+                    </video>
+                ) : (
+                    <>
+                        <img src={v.poster} alt="" loading="lazy" className="h-full w-full object-cover" />
+                        <span className="absolute inset-0 flex items-center justify-center bg-rr-navy/30">
+                            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-rr-pink/90"><Play className="ml-1 h-7 w-7 fill-white text-white" /></span>
+                        </span>
+                        {DRAFT && <span className="absolute left-3 top-3 rounded bg-amber-300 px-2 py-1 text-[10px] font-black uppercase tracking-wider text-rr-dark">Clip being cut</span>}
+                    </>
+                )}
+            </div>
+            <figcaption className="mt-3 flex items-baseline justify-between gap-3">
+                <span className="text-base font-black uppercase text-white">{v.title}</span>
+                {v.note && <span className="text-xs font-bold uppercase tracking-widest text-rr-light-pink">{v.note}</span>}
+            </figcaption>
+        </figure>
+    );
+};
+
+const Videos = () => (
     <section className="bg-rr-dark py-20 sm:py-28">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8">
-            <H2 className="text-center">{VIDEO.title}</H2>
-            <video className="mx-auto mt-10 aspect-[9/16] w-full max-w-xs rounded-2xl bg-black object-cover" controls playsInline preload="none" poster={VIDEO.poster}>
-                <source src={VIDEO.src} type="video/mp4" />
-            </video>
-            {DRAFT && <p className="mt-3 text-center text-xs font-bold text-amber-300">{VIDEO.caption}</p>}
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <Eyebrow>Film</Eyebrow>
+            <H2 className="mt-4 mb-10">Inside T20 Elite</H2>
+            <Carousel label="T20 Elite videos" slideClass="w-[88%] sm:w-[62%] lg:w-[48%]">
+                {VIDEOS.map((v) => <VideoCard key={v.key} v={v} />)}
+            </Carousel>
         </div>
     </section>
 );
@@ -214,27 +244,21 @@ const Coaches = () => (
                 ))}
             </div>
             <a href="/coaches" className="mt-5 inline-block text-sm font-bold text-rr-light-pink underline">Meet the full coaching team</a>
-            <div className="mt-14 grid items-center gap-8 sm:grid-cols-2">
-                <img src={COACHES.royals.img} alt={COACHES.royals.alt} loading="lazy" className="aspect-[16/10] w-full rounded-2xl object-cover" />
-                <div>
-                    <h3 className="text-3xl font-black uppercase leading-tight text-white">{COACHES.royals.title}</h3>
-                    <p className="mt-4 text-base font-medium leading-relaxed text-white/80">{COACHES.royals.body}<Tbc /></p>
-                </div>
-            </div>
         </div>
     </section>
 );
 
-const Gallery = () => (
-    <section className="bg-rr-dark py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <H2>On the ground</H2>
-            <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {GALLERY.map((g, i) => (
-                    <img key={g.img} src={g.img} alt={g.alt} loading="lazy" style={{ objectPosition: g.pos }}
-                        className={`w-full rounded-xl object-cover ${i === 0 || i === 5 ? 'col-span-2 aspect-[16/10]' : 'aspect-square'}`} />
+const Photos = () => (
+    <section className="relative bg-rr-navy py-20 sm:py-28">
+        <Line />
+        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+            <Eyebrow>On the ground</Eyebrow>
+            <H2 className="mt-4 mb-10">T20 Elite sessions</H2>
+            <Carousel label="T20 Elite photos" slideClass="w-[88%] sm:w-[62%] lg:w-[48%]">
+                {GALLERY.map((g) => (
+                    <img key={g.img} src={g.img} alt={g.alt} loading="lazy" className="aspect-video w-full rounded-2xl object-cover" />
                 ))}
-            </div>
+            </Carousel>
         </div>
     </section>
 );
@@ -262,9 +286,6 @@ const Price = () => (
                         <li key={t} className="flex gap-3 text-sm font-semibold text-white"><Check className="mt-0.5 h-4 w-4 shrink-0 text-rr-pink" strokeWidth={3} />{t}</li>
                     ))}
                 </ul>
-                <p className="mt-6 rounded-xl bg-white/10 px-4 py-3 text-sm font-semibold text-white">
-                    Performance Squad members: {money(PRICE.member)} incl. GST, with 12 weeks of squad fees off.<Tbc />
-                </p>
                 <p className="mt-3 text-xs font-medium text-white/70">
                     Players train in the Royals Academy training shirt. If your player needs one it is $29.95 incl. GST, added at booking. No other fees.
                 </p>
@@ -302,13 +323,12 @@ const Final = () => (
         <img src={LION} alt="" aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[130%] w-auto -translate-x-1/2 -translate-y-1/2 opacity-[0.08]" />
         <Line />
         <div className="relative mx-auto max-w-3xl px-5">
-            <H2>{FINAL.title}</H2>
+            <H2>{FINAL.title[0]} <span className="text-rr-pink">{FINAL.title[1]}</span></H2>
             <p className="mt-5 text-base font-semibold text-white/85">
                 {PROGRAM.start}. {FINAL.body}
                 {offerLive() && <> The 2026 price ends {OFFER.deadlineLabel}.</>}
             </p>
             <Btn className="mt-9">{CTA}</Btn>
-            <p className="mt-10 text-sm font-black uppercase tracking-[0.3em] text-rr-pink">Halla Bol!</p>
         </div>
     </section>
 );
@@ -328,12 +348,12 @@ const T20Elite = () => {
             <main className="w-full flex-1 overflow-hidden">
                 <div id="hero"><Hero /></div>
                 <div id="proof"><Proof /></div>
+                <div id="story"><Story /></div>
                 <div id="pillars"><Pillars /></div>
-                <div id="why"><Why /></div>
                 <div id="inside"><Inside /></div>
-                <div id="video"><Video /></div>
+                <div id="videos"><Videos /></div>
                 <div id="coaches"><Coaches /></div>
-                <div id="gallery"><Gallery /></div>
+                <div id="photos"><Photos /></div>
                 <div id="price"><Price /></div>
                 <div id="register-pay" className="scroll-mt-24"><T20EliteForm venues={VENUES} /></div>
                 <div id="faq"><Faq /></div>

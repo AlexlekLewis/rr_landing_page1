@@ -10,7 +10,7 @@ import { DRAFT, BOOKINGS_OPEN, PROGRAM, PRICE, OFFER, offerLive, money, PAY_OPTI
 // ─────────────────────────────────────────────────────────────
 // T20 ELITE sign-up: details → options → training shirt → consents → summary.
 //
-// The family sees the price, any member price, the shirt and the total before
+// The family sees the price, the shirt and the total before
 // the last step. The four governance boxes and the mandatory training shirt
 // step block the form exactly as on every other paid program (CLAUDE.md).
 //
@@ -22,7 +22,7 @@ import { DRAFT, BOOKINGS_OPEN, PROGRAM, PRICE, OFFER, offerLive, money, PAY_OPTI
 
 const EMPTY = {
     parent_name: '', email: '', phone: '', player_first_name: '', player_last_name: '',
-    player_age: '', club: '', venue: '', member: '', pay: 'full', heard: '',
+    player_age: '', club: '', venue: '', pay: 'full', heard: '',
 };
 
 const input = (err) => `w-full bg-slate-50 border ${err ? 'border-red-400' : 'border-slate-200'} rounded-xl px-4 py-3 text-rr-dark font-medium focus:outline-none focus:border-rr-pink text-sm`;
@@ -45,8 +45,7 @@ const T20EliteForm = ({ venues }) => {
     const [done, setDone] = useState(false);
     const set = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.value }));
 
-    const isMember = f.member === 'yes';
-    const place = isMember ? PRICE.member : PRICE.offer;
+    const place = PRICE.offer;
     const total = useMemo(() => place + (needsShirt(shirt) ? TRAINING_SHIRT.price : 0), [place, shirt]);
     const venue = venues.find((v) => v.slug === f.venue);
 
@@ -60,7 +59,6 @@ const T20EliteForm = ({ venues }) => {
         const age = parseInt(f.player_age, 10);
         if (!(age >= 8 && age <= 25)) e.player_age = 'T20 Elite is for players aged 8 and up.';
         if (!f.venue) e.venue = 'Please choose a venue.';
-        if (!f.member) e.member = 'Please tell us if your player is in a Performance Squad.';
         const s = shirtError(shirt);
         if (s) e.shirt = s;
         return { ...e, ...consentErrors(consents) };
@@ -84,7 +82,7 @@ const T20EliteForm = ({ venues }) => {
             <p className="text-xs font-black uppercase tracking-widest text-rr-light-pink">Your booking</p>
             <dl className="mt-4 space-y-3 text-sm">
                 <div className="flex justify-between gap-4">
-                    <dt className="font-semibold">{PROGRAM.name} {PROGRAM.year}{isMember ? ', member price' : offerLive() ? ', 2026 price' : ''}</dt>
+                    <dt className="font-semibold">{PROGRAM.name} {PROGRAM.year}{offerLive() ? ', 2026 price' : ''}</dt>
                     <dd className="font-black">{money(place)}</dd>
                 </div>
                 {venue && <div className="flex justify-between gap-4 text-white/75"><dt>Venue</dt><dd className="font-semibold">{venue.name}</dd></div>}
@@ -100,7 +98,7 @@ const T20EliteForm = ({ venues }) => {
                     <dd className="font-black">{money(total)} <span className="text-xs font-bold text-white/70">incl. GST</span></dd>
                 </div>
             </dl>
-            {offerLive() && !isMember && <p className="mt-4 text-xs font-semibold text-white/75">2026 price held until {OFFER.deadlineLabel}.<Tbc /></p>}
+            {offerLive() && <p className="mt-4 text-xs font-semibold text-white/75">2026 price held until {OFFER.deadlineLabel}.<Tbc /></p>}
             <p className="mt-4 text-xs font-medium text-white/60">Questions before you book? Text us on <a className="underline" href={`sms:${SMS_NUMBER}`}>{SMS_DISPLAY}</a> or email <a className="underline" href={`mailto:${INFO_EMAIL}`}>{INFO_EMAIL}</a>.</p>
         </aside>
     );
@@ -159,18 +157,6 @@ const T20EliteForm = ({ venues }) => {
                             <Err msg={errors.venue} />
                             <p className="mt-2 text-xs font-medium text-slate-500">Session days and times for each venue are shown here before bookings open.<Tbc /></p>
 
-                            <p className="mb-2 mt-6 text-xs font-black uppercase tracking-widest text-rr-dark">Is your player in a Performance Squad? *</p>
-                            <div className="grid gap-3 sm:grid-cols-2">
-                                <Choice name="member" on={f.member === 'yes'} error={errors.member} onChange={() => setF((s) => ({ ...s, member: 'yes' }))}>
-                                    <span className="block text-sm font-black text-rr-dark">Yes, a current member</span>
-                                    <span className="mt-1 block text-xs font-medium text-rr-charcoal">Member price {money(PRICE.member)} incl. GST. We check this against your squad.</span>
-                                </Choice>
-                                <Choice name="member" on={f.member === 'no'} error={errors.member} onChange={() => setF((s) => ({ ...s, member: 'no' }))}>
-                                    <span className="block text-sm font-black text-rr-dark">No</span>
-                                    <span className="mt-1 block text-xs font-medium text-rr-charcoal">{money(PRICE.offer)} incl. GST{offerLive() ? ', the 2026 price' : ''}.</span>
-                                </Choice>
-                            </div>
-                            <Err msg={errors.member} />
 
                             <p className="mb-2 mt-6 text-xs font-black uppercase tracking-widest text-rr-dark">How you pay</p>
                             <div className="grid gap-3 sm:grid-cols-3">

@@ -26,7 +26,6 @@ export const PROGRAM = {
     weeks: 12,
     start: 'Starts mid-April 2027', // tbc: exact date, session days and times per venue
     startShort: 'April 2027',
-    term: 'Term 2',
     ages: 'Ages 8 and up', // tbc: range, and grouped by skill or age
     city: 'Melbourne',
 };
@@ -44,7 +43,6 @@ export const VENUES = [
 // a saving is only advertised against the price families will really pay later).
 export const PRICE = {
     offer: 2995, // 2026 standard price, held for 2027 until the deadline
-    member: 2600, // 2026 Performance Squad member price
     standard2027: null, // tbc
 };
 
@@ -65,107 +63,78 @@ export const HERO = {
     eyebrow: 'Rajasthan Royals Academy Melbourne',
     title: ['Fearless', 'modern', 'cricket.'],
     accentWord: 1, // "modern" in Royals Pink
-    sub: 'Twelve weeks of T20 training built on the Rajasthan Royals method. Term 2, while the IPL is on.',
-    img: '/assets/news/power-league-15-nov-senior-quick.jpg', // placeholder until Andy supplies the hero
-    imgAlt: 'Royals Academy Melbourne fast bowler in training kit at a Power League match',
-    imgPos: '62% 22%',
+    sub: 'Young players are stepping into a different game. T20 Elite trains the skills it now demands.',
+    img: '/assets/t20-elite/drill-low-five.webp', // from the T20 Elite shoot; swap for Andy's chosen hero
+    imgAlt: 'T20 Elite players in a fielding drill with their coach',
+    imgPos: '55% 40%',
+};
+
+// The story, in Andy's words (30 Nov 2026): young players are coming into a completely
+// different world; T20 and short-format skills are a necessity to play in the local and
+// global game now.
+export const STORY = {
+    eyebrow: 'The game has changed',
+    title: ['Young players are walking into', 'a different world.'],
+    body: [
+        'The game they are stepping into is not the one most people picture.',
+        'T20 and short-format skills are now a necessity to play, here in Melbourne and around the world.',
+    ],
+    formats: ['T20', 'T10', '100-ball', 'Whatever comes next'],
 };
 
 export const PROOF = [
-    { big: '12', label: 'weeks, one block' },
+    { big: '12', label: 'weeks of training' },
     { big: '4', label: 'training pillars' },
-    { big: '2008', label: 'Rajasthan Royals won the first IPL' },
-    { big: 'Term 2', label: 'clear of club season' },
+    { big: '8+', label: 'ages', tbc: true },
+    { big: '2027', label: 'starts in April', tbc: true },
 ];
 
 // Andy's five message pillars. Headings are his words.
+export const PILLARS_HEADING = ['Five things the', 'modern', 'game demands.'];
 export const PILLARS = [
-    {
-        key: 'power',
-        title: 'Learn power.',
-        body: 'Power is a skill, and it is taught. Base, bat speed and contact, measured each week so players see the number move.',
-        img: '/assets/news/rra-xi-v-fitzroy-hero.jpg',
-        alt: 'Royals Academy batter finishing a lofted shot in a match against Fitzroy Doncaster',
-        pos: '30% 30%',
-    },
-    {
-        key: 'situations',
-        title: 'Score in all situations.',
-        body: 'Powerplay, middle overs, the last five, a chase. Sessions are built from match situations, so players practise the decisions they face on Saturday.',
-        img: '/assets/news/power-league-15-nov-chase-scoreboard.jpg',
-        alt: 'Royals Academy player beside the scoreboard during a Power League run chase',
-        pos: '50% 30%',
-    },
-    {
-        key: '360',
-        title: 'Score 360.',
-        body: 'Every part of the ground is a scoring area. Players learn the shots and then learn when to play them, with their own wagon wheel to show where the runs came from.',
-        img: '/assets/premium-coaching/tech-match-centre.jpg',
-        alt: 'Coach holding a tablet showing a player’s scoring wagon wheel',
-        pos: '50% 50%',
-    },
-    {
-        key: 'skills',
-        title: 'Develop the modern skill set.',
-        body: 'Bowling plans, variations, fielding that saves runs, running that makes them. T20, T10, 100-ball and whatever comes next all reward the same skills.',
-        img: '/assets/home/spin-club-bowler.jpg',
-        alt: 'Royals Academy bowler in delivery stride with a coach watching',
-        pos: '70% 30%',
-    },
-    {
-        key: 'environment',
-        title: 'Learn in the world’s environment.',
-        body: 'The Rajasthan Royals develop players for the IPL. The same coaching method runs through every T20 Elite session in Melbourne.',
-        img: '/assets/news/india-tour-warm-up-hpc-wide.jpg',
-        alt: 'Royals Academy Melbourne players warming up at the Rajasthan Royals High Performance Centre in India',
-        pos: '50% 40%',
-    },
+    { key: 'power', title: 'Learn power.', body: 'Hitting with power is a skill, and it can be taught. Players learn where power comes from and how to use it.', img: '/assets/t20-elite/bat-raised.webp', alt: 'T20 Elite batter at the top of the backlift in the nets', pos: '20% 40%' },
+    { key: 'situations', title: 'Score in all situations.', body: 'Powerplay, middle overs, the last overs, a chase. Players train for the situations they will meet in a match.', img: '/assets/t20-elite/batting-lane-3.webp', alt: 'T20 Elite batter facing up in lane three', pos: '45% 50%' },
+    { key: '360', title: 'Score 360.', body: 'Every part of the ground is a scoring area. Players learn the shots, and when to play them.', img: '/assets/t20-elite/waiting-to-bat.webp', alt: 'T20 Elite player in a helmet waiting to bat', pos: '30% 40%' },
+    { key: 'skills', title: 'Develop the modern skill set.', body: 'T20, T10, 100-ball and whatever comes next ask for the same things: power, range, clear plans and fielding that changes games.', img: '/assets/t20-elite/catching-drill.webp', alt: 'T20 Elite players in a catching drill', pos: '60% 40%' },
+    { key: 'environment', title: 'Learn in the world\u2019s environment.', body: 'Coached the Rajasthan Royals way, at Rajasthan Royals Academy Melbourne.', img: '/assets/t20-elite/coach-briefing.webp', alt: 'T20 Elite coach briefing players in the nets', pos: '40% 35%' },
 ];
-
-export const WHY_TERM_2 = {
-    title: 'Why Term 2',
-    intro: 'Winter is when players change the most. Three reasons.',
-    items: [
-        { n: '01', title: 'A clear calendar', body: 'It runs outside the summer season, so there are few clashes with club cricket or representative trials.' },
-        { n: '02', title: 'Faster learning', body: 'Twelve weeks of concentrated hours with no weekend match load. Players start next summer measurably different.' },
-        { n: '03', title: 'The IPL is on', body: 'Every player is watching T20 each night. They see it on screen, then train it that week.' },
-    ],
-};
 
 // The four training pillars. The mental performance pillar's exact name is tbc.
 export const INSIDE = {
     title: 'Inside the program',
-    intro: 'Four pillars, trained every week and measured across the twelve.',
+    intro: 'Four training pillars across twelve weeks.',
     pillars: [
-        { name: 'Bowl Strong', body: 'Pace, accuracy and a body that holds up. Bowling loads are planned, never guessed.' },
-        { name: '360 Power Game', body: 'Hitting with power to every part of the ground, against pace and spin.' },
-        { name: 'Mental performance', body: 'Clear plans under pressure. Play with freedom, play without fear, no judgment.', tbc: true },
-        { name: 'Neuro Vision', body: 'Picking up the ball earlier and deciding faster.' },
+        { name: 'Bowl Strong' },
+        { name: '360 Power Game' },
+        { name: 'Mental performance', tbc: true },
+        { name: 'Neuro Vision' },
     ],
     takeaways: {
         title: 'What every player takes away',
-        items: [
-            'A written development plan, reviewed with a coach',
-            'Their own data from the twelve weeks',
-            'Video of their batting and bowling',
-        ],
-        note: 'Bat-sensor data is recorded with Str8bat.',
+        items: ['A development plan', 'Their own data from the program', 'Video of their batting and bowling'],
+        note: 'Bat data recorded with Str8bat.',
         noteTbc: true,
     },
     structure: [
         { label: 'Length', value: '12 weeks' },
-        { label: 'When', value: 'Term 2, from mid-April 2027', tbc: true },
+        { label: 'Starts', value: 'Mid-April 2027', tbc: true },
         { label: 'Sessions', value: 'Days and times per venue', tbc: true },
         { label: 'Format', value: 'Match-play based training' },
     ],
 };
 
-export const VIDEO = {
-    title: 'See how the Royals coach',
-    src: '/assets/powergame/royals-academy-video.mp4', // placeholder: the 2027 feature cut replaces this
-    poster: '/assets/powergame/royals-academy-poster.jpg',
-    caption: 'Placeholder film. The 60 to 90 second T20 Elite feature video goes here.',
-};
+// Videos: all from the T20 Elite shoot (Drive: Content / General 2026 Content /
+// 23/04/26 RR Filming / Raw videos, walkaround). `ready: false` = the clip still has to be
+// cut from the raw file; the card shows its still until it is.
+export const VIDEOS = [
+    { key: 'andy-qa', title: 'Andy Crook on T20 Elite', note: 'Interview', poster: '/assets/t20-elite/video-andy-qa.webp', src: '/assets/t20-elite/video-andy-qa.mp4', ready: false, sound: true },
+    { key: 'drill', title: 'Fielding drill', poster: '/assets/t20-elite/drill-low-five.webp', src: '/assets/t20-elite/clip-drill.mp4', ready: false },
+    { key: 'batting', title: 'Batting in the nets', poster: '/assets/t20-elite/batting-lane-3.webp', src: '/assets/t20-elite/clip-batting.mp4', ready: false },
+    { key: 'catching', title: 'Catching under pressure', poster: '/assets/t20-elite/catching-drill.webp', src: '/assets/t20-elite/clip-catching.mp4', ready: false },
+    { key: 'power', title: 'Power hitting', poster: '/assets/t20-elite/bat-raised.webp', src: '/assets/t20-elite/clip-power.mp4', ready: false },
+    { key: 'andy-alex', title: 'Andy Crook and Alex Lewis', note: 'Interview', poster: '/assets/t20-elite/video-andy-alex.webp', src: '/assets/t20-elite/video-andy-alex.mp4', ready: false, sound: true },
+    { key: 'bowler', title: 'Bowling', poster: '/assets/t20-elite/bowler.webp', src: '/assets/t20-elite/clip-bowler.mp4', ready: false },
+];
 
 export const COACHES = {
     title: 'The people running it',
@@ -184,25 +153,22 @@ export const COACHES = {
             facts: ['Leads coaching across all Melbourne centres', '22+ years coaching'],
         },
     ],
-    royals: {
-        title: 'The Royals pathway',
-        body: 'Rajasthan Royals Academy Melbourne is the franchise’s academy in Australia. T20 Elite players can also travel to the Royals High Performance Centre in India, with trips planned for April and September 2027.',
-        img: '/assets/home/hpc-camp-team-talk.jpg',
-        alt: 'Royals coaches and Melbourne academy players in a team talk at the High Performance Centre',
-    },
 };
 
-// Photos already published on rramelbourne.com. Final picks come from the T20 Elite
-// folders in Drive once consent is checked for each player.
+// Photos: all stills from the T20 Elite shoot. Consent for each player to be checked
+// before the page goes live.
 export const GALLERY = [
-    { img: '/assets/news/rra-xi-v-fitzroy-team.jpg', alt: 'Royals Academy Melbourne XI walking off the field together', pos: '50% 30%' },
-    { img: '/assets/news/power-league-15-nov-senior-bowler.jpg', alt: 'Royals Academy bowler releasing the ball in a Power League match', pos: '70% 50%' },
-    { img: '/assets/news/india-tour-sid-trivedi-bowling.jpg', alt: 'Coach talking a bowler through his action at the Royals High Performance Centre', pos: '50% 30%' },
-    { img: '/assets/premium-coaching/still-hands-on.jpg', alt: 'Coach adjusting a batter’s set-up in the nets', pos: '50% 30%' },
-    { img: '/assets/news/power-league-15-nov-ghotra-delivery-wide.jpg', alt: 'Fast bowler delivering to a batter in a Power League match', pos: '50% 60%' },
-    { img: '/assets/news/india-tour-faiz-fazal-one-on-one.jpg', alt: 'One-on-one batting coaching on a centre wicket in India', pos: '50% 30%' },
-    { img: '/assets/news/power-league-15-nov-royals-flags.jpg', alt: 'Two Royals Academy players talking between innings', pos: '50% 25%' },
-    { img: '/assets/news/power-league-keeper-warm-up.jpg', alt: 'Wicketkeeper warming up before a Power League match', pos: '50% 60%' },
+    { img: '/assets/t20-elite/drill-low-five.webp', alt: 'Players in a fielding drill, coach crouching with them' },
+    { img: '/assets/t20-elite/coach-briefing.webp', alt: 'Coach in a pink cap briefing players' },
+    { img: '/assets/t20-elite/batting-lane-3.webp', alt: 'Batter facing up in lane three' },
+    { img: '/assets/t20-elite/catching-drill.webp', alt: 'Catching drill in the nets' },
+    { img: '/assets/t20-elite/low-five-2.webp', alt: 'Player and coach low-five during a drill' },
+    { img: '/assets/t20-elite/nets-wide.webp', alt: 'Players moving between net lanes' },
+    { img: '/assets/t20-elite/bat-raised.webp', alt: 'Batter with the bat raised in lane two' },
+    { img: '/assets/t20-elite/coach-talk.webp', alt: 'Coach talking to the group' },
+    { img: '/assets/t20-elite/waiting-to-bat.webp', alt: 'Player in a helmet waiting to bat' },
+    { img: '/assets/t20-elite/padded-up.webp', alt: 'Players padded up, heading into the nets' },
+    { img: '/assets/t20-elite/bowler.webp', alt: 'Player walking back to his mark' },
 ];
 
 export const INCLUDED = [
@@ -221,18 +187,15 @@ export const PAY_OPTIONS = [
 export const HEARD = ['Instagram or Facebook', 'Google', 'Email from the Academy', 'A coach', 'A friend or teammate', 'My club or school', 'Other'];
 
 export const FAQS = [
-    { q: 'Who is T20 Elite for?', a: 'Players aged 8 and up who already play club cricket and want to train harder at the modern game. Players are grouped so everyone trains with others at their level.' },
+    { q: 'Who is T20 Elite for?', a: 'Players aged 8 and up who play club cricket and want to train for the modern game.' },
     { q: 'What level does my player need to be?', a: 'They should be playing regular club cricket. If you are unsure, text us and a coach will talk it through with you before you book.' },
-    { q: 'Where and when are sessions?', a: 'At our Melbourne centres, starting mid-April 2027 and running for 12 weeks. Session days and times for each venue are confirmed before you pay.' },
-    { q: 'What if we miss a week?', a: 'Tell your coach as early as you can. Make-up options depend on your venue and will be listed here before bookings open.' },
+    { q: 'Where and when are sessions?', a: 'At our Melbourne centres, starting mid-April 2027 and running for 12 weeks. Session days and times for each venue are shown before you pay.' },
+    { q: 'What if we miss a week?', a: 'Tell your coach as early as you can. Make-up options for each venue will be listed here before bookings open.' },
     { q: 'What is the refund policy?', a: 'Our Terms & Conditions set out refunds and changes. Nothing in them limits your rights under the Australian Consumer Law.' },
     { q: 'What does my player need?', a: 'Their own cricket gear and the Royals Academy training shirt. If they do not have the shirt, it is added to your booking ($29.95 incl. GST).' },
-    { q: 'Will it clash with club cricket?', a: 'It runs in Term 2, outside the summer season, so most players have no club matches or representative trials during the program.' },
-    { q: 'How is it different from Junior Royals or Performance Squads?', a: 'Junior Royals teaches the game to younger players. Performance Squads train through the year. T20 Elite is one concentrated 12-week block on the modern game, and it is the most intensive program we run.' },
-    { q: 'I am a Performance Squad member. Is there a member price?', a: 'Yes. Performance Squad members pay $2,600 incl. GST, and your squad fees for those 12 weeks come off.' },
 ];
 
 export const FINAL = {
-    title: 'Twelve weeks. One different cricketer.',
-    body: 'Places are set per venue and session.',
+    title: ['The modern game', 'is here.'],
+    body: 'Secure a 2027 place.',
 };
