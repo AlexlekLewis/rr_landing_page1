@@ -47,25 +47,30 @@ const IMG = '/assets/news';
 
 export const NEWS_STORIES = [
     {
-        slug: 'weekend-wrap-27-29-november',
+        slug: 'weekly-wrap-23-29-november',
         sites: ['rra-melbourne'],
-        brand: 'Weekend Wrap',
+        brand: 'Weekly Wrap',
         type: 'article',
         publishedAt: '2026-11-30',
-        title: 'Goel and Yadev fifties shine through a rain-hit weekend',
+        title: 'Ghotra’s 6/21 and Gandhi’s unbeaten 82 headline the Weekly Wrap',
         excerpt:
-            'Rain washed out much of the weekend’s club cricket, but Siddhant Goel made 68 in a First XI win and Yamun Yadev hit 60 for Eastern Rebels.',
-        heroImage: `${IMG}/weekend-wrap-27-29-nov-header.jpg`,
-        heroAlt: 'Weekend Wrap, 27 to 29 November: Siddhant Goel 68 and Yamun Yadev 60',
+            'Jaskaran Ghotra took 6/21, Ranen Gandhi made 82 not out and Aadhya Patel hit 78 not out in a rain-hit week of club cricket for our program players.',
+        heroImage: `${IMG}/weekly-wrap-23-29-nov-header.jpg`,
+        heroAlt: 'Weekly Wrap, 23 to 29 November: our top performers in club cricket',
         gallery: [
-            { src: `${IMG}/weekend-wrap-27-29-nov-goel.jpg`, alt: 'Siddhant Goel, 68 off 84 balls' },
-            { src: `${IMG}/weekend-wrap-27-29-nov-yadev.jpg`, alt: 'Yamun Yadev, 60 off 72 balls' },
+            { src: `${IMG}/weekly-wrap-23-29-nov-top-knocks.jpg`, alt: 'Top knocks, 23 to 29 November' },
+            { src: `${IMG}/weekly-wrap-23-29-nov-top-spells.jpg`, alt: 'Top spells, 23 to 29 November' },
         ],
         galleryAspect: '4/5',
         body: paragraphs(
-            'Rain washed out much of Melbourne’s club cricket over the weekend of 27 to 29 November, but two of our players still found time to make fifties.',
-            'Siddhant Goel followed last weekend’s unbeaten 86 with 68 off 84 balls, including four fours, in a First XI one-dayer. His side made 6/214 and won by 47 runs.',
-            'Yamun Yadev was just as productive for Eastern Rebels in Grade 4B, making 60 off 72 balls as they posted 7/237 and beat United Stars by 58 runs.',
+            'Jaskaran Ghotra’s 6/21 and Ranen Gandhi’s unbeaten 82 led the way as players from our T20 Elite Program, Power Game Pre-Season and Performance Squads made the most of a rain-hit week of club cricket from 23 to 29 November.',
+            'Ghotra ripped through Oakleigh with 6/21 from 7.3 overs as Moorabbin Saints’ Under-17s won by 60 runs. Shivang Kotnala backed him up with 3/2 from five overs in the same innings.',
+            'Kotnala had already starred for Moorabbin’s Under-18s, hitting 51 not out off 23 balls, taking 1/16 and holding two catches in a six-wicket win.',
+            'Gandhi steered Parkdale’s Under-17s to a 10-wicket win over Clayton District, finishing 82 not out off 59 balls.',
+            'Aadhya Patel made 78 not out off 58 balls, with 14 fours, for West Point Titans’ Under-16 girls, and took two catches before the game was abandoned.',
+            'Siddhant Goel followed last week’s unbeaten 86 with 68 off 84 balls in a First XI win by 47 runs, and Yamun Yadev hit 60 off 72 as Eastern Rebels’ Grade 4B side beat United Stars by 58 runs.',
+            'Gurjaap Goraya made 50 not out for Cranbourne Meadows’ Under-14s in a 45-run win, and Anuki Dassanayake smashed 49 not out off 25 balls, with four sixes, as Glen Waverley’s Under-18s won by 21 runs.',
+            'Sanveer Cheema batted through for 38 not out off 65 balls for Ivanhoe’s Under-13s, and Saisha Hans made 31 not out off 20 balls in Edinburgh’s 59-run win in girls’ Stage 2.',
         ),
     },
     {
