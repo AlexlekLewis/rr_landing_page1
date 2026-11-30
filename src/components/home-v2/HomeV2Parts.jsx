@@ -306,8 +306,8 @@ export const WeekendWrap = () => {
         <section className="strip ww" id="weekend-wrap">
             <div className="wrap">
                 <div className="strip-head">
-                    <div><span className="eyebrow">{wrap.label} · Club cricket</span><h2>WEEKEND WRAP</h2></div>
-                    {wrap.storySlug && <Link className="more" to={storyPath(wrap.storySlug)} data-cta="home-weekend-wrap">Read the weekend wrap</Link>}
+                    <div><span className="eyebrow">{wrap.label} · Club cricket</span><h2>WEEKLY WRAP</h2></div>
+                    {wrap.storySlug && <Link className="more" to={storyPath(wrap.storySlug)} data-cta="home-weekend-wrap">Read the weekly wrap</Link>}
                 </div>
                 <p className="strip-sub">{wrap.headline}.</p>
                 {/* A quiet (rain-hit) weekend may have only knocks: then they take the full width. */}
