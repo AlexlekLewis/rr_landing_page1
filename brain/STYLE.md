@@ -302,3 +302,19 @@ Updated 2026-11-24 (first run). Source of truth: "RRA 26 Design Guidelines" PDF 
 - **(v16) Board lettering removal without cropping:** `v16/boardkey.py` colour-keys the light-purple/white lettering in the board band (HSV h 105–155, s 25–150, v>110) and inpaints it frame by frame (cv2.INPAINT_TELEA), then rewrites the shot. The board becomes a plain band and the players stay sharp. Use this instead of blurring the whole strip.
 - **(v16) Caption timing:** captions come from Whisper word timestamps on each mixed voice clip (`captimes.py` → aud/words.json). In = first word −0.08s (or the speaker's own cut if that falls within 0.3s after the first word); out = last word +0.25s, or the next cut if sooner; never overlapping.
 - **(v16) Locked shots:** restoring a removed shot means copying the exact previous shot file, not rebuilding it.
+
+## Learned on the HPC promo (1 Dec 2026)
+- **HDR phone clips (smpte2084, Rane's 4K60 gym files):** set the input explicitly before tone mapping, because the crop/scale step can drop the metadata:
+  `zscale=tin=smpte2084:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=mobius:desat=0:param=0.35,zscale=t=bt709:m=bt709:r=tv,format=yuv420p`
+- **Grade C:**
+  - HDR shots: `eq=contrast=1.12:saturation=1.25:gamma=0.97,vibrance=intensity=0.18,colorbalance=rh=0.03:bh=-0.03`
+  - SDR shots and photos: a lighter version, `eq=contrast=1.08:saturation=1.15:gamma=0.98,vibrance=intensity=0.12,colorbalance=rh=0.02:bh=-0.02`
+  - The two read as one grade.
+- **Moving crops on photos:** do the moving crop in Python. Use PIL `resize((1080,1920), LANCZOS, box=(x0,y0,x1,y1))` with float boxes, piped to ffmpeg. This is smooth and avoids the jitter of zoompan.
+  - Use slow scales: 1.00→1.06 over 3s.
+  - A 2000px-wide photo at full height is about 1.7× enlarged, so it looks soft.
+- **ElevenLabs music timing:** neither the text-prompt timecodes nor `composition_plan` section durations land the drop at the second you ask for. The drop drifts by ±4s or more.
+  - Pick the take with the right shape, find its beat grid, and edit whole bars: repeat bars in the intro, cut bars from the drive.
+  - Beat grid: onset autocorrelation, then phase folding. Option 2 on the HPC promo was 128 BPM.
+  - Snap FAST cuts to the beat grid of the edited track; half-beats keep the shot lengths close to the plan.
+- **Location labels:** the v16 chip at 46px is too small on a phone. Use a pink tape at about 66px. Right-align a label when the action is on the left.
