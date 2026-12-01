@@ -48,7 +48,7 @@ export const WELCOME_SLIDE = {
 // our April tour" on the /tours page. Wording as the /tours page and the Programs menu have it.
 export const HPC_CAMP_SLIDE = {
     title: 'High Performance Camp',
-    line: 'Our April 2027 tour to the Rajasthan Royals High Performance Centre, India',
+    line: 'Our 27 March \u2013 10 April 2027 tour to the Rajasthan Royals High Performance Centre, India',
     href: '/tours',
     cta: 'Register Now',
     src: '/assets/home/hpc-camp-team-talk.jpg',

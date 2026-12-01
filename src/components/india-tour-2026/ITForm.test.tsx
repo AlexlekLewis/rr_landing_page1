@@ -2,7 +2,7 @@
 // ============================================================
 // ITForm.test.tsx — the /tours expression-of-interest form.
 //
-// There is one upcoming tour (April 2027), pre-selected. It must reach the
+// There is one upcoming tour (27 March – 10 April 2027), pre-selected. It must reach the
 // database in two forms: the tour id in
 // `tour_interest` (for filtering) and a readable "Tours:" line in `bio`.
 // Supabase is mocked, so nothing here touches a real database.
@@ -76,7 +76,7 @@ describe("ITForm — which tour", () => {
     render(<ITForm copy={COPY.simple} />);
     expect(TOURS.map((t) => t.id)).toEqual([APR]);
     expect(screen.queryByRole("checkbox")).toBeNull();
-    expect(screen.getByText("April 2027")).toBeTruthy();
+    expect(screen.getByText("27 March \u2013 10 April 2027")).toBeTruthy();
     expect(screen.queryByText(/December/)).toBeNull();
   });
 
@@ -91,13 +91,13 @@ describe("ITForm — which tour", () => {
     const row = rows[0];
     expect(row.tour_interest).toEqual([APR]);
     expect(row.source).toBe("india-tour-eoi");
-    expect(String(row.bio).split("\n")[0]).toBe("Tours: April 2027");
+    expect(String(row.bio).split("\n")[0]).toBe("Tours: 27 March \u2013 10 April 2027");
     expect(String(row.bio)).toContain("Player type: New to the academy");
     expect(String(row.bio)).not.toMatch(/\$|price tier/i);
 
     // The thank-you names the tour and says nothing is paid or held.
     expect(await screen.findByText(/You have not paid anything, and no place is held\./)).toBeTruthy();
     expect(screen.getByText(/You have registered interest in:/)).toBeTruthy();
-    expect(screen.getByText("April 2027")).toBeTruthy();
+    expect(screen.getByText("27 March \u2013 10 April 2027")).toBeTruthy();
   });
 });
