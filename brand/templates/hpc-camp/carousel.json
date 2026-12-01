@@ -1,0 +1,124 @@
+[
+ {
+  "kind": "cover",
+  "photo": "nets-bowler.jpg",
+  "pos": "50% 30%"
+ },
+ {
+  "kind": "content",
+  "photo": "halla-bol-wall.jpg",
+  "pos": "30% 40%",
+  "lab": "The home of the Royals",
+  "t": "Steeped in<br>history",
+  "b": "The home training and high performance base of the Rajasthan Royals."
+ },
+ {
+  "kind": "content",
+  "photo": "hpc-building.jpg",
+  "pos": "50% 20%",
+  "lab": "The centre",
+  "t": "Live where the<br>Royals train",
+  "b": "Our September 2026 group stayed inside the centre."
+ },
+ {
+  "kind": "content",
+  "photo": "batter-through-net.jpg",
+  "pos": "50% 40%",
+  "lab": "Turf nets",
+  "t": "Indian<br>conditions",
+  "b": "Bat against the pace and spin India is famous for."
+ },
+ {
+  "kind": "content",
+  "photo": "batter-portrait.jpg",
+  "pos": "50% 20%",
+  "lab": "Batting",
+  "t": "Nets &amp;<br>skill",
+  "b": "Technical drills, then long net sessions against different bowlers."
+ },
+ {
+  "kind": "content",
+  "photo": "bowler-stride.jpg",
+  "pos": "50% 30%",
+  "lab": "Bowling",
+  "t": "Run in on<br>Indian turf",
+  "b": "Batting, bowling and fielding drills with Royals coaches watching."
+ },
+ {
+  "kind": "content",
+  "photo": "nets-session.jpg",
+  "pos": "50% 50%",
+  "lab": "Nets",
+  "t": "Train like<br>the Royals",
+  "b": "The facilities, routines and standards of a professional cricketer, every day."
+ },
+ {
+  "kind": "content",
+  "photo": "coach-batter.jpg",
+  "pos": "45% 30%",
+  "lab": "Royals coaches",
+  "t": "Learn from<br>the best",
+  "b": "Coached by staff who work with the Royals’ own players."
+ },
+ {
+  "kind": "content",
+  "photo": "coach-instructs.jpg",
+  "pos": "50% 20%",
+  "lab": "Feedback",
+  "t": "A plan for<br>your game",
+  "b": "Video, an honest assessment, and a plan of what to fix."
+ },
+ {
+  "kind": "content",
+  "photo": "team-field.jpg",
+  "pos": "72% 50%",
+  "lab": "Centre wicket",
+  "t": "Out in<br>the middle",
+  "b": "Batting and bowling in the middle, like a real game."
+ },
+ {
+  "kind": "content",
+  "photo": "main-ground.jpg",
+  "pos": "50% 50%",
+  "lab": "Match day",
+  "t": "A match<br>on turf",
+  "b": "Where aspiring Royals players trial for the franchise."
+ },
+ {
+  "kind": "content",
+  "photo": "recovery-lawn.jpg",
+  "pos": "40% 50%",
+  "lab": "Recovery",
+  "t": "Prepare like<br>a pro",
+  "b": "Strength and conditioning, physio and recovery, the way the Royals prepare for the IPL."
+ },
+ {
+  "kind": "content",
+  "photo": "team-room.jpg",
+  "pos": "50% 40%",
+  "lab": "Team room",
+  "t": "Mental<br>skills",
+  "b": "How to stay calm, focused and brave when the game gets tight."
+ },
+ {
+  "kind": "content",
+  "photo": "royals-cafe.jpg",
+  "pos": "50% 40%",
+  "lab": "The Royals Cafe",
+  "t": "Eat where the<br>Royals eat",
+  "b": "Eat, rest and recover where the Royals do."
+ },
+ {
+  "kind": "content",
+  "photo": "halla-bol-room.jpg",
+  "pos": "50% 40%",
+  "lab": "Halla Bol!",
+  "t": "The Royals<br>environment",
+  "b": "For your time at the centre, the Royals environment is your environment."
+ },
+ {
+  "kind": "cta",
+  "photo": "halla-bol-wall.jpg",
+  "pos": "50% 30%"
+ }
+]
