@@ -318,3 +318,6 @@ Updated 2026-11-24 (first run). Source of truth: "RRA 26 Design Guidelines" PDF 
   - Beat grid: onset autocorrelation, then phase folding. Option 2 on the HPC promo was 128 BPM.
   - Snap FAST cuts to the beat grid of the edited track; half-beats keep the shot lengths close to the plan.
 - **Location labels:** the v16 chip at 46px is too small on a phone. Use a pink tape at about 66px. Right-align a label when the action is on the left.
+- **Auto-shrink trap in the overlay page:** any `.tape` whose right edge passes x=1030 gets shrunk 2px at a time, up to 80 times, until it fits. So never set `right` below 56px or give a `.tape` a fixed width. For a full-width bar, use an inline-styled div without the `.tape` class.
+- **Hiding a clip's burnt-in caption:** we don't blur or paint it out. Put a fully opaque statement tape exactly over it, measure the caption's pixel rows in the source, and show the overlay from frame 0 with no fade or slide. Check every frame.
+- **ElevenLabs takes:** some start with speech at sample 0 (a clipped consonant). Check the first 20ms of each take and pick one with a clean, quiet start.
