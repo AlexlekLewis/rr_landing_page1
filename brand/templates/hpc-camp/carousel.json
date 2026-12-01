@@ -25,7 +25,7 @@
   "photo": "batter-through-net.jpg",
   "pos": "50% 40%",
   "lab": "Turf nets",
-  "t": "Face quality<br>pace and spin",
+  "t": "Test yourself in<br>Indian conditions",
   "b": "Extended net sessions against the pace and spin India is famous for."
  },
  {
@@ -38,11 +38,11 @@
  },
  {
   "kind": "content",
-  "photo": "bowler-stride.jpg",
-  "pos": "50% 30%",
-  "lab": "Bowling",
-  "t": "Test yourself in<br>Indian conditions",
-  "b": "Technical bowling work in turf nets, under the eye of Royals coaches."
+  "photo": "agility-drills.jpg",
+  "pos": "50% 40%",
+  "lab": "Strength & conditioning",
+  "t": "Built for<br>performance",
+  "b": "Speed, agility and conditioning work, the way the Royals prepare for the IPL."
  },
  {
   "kind": "content",
@@ -70,6 +70,14 @@
  },
  {
   "kind": "content",
+  "photo": "hands-on-coaching.jpg",
+  "pos": "60% 40%",
+  "lab": "Technical coaching",
+  "t": "Hands-on<br>coaching",
+  "b": "Royals coaches working through the detail of your game."
+ },
+ {
+  "kind": "content",
   "photo": "team-field.jpg",
   "pos": "72% 50%",
   "lab": "Centre wicket",
@@ -81,7 +89,7 @@
   "photo": "main-ground.jpg",
   "pos": "50% 50%",
   "lab": "Match play",
-  "t": "Compete on<br>turf wickets",
+  "t": "Compete in<br>the middle",
   "b": "Put your game to the test where aspiring Royals players trial for the franchise."
  },
  {
@@ -90,7 +98,7 @@
   "pos": "40% 50%",
   "lab": "Recovery",
   "t": "Elite<br>preparation",
-  "b": "Strength and conditioning, physio, recovery and nutrition, the way the Royals prepare for the IPL."
+  "b": "Physio-led recovery and injury management, so you stay on the park and keep improving."
  },
  {
   "kind": "content",
@@ -115,6 +123,22 @@
   "lab": "Halla Bol!",
   "t": "The Royals<br>environment",
   "b": "For your time at the centre, the Royals environment is your environment."
+ },
+ {
+  "kind": "content",
+  "photo": "hpc-ground-building.jpg",
+  "pos": "50% 60%",
+  "lab": "The facility",
+  "t": "The Royals’<br>home base",
+  "b": "Turf wickets, nets and on-site accommodation in one place."
+ },
+ {
+  "kind": "content",
+  "photo": "nets-coach-batter.jpg",
+  "pos": "50% 30%",
+  "lab": "In the nets",
+  "t": "The resident<br>coaching team",
+  "b": "Daily sessions run by the Royals’ resident coaching team."
  },
  {
   "kind": "cta",
