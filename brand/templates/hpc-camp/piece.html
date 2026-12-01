@@ -36,13 +36,13 @@ document.body.innerHTML=`<div class="f" id="f" style="width:${P.w}px;height:${P.
 <div class="tx" style="${P.txPos};font-size:${16*s}px;width:${P.txW}px">
  <div class="eb" style="font-size:${15*s}px">Rajasthan Royals Academy Melbourne</div>
  <div class="rule" style="width:${72*s}px;height:${4*s}px"></div>
- <div class="h" style="font-size:${P.hs*s}px">Train like<span>the Royals</span></div>
+ <div class="h" id="hh" style="font-size:${P.hs*s}px;white-space:nowrap">${P.h1||'Train like'}<span>${P.h2||'the Royals'}</span></div>
  <div class="sub" style="font-size:${23*s}px">High Performance Centre Camp</div>
  <div class="meta" style="font-size:${21*s}px">Nagpur, India · April 2027 · About 10 days${P.lead?`<br>${P.lead}`:''}</div>
  <div class="cta" style="font-size:${17*s}px"><b>REGISTER NOW</b><i>RRAMELBOURNE.COM/TOURS</i></div>
 </div>
 ${P.tag?`<div class="tag" style="${P.tag};font-size:${12*s}px">Photo: Royals HPC, Nagpur · Sept 2026</div>`:''}
 </div>`;
-document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{
+document.fonts.ready.then(()=>{const h=document.getElementById('hh');let f=parseFloat(h.style.fontSize);while(h.scrollWidth>P.txW&&f>20){f-=1;h.style.fontSize=f+'px'}}).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{
  const t=document.querySelector('.tx').getBoundingClientRect();document.body.dataset.box=JSON.stringify([t.left,t.top,t.right,t.bottom]);document.body.dataset.ready=1});
 </script></body></html>
