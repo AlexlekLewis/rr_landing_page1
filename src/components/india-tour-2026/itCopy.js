@@ -144,7 +144,7 @@ const BENEFITS_COPY = {
             title: 'Immerse yourself in the Royals environment',
             body:
                 'Stay, eat, rest and recover where the Royals do: the hotel on site, the restaurant and ' +
-                'Royals Cafe, the players\u2019 lounge, the change room and the museum. For two weeks, the ' +
+                'Royals Cafe, the Royals change room and the museum. For two weeks, the ' +
                 'Royals environment is your environment.',
         },
         {
@@ -190,14 +190,14 @@ const HOME_COPY = {
     ],
     onSiteHeading: 'Everything Is On Site',
     onSite: [
-        { title: 'The hotel', body: 'You stay at the centre itself, right where you train.' },
-        { title: 'Restaurant and Royals Cafe', body: 'Every meal on site, under a wall of Royals legends.' },
-        { title: 'The IPL trials ground', body: 'Where aspiring Royals trial for the franchise.' },
-        { title: 'Pitches for every scenario', body: 'Superb turf wickets to train for every match situation.' },
-        { title: 'Turf nets', body: 'Rows of nets, ready for every session.' },
-        { title: 'Gym and recovery', body: 'Strength, conditioning and recovery facilities.' },
-        { title: 'The Royals change room', body: 'Step inside the room the Royals players use.' },
-        { title: 'The Royals museum', body: 'The history of the club, all around you.' },
+        { title: 'The hotel', body: 'Stay right where you train.' },
+        { title: 'Restaurant and Royals Cafe', body: 'Eat under a wall of Royals legends.' },
+        { title: 'The IPL trials ground', body: 'Where future Royals are found.' },
+        { title: 'Pitches for every scenario', body: 'Superb turf for every match situation.' },
+        { title: 'Turf nets', body: 'Ball after ball, session after session.' },
+        { title: 'Gym and recovery', body: 'Train hard. Recover like a pro.' },
+        { title: 'The Royals change room', body: 'Sit where the Royals sit.' },
+        { title: 'The Royals museum', body: 'The club\u2019s history, up close.' },
     ],
     video: {
         src: '/tours/hpc-home-of-the-royals.mp4',
