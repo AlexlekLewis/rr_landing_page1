@@ -25,13 +25,12 @@ const LC_NAV = [
 
 // India Tour 2026 — on-page section anchors (ids set in IndiaTour2026.jsx)
 const IT_NAV = [
+    // Andy, 2 Dec 2026: "very bunched up", so four links. Sept 2026, videos and packing
+    // are a scroll away under these.
     { label: 'EXPERIENCE', id: 'inside' },
-    { label: 'SEPT 2026', id: 'september-2026' },
     { label: 'THE HPC', id: 'home-of-the-royals' },
-    { label: 'VIDEOS', id: 'videos' },
     { label: 'COACHES', id: 'coaching' },
-    { label: 'PACKING', id: 'what-to-bring' },
-    { label: 'COSTS', id: 'pricing' },
+    { label: 'PRICES', id: 'pricing' },
 ];
 
 const HOME_NAV = [
