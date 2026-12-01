@@ -28,7 +28,7 @@ const IT_NAV = [
     { label: 'THE HPC', id: 'home-of-the-royals' },
     { label: 'SEPT 2026', id: 'september-2026' },
     { label: 'VIDEOS', id: 'videos' },
-    { label: 'WHY GO', id: 'benefits' },
+    { label: 'TAKE HOME', id: 'benefits' },
     { label: 'COACHES', id: 'coaching' },
     { label: 'COSTS', id: 'pricing' },
 ];
