@@ -1,0 +1,59 @@
+[
+ {
+  "base": "FEED-4x5",
+  "key": "01-batter-portrait",
+  "photo": "batter-portrait.jpg",
+  "pos": "50% 20%",
+  "h1": "Train at the",
+  "h2": "Royals HPC"
+ },
+ {
+  "base": "STORY-9x16",
+  "key": "02-batting-nets",
+  "photo": "batter-action-nets.jpg",
+  "pos": "50% 50%",
+  "box": "left:0;top:0;width:1080px;height:1350px",
+  "h1": "Where IPL stars",
+  "h2": "train",
+  "mask": "linear-gradient(180deg,#000 70%,transparent 100%)"
+ },
+ {
+  "base": "SQUARE-1x1",
+  "key": "03-batter-at-crease",
+  "photo": "batter-through-net.jpg",
+  "pos": "50% 38%",
+  "box": "",
+  "h1": "Train at the",
+  "h2": "Royals HPC"
+ },
+ {
+  "base": "FEED-4x5",
+  "key": "04-bowler-stride",
+  "photo": "bowler-stride.jpg",
+  "pos": "50% 30%",
+  "h1": "Train at the",
+  "h2": "Royals home"
+ },
+ {
+  "base": "STORY-9x16",
+  "key": "05-coach",
+  "photo": "coach-instructs.jpg",
+  "pos": "50% 25%",
+  "box": "left:0;top:-200px;width:1080px;height:1440px",
+  "h1": "Where IPL stars",
+  "h2": "train",
+  "g1": 40,
+  "g2": 54,
+  "g3": 64,
+  "mask": "linear-gradient(180deg,#000 70%,transparent 100%)"
+ },
+ {
+  "base": "SQUARE-1x1",
+  "key": "06-halla-bol-room",
+  "photo": "halla-bol-room.jpg",
+  "pos": "50% 40%",
+  "box": "",
+  "h1": "Train at the",
+  "h2": "Royals home"
+ }
+]
