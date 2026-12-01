@@ -54,8 +54,8 @@
  },
  {
   "kind": "content",
-  "photo": "coach-batter.jpg",
-  "pos": "45% 30%",
+  "photo": "coach-with-batter.jpg",
+  "pos": "50% 25%",
   "lab": "Royals coaches",
   "t": "Learn from<br>Royals coaches",
   "b": "Coached by the staff who work with the Royals’ own players."
@@ -70,10 +70,10 @@
  },
  {
   "kind": "content",
-  "photo": "hands-on-coaching.jpg",
-  "pos": "60% 40%",
+  "photo": "coach-hpc-banner.jpg",
+  "pos": "50% 25%",
   "lab": "Technical coaching",
-  "t": "Hands-on<br>coaching",
+  "t": "Expert<br>coaching",
   "b": "Royals coaches working through the detail of your game."
  },
  {
@@ -102,8 +102,8 @@
  },
  {
   "kind": "content",
-  "photo": "team-room.jpg",
-  "pos": "50% 40%",
+  "photo": "team-room-table.jpg",
+  "pos": "45% 50%",
   "lab": "Mental skills",
   "t": "Train the<br>mental game",
   "b": "Focus, resilience and handling pressure in competitive moments."
