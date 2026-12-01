@@ -19,8 +19,8 @@
   "photo": "hpc-building.jpg",
   "pos": "50% 20%",
   "lab": "The centre",
-  "t": "Live where the<br>Royals train",
-  "b": "Our September 2026 group lived on site, inside the centre."
+  "t": "Stay where<br>the Royals stay",
+  "b": "Our September 2026 group stayed on site, inside the centre."
  },
  {
   "kind": "content",
@@ -35,7 +35,7 @@
   "photo": "batter-portrait.jpg",
   "pos": "50% 20%",
   "lab": "Batting",
-  "t": "Refine your<br>technique",
+  "t": "Build your<br>game",
   "b": "Technical batting work, then extended nets against varied bowling."
  },
  {
