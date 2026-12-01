@@ -126,7 +126,7 @@ const BENEFITS_COPY = {
     heading: 'Two Weeks That',
     headingAccent: 'Change Your Game',
     items: [
-        { title: 'A clearer game', body: 'Coached by Royals staff, with a plan for what to work on next.' },
+        { title: 'A clearer game', body: 'Coached by Royals staff in the nets and in the middle, every day.' },
         { title: 'Pro habits', body: 'How professionals prepare, train and recover, every day.' },
         { title: 'Confidence', body: 'Tested against the pace and spin of Indian conditions.' },
         { title: 'Independence', body: 'Two weeks living like a professional cricketer, away from home.' },
@@ -222,7 +222,7 @@ const STANDARD = {
             'environment during the IPL season. ' +
             'From 27 March to 10 April 2027 you live and train at the Rajasthan Royals High ' +
             'Performance Centre in Nagpur, coached by Royals staff, and come home a more complete ' +
-            'cricketer with a clear plan for what to work on next.',
+            'cricketer.',
         priceLabel: 'Estimated price',
         priceUnit: 'per player',
         priceNote:
@@ -281,7 +281,7 @@ const STANDARD = {
             { title: 'Physical', body: 'Strength and conditioning, injury management, and physio-led rehabilitation fundamentals.' },
             { title: 'Mental', body: 'Focus, resilience, and handling match-day pressure under competitive stress.' },
             { title: 'Nutritional', body: 'Professional education on hydration, pre-game fuelling and recovery diets.' },
-            { title: 'Tactical', body: 'Video analysis, player evaluation and individual tactical feedback.' },
+            { title: 'Tactical', body: 'Match awareness and game plans, with feedback from the coaches.' },
         ],
 
         // The day-by-day below is the September 2026 camp's plan, shown as a guide to
@@ -297,12 +297,12 @@ const STANDARD = {
             'weeks, so its plan will be different.',
         itineraryDays: [
             { when: 'Arrival day', title: 'Arrival', body: 'Land in Nagpur, get picked up, and settle in at the centre. Welcome and orientation.' },
-            { when: 'Day 1', title: 'Foundation', body: 'Morning: performance testing (speed, agility, coordination) and a skill assessment across batting, bowling and fielding. Afternoon: player evaluation and video analysis, one-on-one with a coach. Evening: physio-led injury management.' },
+            { when: 'Day 1', title: 'Foundation', body: 'Morning: skill work across batting, bowling and fielding with the Royals coaches. Evening: physio-led injury management.' },
             { when: 'Day 2', title: 'Nets & Skill', body: 'Morning: technical batting and bowling drills, plus core fielding. Afternoon: extended net sessions against varied bowling. Evening: mental strength session one — focus, confidence and handling pressure.' },
             { when: 'Day 3', title: 'Centre Wicket', body: 'Morning: warm-up, skill reinforcement and match-situation fielding. Afternoon: structured centre-wicket practice in a game-like environment. Evening: nutrition and hydration.' },
             { when: 'Day 4', title: 'Centre Wicket', body: 'A second full day in the middle, building on day three under direct coach guidance.' },
             { when: 'Day 5', title: 'Match Day', body: 'Morning: a practice match on turf wickets. Afternoon: post-match feedback and skill work. Evening: mental strength session two — game pressure and decision-making.' },
-            { when: 'Day 6', title: 'Closing & Evaluation', body: 'Morning: a light optional net session. Afternoon: group reflection and each player\'s individual development plan. Evening: closing huddle.' },
+            { when: 'Day 6', title: 'Closing', body: 'Morning: a light optional net session. Afternoon: group reflection on the week. Evening: closing huddle.' },
             { when: 'Departure day', title: 'Departure', body: 'Farewell and transfer back to Nagpur airport for the flight home.' },
         ],
         includedHeading: 'What your fee covers',
@@ -339,10 +339,11 @@ const STANDARD = {
                     'performance with Dr Neeta Adhau.',
             },
             {
-                title: 'Individual video analysis and a written plan',
+                // Andy, 1 Dec 2026: players were NOT filmed or assessed, and no written plan
+                // was given. Never claim either.
+                title: 'Coaching in every session',
                 body:
-                    'Your player is filmed, assessed, and sat down one-on-one with a coach for feedback. ' +
-                    'They come home with their own written development plan setting out what to work on next.',
+                    'Royals coaches work with your player in the nets and in the middle throughout the camp.',
             },
             {
                 title: 'The full pro support team',
@@ -437,7 +438,7 @@ const SIMPLE = {
             'environment during the IPL season. ' +
             'From 27 March to 10 April 2027 you live and train at the Rajasthan Royals High ' +
             'Performance Centre in Nagpur, coached by Royals staff. You come home a better ' +
-            'cricketer, with a clear plan for what to work on next.',
+            'cricketer.',
         priceLabel: 'Estimated price',
         priceUnit: 'per player',
         priceNote:
@@ -492,7 +493,7 @@ const SIMPLE = {
             { title: 'Your body', body: 'Fitness training, and a physio to help prevent and fix niggles.' },
             { title: 'Your head', body: 'How to stay calm, focused and brave when the game gets tight.' },
             { title: 'Your food', body: 'What to eat and drink before you play, and after, so you recover.' },
-            { title: 'Your game plan', body: 'Video, an honest assessment, and a plan of what to fix.' },
+            { title: 'Your game plan', body: 'How to read the game and plan your innings or your spell.' },
         ],
 
         // September 2026's plan, shown as a guide (see the note in STANDARD).
@@ -505,12 +506,12 @@ const SIMPLE = {
             'its plan will be different.',
         itineraryDays: [
             { when: 'Arrival day', title: 'Arrive', body: 'Land in Nagpur, get picked up, settle in and meet everyone.' },
-            { when: 'Day 1', title: 'Testing', body: 'Morning: speed and agility tests, and the coaches watch everyone bat, bowl and field. Afternoon: video review with a coach. Evening: a physio session on how to avoid injuries.' },
+            { when: 'Day 1', title: 'First day', body: 'Morning: the coaches watch everyone bat, bowl and field. Evening: a physio session on how to avoid injuries.' },
             { when: 'Day 2', title: 'Nets', body: 'Morning: batting and bowling drills, plus catching and throwing. Afternoon: long net sessions against different bowlers. Evening: how to stay focused under pressure.' },
             { when: 'Day 3', title: 'Middle practice', body: 'Morning: warm-up and fielding in match situations. Afternoon: batting in the middle, like a real game. Evening: what to eat and drink.' },
             { when: 'Day 4', title: 'Middle practice', body: 'Another full day batting and bowling in the middle, with coaches watching every ball.' },
             { when: 'Day 5', title: 'Match day', body: 'Morning: a real match on grass. Afternoon: the coaches say what they saw. Evening: handling pressure in a game.' },
-            { when: 'Day 6', title: 'Last day', body: 'Morning: an easy net for anyone who wants one. Afternoon: each player gets their own written plan. Evening: the closing huddle.' },
+            { when: 'Day 6', title: 'Last day', body: 'Morning: an easy net for anyone who wants one. Afternoon: a group chat about the week. Evening: the closing huddle.' },
             { when: 'Going home', title: 'Fly home', body: 'Back to Nagpur airport for the flight home.' },
         ],
         includedHeading: 'What you get',
@@ -541,10 +542,8 @@ const SIMPLE = {
                     'team. Somi Bhinder is a resident coach at the centre. Dr Neeta Adhau helps you with the mental side.',
             },
             {
-                title: 'A video of you and a plan',
-                body:
-                    'We film you. A coach sits down with you and goes through it. You take home a written ' +
-                    'plan of what to work on.',
+                title: 'Coaching every session',
+                body: 'Royals coaches work with you in the nets and in the middle all camp.',
             },
             {
                 title: 'A fitness and health team',
