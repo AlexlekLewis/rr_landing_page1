@@ -97,7 +97,7 @@ ${p('Thanks for being part of it.')}
 ${i.ps ? `<p class="t-body" style="margin:22px 0 0;padding-top:18px;border-top:1px solid ${C.line};font-family:${FONT};font-size:15px;line-height:23px;color:${C.ink};">${esc(i.ps.text)} ${textLink(i.ps.cta, i.ps.slot)}</p>` : ''}`);
 
   const f = i.feature;
-  const feature = `
+  const feature = !f ? '' : `
 <tr><td class="card" bgcolor="${C.card}" style="background:${C.card};padding:0;">
   <a href="${link(f.cta.href, f.slot)}"><img src="${img(f.image)}" width="600" alt="${esc(f.alt)}" class="fluid" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></a>
 </td></tr>
@@ -109,7 +109,7 @@ ${section(`${kicker(f.kicker)}${h2(f.title)}${p(f.body)}${button(f.cta, f.slot)}
 <p class="t-body" style="margin:0 0 10px;font-family:${FONT};font-size:15px;line-height:22px;color:${C.ink};">${esc(c.body)}</p>
 ${textLink(c.cta, c.slot)}`;
   const pl = i.players;
-  const players = pl.cards.length === 1 ? section(`${kicker(pl.kicker)}${h2(pl.title)}
+  const players = !pl ? '' : pl.cards.length === 1 ? section(`${kicker(pl.kicker)}${h2(pl.title)}
 <a href="${link(pl.cards[0].cta.href, pl.cards[0].slot)}"><img src="${img(pl.cards[0].image)}" width="536" alt="${esc(pl.cards[0].alt)}" class="fluid" style="display:block;width:100%;max-width:536px;height:auto;border:0;border-radius:6px;margin-top:8px;"></a>
 <h3 class="t-ink" style="margin:16px 0 6px;font-family:${FONT};font-size:19px;line-height:24px;font-weight:800;color:${C.ink};">${esc(pl.cards[0].title)}</h3>
 ${p(pl.cards[0].body, 'margin-bottom:4px;')}${textLink(pl.cards[0].cta, pl.cards[0].slot)}`) : section(`${kicker(pl.kicker)}${h2(pl.title)}
@@ -130,24 +130,24 @@ ${pr.items.map((it, n) => `
 </td></tr></table>`).join('')}`);
 
   const s = i.story;
-  const story = `
-<tr><td bgcolor="${C.navy}" style="background:${C.navy};padding:0;">
+  const story = !s ? '' : `
+${s.image ? `<tr><td bgcolor="${C.navy}" style="background:${C.navy};padding:0;">
   <a href="${link(s.cta.href, s.slot)}"><img src="${img(s.image)}" width="600" alt="${esc(s.alt)}" class="fluid" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></a>
-</td></tr>
+</td></tr>` : ''}
 <tr><td class="px" bgcolor="${C.navy}" style="background:${C.navy};padding:24px 32px 32px;">
   ${kicker(s.kicker, '#FF8FD0')}
   <h2 style="margin:0 0 10px;font-family:${FONT};font-size:24px;line-height:30px;font-weight:800;color:#FFFFFF;">${esc(s.title)}</h2>
   <p style="margin:0 0 18px;font-family:${FONT};font-size:16px;line-height:25px;color:#E7E9FF;">${esc(s.body)}</p>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:22px;"><tr>
+  ${!s.stats?.length ? '' : `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:22px;"><tr>
   ${s.stats.map((st) => `<td class="stat" width="33%" valign="top" style="padding:0 6px 0 0;">
     <p style="margin:0;font-family:${FONT};font-size:34px;line-height:38px;font-weight:900;color:${C.pink};">${esc(st.n)}</p>
     <p style="margin:2px 0 0;font-family:${FONT};font-size:13px;line-height:17px;color:#C9CDF2;">${esc(st.l)}</p></td>`).join('')}
-  </tr></table>
+  </tr></table>`}
   ${button(s.cta, s.slot)}
 </td></tr>`;
 
   const t = i.tip;
-  const tip = section(`
+  const tip = !t ? '' : section(`
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
 <td class="tip" bgcolor="${C.soft}" style="background:${C.soft};border-radius:8px;padding:22px 24px;">
   ${kicker(t.kicker, C.pinkDark, 'kick kick-tip')}
@@ -156,7 +156,7 @@ ${pr.items.map((it, n) => `
 </td></tr></table>`, { pad: '28px 32px' });
 
   const sh = i.shop;
-  const shop = section(`${kicker(sh.kicker)}${h2(sh.title)}
+  const shop = !sh ? '' : section(`${kicker(sh.kicker)}${h2(sh.title)}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 18px;"><tr>
 ${sh.items.map((it) => `<td class="shopcol" width="33%" valign="top" align="center" style="padding:0 4px;">
   <a href="${link(sh.cta.href, sh.slot)}"><img src="${img(it.image)}" width="160" alt="${esc(it.name)}" class="fluid" style="display:block;width:100%;max-width:160px;height:auto;border:0;background:${C.page};border-radius:6px;"></a>
@@ -196,7 +196,7 @@ ${i.layout === 'cover' && i.ps ? `<p class="t-muted" style="margin:16px 0 0;font
     const coverSrc = preview && cv.previewFile && existsSync(cv.previewFile)
       ? `data:image/jpeg;base64,${readFileSync(cv.previewFile).toString('base64')}`
       : esc(cv.url || 'https://rramelbourne.com/assets/newsletter/cover-missing.jpg');
-    const coverAlt = `The Royals Report, issue ${i.issue}. ${cv.kicker || 'Cover story'}: ${cv.title}. ${(cv.lines || []).map((l) => `${l.hi}: ${l.text}`).join('. ')}.`;
+    const coverAlt = `The Royals Report, ${i.issueLabel || `issue ${i.issue}`}. ${cv.kicker || 'Cover story'}: ${cv.title}. ${(cv.lines || []).map((l) => `${l.hi}: ${l.text}`).join('. ')}.`;
     const banner = i.letterCta ? `
 <tr><td class="px" bgcolor="${C.dark}" style="background:${C.dark};padding:26px 28px 28px;">
   ${kicker(i.letterCta.kicker || 'Coming up', '#FF8FD0')}
@@ -261,7 +261,7 @@ ${Array.from({ length: Math.ceil(pr.items.length / 2) }, (_, r) => `<tr>
 <meta name="format-detection" content="telephone=no,address=no,email=no,date=no">
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
-<title>The Royals Report · Issue ${i.issue}</title>
+<title>The Royals Report · ${esc(i.issueLabel || `Issue ${i.issue}`)}</title>
 <!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
 <!--[if mso]><style>*{font-family:Arial,sans-serif!important}</style><![endif]-->
 <!--[if !mso]><!--><style>@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&display=swap');</style><!--<![endif]-->
@@ -301,17 +301,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 ${i.layout === 'cover' ? coverRows : `${masthead}
 ${letter}`}
 ${spacer()}
-${programsGrid}
-${spacer()}
-${feature}
-${spacer()}
-${players}
-${spacer()}
-${story}
-${spacer()}
-${tip}
-${spacer()}
-${shop}
+${[programsGrid, feature, players, story, tip, shop].filter(Boolean).join(`\n${spacer()}\n`)}
 ${spacer()}
 ${contact}
 ${footer}
@@ -320,20 +310,21 @@ ${footer}
 </td></tr></table>
 </body>
 </html>`;
-  return html.replace(/\n\s*\n/g, '\n');
+  const out = html.replace(/\n\s*\n/g, '\n');
+  return preview ? out.replace(/\[TBC:[^\]]*\]/g, (m) => `<mark style="background:#FFE27A;color:#1B1B27;padding:0 3px;border-radius:3px;">${m}</mark>`) : out;
 }
 
 export function buildText(i) {
   const u = (href, slot) => { const x = new URL(href, SITE); x.searchParams.set('utm_source', 'newsletter'); x.searchParams.set('utm_medium', 'email'); x.searchParams.set('utm_campaign', i.campaign); x.searchParams.set('utm_content', slot); return x.toString(); };
   const L = [];
-  L.push(`THE ROYALS REPORT · Issue ${i.issue} · ${i.monthLabel}`, 'From the Academy Director', '', i.greeting, '', ...i.intro.flatMap((t) => [t, '']), ...(i.letterCta ? [i.letterCta.text, `${i.letterCta.cta.label}: ${u(i.letterCta.cta.href, i.letterCta.slot)}`, ''] : []), 'Thanks for being part of it.', '', `${i.signoff.name}, ${i.signoff.role}`, '', ...(i.ps ? [i.ps.text, `${i.ps.cta.label}: ${u(i.ps.cta.href, i.ps.slot)}`, ''] : []));
+  L.push(`THE ROYALS REPORT · ${i.issueLabel || `Issue ${i.issue}`} · ${i.monthLabel}`, 'From the Academy Director', '', i.greeting, '', ...i.intro.flatMap((t) => [t, '']), ...(i.letterCta ? [i.letterCta.text, `${i.letterCta.cta.label}: ${u(i.letterCta.cta.href, i.letterCta.slot)}`, ''] : []), 'Thanks for being part of it.', '', `${i.signoff.name}, ${i.signoff.role}`, '', ...(i.ps ? [i.ps.text, `${i.ps.cta.label}: ${u(i.ps.cta.href, i.ps.slot)}`, ''] : []));
   if (i.layout === 'cover' && i.cover) L.push('---', 'IN THIS ISSUE', ...(i.cover.lines || []).filter((l) => l.href).map((l, n) => `${n + 1}. ${l.hi}: ${l.text} ${u(l.href, l.slot)}`), '');
   L.push('---', i.programs.kicker.toUpperCase(), ...i.programs.items.flatMap((p) => [`${p.title} (${p.tag})`, p.body, `${p.cta.label}: ${u(p.cta.href, p.slot)}`, '']));
-  const f = i.feature; L.push('---', f.kicker.toUpperCase(), f.title, f.body, `${f.cta.label}: ${u(f.cta.href, f.slot)}`, '');
-  L.push('---', i.players.kicker.toUpperCase(), ...i.players.cards.flatMap((c) => [c.title, c.body, `${c.cta.label}: ${u(c.cta.href, c.slot)}`, '']));
-  const s = i.story; L.push('---', s.kicker.toUpperCase(), s.title, s.body, `${s.cta.label}: ${u(s.cta.href, s.slot)}`, '');
-  L.push('---', i.tip.kicker.toUpperCase(), i.tip.title, i.tip.body, '');
-  L.push('---', i.shop.kicker.toUpperCase(), ...i.shop.items.map((x) => `${x.name} ${x.price}${x.note ? ` (${x.note})` : ''}`), `${i.shop.cta.label}: ${u(i.shop.cta.href, i.shop.slot)}`, '');
+  const f = i.feature; if (f) L.push('---', f.kicker.toUpperCase(), f.title, f.body, `${f.cta.label}: ${u(f.cta.href, f.slot)}`, '');
+  if (i.players) L.push('---', i.players.kicker.toUpperCase(), ...i.players.cards.flatMap((c) => [c.title, c.body, `${c.cta.label}: ${u(c.cta.href, c.slot)}`, '']));
+  const s = i.story; if (s) L.push('---', s.kicker.toUpperCase(), s.title, s.body, `${s.cta.label}: ${u(s.cta.href, s.slot)}`, '');
+  if (i.tip) L.push('---', i.tip.kicker.toUpperCase(), i.tip.title, i.tip.body, '');
+  if (i.shop) L.push('---', i.shop.kicker.toUpperCase(), ...i.shop.items.map((x) => `${x.name} ${x.price}${x.note ? ` (${x.note})` : ''}`), `${i.shop.cta.label}: ${u(i.shop.cta.href, i.shop.slot)}`, '');
   L.push('---', 'Questions? Just reply. Text us on 0421 261 825 or email info@rramelbourne.com.', '', 'Unsubscribe: ' + UNSUBSCRIBE, POSTAL);
   return L.join('\n');
 }
@@ -352,6 +343,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   writeFileSync(join(out, `${name}.preview.html`), build(issue, { preview: true }));
   const kb = (Buffer.byteLength(html) / 1024).toFixed(1);
   console.log(`${name}.html ${kb} KB${kb > 100 ? '  ⚠ over Gmail’s 102 KB clip limit' : ''}`);
+  if (JSON.stringify(issue).includes('[TBC')) console.log('⚠ has [TBC] placeholders (highlighted yellow in the proof); send.mjs refuses to send until they are filled');
   if (issue.tip?.needsApproval) console.log('note: tip copy flagged for Andy’s approval');
   if (POSTAL.includes('[')) console.log('⚠ footer postal address/ABN is a placeholder: set NEWSLETTER_POSTAL. send.mjs refuses to send until it is set.');
 }

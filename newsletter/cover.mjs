@@ -36,13 +36,13 @@ h1{margin:6px 0 0;font-size:84px;line-height:.9;font-weight:900;letter-spacing:-
 h1 span{color:#e50695}
 .bot{position:absolute;left:0;right:0;bottom:0;padding:0 28px 30px}
 .k{margin:0;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#ff8fd0}
-.t{margin:4px 0 0;font-size:36px;line-height:38px;font-weight:900;max-width:470px}
+.t{margin:4px 0 0;font-size:36px;line-height:38px;font-weight:900;max-width:470px;text-wrap:balance}
 .lines{display:grid;grid-template-columns:repeat(${(c.lines || []).length || 3},1fr);gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.35)}
 .lines p{margin:0;font-size:15px;line-height:19px;font-weight:900}.lines em{font-style:normal;color:#e50695;display:block}
 </style></head><body><div class="c">
 <img class="ph" src="${photo}" alt="">
 <div class="sh"></div>
-<div class="top"><div class="row"><span>RAJASTHAN ROYALS ACADEMY MELBOURNE</span><b>NO. ${String(issue.issue).padStart(2, '0')} · ${esc(issue.monthShort || issue.monthLabel).toUpperCase()}</b></div>
+<div class="top"><div class="row"><span>RAJASTHAN ROYALS ACADEMY MELBOURNE</span><b>${issue.coverNo ? esc(issue.coverNo) : `NO. ${String(issue.issue).padStart(2, '0')} · ${esc(issue.monthShort || issue.monthLabel).toUpperCase()}`}</b></div>
 <h1>${esc(t1)}<br><span>${esc(t2)}</span></h1></div>
 <div class="bot"><p class="k">${esc(c.kicker || 'COVER STORY')}</p><p class="t">${esc(c.title)}</p>
 <div class="lines">${(c.lines || []).map((l) => `<p><em>${esc(l.hi)}</em>${esc(l.text)}</p>`).join('')}</div></div>

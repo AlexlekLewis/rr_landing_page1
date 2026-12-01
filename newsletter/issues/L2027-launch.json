@@ -1,0 +1,186 @@
+{
+  "issue": 0,
+  "issueLabel": "2027 Launch Edition",
+  "coverNo": "2027 LAUNCH EDITION",
+  "layout": "cover",
+  "sendDate": "TBC",
+  "monthLabel": "2027 Launch Edition",
+  "campaign": "royals-report-2027-launch",
+  "subjects": [
+    "Our 2027 calendar is here 🏏",
+    "Elite T20, Nagpur, Perth: 2027 starts now"
+  ],
+  "preheader": "The Elite T20 Program, a tour to the Royals' home in Nagpur, Perth, Geelong and Torquay, and one of our own heading to the SA20.",
+  "cover": {
+    "photo": "/assets/news/india-tour-centre-wicket.jpg",
+    "position": "50% 40%",
+    "masthead": [
+      "Royals",
+      "2027"
+    ],
+    "kicker": "Launch edition",
+    "title": "Everything coming in 2027",
+    "href": "/programs",
+    "quote": "2027 is shaping up as our biggest year yet.",
+    "lines": [
+      {
+        "hi": "April",
+        "text": "The Elite T20 Program starts",
+        "href": "/elite-royals",
+        "slot": "contents-elite-t20"
+      },
+      {
+        "hi": "Nagpur",
+        "text": "Our tour to the Royals' home",
+        "href": "/tours",
+        "slot": "contents-nagpur"
+      },
+      {
+        "hi": "Perth",
+        "text": "The Royals Academy is coming",
+        "href": "/programs",
+        "slot": "contents-perth"
+      }
+    ]
+  },
+  "greeting": "Hello Royals family,",
+  "intro": [
+    "2027 is shaping up as our biggest year yet. Here is a first look at everything we have planned.",
+    "The Elite T20 Program returns in April. We are taking players back to the Rajasthan Royals High Performance Centre in Nagpur. One of our own, Mitch Clark, is heading to the SA20 in South Africa. And the Royals Academy is coming to Perth, with new programs in Geelong and Torquay.",
+    "Performance Squads and Power League are back too. Register your interest now and you will be the first to hear dates and prices."
+  ],
+  "letterCta": {
+    "kicker": "Be first in line",
+    "text": "Register your interest for 2027 and hear dates and prices before anyone else.",
+    "cta": {
+      "label": "Register interest",
+      "href": "/programs"
+    },
+    "slot": "banner-register-interest"
+  },
+  "signoff": {
+    "name": "Andy Crook",
+    "role": "Academy Director",
+    "photo": "/assets/coaches/andy-crook-halla.jpg"
+  },
+  "programs": {
+    "kicker": "The 2027 calendar",
+    "title": "What's coming in 2027",
+    "items": [
+      {
+        "tag": "Starts April 2027",
+        "title": "Elite T20 Program",
+        "body": "Our Elite T20 Program returns for 2027. [TBC: ages, centres, nights, length and price]",
+        "image": "/assets/home/sid-lahiri-ecc-team-talk.jpg",
+        "alt": "Sid Lahiri giving a team talk to Academy players",
+        "cta": {
+          "label": "Register interest",
+          "href": "/elite-royals"
+        },
+        "slot": "programs-elite-t20"
+      },
+      {
+        "tag": "April 2027 · India",
+        "title": "Nagpur High Performance Centre",
+        "body": "About ten days at the Rajasthan Royals High Performance Centre: turf nets, centre-wicket sessions and Royals coaches. Registering interest is free.",
+        "image": "/assets/home/hpc-camp-team-talk.jpg",
+        "alt": "Academy players with Royals coaches at the High Performance Centre in Nagpur",
+        "cta": {
+          "label": "Get tour dates",
+          "href": "/tours"
+        },
+        "slot": "programs-nagpur"
+      },
+      {
+        "tag": "New for 2027",
+        "title": "Perth",
+        "body": "The Royals Academy is coming to Perth. [TBC: venue, launch date and first programs]",
+        "image": "/assets/newsletter/2027/perth.jpg",
+        "alt": "Perth: new for 2027",
+        "cta": {
+          "label": "Register interest",
+          "href": "/programs"
+        },
+        "slot": "programs-perth"
+      },
+      {
+        "tag": "New for 2027",
+        "title": "Geelong & Torquay",
+        "body": "[TBC: what is on in Geelong and Torquay, venues, ages and start dates]",
+        "image": "/assets/newsletter/2027/geelong-torquay.jpg",
+        "alt": "Geelong and Torquay: new for 2027",
+        "cta": {
+          "label": "Register interest",
+          "href": "/programs"
+        },
+        "slot": "programs-geelong-torquay"
+      },
+      {
+        "tag": "Ages 10 to 25 · back for 2027",
+        "title": "Performance Squads",
+        "body": "Season-long squads at Mickleham and Cranbourne North, with West and East Melbourne arriving in 2027.",
+        "image": "/assets/home/performance-squads-power-league.jpg",
+        "alt": "A Power League T20 match",
+        "cta": {
+          "label": "Get trial dates",
+          "href": "/performance-squads"
+        },
+        "slot": "programs-performance-squads"
+      },
+      {
+        "tag": "Back for 2027",
+        "title": "Power League",
+        "body": "Fast, high-intensity T20 cricket for our squads, run by our partners Power Cricket. [TBC: 2027 dates and grounds]",
+        "image": "/assets/news/power-league-15-nov-ghotra-delivery-wide.jpg",
+        "alt": "A Power League batter facing a delivery at Montmorency Park",
+        "cta": {
+          "label": "See Power League",
+          "href": "/power-league"
+        },
+        "slot": "programs-power-league"
+      },
+      {
+        "tag": "[TBC: who it is for]",
+        "title": "Beyond the Boundary",
+        "body": "[TBC: one or two lines on what Beyond the Boundary is]",
+        "image": "/assets/newsletter/2027/beyond-the-boundary.jpg",
+        "alt": "Beyond the Boundary: 2027",
+        "cta": {
+          "label": "Find out more",
+          "href": "/programs"
+        },
+        "slot": "programs-beyond-the-boundary"
+      },
+      {
+        "tag": "[TBC: who it is for]",
+        "title": "Break the Boundary",
+        "body": "[TBC: one or two lines on what Break the Boundary is]",
+        "image": "/assets/newsletter/2027/break-the-boundary.jpg",
+        "alt": "Break the Boundary: 2027",
+        "cta": {
+          "label": "Find out more",
+          "href": "/programs"
+        },
+        "slot": "programs-break-the-boundary"
+      }
+    ]
+  },
+  "story": {
+    "kicker": "One of our own",
+    "title": "Mitch Clark is heading to the SA20",
+    "body": "Mitch Clark, who bowled for North Melbourne in Power League this season, is off to South Africa's SA20. [TBC: team, role and dates] From our nets in Melbourne to a franchise league overseas: this is the pathway in action.",
+    "cta": {
+      "label": "Read more",
+      "href": "/news"
+    },
+    "slot": "story-mitch-clark"
+  },
+  "ps": {
+    "text": "P.S. Registering interest is free and commits you to nothing. We will write to you with dates and prices first.",
+    "cta": {
+      "label": "Register interest",
+      "href": "/programs"
+    },
+    "slot": "ps-register-interest"
+  }
+}

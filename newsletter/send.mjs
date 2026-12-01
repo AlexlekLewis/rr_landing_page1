@@ -70,6 +70,7 @@ async function schedule(file) {
   const issue = JSON.parse(readFileSync(file, 'utf8'));
   if (POSTAL.includes('[')) throw new Error('footer postal address/ABN is still a placeholder: set NEWSLETTER_POSTAL (Spam Act sender identification)');
   if (issue.tip?.needsApproval) throw new Error('tip copy is still flagged needsApproval');
+  if (JSON.stringify(issue).includes('[TBC')) throw new Error('issue still has [TBC] placeholders');
   const wave = Number((process.argv.find((a) => a.startsWith('--wave=')) || '--wave=1').split('=')[1]);
   const [row] = await sb(`newsletter_issues?issue_no=eq.${issue.issue}&select=*`);
   if (!row) throw new Error(`issue ${issue.issue} is not in newsletter_issues`);
