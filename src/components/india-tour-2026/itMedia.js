@@ -204,15 +204,40 @@ export const ON_SITE_PHOTOS = Object.keys(onSiteFiles).reduce((acc, path) => {
 }, {});
 
 // ---------------------------------------------------------------------------
-// WHAT YOU TAKE HOME: one photo per item (1-4, same order as copy.benefits.items),
-// from src/assets/india-tour-2026/take-home/. Swap a photo by replacing its file.
-const takeHomeFiles = import.meta.glob(
-    '../../assets/india-tour-2026/take-home/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
-    { eager: true, import: 'default' },
-);
-export const TAKE_HOME_PHOTOS = Object.keys(takeHomeFiles).reduce((acc, path) => {
-    const n = parseInt(path.split('/').pop(), 10);
-    if (n >= 1 && n <= 4) acc[n - 1] = takeHomeFiles[path];
-    return acc;
-}, {});
-
+// THE ROYALS EXPERIENCE: the 20-slide HPC camp carousel (Andy, 2 Dec 2026), shown
+// straight under the hero. Rendered at 1080x1350 from brand/templates/hpc-camp
+// (carousel.html + carousel.json) and saved as NN.webp (1080 wide) and NN-720.webp.
+// The words are in the picture, so each slide's alt text repeats them.
+// Slide 9 and 19 copy was corrected for the site (no video analysis or development
+// plan claim; the tiger safari is an optional day tour).
+const slideFiles = import.meta.glob('../../assets/india-tour-2026/hpc-carousel/*.webp', {
+    eager: true,
+    import: 'default',
+});
+const SLIDE_ALT = [
+    'Vaibhav Sooryavanshi batting at the Rajasthan Royals High Performance Centre. Where IPL stars train: Rajasthan Royals High Performance Centre Camp, Nagpur, India, 27 March to 10 April 2027.',
+    'The Royals museum. Steeped in history. Trophies, shirts and memorabilia from the Royals\u2019 greatest players.',
+    'The centre. Stay where the Royals stay. Stay on site, inside the Rajasthan Royals High Performance Centre.',
+    'Turf nets. Test yourself in Indian conditions. Extended net sessions against the pace and spin India is famous for.',
+    'Batting. Immerse yourself. Technical batting work, then extended nets against varied bowling.',
+    'Strength and conditioning. Built for performance. A fully equipped high performance gym, the way the Royals prepare for the IPL.',
+    'Nets. Train like the Royals. The facilities, routines and standards of a professional cricketer, every day.',
+    'Royals coaches. Learn from Royals coaches. Coached by the staff who work with the Royals\u2019 own players.',
+    'Feedback. Individual feedback. Coaches who watch every ball and tell you exactly what to work on next.',
+    'Royals staff. Expert coaching. Experienced Royals staff leading every session, on and off the field.',
+    'Centre wicket. Scenario based training. Structured centre-wicket sessions in a match environment.',
+    'Match play. Compete in the middle. Put your game to the test where aspiring Royals players trial for the franchise.',
+    'Recovery. Elite preparation. Physio-led recovery and injury management, so you stay on the park and keep improving.',
+    'Mental skills. Train the mental game. Focus, resilience and handling pressure in competitive moments.',
+    'The Royals Cafe. Fuel like a professional. Eat, rest and recover where the Royals do.',
+    'Halla Bol! The Royals environment. For your time at the centre, the Royals environment is your environment.',
+    'The facility. The Royals\u2019 home base. Turf wickets, nets and on-site accommodation in one place.',
+    'In the nets. The resident coaching team. Daily sessions run by the Royals\u2019 resident coaching team.',
+    'Explore India. Time to see India too, with optional day tours like a tiger safari.',
+    'Where IPL stars train. Rajasthan Royals High Performance Centre Camp, Nagpur, India, 27 March to 10 April 2027. Register now.',
+];
+export const HPC_SLIDES = SLIDE_ALT.map((alt, i) => {
+    const n = String(i + 1).padStart(2, '0');
+    const key = (suffix) => `../../assets/india-tour-2026/hpc-carousel/${n}${suffix}.webp`;
+    return { src: slideFiles[key('')], small: slideFiles[key('-720')], alt };
+}).filter((s) => s.src);
