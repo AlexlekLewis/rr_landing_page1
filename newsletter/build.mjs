@@ -301,7 +301,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 ${i.layout === 'cover' ? coverRows : `${masthead}
 ${letter}`}
 ${spacer()}
-${[programsGrid, feature, players, story, tip, shop].filter(Boolean).join(`\n${spacer()}\n`)}
+${(i.sectionOrder || ['programs', 'feature', 'players', 'story', 'tip', 'shop']).map((k) => ({ programs: programsGrid, feature, players, story, tip, shop })[k]).filter(Boolean).join(`\n${spacer()}\n`)}
 ${spacer()}
 ${contact}
 ${footer}

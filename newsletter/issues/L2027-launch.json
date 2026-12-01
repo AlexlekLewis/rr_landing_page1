@@ -7,10 +7,10 @@
   "monthLabel": "2027 Launch Edition",
   "campaign": "royals-report-2027-launch",
   "subjects": [
-    "Our 2027 calendar is here 🏏",
-    "Elite T20, Nagpur, Perth: 2027 starts now"
+    "Mitch Clark is off to the SA20 🏏",
+    "Our 2027 calendar is here"
   ],
-  "preheader": "The Elite T20 Program, a tour to the Royals' home in Nagpur, Perth, Geelong and Torquay, and one of our own heading to the SA20.",
+  "preheader": "Plus the Break the Boundary Festival, the Elite T20 Program, Nagpur, Perth, Geelong and Torquay.",
   "cover": {
     "photo": "/assets/news/india-tour-centre-wicket.jpg",
     "position": "50% 40%",
@@ -24,30 +24,30 @@
     "quote": "2027 is shaping up as our biggest year yet.",
     "lines": [
       {
+        "hi": "SA20",
+        "text": "Mitch Clark heads to South Africa",
+        "href": "/news",
+        "slot": "contents-mitch-clark"
+      },
+      {
+        "hi": "17–18 Jan",
+        "text": "Break the Boundary Festival",
+        "href": "/programs",
+        "slot": "contents-break-the-boundary"
+      },
+      {
         "hi": "April",
         "text": "The Elite T20 Program starts",
         "href": "/elite-royals",
         "slot": "contents-elite-t20"
-      },
-      {
-        "hi": "Nagpur",
-        "text": "Our tour to the Royals' home",
-        "href": "/tours",
-        "slot": "contents-nagpur"
-      },
-      {
-        "hi": "Perth",
-        "text": "The Royals Academy is coming",
-        "href": "/programs",
-        "slot": "contents-perth"
       }
     ]
   },
   "greeting": "Hello Royals family,",
   "intro": [
     "2027 is shaping up as our biggest year yet. Here is a first look at everything we have planned.",
-    "The Elite T20 Program returns in April. We are taking players back to the Rajasthan Royals High Performance Centre in Nagpur. One of our own, Mitch Clark, is heading to the SA20 in South Africa. And the Royals Academy is coming to Perth, with new programs in Geelong and Torquay.",
-    "Performance Squads and Power League are back too. Register your interest now and you will be the first to hear dates and prices."
+    "One of our own, Mitch Clark, is heading to the SA20 in South Africa. In January we bring the Break the Boundary Festival to Torquay. The Elite T20 Program returns in April, and we are taking players back to the Rajasthan Royals High Performance Centre in Nagpur.",
+    "We are also coming to Perth, with new programs in Geelong and Torquay, and Performance Squads and Power League are back. Register your interest now and you will be the first to hear dates and prices."
   ],
   "letterCta": {
     "kicker": "Be first in line",
@@ -138,39 +138,17 @@
           "href": "/power-league"
         },
         "slot": "programs-power-league"
-      },
-      {
-        "tag": "[TBC: who it is for]",
-        "title": "Beyond the Boundary",
-        "body": "[TBC: one or two lines on what Beyond the Boundary is]",
-        "image": "/assets/newsletter/2027/beyond-the-boundary.jpg",
-        "alt": "Beyond the Boundary: 2027",
-        "cta": {
-          "label": "Find out more",
-          "href": "/programs"
-        },
-        "slot": "programs-beyond-the-boundary"
-      },
-      {
-        "tag": "[TBC: who it is for]",
-        "title": "Break the Boundary",
-        "body": "[TBC: one or two lines on what Break the Boundary is]",
-        "image": "/assets/newsletter/2027/break-the-boundary.jpg",
-        "alt": "Break the Boundary: 2027",
-        "cta": {
-          "label": "Find out more",
-          "href": "/programs"
-        },
-        "slot": "programs-break-the-boundary"
       }
     ]
   },
   "story": {
-    "kicker": "One of our own",
+    "kicker": "Big news",
     "title": "Mitch Clark is heading to the SA20",
-    "body": "Mitch Clark, who bowled for North Melbourne in Power League this season, is off to South Africa's SA20. [TBC: team, role and dates] From our nets in Melbourne to a franchise league overseas: this is the pathway in action.",
+    "body": "Mitch Clark, who bowled for North Melbourne in Power League this season, is off to South Africa's SA20. [TBC: team, role, dates, and a quote from Mitch or Andy] From our nets in Melbourne to one of the world's big franchise leagues: this is the Royals pathway in action.",
+    "image": "/assets/newsletter/2027/mitch-clark-sa20.jpg",
+    "alt": "Mitch Clark heads to the SA20",
     "cta": {
-      "label": "Read more",
+      "label": "Read Mitch's story",
       "href": "/news"
     },
     "slot": "story-mitch-clark"
@@ -182,5 +160,22 @@
       "href": "/programs"
     },
     "slot": "ps-register-interest"
+  },
+  "sectionOrder": [
+    "story",
+    "feature",
+    "programs"
+  ],
+  "feature": {
+    "kicker": "Sunday 17 & Monday 18 January · Torquay",
+    "title": "Break the Boundary Festival",
+    "body": "A festival of cricket on the coast: a T10 senior tournament, junior and senior coaching clinics, scholarship offers, and a private session with Rajasthan Royals IPL coaches to be won. Players welcome from around Victoria. Places are limited. [TBC: venue, times, ages, price, how to register, and a festival page on the website]",
+    "image": "/assets/newsletter/2027/break-the-boundary-festival.jpg",
+    "alt": "Break the Boundary Festival, Torquay and Geelong, Sunday 17 and Monday 18 January",
+    "cta": {
+      "label": "Register interest",
+      "href": "/programs"
+    },
+    "slot": "feature-break-the-boundary"
   }
 }
