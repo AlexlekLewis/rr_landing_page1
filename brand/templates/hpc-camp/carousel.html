@@ -9,11 +9,11 @@
 *{margin:0;padding:0;box-sizing:border-box}body{font-family:M,sans-serif;color:#fff;background:#001D48}
 .f{position:relative;width:1080px;height:1350px;overflow:hidden;background:#001D48}
 .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(1.06) brightness(.97)}
-.sh{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,20,52,.96) 0%,rgba(0,20,52,.85) 22%,rgba(0,20,52,.3) 42%,rgba(0,20,52,0) 56%),linear-gradient(180deg,rgba(0,20,52,.6),rgba(0,20,52,0) 18%)}
+.sh{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,20,52,.96) 0%,rgba(0,20,52,.85) 22%,rgba(0,20,52,.3) 42%,rgba(0,20,52,0) 56%),linear-gradient(180deg,rgba(0,20,52,.85),rgba(0,20,52,.5) 12%,rgba(0,20,52,0) 24%)}
 .logo{position:absolute;right:56px;top:48px;height:170px}
 .num{position:absolute;left:64px;top:60px;font-weight:800;font-size:24px;letter-spacing:.2em}
 .num b{color:#E11F8F}
-.cap{position:absolute;left:64px;top:96px;font-weight:500;font-size:18px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.cap{position:absolute;left:64px;top:96px;font-weight:700;font-size:18px;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;opacity:1;text-shadow:0 1px 6px rgba(0,20,52,.8)}
 .tx{position:absolute;left:64px;right:64px;bottom:72px}
 .lab{font-weight:800;font-size:26px;letter-spacing:.22em;text-transform:uppercase;color:#E11F8F}
 .rule{width:72px;height:5px;background:#E11F8F;margin:18px 0 20px}
@@ -34,18 +34,19 @@ const shade=P.kind==='cta'?'linear-gradient(150deg,#001D48 0%,#1226AA 55%,#E11F8
 let tx='';
 if(P.kind==='cover') tx=`<div class="lab" style="font-size:21px;letter-spacing:.16em;color:#fff">Rajasthan Royals High Performance Centre Camp</div><div class="rule"></div>
  <div class="t h" style="font-size:118px">Where IPL stars<span>train</span></div>
- <div class="meta" style="margin-top:26px">Nagpur, India · 27 March – 10 April 2027</div>
+ <div class="meta" style="margin-top:26px">Nagpur, India · 27 March – 10 April 2027</div><div class="meta" style="color:#E11F8F;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:30px;margin-top:14px">Transform your game and your life</div>
  <div class="swipe">Swipe to look inside <em>→</em></div>`;
 else if(P.kind==='cta') tx=`<div class="lab">Rajasthan Royals Academy Melbourne</div><div class="rule"></div>
  <div class="t h" style="font-size:112px">Where IPL stars<span>train</span></div>
  <div class="sub">Rajasthan Royals High Performance<br>Centre Camp</div>
  <div class="meta">Nagpur, India · 27 March – 10 April 2027</div>
+ <div class="meta" style="color:#E11F8F;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:30px;margin-top:14px">Transform your game and your life</div>
  <div class="cta"><b>REGISTER NOW</b><i>RRAMELBOURNE.COM/TOURS</i></div>`;
 else tx=`<div class="lab">${P.lab}</div><div class="rule"></div><div class="t">${P.t}</div><div class="b">${P.b}</div>`;
 document.body.innerHTML=`<div class="f">
 ${P.photo?`<img class="ph" src="photos/${P.photo}" style="object-position:${P.pos||'50% 50%'}">`:''}
 <div class="sh" style="${shade?'background:'+shade:''}${P.kind==='cta'&&P.photo?';opacity:.88':''}"></div>
-${P.kind==='cta'?'':num}${P.kind==='content'&&!P.noSept?'<div class="cap">Our September 2026 tour</div>':''}${P.capt?'<div class="cap">'+P.capt+'</div>':''}
+${P.kind==='cta'?'':num}${P.kind==='content'?'<div class="cap">March/April 2027 High Performance Camp<br><span style="color:#E11F8F;opacity:1">Transform your game and your life</span></div>':''}${P.capt?'<div class="cap">'+P.capt+'</div>':''}
 <img class="logo" src="../../logos/rra-melbourne-white.svg" style="${P.kind==='cta'?'height:230px;top:64px':''}">
 <div class="tx">${tx}</div></div>`;
 document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{

@@ -11,8 +11,7 @@
   "pos": "50% 40%",
   "lab": "The Royals museum",
   "t": "Steeped in<br>history",
-  "b": "Trophies, shirts and memorabilia from the Royals’ greatest players.",
-  "noSept": true
+  "b": "Trophies, shirts and memorabilia from the Royals’ greatest players."
  },
  {
   "kind": "content",
@@ -20,7 +19,7 @@
   "pos": "50% 20%",
   "lab": "The centre",
   "t": "Stay where<br>the Royals stay",
-  "b": "Our September 2026 group stayed on site, inside the centre."
+  "b": "Stay on site, inside the Rajasthan Royals High Performance Centre."
  },
  {
   "kind": "content",
@@ -44,8 +43,7 @@
   "pos": "50% 30%",
   "lab": "Strength & conditioning",
   "t": "Built for<br>performance",
-  "b": "A fully equipped high performance gym, the way the Royals prepare for the IPL.",
-  "noSept": true
+  "b": "A fully equipped high performance gym, the way the Royals prepare for the IPL."
  },
  {
   "kind": "content",
@@ -149,7 +147,7 @@
   "pos": "52% 50%",
   "lab": "Explore India",
   "t": "Explore<br>India",
-  "b": "Time to see India too. Our September 2026 group went on a tiger safari."
+  "b": "Time to see India too, with a tiger safari."
  },
  {
   "kind": "cta",
