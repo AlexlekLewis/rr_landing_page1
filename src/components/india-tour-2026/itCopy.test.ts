@@ -52,6 +52,12 @@ describe.each(["simple", "standard"] as const)("%s copy", (level) => {
     }
   });
 
+  it("says players must be 12+ and parents do not travel (Andy, 1 Dec 2026)", () => {
+    expect(copy.hero.eligibility).toMatch(/12 and over/);
+    expect(copy.hero.eligibility).toMatch(/Parents do not travel/);
+    expect(copy.form.toursLead).toMatch(/12 or older/);
+  });
+
   it("never says the coaches pick the team (Andy, 10 Nov 2026)", () => {
     for (const str of allStrings(copy)) expect(str).not.toMatch(/coaches (pick|are picking)/i);
   });

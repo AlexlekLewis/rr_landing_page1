@@ -100,4 +100,14 @@ describe("ITForm — which tour", () => {
     expect(screen.getByText(/You have registered interest in:/)).toBeTruthy();
     expect(screen.getByText("27 March \u2013 10 April 2027")).toBeTruthy();
   });
+
+  it("refuses a player who is not 12 by the start of the tour (Andy, 1 Dec 2026)", async () => {
+    render(<ITForm copy={COPY.simple} />);
+    fillRequiredDetails();
+    // 11 on 27 March 2027
+    fireEvent.change(screen.getByLabelText("Date of birth"), { target: { value: "2015-06-01" } });
+    submit();
+    expect(await screen.findByText(COPY.simple.form.minAgeError)).toBeTruthy();
+    expect(insert).not.toHaveBeenCalled();
+  });
 });
