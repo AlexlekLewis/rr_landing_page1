@@ -143,9 +143,9 @@ const BENEFITS_COPY = {
             // Replaced 'Come home with a personal plan' (Andy, 10 Nov 2026).
             title: 'Immerse yourself in the Royals environment',
             body:
-                'Eat, rest and recover where the Royals do: the Royals Cafe, the players\u2019 lounge and ' +
-                'the grounds, surrounded by the club\u2019s history. For two weeks, the Royals ' +
-                'environment is your environment.',
+                'Stay, eat, rest and recover where the Royals do: the hotel on site, the restaurant and ' +
+                'Royals Cafe, the players\u2019 lounge, the change room and the museum. For two weeks, the ' +
+                'Royals environment is your environment.',
         },
         {
             title: 'Leave no stone unturned in pursuit of improving your game',
@@ -173,17 +173,31 @@ const BENEFITS_COPY = {
 };
 
 // The home of the Royals (Andy's words, 10 Nov 2026), with the HPC promo video.
+// Andy, 1 Dec 2026: frame it as a truly immersive experience: the home of the
+// Royals' performance and cricket side, steeped in history, with everything on site.
+// "This is almost one of the great cricket experiences in the world."
 const HOME_COPY = {
-    eyebrow: 'Steeped In History',
-    heading: 'The Home Of The',
+    eyebrow: 'A Truly Immersive Experience',
+    heading: 'Step Into The Home Of The',
     headingAccent: 'Rajasthan Royals',
     paragraphs: [
-        'The Rajasthan Royals High Performance Centre is the home training and high performance ' +
-            'base of the Rajasthan Royals.',
-        'It is where aspiring Royals players trial for the franchise, and where Brijesh Sharma ' +
-            'and Vaibhav Sooryavanshi were discovered.',
-        'It is where the next generation of Royals aspirants will train and build their skillset. ' +
-            'On this tour, that includes you.',
+        'The Rajasthan Royals High Performance Centre is the home of the Royals\u2019 performance ' +
+            'and cricket side, and it is steeped in history. It is where aspiring Royals players ' +
+            'trial for the franchise, and where Brijesh Sharma and Vaibhav Sooryavanshi were discovered.',
+        'For two weeks, it is your home too. You live, eat, train and recover inside it. Everything ' +
+            'is on site, so nothing else is required.',
+        'It is one of the great cricket experiences in the world.',
+    ],
+    onSiteHeading: 'Everything Is On Site',
+    onSite: [
+        { title: 'The hotel', body: 'You stay at the centre itself, right where you train.' },
+        { title: 'Restaurant and Royals Cafe', body: 'Every meal on site, under a wall of Royals legends.' },
+        { title: 'The IPL trials ground', body: 'Where aspiring Royals trial for the franchise.' },
+        { title: 'Pitches for every scenario', body: 'Superb turf wickets to train for every match situation.' },
+        { title: 'Turf nets', body: 'Rows of nets, ready for every session.' },
+        { title: 'Gym and recovery', body: 'Strength, conditioning and recovery facilities.' },
+        { title: 'The Royals change room', body: 'Step inside the room the Royals players use.' },
+        { title: 'The Royals museum', body: 'The history of the club, all around you.' },
     ],
     video: {
         src: '/tours/hpc-home-of-the-royals.mp4',
