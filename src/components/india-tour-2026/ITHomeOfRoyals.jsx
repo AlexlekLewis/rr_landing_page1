@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import ITSectionHeader from './ITSectionHeader';
 import ITRegisterButton from './ITRegisterButton';
 import { VideoCard } from './ITVideos';
+import { ON_SITE_PHOTOS } from './itMedia';
 
 // "Step Into The Home Of The Rajasthan Royals": the HPC promo video beside the story
 // of the centre, framed as a truly immersive experience (Andy, 1 Dec 2026), then
@@ -63,24 +64,43 @@ const ITHomeOfRoyals = ({ copy }) => {
                 <div className="mt-14">
                     <p className="text-xs font-bold text-rr-pink uppercase tracking-[0.3em] mb-5">{c.onSiteHeading}</p>
                     <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-                        {c.onSite.map((f, i) => (
-                            <motion.li
-                                key={f.title}
-                                initial={{ opacity: 0, y: 16 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: 0.04 * i }}
-                                className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 md:p-5"
-                            >
-                                <span className="w-9 h-9 rounded-lg bg-gradient-to-br from-rr-pink to-rr-blue flex items-center justify-center">
-                                    <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={ON_SITE_ICONS[i % ON_SITE_ICONS.length]} />
-                                    </svg>
-                                </span>
-                                <h3 className="mt-3 text-sm md:text-base font-black text-white uppercase tracking-wide leading-snug">{f.title}</h3>
-                                <p className="mt-1 text-xs md:text-sm text-white/65 font-medium leading-relaxed">{f.body}</p>
-                            </motion.li>
-                        ))}
+                        {c.onSite.map((f, i) => {
+                            const photo = ON_SITE_PHOTOS[i];
+                            return (
+                                <motion.li
+                                    key={f.title}
+                                    initial={{ opacity: 0, y: 16 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: 0.04 * i }}
+                                    className="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-br from-rr-blue/40 to-rr-pink/30"
+                                >
+                                    {photo ? (
+                                        <img
+                                            src={photo}
+                                            alt=""
+                                            loading="lazy"
+                                            decoding="async"
+                                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                        />
+                                    ) : (
+                                        <span className="absolute top-4 left-4 w-10 h-10 rounded-lg bg-white/15 flex items-center justify-center">
+                                            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={ON_SITE_ICONS[i % ON_SITE_ICONS.length]} />
+                                            </svg>
+                                        </span>
+                                    )}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-rr-navy via-rr-navy/45 to-transparent" />
+                                    <div className="absolute inset-x-0 bottom-0 p-3.5 md:p-5">
+                                        <span className="block w-7 h-0.5 bg-rr-pink mb-2" />
+                                        <h3 className="text-base md:text-xl font-black text-white uppercase tracking-tight leading-[1.05] drop-shadow">
+                                            {f.title}
+                                        </h3>
+                                        <p className="mt-1 text-[11px] md:text-sm text-white/85 font-semibold leading-snug">{f.body}</p>
+                                    </div>
+                                </motion.li>
+                            );
+                        })}
                     </ul>
                 </div>
 

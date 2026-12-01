@@ -100,8 +100,8 @@ const CAPTIONS = {
         caption: 'Somi Bhinder, resident coach at the centre, running the session.',
     },
     '05-players-lounge.webp': {
-        alt: 'Rajasthan Royals Academy Melbourne players resting in the players’ lounge at the centre between sessions',
-        caption: 'Between sessions in the players’ lounge, the same room the Royals players use.',
+        alt: 'Rajasthan Royals Academy Melbourne players resting between sessions in the Royals change room at the centre',
+        caption: 'Between sessions in the Royals change room, the same room the Royals players use.',
     },
     '06-coach-and-batter-in-nets.webp': {
         alt: 'Indian cricket legend and former Royals cricketer Faiz Fazal talking a padded-up batter through the next drill in the nets',
@@ -218,6 +218,21 @@ export const WHY_GO_PHOTOS = Object.keys(whyGoFiles).reduce((acc, path) => {
     const name = path.split('/').pop();
     const n = parseInt(name, 10);
     if (n >= 1 && n <= 6) acc[n - 1] = { src: whyGoFiles[path], alt: WHY_GO_ALT[name] || '' };
+    return acc;
+}, {});
+
+// ---------------------------------------------------------------------------
+// EVERYTHING IS ON SITE: one photo per tile, from src/assets/india-tour-2026/on-site/,
+// matched by the number at the start of the filename (1-8, same order as
+// copy.home.onSite). Prepare each with scripts/prepare-on-site-photo.py (crops to
+// 800x1000, 4:5). A tile with no photo shows its icon.
+const onSiteFiles = import.meta.glob(
+    '../../assets/india-tour-2026/on-site/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+    { eager: true, import: 'default' },
+);
+export const ON_SITE_PHOTOS = Object.keys(onSiteFiles).reduce((acc, path) => {
+    const n = parseInt(path.split('/').pop(), 10);
+    if (n >= 1 && n <= 8) acc[n - 1] = onSiteFiles[path];
     return acc;
 }, {});
 
