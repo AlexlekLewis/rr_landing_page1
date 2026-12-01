@@ -46,6 +46,12 @@ describe("the tours and the estimate", () => {
 describe.each(["simple", "standard"] as const)("%s copy", (level) => {
   const copy = COPY[level];
 
+  it("never claims players are filmed, assessed or given a written plan (Andy, 1 Dec 2026)", () => {
+    for (const str of allStrings(copy)) {
+      expect(str).not.toMatch(/\bfilm(ed)?\b|video (analysis|review)|\bassess|evaluation|development plan|written plan|plan for what to work on/i);
+    }
+  });
+
   it("never says the coaches pick the team (Andy, 10 Nov 2026)", () => {
     for (const str of allStrings(copy)) expect(str).not.toMatch(/coaches (pick|are picking)/i);
   });
