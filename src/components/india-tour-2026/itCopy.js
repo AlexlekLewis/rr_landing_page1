@@ -119,53 +119,17 @@ const VIDEOS_COPY = {
     nextLabel: 'Next video',
 };
 
+// Andy, 1 Dec 2026: the six photo cards repeated the immersive section ("do we need
+// it twice?"), so this is now a short strip of outcomes: what the player takes home.
 const BENEFITS_COPY = {
-    eyebrow: 'Why Go',
-    heading: 'What Your Player',
-    headingAccent: 'Gets',
-    lead:
-        'Two weeks in a professional cricket environment changes how a player trains, ' +
-        'prepares and thinks about the game. This is what you take home.',
+    eyebrow: 'What You Take Home',
+    heading: 'Two Weeks That',
+    headingAccent: 'Change Your Game',
     items: [
-        {
-            title: 'Train like the Royals',
-            body:
-                'Live and train at the Rajasthan Royals High Performance Centre, with the facilities, ' +
-                'routines and standards of a professional cricketer, every day.',
-        },
-        {
-            title: 'Learn from Royals coaches',
-            body:
-                'Your sessions are run by coaches who work with the Royals’ own players, so you get ' +
-                'the same drills and feedback they do: batting, bowling, fielding and mental skills.',
-        },
-        {
-            // Replaced 'Come home with a personal plan' (Andy, 10 Nov 2026).
-            title: 'Immerse yourself in the Royals environment',
-            body:
-                'Stay, eat, rest and recover where the Royals do: the hotel on site, the restaurant and ' +
-                'Royals Cafe, the Royals change room and the museum. For two weeks, the ' +
-                'Royals environment is your environment.',
-        },
-        {
-            title: 'Leave no stone unturned in pursuit of improving your game',
-            body:
-                'Strength and conditioning, physio, recovery, nutrition and mental skills, the way the ' +
-                'Royals prepare for the IPL. The things that keep a player on the field and improving.',
-        },
-        {
-            title: 'Test your game in Indian conditions',
-            body:
-                'Turf nets, centre-wicket sessions and a match on turf wickets, against the pace and spin ' +
-                'that India is famous for.',
-        },
-        {
-            title: 'Grow as a person',
-            body:
-                'Two weeks away with team-mates, living like a professional cricketer, with time to ' +
-                'see India too: on our September 2026 tour, members of the group went on a tiger safari. ' +
-                'Players come back more independent, more confident and hungrier to improve.',
-        },
+        { title: 'A clearer game', body: 'Coached by Royals staff, with a plan for what to work on next.' },
+        { title: 'Pro habits', body: 'How professionals prepare, train and recover, every day.' },
+        { title: 'Confidence', body: 'Tested against the pace and spin of Indian conditions.' },
+        { title: 'Independence', body: 'Two weeks living like a professional cricketer, away from home.' },
     ],
     note:
         'Based on our September 2026 tour. The exact 2027 programme is confirmed in writing ' +
