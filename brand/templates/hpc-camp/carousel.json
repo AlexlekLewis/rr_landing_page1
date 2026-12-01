@@ -1,16 +1,18 @@
 [
  {
   "kind": "cover",
-  "photo": "nets-bowler.jpg",
-  "pos": "50% 30%"
+  "photo": "sooryavanshi-hpc.jpg",
+  "pos": "60% 30%",
+  "capt": "Vaibhav Sooryavanshi at the Royals HPC"
  },
  {
   "kind": "content",
-  "photo": "halla-bol-wall.jpg",
-  "pos": "30% 40%",
-  "lab": "The home of the Royals",
+  "photo": "royals-museum.jpg",
+  "pos": "50% 40%",
+  "lab": "The Royals museum",
   "t": "Steeped in<br>history",
-  "b": "The home training and high performance base of the Rajasthan Royals."
+  "b": "Trophies, shirts and memorabilia from the Royals’ greatest players.",
+  "noSept": true
  },
  {
   "kind": "content",
@@ -38,11 +40,12 @@
  },
  {
   "kind": "content",
-  "photo": "agility-drills.jpg",
-  "pos": "50% 40%",
+  "photo": "hpc-gym.jpg",
+  "pos": "50% 30%",
   "lab": "Strength & conditioning",
   "t": "Built for<br>performance",
-  "b": "Speed, agility and conditioning work, the way the Royals prepare for the IPL."
+  "b": "A fully equipped high performance gym, the way the Royals prepare for the IPL.",
+  "noSept": true
  },
  {
   "kind": "content",
