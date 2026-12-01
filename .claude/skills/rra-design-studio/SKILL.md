@@ -289,6 +289,19 @@ basics, Academy for performance).
 "Suggested" branding is not yet confirmed by Andy. Doodles: Higgsfield soul/v2, two per tip, pick
 the best; never a bat in a bowler's hand. Cricket balls white with a black seam.
 
+## 5j. HPC Camp creative (Andy, 1 Dec 2026)
+
+- Name: **Rajasthan Royals High Performance Centre Camp**, Nagpur, India, 27 March – 10 April 2027
+  (Andy). Approved headlines: "Where IPL stars train", "Train at the Royals home", "Train at the
+  Royals HPC". Andy also said "10 days", which clashes with those dates: ask before printing a length.
+- **Tone: professional.** The audience is serious cricketers who want an experience and to learn.
+  Never kid-style phrasing ("a match on turf", "run in on Indian turf"). Use the standard
+  (club-voice) copy in `itCopy.js`, e.g. "Test yourself in Indian conditions", "Individual feedback".
+- Real photos only (Drive: Royals HPC > HPC X RRA Melbourne content > Rane's Video Dump). Skip the
+  `file_000…` PNGs there (AI-generated), ice-bath shots (shirtless kids) and IMG_5326/5327 (Andy's selfie).
+- Templates: `brand/templates/hpc-camp/` (`piece.html` + `suite.json` six formats; `carousel.html`
+  + `carousel.json` the 16-slide launch carousel). `rra-melbourne-white.png` has a grey box: use the SVG.
+
 ## 6. Build and render
 
 Build each frame as static HTML at exact pixel size, local images and embedded Montserrat,
