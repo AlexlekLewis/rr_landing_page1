@@ -123,13 +123,14 @@ const VIDEOS_COPY = {
 // it twice?"), so this is now a short strip of outcomes: what the player takes home.
 const BENEFITS_COPY = {
     eyebrow: 'What You Take Home',
-    heading: 'Two Weeks That',
-    headingAccent: 'Change Your Game',
+    heading: 'Memories That',
+    headingAccent: 'Last A Lifetime',
+    // Andy, 1 Dec 2026: "An experience of a lifetime, memories, skills".
     items: [
-        { title: 'A clearer game', body: 'Coached by Royals staff in the nets and in the middle, every day.' },
-        { title: 'Pro habits', body: 'How professionals prepare, train and recover, every day.' },
-        { title: 'Confidence', body: 'Tested against the pace and spin of Indian conditions.' },
-        { title: 'Independence', body: 'Two weeks living like a professional cricketer, away from home.' },
+        { title: 'An experience of a lifetime', body: 'Two weeks living and training at the home of the Rajasthan Royals, during the IPL season.' },
+        { title: 'Memories', body: 'Team-mates, Royals coaches, the change room, the museum, and India itself. Moments you keep forever.' },
+        { title: 'Skills', body: 'Sharper batting, bowling and fielding, coached by Royals staff in the nets and in the middle.' },
+        { title: 'Independence', body: 'Two weeks living like a professional cricketer, away from home. You come back more confident.' },
     ],
     note:
         'Based on our September 2026 tour. The exact 2027 programme is confirmed in writing ' +
