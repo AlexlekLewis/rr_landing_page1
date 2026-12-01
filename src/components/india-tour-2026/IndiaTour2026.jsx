@@ -5,7 +5,8 @@ import Footer from '../Footer';
 import PartnerStack from '../power-game/PartnerStack';
 import ITHero from './ITHero';
 import ITVideos from './ITVideos';
-import ITBenefits from './ITBenefits';
+import ITInside from './ITInside';
+import ITQuote from './ITQuote';
 import ITWhatToBring from './ITWhatToBring';
 import ITHomeOfRoyals from './ITHomeOfRoyals';
 import ITSeptember2026 from './ITSeptember2026';
@@ -29,7 +30,7 @@ const getRefFromUrl = () => {
 
 const IndiaTour2026 = () => {
     usePageAnalytics('/tours', {
-        sections: ['hero', 'home-of-the-royals', 'september-2026', 'videos', 'benefits', 'coaching', 'what-to-bring', 'pricing', 'register'],
+        sections: ['hero', 'inside', 'register', 'september-2026', 'home-of-the-royals', 'videos', 'coaching', 'what-to-bring', 'pricing'],
     });
 
     const { simple, showToggle, setMode } = useReadingMode();
@@ -61,14 +62,18 @@ const IndiaTour2026 = () => {
             <Navbar variant="india-tour" />
             <main className="flex-1 w-full overflow-hidden">
                 <div id="hero"><ITHero copy={copy} /></div>
-                <div id="home-of-the-royals"><ITHomeOfRoyals copy={copy} /></div>
+                {/* Andy, 2 Dec 2026: the 20-slide carousel straight under the hero, then
+                    the sign-up, then the photos, videos and detail for anyone exploring more. */}
+                <div id="inside"><ITInside copy={copy} /></div>
+                <div id="register"><ITForm copy={copy} referralCode={referralCode} /></div>
                 <div id="september-2026"><ITSeptember2026 copy={copy} /></div>
+                <div id="home-of-the-royals"><ITHomeOfRoyals copy={copy} /></div>
+                <ITQuote quote={copy.quotes.iplStars} tone="light" />
                 <div id="videos"><ITVideos copy={copy} /></div>
-                <div id="benefits"><ITBenefits copy={copy} /></div>
                 <div id="coaching"><ITCoaching copy={copy} /></div>
                 <div id="what-to-bring"><ITWhatToBring copy={copy} /></div>
+                <ITQuote quote={copy.quotes.changeYourGame} />
                 <div id="pricing"><ITPricing copy={copy} /></div>
-                <div id="register"><ITForm copy={copy} referralCode={referralCode} /></div>
             </main>
             {/* Andy, 1 Dec 2026: acknowledge the operator, quietly. */}
             <p className="bg-white py-5 px-6 text-center text-xs text-rr-charcoal/60 font-medium" data-operator>

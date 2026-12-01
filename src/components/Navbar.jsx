@@ -25,10 +25,10 @@ const LC_NAV = [
 
 // India Tour 2026 — on-page section anchors (ids set in IndiaTour2026.jsx)
 const IT_NAV = [
-    { label: 'THE HPC', id: 'home-of-the-royals' },
+    { label: 'EXPERIENCE', id: 'inside' },
     { label: 'SEPT 2026', id: 'september-2026' },
+    { label: 'THE HPC', id: 'home-of-the-royals' },
     { label: 'VIDEOS', id: 'videos' },
-    { label: 'TAKE HOME', id: 'benefits' },
     { label: 'COACHES', id: 'coaching' },
     { label: 'PACKING', id: 'what-to-bring' },
     { label: 'COSTS', id: 'pricing' },

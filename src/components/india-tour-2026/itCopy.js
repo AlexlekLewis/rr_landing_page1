@@ -124,22 +124,33 @@ const VIDEOS_COPY = {
     nextLabel: 'Next video',
 };
 
-// Andy, 1 Dec 2026: the six photo cards repeated the immersive section ("do we need
-// it twice?"), so this is now a short strip of outcomes: what the player takes home.
-const BENEFITS_COPY = {
-    eyebrow: 'What You Take Home',
-    heading: 'Memories That',
-    headingAccent: 'Last A Lifetime',
-    // Andy, 1 Dec 2026: "An experience of a lifetime, memories, skills".
-    items: [
-        { title: 'An experience of a lifetime', body: 'Two weeks at the home of the Rajasthan Royals, during the IPL season.' },
-        { title: 'Memories', body: 'Team-mates, Royals coaches and India itself. Moments you keep forever.' },
-        { title: 'Skills', body: 'Sharper batting, bowling and fielding, coached by Royals staff.' },
-        { title: 'Independence', body: 'Two weeks living like a pro, away from home. You come back more confident.' },
-    ],
-    note:
-        'Based on our September 2026 tour. The exact 2027 programme is confirmed in writing ' +
-        'with the price, before anyone commits.',
+// Andy, 2 Dec 2026: the 20-slide HPC carousel sits straight under the hero and
+// replaces "What You Take Home". The theme line is "Change your game, change your
+// life"; keep using the word "experience".
+const INSIDE_COPY = {
+    eyebrow: 'Change Your Game. Change Your Life.',
+    heading: 'The Royals',
+    headingAccent: 'Experience',
+    lead:
+        'Swipe through two weeks at the Rajasthan Royals High Performance Centre: where you ' +
+        'stay, where you train and the coaches you learn from.',
+    carouselLabel: 'Inside the Rajasthan Royals High Performance Centre Camp',
+    prevLabel: 'Previous slide',
+    nextLabel: 'Next slide',
+};
+
+// Quote bands between sections (Andy, 2 Dec 2026: "use some of the inspiring quotes
+// in different places").
+const QUOTES = {
+    iplStars: {
+        line: 'Where IPL stars train.',
+        accent: 'For two weeks, so do you.',
+    },
+    changeYourGame: {
+        line: 'Change your game.',
+        accent: 'Change your life.',
+        sub: 'An experience of a lifetime, at the home of the Rajasthan Royals.',
+    },
 };
 
 // The home of the Royals (Andy's words, 10 Nov 2026), with the HPC promo video.
@@ -246,7 +257,8 @@ const STANDARD = {
     packing: PACKING_COPY,
     home: HOME_COPY,
     videos: VIDEOS_COPY,
-    benefits: BENEFITS_COPY,
+    inside: INSIDE_COPY,
+    quotes: QUOTES,
     september: SEPTEMBER_COPY,
 
     hero: {
@@ -465,7 +477,8 @@ const SIMPLE = {
     packing: PACKING_COPY,
     home: HOME_COPY,
     videos: VIDEOS_COPY,
-    benefits: BENEFITS_COPY,
+    inside: INSIDE_COPY,
+    quotes: QUOTES,
     september: SEPTEMBER_COPY,
 
     hero: {
