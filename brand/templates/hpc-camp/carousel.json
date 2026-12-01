@@ -144,6 +144,14 @@
   "b": "Daily sessions run by the Royals’ resident coaching team."
  },
  {
+  "kind": "content",
+  "photo": "tiger-safari.jpg",
+  "pos": "52% 50%",
+  "lab": "Explore India",
+  "t": "Explore<br>India",
+  "b": "Time to see India too. Our September 2026 group went on a tiger safari."
+ },
+ {
   "kind": "cta",
   "photo": "halla-bol-wall.jpg",
   "pos": "50% 30%"
