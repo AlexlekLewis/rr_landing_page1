@@ -69,3 +69,10 @@ These rules exist to stop that. Follow them exactly. If a rule blocks you, stop 
 - Working proactively without a brief is replaced by plan first, then Andy's yes, then assemble.
 - Delivery is one named file plus a short note, posted in chat. Extra copies, covers and stills only when Andy asks.
 - Still in force alongside these rules: locked shots, always check, shot names confirmed by Andy (brain/SHOTS.md), and the content rules in FEEDBACK.md (RRA kit, text placement, no player scores, and so on).
+
+## Override, Andy, 1 Dec 2026 (HPC promo)
+"Can you not just create special grading anyway? So you actually just change the way it looks. I'd rather that."
+- Colour grading IS allowed (overrides rule 1's "no grading"). Grade = colour/contrast/saturation only, in FFmpeg.
+  Nothing in frame is changed, removed or regenerated.
+- HDR (PQ/HLG) phone clips are converted to normal screens first (tonemap), then graded.
+- Still NOT allowed: running footage through Higgsfield or any generative tool, paint-outs, blur, background changes.
