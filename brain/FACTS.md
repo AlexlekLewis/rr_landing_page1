@@ -79,3 +79,4 @@ Check this before writing any on-screen claim. Add the source and date to every 
 - Royals HPC coach (Rane reel 1ZBtbRlsU145MkO1V5Cs7rErhBAm3WRUZ): "I have done it with a lot of fast bowlers here and the results have shown immense."
 - No Alex Thornhill talking footage on Drive.
 - [2026-12-01] The real Rajasthan Royals HPC: white multi-storey building signed "RAJASTHAN ROYALS HIGH PERFORMANCE CENTRE" with the oval in front. Reference photos plus a map of which Drive footage is (and is NOT) the HPC: `brain/hpc-photos/README.md`. The drone/pavilion/"MSD.7" film in the "RR HPC Pictures" folder is NOT the HPC. SOURCE: Andy, 1 Dec 2026.
+- [2026-12-01] Royals players photographed with Andy at the HPC: Sandeep Sharma and Dubey (Andy). Which is which, and Dubey's first name, not yet confirmed. Photo: `brain/hpc-photos/11_andy-with-two-royals-players.jpg`.
