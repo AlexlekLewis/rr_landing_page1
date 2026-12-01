@@ -203,3 +203,16 @@ export const ON_SITE_PHOTOS = Object.keys(onSiteFiles).reduce((acc, path) => {
     return acc;
 }, {});
 
+// ---------------------------------------------------------------------------
+// WHAT YOU TAKE HOME: one photo per item (1-4, same order as copy.benefits.items),
+// from src/assets/india-tour-2026/take-home/. Swap a photo by replacing its file.
+const takeHomeFiles = import.meta.glob(
+    '../../assets/india-tour-2026/take-home/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+    { eager: true, import: 'default' },
+);
+export const TAKE_HOME_PHOTOS = Object.keys(takeHomeFiles).reduce((acc, path) => {
+    const n = parseInt(path.split('/').pop(), 10);
+    if (n >= 1 && n <= 4) acc[n - 1] = takeHomeFiles[path];
+    return acc;
+}, {});
+
