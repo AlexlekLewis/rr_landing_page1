@@ -12,21 +12,14 @@ import ITHomeOfRoyals from './ITHomeOfRoyals';
 import ITSeptember2026 from './ITSeptember2026';
 import ITCoaching from './ITCoaching';
 import ITPricing from './ITPricing';
-import ITForm from './ITForm';
+import ITBookingForm from './ITBookingForm';
 import ITReadingToggle from './ITReadingToggle';
 import { getCopy, useReadingMode } from './itCopy';
 
 const META_DESCRIPTION =
-    'Rajasthan Royals High Performance Centre Camp — coming soon. A Rajasthan Royals Academy ' +
+    'Rajasthan Royals High Performance Centre Camp. A Rajasthan Royals Academy ' +
     'Melbourne tour to the Rajasthan Royals High Performance Centre in Nagpur, India, from 27 March ' +
-    'to 10 April 2027. Two weeks during the IPL season. Register now.';
-
-// Any ?ref= code is still captured for attribution, but it no longer gates the
-// page — this is a public program page now.
-const getRefFromUrl = () => {
-    const params = new URLSearchParams(window.location.search);
-    return (params.get('ref') || params.get('code') || '').trim();
-};
+    'to 10 April 2027. Two weeks during the IPL season. Now booking: Early Bird prices until 31 December 2026.';
 
 const IndiaTour2026 = () => {
     usePageAnalytics('/tours', {
@@ -35,7 +28,6 @@ const IndiaTour2026 = () => {
 
     const { simple, showToggle, setMode } = useReadingMode();
     const copy = getCopy(simple);
-    const referralCode = getRefFromUrl();
 
     // Public and indexable. Sets the title + description; cleans up the
     // description on unmount so it does not leak onto the next route.
@@ -65,7 +57,7 @@ const IndiaTour2026 = () => {
                 {/* Andy, 2 Dec 2026: the 20-slide carousel straight under the hero, then
                     the sign-up, then the photos, videos and detail for anyone exploring more. */}
                 <div id="inside"><ITInside copy={copy} /></div>
-                <div id="register"><ITForm copy={copy} referralCode={referralCode} /></div>
+                <div id="register"><ITBookingForm /></div>
                 <div id="september-2026"><ITSeptember2026 copy={copy} /></div>
                 <div id="home-of-the-royals"><ITHomeOfRoyals copy={copy} /></div>
                 <ITQuote quote={copy.quotes.iplStars} tone="light" />
