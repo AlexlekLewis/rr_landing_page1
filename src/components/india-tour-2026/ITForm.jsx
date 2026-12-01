@@ -286,8 +286,8 @@ const ITForm = ({ copy, referralCode, referralName }) => {
                             ))}
                         </ul>
                         <p className="text-rr-charcoal font-medium leading-relaxed mt-4">
-                            When the dates are set, we will write to you with them, the exact price and what
-                            it includes. You have not paid anything, and no place is held.
+                            We will write to you with the exact price and what it includes. You have not
+                            paid anything, and no place is held.
                         </p>
                     </motion.div>
                 </div>

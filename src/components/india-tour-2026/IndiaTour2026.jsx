@@ -16,8 +16,8 @@ import { getCopy, useReadingMode } from './itCopy';
 
 const META_DESCRIPTION =
     'Rajasthan Royals High Performance Centre Camp — coming soon. A Rajasthan Royals Academy ' +
-    'Melbourne tour to the Rajasthan Royals High Performance Centre in Nagpur, India, in April 2027. ' +
-    'About 10 days. Register now.';
+    'Melbourne tour to the Rajasthan Royals High Performance Centre in Nagpur, India, from 27 March ' +
+    'to 10 April 2027. Two weeks during the IPL season. Register now.';
 
 // Any ?ref= code is still captured for attribution, but it no longer gates the
 // page — this is a public program page now.
@@ -38,7 +38,7 @@ const IndiaTour2026 = () => {
     // Public and indexable. Sets the title + description; cleans up the
     // description on unmount so it does not leak onto the next route.
     useEffect(() => {
-        document.title = 'Rajasthan Royals High Performance Centre Camp, April 2027 | Rajasthan Royals Academy Melbourne';
+        document.title = 'Rajasthan Royals High Performance Centre Camp, 27 March – 10 April 2027 | Rajasthan Royals Academy Melbourne';
         let meta = document.querySelector('meta[name="description"]');
         const created = !meta;
         if (!meta) {

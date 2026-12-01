@@ -361,7 +361,7 @@ describe('tour interest rows', () => {
   it('turns tour window ids into the words on the form', () => {
     const row = tourRowFromApplication({ id: 't1', tour_interest: ['2026-12-late-dec-jan', '2027-04-april'] });
     expect(row[TOUR_HEADERS.indexOf('Tours They Want')])
-      .toBe('Late December 2026 to early January 2027, April 2027');
+      .toBe('Late December 2026 to early January 2027, 27 March \u2013 10 April 2027');
   });
 
   it('never implies money has been taken', () => {

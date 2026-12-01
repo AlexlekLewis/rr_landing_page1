@@ -29,8 +29,8 @@ const allStrings = (node: unknown, out: string[] = []): string[] => {
 
 describe("the tours and the estimate", () => {
   it("names the one upcoming tour by window, with a stable id", () => {
-    expect(TOURS).toEqual([{ id: "2027-04-april", window: "April 2027" }]);
-    expect(TOUR_LENGTH_DAYS).toBe(10);
+    expect(TOURS).toEqual([{ id: "2027-04-april", window: "27 March \u2013 10 April 2027" }]);
+    expect(TOUR_LENGTH_DAYS).toBe(15);
   });
 
   it("shows the estimate as both ends of the range", () => {
@@ -81,11 +81,14 @@ describe.each(["simple", "standard"] as const)("%s copy", (level) => {
     expect(rendered).not.toMatch(/2,100|2,700|2,200|1,500|incl(uding)? GST/i);
   });
 
-  it("names both tour windows and invents no dates", () => {
+  it("uses the real tour dates and invents no others (Andy, 1 Dec 2026)", () => {
     expect(copy.hero.dateline).not.toMatch(/to be announced/i);
-    expect(copy.hero.tourLength).toBe("About 10 days");
-    // No day-of-month dates for the new tours anywhere in the rendered copy.
-    expect(rendered).not.toMatch(/\b\d{1,2}(st|nd|rd|th)? (December|January|April)\b/);
+    expect(copy.hero.tourLength).toBe("Two weeks \u00b7 14 nights");
+    expect(copy.hero.comingSoonLabel).toBe("27 March \u2013 10 April 2027");
+    // The only day-of-month dates in the copy are arrival (27 March) and departure (10 April).
+    const dates = rendered.match(/\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December)\b/g) || [];
+    expect(new Set(dates)).toEqual(new Set(["27 March", "10 April"]));
+    expect(rendered).not.toMatch(/dates (are )?not set|when the tour has dates|about 10 days|about ten days/i);
   });
 
   it("uses none of the banned sales phrases", () => {

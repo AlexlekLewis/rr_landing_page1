@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
-// India Tour — page copy, in two reading levels. One upcoming tour, named by
-// its window only: exact dates are not set (Alex, 29 Sep 2026). The late
+// India Tour — page copy, in two reading levels. One upcoming tour:
+// arrive 27 March 2027, depart 10 April 2027 (Andy, 1 Dec 2026). The late
 // December 2026 – early January 2027 tour was dropped from the page (Nov 2026).
 //
 //   simple   : *** THE LIVE COPY — Alex picked this one, 5 Aug 2026. ***
@@ -28,12 +28,18 @@ import { useEffect, useState } from 'react';
 // so families who already registered against it still read correctly. `id` is what the form stores in
 // applications.tour_interest: keep the ids stable once families have registered
 // against them, because staff filter on them.
-export const TOURS = [
-    { id: '2027-04-april', window: 'April 2027' },
-];
+// The dates (Andy, 1 Dec 2026): arrive 27 March 2027, depart 10 April 2027.
+// 14 nights, 15 days, during the IPL season. The page calls it "two weeks".
+export const TOUR_ARRIVE = '27 March 2027';
+export const TOUR_DEPART = '10 April 2027';
+export const TOUR_DATES = '27 March \u2013 10 April 2027';
+export const TOUR_NIGHTS = 14;
+export const TOUR_LENGTH_DAYS = 15;
 
-// The tour is about 10 days long (Alex, 29 Sep 2026). The page always says "about".
-export const TOUR_LENGTH_DAYS = 10;
+// id kept as '2027-04-april': families have registered against it.
+export const TOURS = [
+    { id: '2027-04-april', window: TOUR_DATES },
+];
 
 // Estimated price per player (Alex, 29 Sep 2026). It is an ESTIMATE and
 // the page always says so: the exact price, and what it includes, are confirmed in
@@ -118,7 +124,7 @@ const BENEFITS_COPY = {
     heading: 'What Your Player',
     headingAccent: 'Gets',
     lead:
-        'About ten days in a professional cricket environment changes how a player trains, ' +
+        'Two weeks in a professional cricket environment changes how a player trains, ' +
         'prepares and thinks about the game. This is what you take home.',
     items: [
         {
@@ -138,7 +144,7 @@ const BENEFITS_COPY = {
             title: 'Immerse yourself in the Royals environment',
             body:
                 'Eat, rest and recover where the Royals do: the Royals Cafe, the players\u2019 lounge and ' +
-                'the grounds, surrounded by the club\u2019s history. For about ten days, the Royals ' +
+                'the grounds, surrounded by the club\u2019s history. For two weeks, the Royals ' +
                 'environment is your environment.',
         },
         {
@@ -156,13 +162,13 @@ const BENEFITS_COPY = {
         {
             title: 'Grow as a person',
             body:
-                'About ten days away with team-mates, living like a professional cricketer, with time to ' +
+                'Two weeks away with team-mates, living like a professional cricketer, with time to ' +
                 'see India too: on our September 2026 tour, members of the group went on a tiger safari. ' +
                 'Players come back more independent, more confident and hungrier to improve.',
         },
     ],
     note:
-        'Based on our September 2026 tour. The exact April 2027 programme is confirmed in writing ' +
+        'Based on our September 2026 tour. The exact 2027 programme is confirmed in writing ' +
         'with the price, before anyone commits.',
 };
 
@@ -202,8 +208,8 @@ const SEPTEMBER_COPY = {
     dayByDayShow: 'See the day-by-day plan',
     dayByDayHide: 'Hide the day-by-day plan',
     dayByDayLead:
-        'The September 2026 plan. The April 2027 tour is longer, at about ' +
-        `${TOUR_LENGTH_DAYS} days, so its plan will be different.`,
+        `The September 2026 plan. The 2027 tour (${TOUR_DATES}) is longer, at two weeks, so its ` +
+        'plan will be different.',
     closeLabel: 'Close',
     prevLabel: 'Previous photo',
     nextLabel: 'Next photo',
@@ -225,24 +231,24 @@ const STANDARD = {
         kicker: 'Rajasthan Royals Academy Melbourne',
         comingSoon: 'Coming Soon',
         comingSoonAction: 'Register Now',
-        comingSoonLabel: 'April 2027 Tour',
-        dateline: 'Nagpur, India · April\u00a02027',
+        comingSoonLabel: TOUR_DATES,
+        dateline: 'Nagpur, India · Two\u00a0Weeks',
         toursLabel: 'The tour',
-        tourLength: `About ${TOUR_LENGTH_DAYS} days`,
+        tourLength: `Two weeks \u00b7 ${TOUR_NIGHTS} nights`,
         photoTag: 'Nagpur · September 2026',
         toursNote:
-            'Exact dates are not set yet. Register your interest now and we will write to you when ' +
-            'they are.',
+            `Arrive ${TOUR_ARRIVE}, depart ${TOUR_DEPART}. Register your interest now and we will ` +
+            'write to you with the final price.',
         lead:
             'This is an incredible opportunity to build your skillset in the Rajasthan Royals ' +
             'environment during the IPL season. ' +
-            `For about ${TOUR_LENGTH_DAYS} days you live and train at the Rajasthan Royals High ` +
+            'From 27 March to 10 April 2027 you live and train at the Rajasthan Royals High ' +
             'Performance Centre in Nagpur, coached by Royals staff, and come home a more complete ' +
             'cricketer with a clear plan for what to work on next.',
         priceLabel: 'Estimated price',
         priceUnit: 'per player',
         priceNote:
-            `For the tour of about ${TOUR_LENGTH_DAYS} days. This is an estimate, not a final price: ` +
+            `For the two-week tour, ${TOUR_DATES}. This is an estimate, not a final price: ` +
             'before anyone commits, we confirm in writing the exact price and exactly what it includes.',
         seePrice: 'How the price works',
         downloadLabel: 'Download the camp document',
@@ -253,12 +259,12 @@ const STANDARD = {
         countdownNote:
             'Once the clock runs out we close the list and write to everyone who registered.',
         ctaAfterCoaches: {
-            heading: 'Register for April 2027',
-            body: 'Register your interest in the April 2027 tour. It costs nothing, takes about two minutes and commits you to nothing.',
+            heading: `Register for ${TOUR_DATES}`,
+            body: `Register your interest in the ${TOUR_DATES} tour. It costs nothing, takes about two minutes and commits you to nothing.`,
         },
         ctaAfterPricing: {
             heading: 'Ready to put your player forward?',
-            body: 'Register your interest and, when the tour has dates, we will write to you with the dates, the exact price, what it includes, and whether your player has a place.',
+            body: 'Register your interest and we will write to you with the exact price, what it includes, and whether your player has a place.',
         },
         closedBadge: 'Applications Closed',
         closedHeading: 'Applications for this tour have closed',
@@ -278,9 +284,8 @@ const STANDARD = {
         headingAccent: 'Per Player',
         intro:
             `Budget for approximately ${fmtAUD(PRICE_ESTIMATE_AUD.min)} to ${fmtAUD(PRICE_ESTIMATE_AUD.max)} ` +
-            `per player for the tour of about ${TOUR_LENGTH_DAYS} days, with the final price and dates to ` +
-            'be confirmed. Before anyone commits, we confirm in writing the exact price, the dates and ' +
-            'exactly what it includes.',
+            `per player for the two-week tour (${TOUR_DATES}), with the final price to be confirmed. ` +
+            'Before anyone commits, we confirm in writing the exact price and exactly what it includes.',
         includesEyebrow: 'What the price includes',
         includesHeading: 'Not Confirmed Yet',
         includesBody:
@@ -310,8 +315,8 @@ const STANDARD = {
         itineraryLead:
             'This was the day-by-day plan for our first tour, in September 2026: six full coaching days ' +
             'between arrival and departure. Mornings built the skill, afternoons applied it, and evenings ' +
-            'covered the things that keep a player on the field. The new tours are longer, at about ' +
-            `${TOUR_LENGTH_DAYS} days each, so their plans will be different.`,
+            'covered the things that keep a player on the field. The 2027 tour is longer, at two ' +
+            'weeks, so its plan will be different.',
         itineraryDays: [
             { when: 'Arrival day', title: 'Arrival', body: 'Land in Nagpur, get picked up, and settle in at the centre. Welcome and orientation.' },
             { when: 'Day 1', title: 'Foundation', body: 'Morning: performance testing (speed, agility, coordination) and a skill assessment across batting, bowling and fielding. Afternoon: player evaluation and video analysis, one-on-one with a coach. Evening: physio-led injury management.' },
@@ -394,7 +399,7 @@ const STANDARD = {
         howHeading: 'What happens next',
         steps: [
             'Register your interest using the form below. There is nothing to pay today: at this stage we are only collecting enquiries, and registering does not commit you to anything.',
-            'When the tour has dates, we write to you with them, along with the exact price, exactly what it includes, and whether your player has a place in the touring squad.',
+            'We write to you with the exact price, exactly what it includes, and whether your player has a place in the touring squad.',
             'Nothing is booked and nothing is paid until you have all of that in writing and tell us you want the place.',
         ],
     },
@@ -404,10 +409,10 @@ const STANDARD = {
         heading: 'Register Your',
         headingAccent: 'Interest',
         lead:
-            'Add a few quick details. When the tour has dates, we will write to you with everything ' +
-            'you need to know.',
+            'Add a few quick details and we will write to you with the final price and everything ' +
+            'else you need to know.',
         toursHeading: 'The Tour',
-        toursLead: 'Exact dates are not set yet; we will write to you when they are.',
+        toursLead: `Arrive ${TOUR_ARRIVE}, depart ${TOUR_DEPART}.`,
         toursError: 'Please tick at least one tour.',
         playerTypeHeading: 'Does Your Player Train With Us Now?',
         playerTypeLead: 'Pick the one that describes your player.',
@@ -441,24 +446,24 @@ const SIMPLE = {
         kicker: 'Rajasthan Royals Academy Melbourne',
         comingSoon: 'Coming Soon',
         comingSoonAction: 'Register Now',
-        comingSoonLabel: 'April 2027 Tour',
-        dateline: 'Nagpur, India · April\u00a02027',
+        comingSoonLabel: TOUR_DATES,
+        dateline: 'Nagpur, India · Two\u00a0Weeks',
         toursLabel: 'The tour',
-        tourLength: `About ${TOUR_LENGTH_DAYS} days`,
+        tourLength: `Two weeks \u00b7 ${TOUR_NIGHTS} nights`,
         photoTag: 'Nagpur · September 2026',
         toursNote:
-            'The exact dates are not set yet. Put your name down now and we will tell you when the ' +
-            'dates are set.',
+            `Arrive ${TOUR_ARRIVE}, leave ${TOUR_DEPART}. Put your name down now and we will tell ` +
+            'you the final price.',
         lead:
             'This is an incredible opportunity to build your skillset in the Rajasthan Royals ' +
             'environment during the IPL season. ' +
-            `For about ${TOUR_LENGTH_DAYS} days you live and train at the Rajasthan Royals High ` +
+            'From 27 March to 10 April 2027 you live and train at the Rajasthan Royals High ' +
             'Performance Centre in Nagpur, coached by Royals staff. You come home a better ' +
             'cricketer, with a clear plan for what to work on next.',
         priceLabel: 'Estimated price',
         priceUnit: 'per player',
         priceNote:
-            `For the tour of about ${TOUR_LENGTH_DAYS} days. It is an estimate, not the final price. ` +
+            `For the two-week tour, ${TOUR_DATES}. It is an estimate, not the final price. ` +
             'Before you say yes, we tell you the exact price and what it covers, in writing.',
         seePrice: 'More about the price',
         downloadLabel: 'Download the camp booklet',
@@ -469,12 +474,12 @@ const SIMPLE = {
         countdownNote:
             'When the clock hits zero we shut the list and write to everyone who signed up.',
         ctaAfterCoaches: {
-            heading: 'April 2027',
-            body: 'Put your name down for the April 2027 tour. It is free and takes about two minutes. You are not paying or promising anything yet.',
+            heading: TOUR_DATES,
+            body: `Put your name down for the ${TOUR_DATES} tour. It is free and takes about two minutes. You are not paying or promising anything yet.`,
         },
         ctaAfterPricing: {
             heading: 'Want a spot?',
-            body: 'Put your name down. When the tour has dates, we write back with the dates, the exact price, what it covers, and whether you have a spot.',
+            body: 'Put your name down. We write back with the exact price, what it covers, and whether you have a spot.',
         },
         closedBadge: 'Applications Closed',
         closedHeading: 'Sign-ups for this tour are closed',
@@ -492,9 +497,8 @@ const SIMPLE = {
         headingAccent: 'Per Player',
         intro:
             `Budget for approximately ${fmtAUD(PRICE_ESTIMATE_AUD.min)} to ${fmtAUD(PRICE_ESTIMATE_AUD.max)} ` +
-            `per player for the tour of about ${TOUR_LENGTH_DAYS} days. The final price and dates are ` +
-            'to be confirmed. Before you say yes, we tell you the exact price, the dates and what it ' +
-            'covers, in writing.',
+            `per player for the two-week tour (${TOUR_DATES}). The final price is to be confirmed. ` +
+            'Before you say yes, we tell you the exact price and what it covers, in writing.',
         includesEyebrow: 'What the price covers',
         includesHeading: 'Not Set Yet',
         includesBody:
@@ -519,8 +523,8 @@ const SIMPLE = {
         itineraryHeadingAccent: 'Day By Day',
         itineraryLead:
             'This was the plan for our first tour, in September 2026: six days of cricket between the ' +
-            'day the team landed and the day it flew home. The new tours are longer, about ' +
-            `${TOUR_LENGTH_DAYS} days each, so their plans will be different.`,
+            'day the team landed and the day it flew home. The 2027 tour is longer, two weeks, so ' +
+            'its plan will be different.',
         itineraryDays: [
             { when: 'Arrival day', title: 'Arrive', body: 'Land in Nagpur, get picked up, settle in and meet everyone.' },
             { when: 'Day 1', title: 'Testing', body: 'Morning: speed and agility tests, and the coaches watch everyone bat, bowl and field. Afternoon: video review with a coach. Evening: a physio session on how to avoid injuries.' },
@@ -593,7 +597,7 @@ const SIMPLE = {
         howHeading: 'What happens next',
         steps: [
             'Fill in the form below. You pay nothing today. Right now we are just taking names.',
-            'When the tour has dates, we write to you. We tell you the dates, the exact price, what it covers, and if you have a spot.',
+            'We write to you with the exact price, what it covers, and if you have a spot.',
             'Nothing is booked and nothing is paid until you have all of that in writing and say yes.',
         ],
     },
@@ -603,11 +607,11 @@ const SIMPLE = {
         heading: 'Put Your Name',
         headingAccent: 'Down',
         lead:
-            'Fill this in. When the tour has dates, we will ' +
+            'Fill this in and we will ' +
             'get back to you with the price and everything else you need to know. You are not paying or ' +
             'promising anything yet.',
         toursHeading: 'The Tour',
-        toursLead: 'The dates are not set yet. We will tell you when they are.',
+        toursLead: `Arrive ${TOUR_ARRIVE}, leave ${TOUR_DEPART}.`,
         toursError: 'Please tick at least one tour.',
         playerTypeHeading: 'Does The Player Train With Us Now?',
         playerTypeLead: 'Pick the one that fits the player.',

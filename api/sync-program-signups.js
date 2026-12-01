@@ -218,7 +218,7 @@ const SPIN_CLUB_CENTRES = {
 // Source: TOURS in src/components/india-tour-2026/itCopy.js.
 const TOUR_WINDOWS = {
   '2026-12-late-dec-jan': 'Late December 2026 to early January 2027',
-  '2027-04-april': 'April 2027',
+  '2027-04-april': '27 March \u2013 10 April 2027',
 };
 
 // How many rows this sync will read from any one source. PostgREST silently

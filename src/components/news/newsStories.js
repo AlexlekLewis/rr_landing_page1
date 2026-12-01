@@ -246,8 +246,8 @@ export const NEWS_STORIES = [
             'The coaching came from inside the Royals. Faiz Fazal, Indian cricket legend and former Royals cricketer, worked one-on-one with batters on everything from the grip to a plan at the crease. Siddharth Trivedi, legendary Rajasthan Royals bowler, watched every ball in the bowling nets. Somi Bhinder, resident coach at the centre, ran sessions on the training ground, and Sid Lahiri, Head of International Player Development at the Rajasthan Royals, ran net sessions on turf.',
             'A professional set-up coaches more than batting, so the plan went beyond the nets: strength and conditioning, focus under match-day pressure, hydration and recovery, and video analysis with individual feedback.',
             'Between sessions the players rested in the players’ lounge, the same room the Royals players use. There was time to see India too: members of the group went on a tiger safari.',
-            'Our next tour is planned for April 2027 and runs for about ten days. Exact dates are not set yet. Register your interest and we will write to you with the dates, the price and what it includes. It costs nothing and commits you to nothing.',
+            'Our next tour runs for two weeks, from 27 March to 10 April 2027, during the IPL season. Register your interest and we will write to you with the price and what it includes. It costs nothing and commits you to nothing.',
         ),
-        cta: { label: 'See the April 2027 tour', href: '/tours' },
+        cta: { label: 'See the 2027 tour', href: '/tours' },
     },
 ];
