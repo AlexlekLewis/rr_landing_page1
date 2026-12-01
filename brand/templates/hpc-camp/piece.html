@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- HPC Camp suite (Andy, 1 Dec 2026): high-class, real photos only, no AI.
+     Copy comes from the live /tours page (itCopy.js). window.P = {w,h,photo,pos,layout,scale} -->
+<style>
+@font-face{font-family:M;src:url(../../fonts/montserrat-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:M;src:url(../../fonts/montserrat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:M;src:url(../../fonts/montserrat-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:M;src:url(../../fonts/montserrat-latin-900-normal.woff2);font-weight:900}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:M,sans-serif;color:#fff;background:#001D48}
+.f{position:relative;overflow:hidden;background:#001D48}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(1.06) brightness(.97)}
+.sh{position:absolute;inset:0}
+.logo{position:absolute}
+.tx{position:absolute}
+.eb{font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#fff;opacity:.92}
+.rule{width:72px;height:4px;background:#E11F8F;margin:.9em 0 .7em}
+.h{font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.015em}
+.h span{color:#E11F8F;display:block}
+.sub{font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-top:.8em}
+.meta{font-weight:500;line-height:1.4;opacity:.92;margin-top:.55em}
+.cta{display:inline-flex;margin-top:1.1em;align-items:stretch}
+.cta b{background:#E11F8F;font-weight:900;letter-spacing:.08em;padding:.7em 1.1em}
+.cta i{font-style:normal;background:rgba(0,29,72,.85);font-weight:800;letter-spacing:.1em;padding:.7em 1.1em;border:2px solid rgba(255,255,255,.25);border-left:0}
+.tag{position:absolute;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+</style></head><body><script>
+const P=window.P;
+const L=P.layout; // 'bottom' (text block at bottom over gradient) or 'left' (text left over gradient)
+const s=P.scale||1;
+document.body.innerHTML=`<div class="f" id="f" style="width:${P.w}px;height:${P.h}px">
+<img class="ph" src="photos/${P.photo}" style="object-position:${P.pos||'50% 50%'};${P.box?'inset:auto;'+P.box:''};${P.mask?'-webkit-mask-image:'+P.mask:''}">
+<div class="sh" style="background:${L==='left'
+ ?'linear-gradient(90deg,rgba(0,20,52,.94) 0%,rgba(0,20,52,.82) 34%,rgba(0,20,52,.25) 62%,rgba(0,20,52,0) 80%),linear-gradient(0deg,rgba(0,20,52,.35),rgba(0,20,52,0) 30%)'
+ :'linear-gradient(0deg,rgba(0,20,52,.97) 0%,rgba(0,20,52,.9) '+(P.g1||30)+'%,rgba(0,20,52,.35) '+(P.g2||52)+'%,rgba(0,20,52,0) '+(P.g3||66)+'%),linear-gradient(180deg,rgba(0,20,52,.55),rgba(0,20,52,0) 22%)'}"></div>
+<img class="logo" src="../../logos/rra-melbourne-white.svg" style="${P.logoPos}">
+<div class="tx" style="${P.txPos};font-size:${16*s}px;width:${P.txW}px">
+ <div class="eb" style="font-size:${15*s}px">Rajasthan Royals Academy Melbourne</div>
+ <div class="rule" style="width:${72*s}px;height:${4*s}px"></div>
+ <div class="h" style="font-size:${P.hs*s}px">Train like<span>the Royals</span></div>
+ <div class="sub" style="font-size:${23*s}px">High Performance Centre Camp</div>
+ <div class="meta" style="font-size:${21*s}px">Nagpur, India · April 2027 · About 10 days${P.lead?`<br>${P.lead}`:''}</div>
+ <div class="cta" style="font-size:${17*s}px"><b>REGISTER NOW</b><i>RRAMELBOURNE.COM/TOURS</i></div>
+</div>
+${P.tag?`<div class="tag" style="${P.tag};font-size:${12*s}px">Photo: Royals HPC, Nagpur · Sept 2026</div>`:''}
+</div>`;
+document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{
+ const t=document.querySelector('.tx').getBoundingClientRect();document.body.dataset.box=JSON.stringify([t.left,t.top,t.right,t.bottom]);document.body.dataset.ready=1});
+</script></body></html>
