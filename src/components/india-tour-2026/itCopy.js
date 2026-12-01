@@ -266,8 +266,8 @@ const STANDARD = {
         h1: 'Rajasthan Royals High Performance',
         h1Accent: 'Centre Camp',
         kicker: 'Rajasthan Royals Academy Melbourne',
-        comingSoon: 'Coming Soon',
-        comingSoonAction: 'Register Now',
+        comingSoon: 'Now Booking',
+        comingSoonAction: 'Book Now',
         comingSoonLabel: TOUR_DATES,
         dateline: 'Nagpur, India · Two\u00a0Weeks',
         toursLabel: 'The tour',
@@ -275,8 +275,7 @@ const STANDARD = {
         eligibility: 'For players aged 12 and over. Parents do not travel: players travel with Academy coaches.',
         photoTag: 'Nagpur · September 2026',
         toursNote:
-            `Arrive ${TOUR_ARRIVE}, depart ${TOUR_DEPART}. Register your interest now and we will ` +
-            'write to you with the final price.',
+            `Arrive ${TOUR_ARRIVE}, depart ${TOUR_DEPART}. Early Bird prices until 31 December 2026.`,
         lead:
             'This is an incredible opportunity to build your skillset in the Rajasthan Royals ' +
             'environment during the IPL season. ' +
@@ -291,14 +290,14 @@ const STANDARD = {
         seePrice: 'How the price works',
         downloadLabel: 'Download the camp document',
         downloadSub: (size) => `PDF, ${size} — the full programme, coaches and itinerary`,
-        cta: 'Register Now',
+        cta: 'Book Now',
         countdownLabel: 'Registrations close in',
         countdownUnits: { days: 'Days', hours: 'Hrs', minutes: 'Mins', seconds: 'Secs' },
         countdownNote:
             'Once the clock runs out we close the list and write to everyone who registered.',
         ctaAfterCoaches: {
-            heading: `Register for ${TOUR_DATES}`,
-            body: `Register your interest in the ${TOUR_DATES} tour. It costs nothing, takes about two minutes and commits you to nothing.`,
+            heading: 'Book Your Place',
+            body: `${TOUR_DATES}. Early Bird prices end 31 December 2026, and Academy members save $500.`,
         },
         ctaAfterPricing: {
             heading: 'Ready to put your player forward?',
@@ -486,8 +485,8 @@ const SIMPLE = {
         h1: 'Rajasthan Royals High Performance',
         h1Accent: 'Centre Camp',
         kicker: 'Rajasthan Royals Academy Melbourne',
-        comingSoon: 'Coming Soon',
-        comingSoonAction: 'Register Now',
+        comingSoon: 'Now Booking',
+        comingSoonAction: 'Book Now',
         comingSoonLabel: TOUR_DATES,
         dateline: 'Nagpur, India · Two\u00a0Weeks',
         toursLabel: 'The tour',
@@ -495,8 +494,7 @@ const SIMPLE = {
         eligibility: 'For players aged 12 and over. Parents do not travel: players travel with Academy coaches.',
         photoTag: 'Nagpur · September 2026',
         toursNote:
-            `Arrive ${TOUR_ARRIVE}, leave ${TOUR_DEPART}. Put your name down now and we will tell ` +
-            'you the final price.',
+            `Arrive ${TOUR_ARRIVE}, leave ${TOUR_DEPART}. Early Bird prices until 31 December 2026.`,
         lead:
             'This is an incredible opportunity to build your skillset in the Rajasthan Royals ' +
             'environment during the IPL season. ' +
@@ -511,14 +509,14 @@ const SIMPLE = {
         seePrice: 'More about the price',
         downloadLabel: 'Download the camp booklet',
         downloadSub: (size) => `PDF, ${size} — everything about the camp in one file`,
-        cta: 'Register Now',
+        cta: 'Book Now',
         countdownLabel: 'Sign-ups close in',
         countdownUnits: { days: 'Days', hours: 'Hrs', minutes: 'Mins', seconds: 'Secs' },
         countdownNote:
             'When the clock hits zero we shut the list and write to everyone who signed up.',
         ctaAfterCoaches: {
-            heading: TOUR_DATES,
-            body: `Put your name down for the ${TOUR_DATES} tour. It is free and takes about two minutes. You are not paying or promising anything yet.`,
+            heading: 'Book Your Place',
+            body: `${TOUR_DATES}. Early Bird prices end 31 December 2026, and Academy members save $500.`,
         },
         ctaAfterPricing: {
             heading: 'Want a spot?',

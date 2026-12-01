@@ -23,6 +23,7 @@ import { unpackApplication, buildPaidRow } from './_lib/pgpCheckout.js';
 import { sendPgpConfirmation } from './_lib/pgpEmail.js';
 import { isJrT3Session, classifyJrT3, completeJrT3Registration } from './_lib/jrTerm3.js';
 import { handlePrivateCoachingPaid } from './_lib/privateCoachingPayment.js';
+import { isHpcSession, handleHpcCampPaid, isHpcInvoice, recordHpcInvoice } from './_lib/hpcCamp.js';
 import {
   SPIN_CLUB_SUBSCRIPTION_PLINK, SPIN_CLUB_PROGRAM, isSpinClubSession, recordSpinClubCheckout,
   isSpinClubInvoice, recordSpinClubInvoice, recordSpinClubSubscriptionChange,
@@ -321,6 +322,11 @@ export default async function handler(req, res) {
     try {
       const supabase = getSupabase();
       const invoice = event.data.object;
+      // HPC Camp 2027: later payments (50% balance or instalments).
+      if (isHpcInvoice(invoice)) {
+        const out = await recordHpcInvoice(supabase, invoice, event.type);
+        return res.status(200).json({ received: true, kind: 'hpc_camp_invoice', ...out });
+      }
       if (!(await isSpinClubInvoice(supabase, invoice))) {
         return res.status(200).json({ received: true, ignored: `${event.type}_not_spin_club` });
       }
@@ -353,6 +359,18 @@ export default async function handler(req, res) {
   } catch (err) {
     console.error('Session expansion failed:', err.message);
     return res.status(500).json({ error: 'Session expansion failed' });
+  }
+
+  // ── HPC Camp 2027 (server checkout, api/hpc-camp-book.js) ──
+  // Booking paid; an instalment subscription is set to end after its last payment.
+  if (isHpcSession(session)) {
+    try {
+      const out = await handleHpcCampPaid(getSupabase(), stripe, session);
+      return res.status(200).json({ received: true, hpcCamp: out });
+    } catch (err) {
+      console.error('HPC camp webhook failed:', err.message);
+      return res.status(500).json({ error: 'hpc camp update failed' });
+    }
   }
 
   // ── Royals Private Coaching (server checkout, api/private-coaching-checkout.js) ──

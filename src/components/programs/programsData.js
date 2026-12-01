@@ -29,10 +29,10 @@ const EXTRA = {
         name: 'High Performance Camp · India',
         line: HPC_CAMP_SLIDE.line,
         // Dates per /tours (Andy, 1 Dec 2026): arrive 27 March, depart 10 April 2027.
-        detail: 'Two weeks at the home of the Royals, 27 March to 10 April 2027. Register your interest and we will send the price.',
+        detail: 'Two weeks at the home of the Royals, 27 March to 10 April 2027. Now booking: Early Bird prices until 31 December 2026.',
         src: HPC_CAMP_SLIDE.src,
         alt: HPC_CAMP_SLIDE.alt,
-        cta: 'Register Now',
+        cta: 'Book Now',
     },
 };
 

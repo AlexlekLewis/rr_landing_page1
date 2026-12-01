@@ -1,0 +1,114 @@
+// The HPC Camp 2027 price rules (Andy, 2 Dec 2026). If one of these fails, a family
+// would be charged something we have not agreed to.
+import { describe, it, expect } from 'vitest';
+import {
+    plansFor, priceTier, kitLines, kitErrors, kitTotalCents, nameKey, money, PRICE_TABLE,
+} from './hpcCamp2027.js';
+
+const DEC = new Date('2026-12-10T00:00:00Z');
+const LAST_MINUTE = new Date('2026-12-31T12:59:00Z'); // 11:59pm 31 Dec, Melbourne
+const NEW_YEAR = new Date('2026-12-31T13:00:01Z'); // 12:00am 1 Jan, Melbourne
+const FEB = new Date('2027-02-20T00:00:00Z');
+const MAR_4 = new Date('2027-03-04T00:00:00Z');
+const AFTER = new Date('2027-03-06T00:00:00Z');
+
+const totals = (member: boolean, now: Date) =>
+    Object.fromEntries(plansFor({ member, now }).map((p) => [p.id, p.totalCents / 100]));
+
+describe('Early Bird prices (until 31 Dec 2026)', () => {
+    it('members', () => {
+        expect(totals(true, DEC)).toEqual({ full: 6489, half: 6999, instalments: 7498.99 });
+    });
+    it('non-members pay $500 more on every option', () => {
+        expect(totals(false, DEC)).toEqual({ full: 6989, half: 7499, instalments: 7999 });
+    });
+    it('still applies at 11:59pm on 31 December, Melbourne time', () => {
+        expect(priceTier(LAST_MINUTE)).toBe('early');
+        expect(priceTier(NEW_YEAR)).toBe('standard');
+    });
+});
+
+describe('From 1 January 2027', () => {
+    it('every price is $500 more and pay over time is gone', () => {
+        expect(totals(true, NEW_YEAR)).toEqual({ full: 6989, half: 7499 });
+        expect(totals(false, NEW_YEAR)).toEqual({ full: 7489, half: 7999 });
+    });
+    it('50% later is offered until three days before its 5 March payment', () => {
+        expect(totals(false, FEB)).toEqual({ full: 7489, half: 7999 });
+        expect(totals(false, MAR_4)).toEqual({ full: 7489 });
+    });
+    it('bookings close after 5 March 2027', () => {
+        expect(priceTier(AFTER)).toBe('closed');
+        expect(plansFor({ member: true, now: AFTER })).toEqual([]);
+    });
+});
+
+describe('nothing ever starts with an 8', () => {
+    it('across every option, member or not, before and after 1 January', () => {
+        for (const now of [DEC, NEW_YEAR, FEB]) {
+            for (const member of [true, false]) {
+                for (const p of plansFor({ member, now })) expect(p.totalCents).toBeLessThan(800000);
+            }
+        }
+    });
+});
+
+describe('payment schedules', () => {
+    it('add up to the price, and the first payment is today', () => {
+        for (const now of [DEC, NEW_YEAR]) {
+            for (const member of [true, false]) {
+                for (const p of plansFor({ member, now })) {
+                    expect(p.schedule.reduce((s, x) => s + x.cents, 0)).toBe(p.totalCents);
+                    expect(p.schedule[0].due).toBeNull();
+                }
+            }
+        }
+    });
+    it('Early Bird 50%: $3,500 now, balance 5 February (members)', () => {
+        const half = plansFor({ member: true, now: DEC }).find((p) => p.id === 'half')!;
+        expect(half.schedule.map((s) => s.cents)).toEqual([350000, 349900]);
+        expect(half.schedule[1].due).toBe('2027-02-05T09:00:00+11:00');
+    });
+    it('pay over time: $1,000 deposit, then 5 Jan, 5 Feb, 5 Mar', () => {
+        const p = plansFor({ member: false, now: DEC }).find((x) => x.id === 'instalments')!;
+        expect(p.schedule.map((s) => s.cents)).toEqual([100000, 233300, 233300, 233300]);
+        expect(p.schedule.slice(1).map((s) => s.due!.slice(0, 10))).toEqual(['2027-01-05', '2027-02-05', '2027-03-05']);
+    });
+});
+
+describe('compulsory kit', () => {
+    const none = { shirtsOwned: 0, shirtSize: '28', shortsOwned: 0, shortsSize: 'S', capOwned: false };
+    it('full minimum kit: $184.85 for members, $337.25 for everyone else', () => {
+        expect(kitTotalCents(kitLines(none, true))).toBe(18485);
+        expect(kitTotalCents(kitLines(none, false))).toBe(33725);
+    });
+    it('anything the player already has comes off', () => {
+        const some = { ...none, shirtsOwned: 2, shortsOwned: 2, capOwned: true };
+        expect(kitLines(some, true)).toEqual([{ key: 'shirt', name: 'Royals Academy training shirt', qty: 1, size: '28', unitCents: 2995, totalCents: 2995 }]);
+    });
+    it('cannot be skipped: every question must be answered, with sizes when buying', () => {
+        expect(Object.keys(kitErrors({}))).toEqual(['shirtsOwned', 'shortsOwned', 'capOwned']);
+        expect(kitErrors({ ...none, shirtSize: '' }).shirtSize).toBeTruthy();
+        expect(kitErrors({ ...none, shirtsOwned: 3, shirtSize: '', shortsOwned: 2, shortsSize: '' })).toEqual({});
+        expect(kitLines({}, true)).toEqual([]);
+    });
+});
+
+describe('name check', () => {
+    it('ignores case, spaces, hyphens and apostrophes but not spelling', () => {
+        expect(nameKey("  Jake  O'Brien-Smith ")).toBe('jake o brien smith');
+        expect(nameKey('JAKE OBRIEN')).not.toBe(nameKey('Jake O Brien'));
+    });
+});
+
+describe('display', () => {
+    it('formats money', () => {
+        expect(money(648900)).toBe('$6,489');
+        expect(money(216633)).toBe('$2,166.33');
+    });
+    it('public table matches the agreed prices', () => {
+        expect(PRICE_TABLE.early.member.full.totalCents).toBe(648900);
+        expect(PRICE_TABLE.later.standard.half.totalCents).toBe(799900);
+        expect(PRICE_TABLE.later.member.instalments).toBeUndefined();
+    });
+});

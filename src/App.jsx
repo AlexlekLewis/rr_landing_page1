@@ -94,6 +94,8 @@ const LowerPlentyJrDayPay = React.lazy(() => import('./components/lower-plenty-j
 // Royals Private Coaching (premium 1-to-1 / 1-to-2 / 1-to-3 with the Academy's tech), Andy 13 Nov 2026.
 // PREVIEW ONLY: hidden, noindex, linked from nowhere. Booking REQUESTS, no payment yet.
 // Facts: components/premium-coaching/premiumCoachingData.js. Form → premium_private_coaching_requests.
+const ITSuccess = React.lazy(() => import('./components/india-tour-2026/ITSuccess'));
+const ITTerms = React.lazy(() => import('./components/india-tour-2026/ITTerms'));
 const PremiumCoaching = React.lazy(() => import('./components/premium-coaching/PremiumCoaching'));
 const PremiumCoachingSuccess = React.lazy(() => import('./components/premium-coaching/PremiumCoachingSuccess'));
 const PremiumCoachingPartner = React.lazy(() => import('./components/premium-coaching/PremiumCoachingPartner'));
@@ -370,6 +372,9 @@ function App() {
             (308 in vercel.json for direct hits, Navigate for in-app navigation). The
             search string is carried across so referral attribution survives. */}
         <Route path="/tours" element={<IndiaTour2026 />} />
+        {/* HPC Camp 2027 bookings (Andy, 2 Dec 2026): Stripe returns here; tour terms. */}
+        <Route path="/tours/success" element={<React.Suspense fallback={<div className="min-h-screen bg-rr-dark" />}><ITSuccess /></React.Suspense>} />
+        <Route path="/tours/terms" element={<React.Suspense fallback={<div className="min-h-screen bg-white" />}><ITTerms /></React.Suspense>} />
         <Route
           path="/india-tour-2026"
           element={<Navigate to={{ pathname: '/tours', search: window.location.search }} replace />}
