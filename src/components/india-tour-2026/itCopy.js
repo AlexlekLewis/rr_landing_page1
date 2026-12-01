@@ -132,10 +132,10 @@ const BENEFITS_COPY = {
     headingAccent: 'Last A Lifetime',
     // Andy, 1 Dec 2026: "An experience of a lifetime, memories, skills".
     items: [
-        { title: 'An experience of a lifetime', body: 'Two weeks living and training at the home of the Rajasthan Royals, during the IPL season.' },
-        { title: 'Memories', body: 'Team-mates, Royals coaches, the change room, the museum, and India itself. Moments you keep forever.' },
-        { title: 'Skills', body: 'Sharper batting, bowling and fielding, coached by Royals staff in the nets and in the middle.' },
-        { title: 'Independence', body: 'Two weeks living like a professional cricketer, away from home. You come back more confident.' },
+        { title: 'An experience of a lifetime', body: 'Two weeks at the home of the Rajasthan Royals, during the IPL season.' },
+        { title: 'Memories', body: 'Team-mates, Royals coaches and India itself. Moments you keep forever.' },
+        { title: 'Skills', body: 'Sharper batting, bowling and fielding, coached by Royals staff.' },
+        { title: 'Independence', body: 'Two weeks living like a pro, away from home. You come back more confident.' },
     ],
     note:
         'Based on our September 2026 tour. The exact 2027 programme is confirmed in writing ' +
