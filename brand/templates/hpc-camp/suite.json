@@ -73,8 +73,7 @@
   "hs": 70,
   "txW": 900,
   "txPos": "left:120px;top:250px",
-  "logoPos": "left:120px;top:48px;height:150px",
-  "lead": "Live and train where the Royals do, coached by Royals staff."
+  "logoPos": "left:120px;top:48px;height:150px"
  },
  {
   "name": "EMAIL-HEADER-1200x600",
