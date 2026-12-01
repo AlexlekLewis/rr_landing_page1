@@ -33,9 +33,9 @@
   "kind": "content",
   "photo": "batter-portrait.jpg",
   "pos": "50% 20%",
-  "lab": "Batting",
+  "lab": "Holistic",
   "t": "Immerse<br>yourself",
-  "b": "Technical batting work, then extended nets against varied bowling."
+  "b": "A high performance camp where you can lose yourself in your development and improvement as a cricketer."
  },
  {
   "kind": "content",
@@ -63,19 +63,19 @@
  },
  {
   "kind": "content",
-  "photo": "coach-instructs.jpg",
-  "pos": "50% 20%",
+  "photo": "coach-one-on-one-nets.png",
+  "pos": "50% 40%",
   "lab": "Feedback",
   "t": "Individual<br>feedback",
   "b": "Video analysis, player evaluation and an individual development plan."
  },
  {
   "kind": "content",
-  "photo": "coach-session-lead.jpg",
-  "pos": "50% 25%",
-  "lab": "Royals staff",
+  "photo": "sid-trivedi-demo.png",
+  "pos": "55% 35%",
+  "lab": "Technical coaching",
   "t": "Expert<br>coaching",
-  "b": "Experienced Royals staff leading every session, on and off the field."
+  "b": "Learn the detail of the game from experienced Royals coaches."
  },
  {
   "kind": "content",
