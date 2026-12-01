@@ -6,6 +6,7 @@ import PartnerStack from '../power-game/PartnerStack';
 import ITHero from './ITHero';
 import ITVideos from './ITVideos';
 import ITBenefits from './ITBenefits';
+import ITWhatToBring from './ITWhatToBring';
 import ITHomeOfRoyals from './ITHomeOfRoyals';
 import ITSeptember2026 from './ITSeptember2026';
 import ITCoaching from './ITCoaching';
@@ -28,7 +29,7 @@ const getRefFromUrl = () => {
 
 const IndiaTour2026 = () => {
     usePageAnalytics('/tours', {
-        sections: ['hero', 'home-of-the-royals', 'september-2026', 'videos', 'benefits', 'coaching', 'pricing', 'register'],
+        sections: ['hero', 'home-of-the-royals', 'september-2026', 'videos', 'benefits', 'coaching', 'what-to-bring', 'pricing', 'register'],
     });
 
     const { simple, showToggle, setMode } = useReadingMode();
@@ -65,6 +66,7 @@ const IndiaTour2026 = () => {
                 <div id="videos"><ITVideos copy={copy} /></div>
                 <div id="benefits"><ITBenefits copy={copy} /></div>
                 <div id="coaching"><ITCoaching copy={copy} /></div>
+                <div id="what-to-bring"><ITWhatToBring copy={copy} /></div>
                 <div id="pricing"><ITPricing copy={copy} /></div>
                 <div id="register"><ITForm copy={copy} referralCode={referralCode} /></div>
             </main>

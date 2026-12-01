@@ -176,6 +176,46 @@ const HOME_COPY = {
     },
 };
 
+// Andy, 1 Dec 2026: kit is NOT in the tour price, but full Royals kit every day is
+// compulsory. Players also bring whites, spikes and their own insurance.
+const PACKING_COPY = {
+    eyebrow: 'Before You Go',
+    heading: 'What To',
+    headingAccent: 'Bring',
+    lead: 'Pack these and you are ready for two weeks at the Rajasthan Royals High Performance Centre.',
+    groups: [
+        {
+            title: 'Royals Academy kit',
+            note: 'Worn every day of the tour. Not included in the tour price: if you need kit, you buy it at the player rate when you book.',
+            items: ['3 training shirts', '2 pairs of training shorts', '1 Royals Academy cap'],
+        },
+        {
+            title: 'Cricket gear',
+            note: 'For training and a possible match on turf.',
+            items: [
+                'A set of whites for a possible match',
+                'Spikes',
+                'Your own bat, pads, gloves, helmet and protective gear',
+            ],
+        },
+        {
+            title: 'Travel essentials',
+            note: 'Sort these out well before you fly.',
+            items: [
+                'Passport, valid for at least 6 months after you return',
+                'Indian visa',
+                'Any medication you take, with a doctor\u2019s letter',
+                'Sunscreen and a water bottle: it is hot in Nagpur',
+            ],
+        },
+    ],
+    insuranceTitle: 'Travel insurance is compulsory',
+    insuranceBody:
+        'Every player must have their own travel insurance that covers playing cricket, including ' +
+        'injury, medical treatment and getting home, as well as cancellation and lost luggage. ' +
+        'Injuries and other issues can happen, so check your policy covers sport before you book it.',
+};
+
 const SEPTEMBER_COPY = {
     eyebrow: 'September 2026',
     heading: 'Our First Tour,',
@@ -203,6 +243,7 @@ const SEPTEMBER_COPY = {
 // --- standard -------------------------------------------------------------
 
 const STANDARD = {
+    packing: PACKING_COPY,
     home: HOME_COPY,
     videos: VIDEOS_COPY,
     benefits: BENEFITS_COPY,
@@ -421,6 +462,7 @@ const STANDARD = {
 // Grade 4–5 reading level. Short lines. The value still lands.
 
 const SIMPLE = {
+    packing: PACKING_COPY,
     home: HOME_COPY,
     videos: VIDEOS_COPY,
     benefits: BENEFITS_COPY,

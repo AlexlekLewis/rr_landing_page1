@@ -58,6 +58,15 @@ describe.each(["simple", "standard"] as const)("%s copy", (level) => {
     expect(copy.form.toursLead).toMatch(/12 or older/);
   });
 
+  it("tells players what to bring, kit is extra, and insurance covering cricket is compulsory", () => {
+    const all = allStrings(copy.packing).join(" ");
+    expect(all).toMatch(/whites/i);
+    expect(all).toMatch(/spikes/i);
+    expect(all).toMatch(/Not included in the tour price/);
+    expect(copy.packing.insuranceTitle).toMatch(/compulsory/i);
+    expect(copy.packing.insuranceBody).toMatch(/covers playing cricket/);
+  });
+
   it("never says the coaches pick the team (Andy, 10 Nov 2026)", () => {
     for (const str of allStrings(copy)) expect(str).not.toMatch(/coaches (pick|are picking)/i);
   });

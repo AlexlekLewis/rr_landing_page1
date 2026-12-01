@@ -30,6 +30,7 @@ const IT_NAV = [
     { label: 'VIDEOS', id: 'videos' },
     { label: 'TAKE HOME', id: 'benefits' },
     { label: 'COACHES', id: 'coaching' },
+    { label: 'PACKING', id: 'what-to-bring' },
     { label: 'COSTS', id: 'pricing' },
 ];
 
