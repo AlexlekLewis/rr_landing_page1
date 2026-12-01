@@ -6,14 +6,8 @@ import { TAKE_HOME_PHOTOS } from './itMedia';
 
 // "What You Take Home": a photo mosaic with the words over each photo (Andy,
 // 1 Dec 2026: "not world class … use images like in the box where the text is").
-// Desktop: one large feature tile, one wide tile, two square tiles.
-// Phone: full-width photo cards. Photos live in assets/india-tour-2026/take-home/.
-const LAYOUT = [
-    'md:col-span-2 md:row-span-2',
-    'md:col-span-2',
-    '',
-    '',
-];
+// Four equal photo boxes, one photo each (Andy: "I don't want large … just one in
+// each of the boxes"): 2 across on phones, 4 across on desktop. Photos live in assets/india-tour-2026/take-home/.
 
 const ITBenefits = ({ copy }) => {
     const c = copy.benefits;
@@ -22,7 +16,7 @@ const ITBenefits = ({ copy }) => {
             <div className="max-w-6xl mx-auto px-6">
                 <ITSectionHeader eyebrow={c.eyebrow} heading={c.heading} accent={c.headingAccent} />
 
-                <ul className="mt-8 grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-3 md:gap-4 md:h-[620px]">
+                <ul className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                     {c.items.map((b, i) => (
                         <motion.li
                             key={b.title}
@@ -30,7 +24,7 @@ const ITBenefits = ({ copy }) => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.06 * i }}
-                            className={`group relative overflow-hidden rounded-2xl bg-rr-navy aspect-[4/3] md:aspect-auto ${LAYOUT[i] || ''}`}
+                            className="group relative overflow-hidden rounded-2xl bg-rr-navy aspect-[4/5]"
                         >
                             {TAKE_HOME_PHOTOS[i] && (
                                 <img
@@ -42,12 +36,12 @@ const ITBenefits = ({ copy }) => {
                                 />
                             )}
                             <div className="absolute inset-0 bg-gradient-to-t from-rr-navy via-rr-navy/40 to-transparent" />
-                            <div className={`absolute inset-x-0 bottom-0 ${i === 0 ? 'p-6 md:p-9' : 'p-5 md:p-6'}`}>
-                                <span className="block w-9 h-1 rounded-full bg-rr-pink mb-3" />
-                                <h3 className={`font-black text-white uppercase tracking-tight leading-[0.95] drop-shadow ${i === 0 ? 'text-3xl md:text-5xl' : i === 1 ? 'text-2xl md:text-3xl' : 'text-2xl md:text-[1.65rem] break-words'}`}>
+                            <div className="absolute inset-x-0 bottom-0 p-3.5 md:p-5">
+                                <span className="block w-7 h-0.5 bg-rr-pink mb-2" />
+                                <h3 className="text-base sm:text-lg md:text-xl font-black text-white uppercase tracking-tight leading-[1.05] drop-shadow break-words">
                                     {b.title}
                                 </h3>
-                                <p className={`mt-2 text-white/85 font-semibold leading-snug max-w-md ${i === 0 ? 'text-base md:text-lg' : 'text-sm md:text-base'}`}>
+                                <p className="mt-1 text-[11px] md:text-sm text-white/85 font-semibold leading-snug">
                                     {b.body}
                                 </p>
                             </div>
