@@ -15,6 +15,7 @@ the front, with the oval in front of it (photos 03–05). Our first touring grou
 | 07–08_library-1001-wickets-wall-*.jpg | RR HPC Library: "1001 international wickets" portrait wall, bookshelves | The 1001 wall is very likely Shane Warne (708 Test + 293 ODI = 1001); my identification, not confirmed by Andy |
 | 09–10_royals-cafe-andy-and-staff-*.jpg | Andy and staff outside The Royals Cafe ("Legends Wall of Fame" behind) | Casual clothes, not RRA kit. Check with Andy before using in paid ads |
 | 11_andy-with-two-royals-players.jpg | Selfie: Andy Crook with two key Royals players on the HPC oval boundary (rope reads "ROYALS HPC" and "Institute of Sport"), nets and the main ground behind | Andy (1 Dec 2026): the two players are **Sandeep Sharma** and **Shubham Dubey** (full name confirmed by Andy). Which is which (centre in Royals training kit, right in black polo) is NOT yet confirmed: confirm before any on-screen name |
+| 12_bowler-running-in-hpc-oval.jpg | A Royals bowler in training kit running in on the HPC oval, cloudy sky (1500×2000 portrait) | Sent by Andy, 1 Dec 2026, after mentioning a Sandeep Sharma bowling video. The player is NOT confirmed as Sandeep: ask before naming. Player is small in frame |
 
 All are 2000px-wide copies. Ask Andy for the originals if a crop has to be sharp.
 
