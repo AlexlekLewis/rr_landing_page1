@@ -299,6 +299,7 @@ the best; never a bat in a bowler's hand. Cricket balls white with a black seam.
   (club-voice) copy in `itCopy.js`, e.g. "Test yourself in Indian conditions", "Individual feedback".
 - Real photos only (Drive: Royals HPC > HPC X RRA Melbourne content > Rane's Video Dump). Skip the
   `file_000…` PNGs there (AI-generated), ice-bath shots (shirtless kids) and IMG_5326/5327 (Andy's selfie).
+- **Never use a photo of an adult with hands on a child** (Andy, 1 Dec 2026), however innocent the coaching moment.
 - Templates: `brand/templates/hpc-camp/` (`piece.html` + `suite.json` six formats; `carousel.html`
   + `carousel.json` the 16-slide launch carousel). `rra-melbourne-white.png` has a grey box: use the SVG.
 
