@@ -44,7 +44,7 @@ else if(P.kind==='cta') tx=`<div class="lab">Rajasthan Royals Academy Melbourne<
  <div class="cta"><b>REGISTER NOW</b><i>RRAMELBOURNE.COM/TOURS</i></div>`;
 else tx=`<div class="lab">${P.lab}</div><div class="rule"></div><div class="t">${P.t}</div><div class="b">${P.b}</div>`;
 document.body.innerHTML=`<div class="f">
-${P.photo?`<img class="ph" src="photos/${P.photo}" style="object-position:${P.pos||'50% 50%'}">`:''}
+${P.photo?`<img class="ph" src="${P.base||"photos/"}${P.photo}" style="object-position:${P.pos||'50% 50%'}">`:''}
 <div class="sh" style="${shade?'background:'+shade:''}${P.kind==='cta'&&P.photo?';opacity:.88':''}"></div>
 ${P.kind==='cta'?'':num}${P.kind==='content'?'<div class="cap">March/April 2027 High Performance Camp<br><span style="color:#E11F8F;opacity:1">Transform your game and your life</span></div>':''}${P.capt?'<div class="cap">'+P.capt+'</div>':''}
 <img class="logo" src="../../logos/rra-melbourne-white.svg" style="${P.kind==='cta'?'height:230px;top:64px':''}">
