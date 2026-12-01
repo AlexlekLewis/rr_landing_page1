@@ -34,6 +34,11 @@ export const TOUR_ARRIVE = '27 March 2027';
 export const TOUR_DEPART = '10 April 2027';
 export const TOUR_DATES = '27 March \u2013 10 April 2027';
 export const TOUR_NIGHTS = 14;
+
+// Andy, 1 Dec 2026: players must be at least 12 when the tour starts, and parents
+// cannot travel. The form refuses a player under 12 on TOUR_START_ISO.
+export const MIN_AGE = 12;
+export const TOUR_START_ISO = '2027-03-27';
 export const TOUR_LENGTH_DAYS = 15;
 
 // id kept as '2027-04-april': families have registered against it.
@@ -214,6 +219,7 @@ const STANDARD = {
         dateline: 'Nagpur, India · Two\u00a0Weeks',
         toursLabel: 'The tour',
         tourLength: `Two weeks \u00b7 ${TOUR_NIGHTS} nights`,
+        eligibility: 'For players aged 12 and over. Parents do not travel: players travel with Academy coaches.',
         photoTag: 'Nagpur · September 2026',
         toursNote:
             `Arrive ${TOUR_ARRIVE}, depart ${TOUR_DEPART}. Register your interest now and we will ` +
@@ -392,7 +398,8 @@ const STANDARD = {
             'Add a few quick details and we will write to you with the final price and everything ' +
             'else you need to know.',
         toursHeading: 'The Tour',
-        toursLead: `Arrive ${TOUR_ARRIVE}, depart ${TOUR_DEPART}.`,
+        toursLead: `Arrive ${TOUR_ARRIVE}, depart ${TOUR_DEPART}. Players must be 12 or older by ${TOUR_ARRIVE}. Parents do not travel: players travel with Academy coaches.`,
+        minAgeError: `Players must be 12 or older by ${TOUR_ARRIVE}, when the tour starts.`,
         toursError: 'Please tick at least one tour.',
         playerTypeHeading: 'Does Your Player Train With Us Now?',
         playerTypeLead: 'Pick the one that describes your player.',
@@ -430,6 +437,7 @@ const SIMPLE = {
         dateline: 'Nagpur, India · Two\u00a0Weeks',
         toursLabel: 'The tour',
         tourLength: `Two weeks \u00b7 ${TOUR_NIGHTS} nights`,
+        eligibility: 'For players aged 12 and over. Parents do not travel: players travel with Academy coaches.',
         photoTag: 'Nagpur · September 2026',
         toursNote:
             `Arrive ${TOUR_ARRIVE}, leave ${TOUR_DEPART}. Put your name down now and we will tell ` +
@@ -589,7 +597,8 @@ const SIMPLE = {
             'get back to you with the price and everything else you need to know. You are not paying or ' +
             'promising anything yet.',
         toursHeading: 'The Tour',
-        toursLead: `Arrive ${TOUR_ARRIVE}, leave ${TOUR_DEPART}.`,
+        toursLead: `Arrive ${TOUR_ARRIVE}, leave ${TOUR_DEPART}. You must be 12 or older by ${TOUR_ARRIVE}. Parents do not come on the tour: players travel with Academy coaches.`,
+        minAgeError: `Players must be 12 or older by ${TOUR_ARRIVE}, when the tour starts.`,
         toursError: 'Please tick at least one tour.',
         playerTypeHeading: 'Does The Player Train With Us Now?',
         playerTypeLead: 'Pick the one that fits the player.',

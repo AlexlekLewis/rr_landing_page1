@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { supabase } from '../../lib/supabase';
 import DateOfBirthInput from '../DateOfBirthInput';
-import { getPlayerTypes, TOURS, TOUR_STATUS } from './itCopy';
+import { getPlayerTypes, TOURS, TOUR_STATUS, MIN_AGE, TOUR_START_ISO } from './itCopy';
 
 // Where an expression of interest goes: the shared applications table only, the
 // same home as every other website EOI (Spin Club, Private Coaching, …).
@@ -35,11 +35,11 @@ const getUTMParams = () => {
     };
 };
 
-const calcAge = (dob) => {
+const calcAge = (dob, on = new Date()) => {
     if (!dob) return null;
     const birth = new Date(dob);
     if (isNaN(birth.getTime())) return null;
-    const today = new Date();
+    const today = on;
     let age = today.getFullYear() - birth.getFullYear();
     const m = today.getMonth() - birth.getMonth();
     if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
@@ -152,6 +152,8 @@ const ITForm = ({ copy, referralCode, referralName }) => {
     const [submitted, setSubmitted] = useState(false);
 
     const age = calcAge(form.player_dob);
+    // Age on the day the tour starts: the minimum is 12 then (Andy, 1 Dec 2026).
+    const ageAtTour = calcAge(form.player_dob, new Date(`${TOUR_START_ISO}T00:00:00`));
     const isMinor = age !== null && age < 18;
     const isAdult = age !== null && age >= 18;
 
@@ -181,6 +183,7 @@ const ITForm = ({ copy, referralCode, referralName }) => {
         if (!form.player_type) next.player_type = fc.playerTypeError;
         if (!form.player_name.trim()) next.player_name = "Player's full name is required.";
         if (!form.player_dob || age === null) next.player_dob = 'Please enter a valid date of birth.';
+        else if (ageAtTour < MIN_AGE) next.player_dob = fc.minAgeError;
         if (!form.current_club.trim()) next.current_club = 'Current club is required.';
         if (!form.highest_level.trim()) next.highest_level = 'Highest level played is required.';
         if (!form.primary_skill) next.primary_skill = 'Please select a primary skill.';

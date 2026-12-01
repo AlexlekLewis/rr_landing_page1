@@ -163,6 +163,10 @@ const ITHero = ({ copy }) => {
                 {c.lead}
             </motion.p>
 
+            <p className="order-6 md:order-5 mt-3 text-sm md:text-base text-white font-bold max-w-xl" data-eligibility>
+                {c.eligibility}
+            </p>
+
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
