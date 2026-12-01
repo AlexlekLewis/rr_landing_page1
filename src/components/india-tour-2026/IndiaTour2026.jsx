@@ -68,6 +68,10 @@ const IndiaTour2026 = () => {
                 <div id="pricing"><ITPricing copy={copy} /></div>
                 <div id="register"><ITForm copy={copy} referralCode={referralCode} /></div>
             </main>
+            {/* Andy, 1 Dec 2026: acknowledge the operator, quietly. */}
+            <p className="bg-white py-5 px-6 text-center text-xs text-rr-charcoal/60 font-medium" data-operator>
+                Tour operated by Whitewall Sport Tours.
+            </p>
             <PartnerStack />
             <Footer />
             {showToggle && <ITReadingToggle simple={simple} onChange={setMode} />}
