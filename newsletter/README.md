@@ -139,14 +139,18 @@ so PostHog and Stripe success pages show which block sold what.
 
 ## 6. Schedule (the newsletter agent's deadlines)
 
+> **Proof rule (Andy, 1 Dec 2026):** drafts are shown to Andy *in the Claude conversation only*
+> (the proof link and a summary), never emailed. Andy approves or asks for changes there. Only the
+> **final approved version** is emailed to andy.crook@whitewallsport.com as his copy.
+
 State lives in `newsletter_issues` (status: planned → drafting → proof_sent → approved →
 scheduled → sent). Times are Melbourne time.
 
 | When | Who | What |
 |---|---|---|
-| **Wednesday, 6 days before send** (9:47am) | agent | Report last issue's results; build the next issue; email the proof to andy.crook@whitewallsport.com; status `proof_sent`. |
-| Thu–Sun | Andy | Reply to the proof email: **APPROVED**, or the changes. |
-| **Monday, day before** (11:43am) | agent | Apply any changes and re-send the proof. If no answer yet, send Andy a reminder: approve by **Tuesday 3pm** or the issue moves a fortnight. |
+| **Wednesday, 6 days before send** (9:47am) | agent | Report last issue's results; build the next issue; post the proof link in the Claude conversation (no email); status `proof_sent`. |
+| Thu–Sun | Andy | Reply in the Claude conversation: **APPROVED**, or the changes. |
+| **Monday, day before** (11:43am) | agent | Apply any changes and post the updated proof in the conversation. If no answer yet, remind Andy in the conversation: approve by **Tuesday 3pm** or the issue moves a fortnight. |
 | **Tuesday, send day** (3:13pm) | agent | If approved: `sync`, schedule wave 1 for 7:30pm and wave 2 for Wednesday 7:30pm; status `scheduled`. If not approved by 3pm: no send, status `skipped`, tell Andy. |
 | Following Tuesday | agent | Results go into `newsletter_issues.results` (sends, opens, clicks, unsubscribes, bounces, and Stripe purchases with `utm_campaign`). |
 
@@ -168,7 +172,7 @@ Calendar (first 15 issues): 1 Dec, 15 Dec 2026 · 12 Jan, **Wed** 27 Jan (Austra
 ## 8. Before every send: checklist
 
 - [ ] Every fact matches its source file; no prices for Private Coaching.
-- [ ] Andy has replied APPROVED to this exact proof (latest version).
+- [ ] Andy has said APPROVED in the Claude conversation for this exact proof (latest version); then email him the final version as his copy.
 - [ ] Subject ≤ 45 characters, preheader adds to it (doesn't repeat it).
 - [ ] Every button and link opens the right page (and the page is live).
 - [ ] Images load from rramelbourne.com; every image has alt text.
