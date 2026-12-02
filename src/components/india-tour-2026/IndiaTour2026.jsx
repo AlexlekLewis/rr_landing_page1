@@ -4,6 +4,7 @@ import Navbar from '../Navbar';
 import Footer from '../Footer';
 import PartnerStack from '../power-game/PartnerStack';
 import ITHero from './ITHero';
+import ITQuestions from './ITQuestions';
 import ITVideos from './ITVideos';
 import ITInside from './ITInside';
 import ITQuote from './ITQuote';
@@ -37,7 +38,7 @@ const IndiaTour2026 = () => {
     // loads, so wait a moment before scrolling.
     useEffect(() => {
         const id = window.location.hash.replace('#', '');
-        if (!['register', 'info-night', 'pricing', 'coaching'].includes(id)) return undefined;
+        if (!['register', 'info-night', 'questions', 'pricing', 'coaching'].includes(id)) return undefined;
         const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 400);
         return () => clearTimeout(t);
     }, []);
@@ -70,6 +71,8 @@ const IndiaTour2026 = () => {
                 <div id="inside"><ITInside copy={copy} /></div>
                 <div id="register"><ITBookingForm onTrack={trackEvent} /></div>
                 <div id="info-night"><ITInfoNight /></div>
+                {/* Andy, 2 Dec 2026: /tours is the one page; questions & answers and "Ask us anything" live here. */}
+                <div id="questions" className="scroll-mt-24"><ITQuestions onTrack={trackEvent} /></div>
                 <div id="september-2026"><ITSeptember2026 copy={copy} /></div>
                 <div id="home-of-the-royals"><ITHomeOfRoyals copy={copy} /></div>
                 <ITQuote quote={copy.quotes.iplStars} tone="light" />

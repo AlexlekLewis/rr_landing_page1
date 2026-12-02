@@ -1,5 +1,5 @@
 // ============================================================
-// HPC Camp 2027 "Ask us anything" (rramelbourne.com/hpc#questions). One source of truth
+// HPC Camp 2027 "Ask us anything" (rramelbourne.com/tours#questions). One source of truth
 // for the page form (src/components/india-tour-2026/HpcQuestionForm.jsx) and the API
 // (api/hpc-question.js). Plain ES module with .js imports so Node (Vercel) can load it too.
 //
@@ -11,7 +11,7 @@
 import { EMAIL_RE, normMobile, HOST_EMAILS } from './hpcInfoNight.js';
 import { SMS_NUMBER } from './academyContact.js';
 
-export const PAGE_ROUTE = '/hpc';
+export const PAGE_ROUTE = '/tours';
 export const SITE_URL = 'https://rramelbourne.com';
 export const PAGE_URL = `${SITE_URL}${PAGE_ROUTE}`;
 // Who reads every question (Andy, 2 Dec 2026): the same two as the info night hosts. Reply-to is the asker, so they can just hit reply.

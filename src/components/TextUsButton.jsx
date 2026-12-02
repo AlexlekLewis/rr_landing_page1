@@ -1,15 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
 import { SMS_NUMBER } from '../lib/academyContact';
 const MOBILE_MESSAGE = 'Hi - Let us know if you have a question!';
 const DESKTOP_MESSAGE = 'Hi, I have a question about RRA Melbourne programs';
 
-// Pages with their own text-us option and a mobile sticky bar hide this floating button,
-// so it never sits over their main call to action.
-const HIDE_ON = ['/hpc'];
-
 const TextUsButton = () => {
-    const { pathname } = useLocation();
     const [tooltip, setTooltip] = useState(false);
     const [cartOpen, setCartOpen] = useState(false);
 
@@ -29,7 +23,7 @@ const TextUsButton = () => {
         window.open(`sms:${SMS_NUMBER}${separator}body=${encodeURIComponent(message)}`, '_self');
     };
 
-    if (cartOpen || HIDE_ON.includes(pathname.replace(/\/$/, ''))) return null;
+    if (cartOpen) return null;
 
     return (
         <div className="fixed bottom-24 right-3 sm:right-4 z-50 flex flex-col items-end gap-3">

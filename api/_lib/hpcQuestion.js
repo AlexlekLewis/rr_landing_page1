@@ -1,5 +1,5 @@
 // ============================================================
-// HPC Camp 2027 "Ask us anything" (rramelbourne.com/hpc#questions): server side.
+// HPC Camp 2027 "Ask us anything" (rramelbourne.com/tours#questions): server side.
 // The two emails for api/hpc-question.js. Validation lives in src/lib/hpcQuestion.js
 // (shared with the page). Sending reuses sendEmail() from api/_lib/hpcInfoNight.js
 // (Resend, same sender as the info night emails).
@@ -16,7 +16,7 @@ export const TABLE = 'hpc_camp_questions';
 const CAMP_LINE = `Rajasthan Royals High Performance Centre Camp · Nagpur · ${TOUR_DATES_LABEL}`;
 
 const utm = (content) => `utm_source=hpc-question&utm_medium=email&utm_campaign=hpc-camp-2027&utm_content=${content}`;
-export const INFO_NIGHT_URL = `${PAGE_URL}?${utm('ack-infonight')}#info-night`;
+export const INFO_NIGHT_URL = `${SITE_URL}/tours/info-night?${utm('ack-infonight')}`;
 export const BOOKING_URL = `${SITE_URL}/tours?${utm('ack-book')}#register`;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -44,7 +44,7 @@ const shell = ({ eyebrow, heading, body }) => `<!DOCTYPE html>
         </td></tr>
         <tr><td style="padding:24px 32px;background:#0a0a14;text-align:center">
           <p style="margin:0 0 6px;color:rgba(255,255,255,.7);font-size:12px">${esc(CAMP_LINE)}</p>
-          <p style="margin:0;color:rgba(255,255,255,.5);font-size:11px">© Rajasthan Royals Academy Melbourne · <a href="${PAGE_URL}" style="color:rgba(255,255,255,.7)">rramelbourne.com/hpc</a></p>
+          <p style="margin:0;color:rgba(255,255,255,.5);font-size:11px">© Rajasthan Royals Academy Melbourne · <a href="${PAGE_URL}" style="color:rgba(255,255,255,.7)">rramelbourne.com/tours</a></p>
         </td></tr>
       </table>
     </td></tr>

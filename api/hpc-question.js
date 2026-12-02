@@ -1,6 +1,6 @@
 /* global process */
 // ============================================================
-// POST /api/hpc-question: "Ask us anything" on rramelbourne.com/hpc#questions.
+// POST /api/hpc-question: "Ask us anything" on rramelbourne.com/tours#questions.
 // Free, so no shirt step and no governance boxes (CLAUDE.md scope).
 //
 // 1. honeypot + size cap, then validate (same rules as the page, src/lib/hpcQuestion.js);

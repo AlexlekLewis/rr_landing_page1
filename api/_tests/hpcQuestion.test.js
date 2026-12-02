@@ -1,4 +1,4 @@
-// /api/hpc-question: "Ask us anything" on /hpc. Validation, save, both emails, CAPI Lead.
+// /api/hpc-question: "Ask us anything" on /tours#questions. Validation, save, both emails, CAPI Lead.
 import { describe, it, expect, vi } from 'vitest';
 import { handleQuestion } from '../hpc-question.js';
 import { buildTeamEmail, buildAckEmail, INFO_NIGHT_URL, BOOKING_URL, TABLE } from '../_lib/hpcQuestion.js';
@@ -69,7 +69,7 @@ describe('handleQuestion', () => {
         expect(sb.db.updates[0].payload).toHaveProperty('ack_sent_at');
 
         expect(lead).toHaveBeenCalledTimes(1);
-        expect(lead.mock.calls[0][0]).toMatchObject({ eventId: id, contentName: 'HPC Camp question', sourceUrl: 'https://rramelbourne.com/hpc' });
+        expect(lead.mock.calls[0][0]).toMatchObject({ eventId: id, contentName: 'HPC Camp question', sourceUrl: 'https://rramelbourne.com/tours' });
     });
 
     it('still reaches the team when the database write fails', async () => {
@@ -149,7 +149,7 @@ describe('emails', () => {
     });
 
     it('links carry their own utm tags, query before the hash', () => {
-        expect(INFO_NIGHT_URL).toBe('https://rramelbourne.com/hpc?utm_source=hpc-question&utm_medium=email&utm_campaign=hpc-camp-2027&utm_content=ack-infonight#info-night');
+        expect(INFO_NIGHT_URL).toBe('https://rramelbourne.com/tours/info-night?utm_source=hpc-question&utm_medium=email&utm_campaign=hpc-camp-2027&utm_content=ack-infonight');
         expect(BOOKING_URL).toMatch(/^https:\/\/rramelbourne\.com\/tours\?utm_source=hpc-question.*#register$/);
     });
 });

@@ -186,7 +186,12 @@
     },
     {
       "source": "/hpc-camp",
-      "destination": "/hpc",
+      "destination": "/tours",
+      "permanent": true
+    },
+    {
+      "source": "/hpc",
+      "destination": "/tours",
       "permanent": true
     },
     {

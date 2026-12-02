@@ -17,9 +17,7 @@
 // ============================================================
 // Sizes come straight from the shop's size data (the same list trainingShirt.js uses), with
 // .js extensions so the server (and the Stripe webhook) can load this file in plain Node.
-import { TOPS_SIZES, SHORTS_SIZES } from '../components/academy-shop/sizeData.js';
-
-export const SHIRT_SIZES = [...TOPS_SIZES.junior, ...TOPS_SIZES.senior].map((s) => s.label);
+import { TOPS_SIZES, SHORTS_SIZES, PANTS_SIZES, JACKET_SIZES } from '../components/academy-shop/sizeData.js';
 
 export const PROGRAM = 'hpc-camp-2027';
 export const PROGRAM_NAME = 'Rajasthan Royals High Performance Centre Camp 2027';
@@ -40,7 +38,8 @@ export const DUE = {
 };
 
 export const MEMBER_PREMIUM = 500; // non-members pay this much more, on every option
-export const PRICE_RISE = 500; // from 1 January 2027
+// From 1 January 2027. Publicly worded as "at least $500" (Andy, 2 Dec 2026), so it can go higher.
+export const PRICE_RISE = 500;
 export const DEPOSIT = 1000; // pay over time
 
 // Early Bird member prices (dollars). Everything else is derived from these.
@@ -103,56 +102,86 @@ export const plansFor = ({ member, now = new Date() }) => {
 export const planFor = (id, opts) => plansFor(opts).find((p) => p.id === id) || null;
 
 // ---- Kit ---------------------------------------------------------------------
-export const KIT_MINIMUM = { shirts: 3, shorts: 2, cap: 1 };
-export const SHORTS_SIZE_LABELS = [...SHORTS_SIZES.junior, ...SHORTS_SIZES.senior].map((s) => s.label);
+// Andy, 2 Dec 2026: "how many would you like to order", with size dropdowns, presented like a
+// proper kit order (same pattern as the Performance Squads kit order). Full Royals kit every day
+// is compulsory: the family confirms the player will have at least 3 shirts, 2 shorts and a cap,
+// counting what they already own, and orders whatever they need. Pants and the fleece are extras.
+export const KIT_MINIMUM = { shirt: 3, shorts: 2, cap: 1 };
+export const MAX_PER_LINE = 6;
+
+const labels = (sizes) => [...(sizes?.junior || []), ...(sizes?.senior || [])].map((s) => s.label);
+
+export const KIT_ITEMS = [
+    { key: 'shirt', name: 'Royals Academy training shirt', short: 'Training shirt', image: '/shop/training-shirt-front.png', sizes: TOPS_SIZES, min: 3 },
+    { key: 'shorts', name: 'Royals Academy training shorts', short: 'Training shorts', image: '/shop/training-shorts-front.png', sizes: SHORTS_SIZES, min: 2 },
+    { key: 'cap', name: 'Royals Academy cap', short: 'Cap', image: '/shop/pink-cap-front.png', oneSize: true, min: 1 },
+    { key: 'pants', name: 'Royals Academy training pants', short: 'Training pants', image: '/shop/training-pants-front.png', sizes: PANTS_SIZES, optional: true },
+    { key: 'jacket', name: 'Royals Academy fleece jacket', short: 'Fleece jacket', image: '/shop/fleece-jacket-front.png', sizes: JACKET_SIZES, optional: true },
+];
+export const kitItem = (key) => KIT_ITEMS.find((i) => i.key === key) || null;
+export const sizeLabelsFor = (key) => labels(kitItem(key)?.sizes);
+// Kept for older imports: the shirt and shorts size lists.
+export const SHIRT_SIZES = labels(TOPS_SIZES);
+export const SHORTS_SIZE_LABELS = labels(SHORTS_SIZES);
 
 // Cents. Player price = api/_lib/uniformPricing.js; shop price = academy-shop/shopConfig.js.
 export const KIT_PRICES = {
-    member: { shirt: 2995, shorts: 3500, cap: 2500 },
-    standard: { shirt: 6295, shorts: 5495, cap: 3850 },
+    member: { shirt: 2995, shorts: 3500, cap: 2500, pants: 3700, jacket: 4900 },
+    standard: { shirt: 6295, shorts: 5495, cap: 3850, pants: 7695, jacket: 9695 },
+};
+export const minimumKitCents = (member) => {
+    const p = KIT_PRICES[member ? 'member' : 'standard'];
+    return KIT_MINIMUM.shirt * p.shirt + KIT_MINIMUM.shorts * p.shorts + KIT_MINIMUM.cap * p.cap;
 };
 
-export const KIT_NAMES = {
-    shirt: 'Royals Academy training shirt',
-    shorts: 'Royals Academy training shorts',
-    cap: 'Royals Academy cap',
-};
+// kit = { lines: [{ key, size, qty }], confirmMinimum: true }
+export const EMPTY_KIT = { lines: [], confirmMinimum: false };
 
-// kit = { shirtsOwned: 0-3, shirtSize, shortsOwned: 0-2, shortsSize, capOwned: bool }
-export const EMPTY_KIT = { shirtsOwned: null, shirtSize: '', shortsOwned: null, shortsSize: '', capOwned: null };
-
-const inRange = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
+const cleanLines = (kit) => (Array.isArray(kit?.lines) ? kit.lines : []);
 
 export const kitErrors = (kit) => {
     const e = {};
-    if (!inRange(kit?.shirtsOwned, 3)) e.shirtsOwned = 'How many Royals Academy training shirts does the player already have?';
-    else if (kit.shirtsOwned < 3 && !SHIRT_SIZES.includes(kit.shirtSize)) e.shirtSize = 'Please choose a shirt size.';
-    if (!inRange(kit?.shortsOwned, 2)) e.shortsOwned = 'How many Royals Academy training shorts does the player already have?';
-    else if (kit.shortsOwned < 2 && !SHORTS_SIZE_LABELS.includes(kit.shortsSize)) e.shortsSize = 'Please choose a shorts size.';
-    if (kit?.capOwned !== true && kit?.capOwned !== false) e.capOwned = 'Does the player already have a Royals Academy cap?';
+    const lines = cleanLines(kit);
+    if (lines.length > 15) e.kit = 'Please order fewer kit lines.';
+    for (const l of lines) {
+        const item = kitItem(l?.key);
+        const qtyOk = Number.isInteger(l?.qty) && l.qty >= 1 && l.qty <= MAX_PER_LINE;
+        const sizeOk = item && (item.oneSize ? !l.size : sizeLabelsFor(item.key).includes(l.size));
+        if (!item || !qtyOk || !sizeOk) { e.kit = 'Please check your kit order: choose a size and quantity for each item.'; break; }
+    }
+    if (kit?.confirmMinimum !== true) {
+        e.kitMinimum = 'Please confirm the player will have at least 3 training shirts, 2 training shorts and a cap.';
+    }
     return e;
 };
 
-// What the family must buy: [{ key, name, qty, size, unitCents, totalCents }]
+// What the family is buying: [{ key, name, qty, size, unitCents, totalCents }], same size merged.
 export const kitLines = (kit, member) => {
     if (Object.keys(kitErrors(kit)).length) return [];
     const p = KIT_PRICES[member ? 'member' : 'standard'];
-    const lines = [];
-    const add = (key, qty, size) => {
-        if (qty > 0) lines.push({ key, name: KIT_NAMES[key], qty, size: size || null, unitCents: p[key], totalCents: p[key] * qty });
-    };
-    add('shirt', 3 - kit.shirtsOwned, kit.shirtSize);
-    add('shorts', 2 - kit.shortsOwned, kit.shortsSize);
-    add('cap', kit.capOwned ? 0 : 1, null);
-    return lines;
+    const merged = new Map();
+    for (const l of cleanLines(kit)) {
+        const id = `${l.key}|${l.size || ''}`;
+        merged.set(id, { key: l.key, size: l.size || null, qty: (merged.get(id)?.qty || 0) + l.qty });
+    }
+    return [...merged.values()]
+        .sort((x, y) => KIT_ITEMS.findIndex((i) => i.key === x.key) - KIT_ITEMS.findIndex((i) => i.key === y.key))
+        .map((l) => ({ ...l, name: kitItem(l.key).name, unitCents: p[l.key], totalCents: p[l.key] * l.qty }));
 };
 
 export const kitTotalCents = (lines) => lines.reduce((s, l) => s + l.totalCents, 0);
 
+// How many of each minimum item are being ordered (for the on-page checklist).
+export const orderedCounts = (kit) => {
+    const c = { shirt: 0, shorts: 0, cap: 0, pants: 0, jacket: 0 };
+    for (const l of cleanLines(kit)) if (c[l.key] !== undefined && Number.isInteger(l.qty)) c[l.key] += l.qty;
+    return c;
+};
+
 export const kitSummary = (lines) =>
     lines.length
-        ? lines.map((l) => `${l.qty} × ${l.key === 'cap' ? 'cap' : l.key}${l.size ? ` (size ${l.size})` : ''}`).join(', ')
-        : 'Already has the full kit';
+        ? lines.map((l) => `${l.qty} × ${kitItem(l.key)?.short.toLowerCase() || l.key}${l.size ? ` (size ${l.size})` : ''}`).join(', ')
+        : 'No kit ordered (already has the minimum kit)';
 
 // ---- Names (member check) ------------------------------------------------------
 // Case, extra spaces, apostrophes and hyphens never count against a family; spelling does.

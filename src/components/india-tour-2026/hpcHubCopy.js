@@ -21,7 +21,8 @@ import {
 } from '../../lib/hpcCamp2027.js';
 import { SMS_DISPLAY, INFO_EMAIL } from '../../lib/academyContact.js';
 
-export const HUB_ROUTE = '/hpc';
+// /tours is the one page (Andy, 2 Dec 2026); /hpc and /hpc-camp redirect there.
+export const HUB_ROUTE = '/tours';
 export const BOOK_HREF = '/tours#register';
 // /tours has the prices section at id="pricing" (there is no #prices).
 export const PRICES_HREF = '/tours#pricing';
@@ -40,7 +41,7 @@ export const HOSTS = [
 
 export const VIDEO = {
     short: { src: '/tours/hpc-promo-15s.mp4', poster: '/tours/hpc-promo-15s.jpg' },
-    full: { src: '/tours/hpc-promo-48s.mp4', poster: '/tours/hpc-promo-48s.jpg', label: 'Watch the full film (48s)' },
+    full: { src: '/tours/hpc-promo-9x16.mp4', poster: '/tours/hpc-promo-9x16.jpg', label: 'Watch the full film (48s)' },
 };
 
 // "From $6,489": Academy members, pay in full. Null once bookings close.

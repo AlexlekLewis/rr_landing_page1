@@ -17,11 +17,11 @@ import { TOUR_DATES_LABEL, priceTier } from '../../lib/hpcCamp2027';
 //   import HpcFunnelBanner from '../india-tour-2026/HpcFunnelBanner';
 //   <HpcFunnelBanner source="homepage" />
 //
-//   source   adds ?utm_source=<source>&utm_medium=onsite to both links, so /hpc and the booking
+//   source   adds ?utm_source=<source>&utm_medium=onsite to both links, so /tours and the booking
 //            form record where the visitor came from (the attribution store keeps it).
 //   className  optional, for the outer <section> (e.g. extra margin).
 //
-// Links: "Join a free Info Night" → /hpc?session=<next night>&utm_…#info-night (that night is
+// Links: "Join a free Info Night" → /tours/info-night?session=<next night>&utm_… (that night is
 // preselected in the form); "Secure your place" → /tours?utm_…#register. Renders nothing once
 // bookings close.
 // ---------------------------------------------------------------------------
@@ -29,7 +29,7 @@ import { TOUR_DATES_LABEL, priceTier } from '../../lib/hpcCamp2027';
 const HpcFunnelBanner = ({ source, className = '' }) => {
     if (priceTier() === 'closed') return null;
     const next = openSessions()[0] || null;
-    const infoHref = withSource(next ? `${HUB_ROUTE}?session=${next.id}#info-night` : `${HUB_ROUTE}#info-night`, source);
+    const infoHref = withSource(next ? `/tours/info-night?session=${next.id}` : `${HUB_ROUTE}#info-night`, source);
     const bookHref = withSource(BOOK_HREF, source);
     const tag = source ? `-${String(source).replace(/[^a-z0-9-]/gi, '').toLowerCase()}` : '';
 

@@ -29,7 +29,7 @@ const good = {
     player_name: 'Sam Player', player_dob: '2013-01-15', parent_name: 'Pat Parent', email: 'pat@example.com', phone: '0400 000 000',
     consents: { accept_terms: true, accept_player_code: true, accept_parent_code: true, accept_social_media: true },
     accept_tour_terms: true, plan: 'full',
-    kit: { shirtsOwned: 0, shirtSize: '28', shortsOwned: 1, shortsSize: 'S', capOwned: true },
+    kit: { lines: [{ key: 'shirt', size: '28', qty: 3 }, { key: 'shorts', size: 'S', qty: 1 }], confirmMinimum: true },
 };
 
 describe('booking validation', () => {
@@ -46,7 +46,7 @@ describe('booking validation', () => {
         expect(validateBooking({ ...good, player_dob: '2015-03-27' }).errors.player_dob).toBeUndefined();
     });
     it('kit cannot be skipped', () => {
-        expect(validateBooking({ ...good, kit: {} }).errors.shirtsOwned).toBeTruthy();
+        expect(validateBooking({ ...good, kit: {} }).errors.kitMinimum).toBeTruthy();
     });
 });
 
@@ -93,5 +93,18 @@ describe('Stripe checkout', () => {
     it('recognises its own later-payment invoices', () => {
         expect(isHpcInvoice({ parent: { subscription_details: { metadata: { source: 'hpc-camp-2027' } } } })).toBe(true);
         expect(isHpcInvoice({ subscription_details: { metadata: { source: 'spin-club' } } })).toBe(false);
+    });
+});
+
+describe('$1 test booking', () => {
+    it('labels the Stripe line and metadata as TEST only when the booking is marked TEST', () => {
+        const plan = { id: 'full', schedule: [{ due: null, cents: 100 }] };
+        const t = buildStripeSession({ booking: { ...booking, notes: 'TEST: $1 end-to-end payment test' }, plan, kit: [], base: 'https://x' });
+        expect(t.line_items[0].price_data).toMatchObject({ unit_amount: 100 });
+        expect(t.line_items[0].price_data.product_data.name).toMatch(/^TEST \(\$1\)/);
+        expect(t.metadata.test).toBe('yes');
+        const real = buildStripeSession({ booking, plan: plansFor({ member: true, now: DEC })[0], kit: [], base: 'https://x' });
+        expect(real.metadata.test).toBeUndefined();
+        expect(real.line_items[0].price_data.product_data.name).not.toMatch(/TEST/);
     });
 });
