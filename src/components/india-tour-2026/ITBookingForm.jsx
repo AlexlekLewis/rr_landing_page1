@@ -176,10 +176,11 @@ const ITBookingForm = ({ onTrack }) => {
                     ...(testKey ? { test_key: testKey } : {}),
                     // Ad tags (URL first, stored last touch as fallback) for the Stripe session,
                     // so the Conversions API Purchase matches the ad click.
-                    attribution: (() => {
+                    // Not on private test-link bookings, so tests never count as ad results.
+                    ...(testKey ? {} : { attribution: (() => {
                         const a = getAttribution();
                         return { utm_source: a.utm_source, utm_medium: a.utm_medium, utm_campaign: a.utm_campaign, utm_content: a.utm_content, utm_term: a.utm_term, fbclid: a.fbclid, fbc: a.fbc, fbp: a.fbp };
-                    })(),
+                    })() }),
                 }),
             });
             const j = await r.json().catch(() => ({}));
