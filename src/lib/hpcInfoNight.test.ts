@@ -8,20 +8,20 @@ import {
 
 const H = 3600000;
 const at = (iso: string, deltaMs = 0) => new Date(new Date(iso).getTime() + deltaMs);
-const DEC17 = '2026-12-17T09:00:00Z';
+const DEC17 = '2026-12-16T09:15:00Z'; // first night: Wed 16 Dec, 8:15pm Melbourne
 
 describe('sessions', () => {
-    it('are all 8:00pm Melbourne and 45 minutes', () => {
+    it('are all 8:15pm Melbourne and 45 minutes', () => {
         for (const s of SESSIONS) {
-            expect(fmtSessionLabel(s)).toMatch(/· 8:00pm$/);
+            expect(fmtSessionLabel(s)).toMatch(/· 8:15pm$/);
             expect(s.durationMin).toBe(45);
         }
     });
     it('labels the night in Melbourne time, weekday from the date', () => {
-        expect(fmtSessionLabel(sessionById('2026-12-17'))).toBe('Thu 17 Dec · 8:00pm');
-        expect(fmtSessionLabel(DEC17, ', ')).toBe('Thu 17 Dec, 8:00pm');
-        expect(fmtSessionLabel(sessionById('2027-02-04'))).toBe('Thu 4 Feb · 8:00pm');
-        expect(fmtSessionLong(DEC17)).toBe('Thursday 17 December 2026, 8:00pm Melbourne time');
+        expect(fmtSessionLabel(sessionById('2026-12-16'))).toBe('Wed 16 Dec · 8:15pm');
+        expect(fmtSessionLabel(DEC17, ', ')).toBe('Wed 16 Dec, 8:15pm');
+        expect(fmtSessionLabel(sessionById('2027-02-03'))).toBe('Wed 3 Feb · 8:15pm');
+        expect(fmtSessionLong(DEC17)).toBe('Wednesday 16 December 2026, 8:15pm Melbourne time');
     });
     it('marks 29 Dec as the last chance before Early Bird ends', () => {
         expect(sessionById('2026-12-29')?.label).toBe('Last chance before Early Bird prices end');
@@ -30,22 +30,22 @@ describe('sessions', () => {
 
 describe('openSessions', () => {
     it('lists every session before the first one closes', () => {
-        expect(openSessions(new Date('2026-12-02T00:00:00Z')).map((s) => s.id)).toEqual(['2026-12-17', '2026-12-29', '2027-01-13', '2027-02-04']);
+        expect(openSessions(new Date('2026-12-02T00:00:00Z')).map((s) => s.id)).toEqual(['2026-12-16', '2026-12-29', '2027-01-13', '2027-02-03']);
     });
     it('closes each session 2 hours before it starts', () => {
-        expect(isOpen('2026-12-17', at(DEC17, -2 * H - 1))).toBe(true);
-        expect(isOpen('2026-12-17', at(DEC17, -2 * H))).toBe(false);
+        expect(isOpen('2026-12-16', at(DEC17, -2 * H - 1))).toBe(true);
+        expect(isOpen('2026-12-16', at(DEC17, -2 * H))).toBe(false);
         expect(openSessions(at(DEC17, -H))[0].id).toBe('2026-12-29');
     });
     it('is empty after the last session closes', () => {
-        expect(openSessions(new Date('2027-02-04T07:00:00Z'))).toEqual([]);
+        expect(openSessions(new Date('2027-02-03T07:15:00Z'))).toEqual([]);
     });
 });
 
 describe('validateRegistration', () => {
     const now = new Date('2026-12-02T00:00:00Z');
     const good = {
-        session_id: '2026-12-17', parent_name: 'Priya Shah', attendee_role: 'parent', email: ' Priya@Example.com ', mobile: '+61 412 345 678',
+        session_id: '2026-12-16', parent_name: 'Priya Shah', attendee_role: 'parent', email: ' Priya@Example.com ', mobile: '+61 412 345 678',
         player_age_band: '12-14', academy_member: 'not-sure', consent_emails: true,
     };
     it('accepts a good sign-up and tidies it', () => {
@@ -76,11 +76,11 @@ describe('validateRegistration', () => {
 });
 
 describe('buildIcs', () => {
-    const ics = buildIcs(sessionById('2026-12-17'), { uid: 'abc', joinUrl: 'https://zoom.us/j/123', now: new Date('2026-12-02T00:00:00Z') });
+    const ics = buildIcs(sessionById('2026-12-16'), { uid: 'abc', joinUrl: 'https://zoom.us/j/123', now: new Date('2026-12-02T00:00:00Z') });
     it('has the event in UTC with a 1-hour alarm', () => {
         expect(ics).toContain('UID:abc@rramelbourne.com');
-        expect(ics).toContain('DTSTART:20261217T090000Z');
-        expect(ics).toContain('DTEND:20261217T094500Z');
+        expect(ics).toContain('DTSTART:20261216T091500Z');
+        expect(ics).toContain('DTEND:20261216T100000Z');
         expect(ics).toContain('TRIGGER:-PT1H');
         expect(ics.replace(/\r\n /g, '')).toContain('Join on Zoom: https://zoom.us/j/123');
     });
@@ -91,7 +91,7 @@ describe('buildIcs', () => {
 });
 
 describe('dueEmail (cron timing)', () => {
-    const row = (over = {}) => ({ session_id: '2026-12-17', session_start: DEC17, created_at: '2026-12-02T00:00:00Z', confirmation_sent_at: '2026-12-02T00:00:01Z', ...over });
+    const row = (over = {}) => ({ session_id: '2026-12-16', session_start: DEC17, created_at: '2026-12-02T00:00:00Z', confirmation_sent_at: '2026-12-02T00:00:01Z', ...over });
     it('sends the 24h reminder between 24h and 2h before', () => {
         expect(dueEmail(row(), at(DEC17, -24 * H - 1))).toBeNull();
         expect(dueEmail(row(), at(DEC17, -24 * H))).toBe('reminder_24h');
@@ -126,15 +126,15 @@ describe('dueEmail (cron timing)', () => {
 
 describe('helpers', () => {
     it('finds the next open session after a given one', () => {
-        expect(nextOpenSession('2026-12-17', new Date('2026-12-17T12:00:00Z'))?.id).toBe('2026-12-29');
-        expect(nextOpenSession('2027-02-04', new Date('2027-02-04T12:00:00Z'))).toBeNull();
+        expect(nextOpenSession('2026-12-16', new Date('2026-12-16T12:00:00Z'))?.id).toBe('2026-12-29');
+        expect(nextOpenSession('2027-02-03', new Date('2027-02-03T12:00:00Z'))).toBeNull();
     });
     it('knows when the Early Bird ends (11:59pm 31 Dec, Melbourne)', () => {
         expect(isEarlyBird(new Date('2026-12-31T12:59:00Z'))).toBe(true);
         expect(isEarlyBird(new Date('2026-12-31T13:00:00Z'))).toBe(false);
     });
     it('reads link env vars safely', () => {
-        expect(parseLinks('{"2026-12-17":"https://zoom.us/j/1","x":"http://bad","y":3}')).toEqual({ '2026-12-17': 'https://zoom.us/j/1' });
+        expect(parseLinks('{"2026-12-16":"https://zoom.us/j/1","x":"http://bad","y":3}')).toEqual({ '2026-12-16': 'https://zoom.us/j/1' });
         expect(parseLinks('not json')).toEqual({});
         expect(parseLinks(undefined)).toEqual({});
     });

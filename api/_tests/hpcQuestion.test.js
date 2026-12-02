@@ -136,7 +136,7 @@ describe('emails', () => {
     it('acknowledgement links to the next Info Night and the booking form, in neutral words', () => {
         const e = buildAckEmail(row, { now: DEC });
         expect(e.text).toContain('Andy Crook or Alex Lewis will reply within one business day');
-        expect(e.text).toContain('Thursday 17 December 2026, 8:00pm Melbourne time');
+        expect(e.text).toContain('Wednesday 16 December 2026, 8:15pm Melbourne time');
         expect(e.html).toContain(INFO_NIGHT_URL.replace(/&/g, '&amp;'));
         expect(e.html).toContain(BOOKING_URL.replace(/&/g, '&amp;'));
         expect(`${e.text} ${e.html}`).not.toMatch(/your child/i);
