@@ -56,8 +56,8 @@
   "kind": "content",
   "photo": "eyes.jpg",
   "pos": "50% 50%",
-  "lab": "Neurovision",
-  "t": "Train<br>your eyes",
+  "lab": "Mind-eye performance",
+  "t": "Mind-eye<br>connection",
   "b": "Priming the eyes to pick up the ball earlier, with exercises from Dr Shah, Neurovision."
  },
  {
@@ -118,19 +118,19 @@
  },
  {
   "kind": "content",
-  "photo": "feedback.jpg",
-  "pos": "50% 35%",
+  "photo": "oneonone.jpg",
+  "pos": "50% 40%",
   "lab": "Technique",
   "t": "One-on-one<br>technique",
   "b": "Small-group technique time with coaches who watch every ball and tell you what to work on next."
  },
  {
   "kind": "content",
-  "photo": "idp.jpg",
-  "pos": "50% 35%",
+  "photo": "monitored.jpg",
+  "pos": "50% 50%",
   "lab": "Coaching",
-  "t": "Every<br>session counts",
-  "b": "Coaches plan every session, so you arrive knowing exactly what is ahead."
+  "t": "Every session<br>is monitored",
+  "b": "Coaches watch every ball and tell you exactly what to work on next."
  },
  {
   "kind": "content",
