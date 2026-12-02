@@ -95,6 +95,8 @@ const ITBookingForm = ({ onTrack }) => {
     const isMember = claimed && member.state === 'yes';
     const tier = priceTier();
     // Test link: show exactly what the server charges (pay in full, $1, kit $0).
+    const standardPlans = useMemo(() => plansFor({ member: false }), []);
+    const memberPlans = useMemo(() => plansFor({ member: true }), []);
     const plans = useMemo(() => {
         const all = plansFor({ member: isMember });
         if (!testKey) return all;
@@ -302,11 +304,26 @@ const ITBookingForm = ({ onTrack }) => {
                                 return (
                                     <button key={p.id} type="button" role="radio" aria-checked={on} onClick={() => { setPlanId(p.id); setErrors((x) => ({ ...x, plan: undefined })); }} data-plan={p.id}
                                         className={`w-full text-left rounded-xl border-2 p-5 transition-all ${on ? 'border-rr-pink bg-rr-pink/5' : `${errors.plan ? 'border-red-300' : 'border-slate-200'} bg-slate-50 hover:border-rr-pink/60`}`}>
-                                        <span className="flex items-baseline justify-between gap-4">
-                                            <span className="text-sm font-black text-rr-dark uppercase tracking-wide">{p.label}</span>
-                                            <span className="text-xl font-black text-rr-dark tabular-nums">{headline(p.totalCents)}</span>
-                                        </span>
-                                        <span className="block text-xs text-rr-charcoal/75 font-medium mt-1.5 leading-relaxed">
+                                        <span className="block text-sm font-black text-rr-dark uppercase tracking-wide">{p.label}</span>
+                                        {testKey ? (
+                                            <span className="block mt-1 text-xl font-black text-rr-dark tabular-nums">{headline(p.totalCents)}</span>
+                                        ) : (
+                                            // Both prices, always (Andy, 2 Dec 2026); the one that applies is highlighted.
+                                            <span className="mt-2.5 grid grid-cols-2 gap-2">
+                                                {[[false, 'New to the Academy'], [true, 'Academy member']].map(([m, lab]) => {
+                                                    const pp = (m ? memberPlans : standardPlans).find((x) => x.id === p.id);
+                                                    const applies = m === isMember;
+                                                    return (
+                                                        <span key={lab} className={`rounded-lg px-3 py-2 border ${applies ? (m ? 'bg-rr-pink text-white border-rr-pink' : 'bg-rr-dark text-white border-rr-dark') : (m ? 'bg-rr-pink/10 text-rr-pink border-rr-pink/20' : 'bg-white text-rr-dark border-slate-200')}`}>
+                                                            <span className="block text-[10px] font-black uppercase tracking-widest opacity-80">{lab}</span>
+                                                            <span className="block text-lg font-black tabular-nums leading-tight">{pp ? headline(pp.totalCents) : '—'}</span>
+                                                        </span>
+                                                    );
+                                                })}
+                                            </span>
+                                        )}
+                                        <span className="block text-xs text-rr-charcoal/75 font-medium mt-2 leading-relaxed">
+                                            {!testKey && <b className="text-rr-dark">{isMember ? 'Member: ' : 'New to the Academy: '}</b>}
                                             {later.length === 0
                                                 ? (testKey ? 'One payment today.' : 'One payment today. Prefer to spread it? Choose Zip, Afterpay or Klarna at checkout (subject to their approval).')
                                                 : `${money(p.schedule[0].cents)} today, then ${later.length === 1 ? money(later[0].cents) : `${later.length} payments of ${money(later[0].cents)}`} on ${later.map((x) => dueLabel(x.due).replace(' 2027', '')).join(', ')} 2027, taken automatically.`}
