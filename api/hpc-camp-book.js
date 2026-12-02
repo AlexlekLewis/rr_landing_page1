@@ -101,9 +101,23 @@ export default async function handler(req, res) {
         }
     }
 
-    const plan = planFor(body.plan, { member: member.member });
+    // $1 end-to-end test (Andy, 2 Dec 2026): a private /tours?test=<key> link. Same form, Stripe,
+    // webhook, thank-you page and email as a real booking, but pay in full for $1 with kit at $0.
+    // The row is marked TEST so reports and totals skip it. Key: hpc_camp_2027_settings.test_key.
+    let isTest = false;
+    if (typeof body.test_key === 'string' && body.test_key.length >= 16) {
+        const { data: setting } = await sb.from('hpc_camp_2027_settings').select('value').eq('key', 'test_key').maybeSingle();
+        isTest = Boolean(setting?.value) && setting.value === body.test_key;
+        if (!isTest) return res.status(403).json({ error: 'That test link is not valid.' });
+    }
+
+    let plan = planFor(isTest ? 'full' : body.plan, { member: member.member });
     if (!plan) return res.status(400).json({ error: 'That payment option is no longer available. Please choose again.', errors: { plan: 'Please choose again.' } });
-    const kit = kitLines(body.kit, member.member);
+    let kit = kitLines(body.kit, member.member);
+    if (isTest && plan) {
+        plan = { ...plan, totalCents: 100, schedule: [{ due: null, cents: 100 }] };
+        kit = kit.map((l) => ({ ...l, unitCents: 0, totalCents: 0 }));
+    }
     const kitCents = kitTotalCents(kit);
 
     const { data: booking, error } = await sb.from(TABLE).insert({
@@ -124,6 +138,7 @@ export default async function handler(req, res) {
         shorts_size: body.kit.shortsOwned < 2 ? body.kit.shortsSize : null,
         ...consentColumns(body.consents),
         accept_tour_terms: true,
+        notes: isTest ? 'TEST: $1 end-to-end payment test' : null,
     }).select('*').single();
     if (error) {
         console.error('hpc booking insert failed:', error.message);

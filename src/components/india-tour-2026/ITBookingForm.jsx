@@ -90,6 +90,8 @@ const ITBookingForm = ({ onTrack }) => {
     const [formError, setFormError] = useState('');
     const [guide, setGuide] = useState(false);
     const cancelled = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('cancelled') === '1';
+    // Private $1 end-to-end test link: /tours?test=<key> (checked by the server).
+    const testKey = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('test') || '' : '';
 
     const isMember = claimed && member.state === 'yes';
     const tier = priceTier();
@@ -155,7 +157,7 @@ const ITBookingForm = ({ onTrack }) => {
         setBusy(true);
         track('form_submit', { plan: plan.id, member: isMember });
         try {
-            try { window.fbq?.('track', 'InitiateCheckout', { content_name: 'HPC Camp 2027', value: (plan.schedule[0].cents + kitCents) / 100, currency: 'AUD' }); } catch { /* never blocks */ }
+            if (!testKey) try { window.fbq?.('track', 'InitiateCheckout', { content_name: 'HPC Camp 2027', value: (plan.schedule[0].cents + kitCents) / 100, currency: 'AUD' }); } catch { /* never blocks */ }
             const r = await fetch('/api/hpc-camp-book', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -166,7 +168,8 @@ const ITBookingForm = ({ onTrack }) => {
                     kit,
                     consents: consentColumns(consents),
                     accept_tour_terms: tourTerms,
-                    source: window.location.search.slice(0, 300),
+                    source: testKey ? 'test-link' : window.location.search.slice(0, 300),
+                    ...(testKey ? { test_key: testKey } : {}),
                 }),
             });
             const j = await r.json().catch(() => ({}));
@@ -219,6 +222,11 @@ const ITBookingForm = ({ onTrack }) => {
                     </p>
                 </div>
 
+                {testKey && (
+                    <p className="mb-6 rounded-xl bg-amber-300 text-rr-dark text-sm font-bold px-5 py-4" data-test-banner>
+                        TEST MODE: this booking charges $1 (pay in full, kit $0), whatever the prices below say. Fill it in as a family would and pay with a real card.
+                    </p>
+                )}
                 {cancelled && (
                     <p className="mb-6 rounded-xl bg-white/10 border border-white/20 text-white text-sm font-medium px-5 py-4">
                         Payment wasn’t completed, so nothing was charged. You can book again below.

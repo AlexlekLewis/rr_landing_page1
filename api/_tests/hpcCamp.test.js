@@ -86,3 +86,16 @@ describe('Stripe checkout', () => {
         expect(isHpcInvoice({ subscription_details: { metadata: { source: 'spin-club' } } })).toBe(false);
     });
 });
+
+describe('$1 test booking', () => {
+    it('labels the Stripe line and metadata as TEST only when the booking is marked TEST', () => {
+        const plan = { id: 'full', schedule: [{ due: null, cents: 100 }] };
+        const t = buildStripeSession({ booking: { ...booking, notes: 'TEST: $1 end-to-end payment test' }, plan, kit: [], base: 'https://x' });
+        expect(t.line_items[0].price_data).toMatchObject({ unit_amount: 100 });
+        expect(t.line_items[0].price_data.product_data.name).toMatch(/^TEST \(\$1\)/);
+        expect(t.metadata.test).toBe('yes');
+        const real = buildStripeSession({ booking, plan: plansFor({ member: true, now: DEC })[0], kit: [], base: 'https://x' });
+        expect(real.metadata.test).toBeUndefined();
+        expect(real.line_items[0].price_data.product_data.name).not.toMatch(/TEST/);
+    });
+});
