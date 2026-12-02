@@ -130,3 +130,9 @@ Check this before writing any on-screen claim. Add the source and date to every 
 - **Player**, `PANA2207`: "Just a bit of a different experience to usual club cricket … over the last few years my cricket just hasn't really progressed as much. So I'm hoping to get a new outlook."
 - **Mum** (testimonials): "a lot more shots, a lot more challenges, a lot more power … it's been absolutely amazing watching their growth." Her opening names her son: never use it.
 - **Dad** (testimonials): "Coaches have challenged the boys in different aspects of the T20 game style." His other lines name his son: never use them.
+- [2026-12-02] **T20 Elite film: Andy's decisions.**
+  - Start date confirmed: **Tuesday 13 April 2027**.
+  - **Opening:** the Star Sports India broadcast segment ("Aired Version") about the Sooryavanshi analysis. On-screen text: "As seen on Star Sports India" and "to tens of millions of viewers" (both Andy's claims). Andy chose to use the broadcast.
+  - **Mitch Clark is a BOWLER.** Show Mitch bowling, not batting.
+  - **Footage:** all from the indoor centre (Cutting Edge).
+  - **Must show:** fielding, the bowling machine, power hitting, spin mats (we teach players to play spin exceptionally well), Alex running a scenario session, one spinner.
