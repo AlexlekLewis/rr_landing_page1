@@ -2,10 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import heroTeamTalk from '../../assets/india-tour-2026/hero-team-talk.webp';
 import heroTeamTalkSm from '../../assets/india-tour-2026/hero-team-talk-sm.webp';
-import heroCafe from '../../assets/india-tour-2026/hero-royals-cafe.webp';
 import heroTeamTalkJpg from '../../assets/india-tour-2026/hero-team-talk.jpg';
 import heroTeamTalkSmJpg from '../../assets/india-tour-2026/hero-team-talk-sm.jpg';
-import heroCafeJpg from '../../assets/india-tour-2026/hero-royals-cafe.jpg';
 
 // WebP first, JPEG for any phone that cannot show WebP (iOS 13 and older).
 // Never lazy-loaded: these sit at the top of the page.
@@ -23,25 +21,14 @@ const TeamTalk = ({ sizes, alt = '', className, ...rest }) => (
         />
     </picture>
 );
-const Cafe = ({ alt, className }) => (
-    <picture>
-        <source type="image/webp" srcSet={heroCafe} />
-        <img src={heroCafeJpg} alt={alt} decoding="async" className={className} />
-    </picture>
-);
 import { CAMP_PDF, TOUR_STATUS, REGISTRATIONS_CLOSE_AT } from './itCopy';
 import ITCountdown from './ITCountdown';
+import ITHeroFilm from './ITHeroFilm';
 import { upcomingSessions } from '../../lib/hpcInfoNights';
 
 const scrollToRegister = () =>
     document.getElementById('register')?.scrollIntoView({ behavior: 'smooth' });
 
-const HERO_FEATURE_ALT =
-    'Royals coaches talking to Rajasthan Royals Academy Melbourne players on the main ground at the ' +
-    'Rajasthan Royals High Performance Centre in Nagpur, September 2026';
-const HERO_INSET_ALT =
-    'Our touring group at lunch in the Royals Cafe at the Rajasthan Royals High Performance Centre, under a wall of ' +
-    'Royals legends';
 
 const ITHero = ({ copy }) => {
     const c = copy.hero;
@@ -120,27 +107,14 @@ const ITHero = ({ copy }) => {
                 </span>
             </motion.div>
 
-            {/* Phones and tablets: the same two photos as the desktop pair, stacked so
-                they tell the story at a glance: the team talk, with lunch in the Royals
-                Cafe overlapping its corner. Sits under the title, above the opening line. */}
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
-                className="order-4 lg:hidden relative mt-7 mb-2 pb-14 sm:pb-20 max-w-xl"
+                className="order-4 lg:hidden mt-7 mb-2"
             >
-                <TeamTalk
-                    sizes="(min-width: 640px) 520px, 88vw"
-                    alt={HERO_FEATURE_ALT}
-                    className="block ml-auto w-[88%] aspect-[4/3] object-cover object-[35%_50%] rounded-2xl border-4 border-white/10"
-                />
-                <Cafe
-                    alt={HERO_INSET_ALT}
-                    className="absolute left-0 bottom-0 w-[55%] aspect-[4/3] object-cover object-[60%_50%] rounded-2xl border-4 border-rr-dark"
-                />
-                <span className="absolute right-2 bottom-3 sm:bottom-6 bg-rr-pink text-white text-[10px] sm:text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded-full">
-                    {c.photoTag}
-                </span>
+                {/* Phones: the 9:16 film (Andy, 2 Dec 2026), replacing the photo pair. */}
+                <ITHeroFilm variant="tall" className="w-[72%] max-w-[300px]" />
             </motion.div>
 
 
@@ -239,28 +213,18 @@ const ITHero = ({ copy }) => {
             <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-rr-pink/8 rounded-full blur-[120px] pointer-events-none" />
             <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-rr-blue/8 rounded-full blur-[120px] pointer-events-none" />
 
-            <div className="relative z-20 container mx-auto px-6 pt-28 md:pt-32 pb-20 max-w-6xl lg:grid lg:grid-cols-[1.25fr_1fr] lg:gap-12 lg:items-center">
+            <div className="relative z-20 container mx-auto px-6 pt-28 md:pt-32 pb-20 max-w-6xl lg:grid lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:items-center">
                 {content}
 
-                {/* Desktop: two framed photos from the September 2026 tour. */}
                 <motion.div
                     initial={{ opacity: 0, x: 30 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.4, duration: 0.7 }}
-                    className="hidden lg:block relative h-[560px]"
+                    className="hidden lg:block"
                 >
-                    <TeamTalk
-                        sizes="560px"
-                        alt={HERO_FEATURE_ALT}
-                        className="absolute right-0 top-0 w-[86%] h-[400px] object-cover object-[35%_50%] rounded-3xl border-4 border-white/10"
-                    />
-                    <Cafe
-                        alt={HERO_INSET_ALT}
-                        className="absolute left-0 bottom-0 w-[62%] h-[250px] object-cover object-[60%_50%] rounded-3xl border-4 border-rr-dark"
-                    />
-                    <span className="absolute right-4 bottom-20 bg-rr-pink text-white text-xs font-black uppercase tracking-widest px-4 py-2 rounded-full">
-                        {c.photoTag}
-                    </span>
+                    {/* Desktop: the 16:9 film (Andy, 2 Dec 2026), replacing the two photos. */}
+                    <ITHeroFilm variant="wide" />
+                    <p className="mt-3 text-xs font-bold text-white/60 uppercase tracking-widest">The Rajasthan Royals High Performance Centre · 48 sec</p>
                 </motion.div>
             </div>
         </section>
