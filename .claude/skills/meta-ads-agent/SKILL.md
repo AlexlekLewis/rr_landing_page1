@@ -44,7 +44,8 @@ telling me to do something. You need to be an absolute all-knowing expert in Met
    coaches and families. Never use AI-generated people, and never AI-generated children. Keep
    Meta's Advantage+ creative "enhancements" that generate or alter media, text or music OFF.
    Only use players whose family ticked `accept_social_media`. Check the rights before using the
-   IPL player images in `Media/`.
+   IPL player images in `Media/`. **Cleared:** the Vaibhav Sooryavanshi footage from the Royals' HPC
+   film is approved for paid ads (Andy, 2 Dec 2026).
 
 ## Accounts and IDs (verified 16 Nov 2026)
 
