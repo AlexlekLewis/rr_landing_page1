@@ -176,6 +176,14 @@ export const PAGE_SEO = {
   // REVIEW 16 Dec 2026 — Term 4 facts in the description. Prerendered by
   // scripts/prerender-seo.mjs so shared links get a preview card.
   // HPC Camp 2027 free info nights (Zoom). Meta ads land here; indexable.
+  // /hpc: the one short top-of-funnel link for HPC Camp 2027 (Andy, 2 Dec 2026). Meta ads, emails,
+  // the Instagram bio and WhatsApp point here. Prerendered; share image = the 15s film's poster.
+  '/hpc': {
+    title: 'Rajasthan Royals High Performance Centre Camp 2027 | Free Info Night | Rajasthan Royals Academy Melbourne',
+    description:
+      'Players aged 12–24 and parents: two weeks at the Rajasthan Royals High Performance Centre, Nagpur, 27 March – 10 April 2027. Join a free Info Night or book.',
+    ogImage: '/tours/hpc-promo-15s.jpg',
+  },
   '/tours/info-night': {
     title: 'Free Info Night | HPC Camp 2027 | Rajasthan Royals Academy Melbourne',
     description:
