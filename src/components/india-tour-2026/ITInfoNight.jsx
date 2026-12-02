@@ -1,0 +1,62 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Video, MessageCircle } from 'lucide-react';
+import { SIGNUP_ROUTE, SIGNUPS_OPEN, HOSTS, upcomingSessions, sessionLabel } from '../../lib/hpcInfoNights';
+import { SMS_NUMBER, SMS_DISPLAY } from '../../lib/academyContact';
+
+// "Not ready to book? Join a free online info night" — straight after the booking form, so
+// anyone who isn't ready yet has an easy next step (Andy, 2 Dec 2026).
+const ITInfoNight = () => {
+    const sessions = upcomingSessions();
+    if (!sessions.length) return null;
+    const smsBody = encodeURIComponent(`Hi, please save me a place at the HPC Camp info night on ${sessionLabel(sessions[0])}.`);
+    return (
+        <section className="py-16 md:py-20 bg-white" data-info-night>
+            <div className="max-w-5xl mx-auto px-6">
+                <div className="rounded-3xl bg-gradient-to-br from-rr-dark via-rr-navy to-rr-blue p-7 md:p-12 text-white grid md:grid-cols-[1.2fr_1fr] gap-8 items-center">
+                    <div>
+                        <p className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-rr-pink">
+                            <Video className="w-4 h-4" /> Free · Online · 45 minutes
+                        </p>
+                        <h2 className="mt-3 text-3xl md:text-5xl font-black uppercase tracking-tight leading-[0.95]">
+                            Not ready to book? <span className="block text-rr-pink">Join an info night</span>
+                        </h2>
+                        <p className="mt-5 text-white/80 font-medium leading-relaxed">
+                            A live Zoom session with {HOSTS}. The daily program, the coaches, safety and supervision, prices and payment plans, and your questions answered. Players and parents welcome.
+                        </p>
+                    </div>
+                    <div className="bg-white/10 border border-white/15 rounded-2xl p-5 md:p-6">
+                        <p className="text-xs font-black uppercase tracking-widest text-white/70 mb-3">Choose a night</p>
+                        <ul className="space-y-2">
+                            {sessions.map((s) => (
+                                <li key={s.id}>
+                                    {SIGNUPS_OPEN ? (
+                                        <Link to={`${SIGNUP_ROUTE}?session=${s.id}`} data-cta={`info-night-${s.id}`}
+                                            className="flex items-center justify-between rounded-xl bg-white text-rr-dark px-4 py-3 font-black hover:bg-rr-pink hover:text-white transition-colors">
+                                            <span>{sessionLabel(s)}</span><span className="text-xs uppercase tracking-widest">Save my place →</span>
+                                        </Link>
+                                    ) : (
+                                        <span className="flex items-center justify-between rounded-xl bg-white/90 text-rr-dark px-4 py-3 font-black">
+                                            <span>{sessionLabel(s)}</span>
+                                        </span>
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
+                        <p className="mt-2 text-[11px] text-white/60 font-medium uppercase tracking-widest">All times Melbourne time</p>
+                        {SIGNUPS_OPEN ? (
+                            <p className="mt-4 text-xs text-white/70 font-medium">You’ll get the Zoom link by email straight away.</p>
+                        ) : (
+                            <a href={`sms:${SMS_NUMBER}?&body=${smsBody}`} data-cta="info-night-text"
+                                className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-rr-pink hover:bg-rr-light-pink text-white font-black uppercase tracking-widest text-sm px-6 py-3.5 rounded-full">
+                                <MessageCircle className="w-4 h-4" /> Text {SMS_DISPLAY} to save a place
+                            </a>
+                        )}
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+};
+
+export default ITInfoNight;

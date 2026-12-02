@@ -7,6 +7,7 @@
 // api/hpc-camp-daily-report.js loads the rows and sends the email.
 // ============================================================
 import { money, PLAN_LABELS } from '../../src/lib/hpcCamp2027.js';
+import { SESSIONS, sessionLabel } from '../../src/lib/hpcInfoNights.js';
 
 const TZ = 'Australia/Melbourne';
 
@@ -81,12 +82,28 @@ export const topSources = (events, w, n = 5) => {
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pct = (a, b) => (b ? `${Math.round((a / b) * 100)}%` : '–');
 
-export function renderReport({ events, bookings, now = new Date() }) {
+// Info night sign-ups (table built by the Meta Ads Manager agent). Column names vary, so read
+// the session date from whichever one is present. rows = null when the table doesn't exist yet.
+export const sessionOf = (r) => String(r.session_date || r.session_starts_at || r.session_at || r.session || r.session_id || '').slice(0, 10);
+
+export const infoNightSummary = (rows, w) => {
+    if (!rows) return null;
+    const real = rows.filter((r) => !r.cancelled_at && !/^test/i.test(r.notes || ''));
+    return {
+        total: real.length,
+        yesterday: real.filter((r) => within(r.created_at, w.day)).length,
+        week: real.filter((r) => within(r.created_at, w.week)).length,
+        bySession: SESSIONS.map((s) => [sessionLabel(s), real.filter((r) => sessionOf(r) === s.id).length]),
+    };
+};
+
+export function renderReport({ events, bookings, infoNights = null, now = new Date() }) {
     const w = reportWindows(now);
     const d = funnel(events, bookings, w.day);
     const wk = funnel(events, bookings, w.week);
     const t = totals(bookings);
     const src = topSources(events, w.day);
+    const inf = infoNightSummary(infoNights, w);
 
     const row = (label, a, b, note = '') =>
         `<tr><td style="padding:8px 12px;border-bottom:1px solid #eee">${label}</td><td style="padding:8px 12px;border-bottom:1px solid #eee;text-align:right;font-weight:700">${a}</td><td style="padding:8px 12px;border-bottom:1px solid #eee;text-align:right;color:#555">${b}</td><td style="padding:8px 12px;border-bottom:1px solid #eee;color:#888;font-size:12px">${note}</td></tr>`;
@@ -125,6 +142,10 @@ export function renderReport({ events, bookings, now = new Date() }) {
     <tr><td style="padding:4px 16px 4px 0">Total booked (incl. later payments and kit)</td><td style="font-weight:700">${money(t.contractedCents)}</td></tr>
     ${t.failedPayments ? `<tr><td style="padding:4px 16px 4px 0;color:#c00">Failed instalments to chase</td><td style="font-weight:700;color:#c00">${t.failedPayments}</td></tr>` : ''}
   </table>
+
+  <h3 style="margin:26px 0 8px">Free info night sign-ups</h3>
+  ${inf ? `<p style="margin:0 0 6px">Yesterday <b>${inf.yesterday}</b> · last 7 days <b>${inf.week}</b> · total <b>${inf.total}</b></p>
+  <table style="border-collapse:collapse;font-size:14px">${inf.bySession.map(([l, n]) => `<tr><td style="padding:3px 16px 3px 0">${esc(l)}</td><td style="font-weight:700">${n}</td></tr>`).join('')}</table>` : '<p style="margin:0;color:#555">The info night sign-up page isn’t live yet.</p>'}
 
   <h3 style="margin:26px 0 8px">Where yesterday’s visitors came from</h3>
   ${src.length ? `<p style="margin:0">${src.map(([s, n]) => `${esc(s)}: <b>${n}</b>`).join(' · ')}</p>` : '<p style="margin:0;color:#555">No visits yesterday.</p>'}

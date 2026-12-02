@@ -13,6 +13,7 @@ import ITSeptember2026 from './ITSeptember2026';
 import ITCoaching from './ITCoaching';
 import ITPricing from './ITPricing';
 import ITBookingForm from './ITBookingForm';
+import ITInfoNight from './ITInfoNight';
 import ITReadingToggle from './ITReadingToggle';
 import { getCopy, useReadingMode } from './itCopy';
 
@@ -23,7 +24,7 @@ const META_DESCRIPTION =
 
 const IndiaTour2026 = () => {
     const { trackEvent } = usePageAnalytics('/tours', {
-        sections: ['hero', 'inside', 'register', 'september-2026', 'home-of-the-royals', 'videos', 'coaching', 'what-to-bring', 'pricing'],
+        sections: ['hero', 'inside', 'register', 'info-night', 'september-2026', 'home-of-the-royals', 'videos', 'coaching', 'what-to-bring', 'pricing'],
     });
 
     const { simple, showToggle, setMode } = useReadingMode();
@@ -58,6 +59,7 @@ const IndiaTour2026 = () => {
                     the sign-up, then the photos, videos and detail for anyone exploring more. */}
                 <div id="inside"><ITInside copy={copy} /></div>
                 <div id="register"><ITBookingForm onTrack={trackEvent} /></div>
+                <div id="info-night"><ITInfoNight /></div>
                 <div id="september-2026"><ITSeptember2026 copy={copy} /></div>
                 <div id="home-of-the-royals"><ITHomeOfRoyals copy={copy} /></div>
                 <ITQuote quote={copy.quotes.iplStars} tone="light" />
