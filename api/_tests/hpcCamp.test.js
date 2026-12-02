@@ -2,7 +2,7 @@
 // exactly what Stripe is asked to charge.
 import { describe, it, expect } from 'vitest';
 import { matchMember, buildStripeSession, isHpcInvoice } from '../_lib/hpcCamp.js';
-import { validateBooking, ageOn } from '../hpc-camp-book.js';
+import { validateBooking, ageOn, bookingAttribution } from '../hpc-camp-book.js';
 import { plansFor, kitLines } from '../../src/lib/hpcCamp2027.js';
 
 const records = [
@@ -80,6 +80,15 @@ describe('Stripe checkout', () => {
         const s = buildStripeSession({ booking, plan, kit: [], base: 'https://x' });
         expect(s.line_items.map((l) => l.price_data.unit_amount)).toEqual([350000, 349900]);
         expect(s.subscription_data.metadata.payments).toBe('1');
+    });
+    it('carries the ad attribution on the Checkout Session metadata only', () => {
+        const plan = plansFor({ member: true, now: DEC }).find((p) => p.id === 'full');
+        const req = { headers: { 'x-forwarded-for': '1.2.3.4, 5.6.7.8', 'user-agent': 'UA' } };
+        const attribution = bookingAttribution(req, { utm_source: 'facebook', utm_campaign: 'hpc', fbclid: 'abc', fbc: 'fb.1.1.abc', fbp: 'fb.1.2.3', source: 'x' });
+        expect(attribution).toEqual({ utm_source: 'facebook', utm_campaign: 'hpc', fbclid: 'abc', fbc: 'fb.1.1.abc', fbp: 'fb.1.2.3', client_ip_address: '1.2.3.4', client_user_agent: 'UA' });
+        const s = buildStripeSession({ booking, plan, kit, base: 'https://x', attribution: { ...attribution, source: 'spoof' } });
+        expect(s.metadata).toMatchObject({ source: 'hpc-camp-2027', utm_source: 'facebook', fbc: 'fb.1.1.abc', fbclid: 'abc' });
+        expect(s.payment_intent_data.metadata.utm_source).toBeUndefined();
     });
     it('recognises its own later-payment invoices', () => {
         expect(isHpcInvoice({ parent: { subscription_details: { metadata: { source: 'hpc-camp-2027' } } } })).toBe(true);

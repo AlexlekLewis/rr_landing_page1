@@ -95,7 +95,10 @@ export async function checkMember(sb, who) {
 // ---- Stripe ------------------------------------------------------------------------
 const toUnix = (iso) => Math.floor(new Date(iso).getTime() / 1000);
 
-export function buildStripeSession({ booking, plan, kit, base }) {
+// `attribution`: ad tags for the Checkout Session's own metadata only (attributionMetadata()
+// in api/_lib/metaCapi.js, plus fbclid), so the webhook's Conversions API Purchase can match
+// the payment to the ad click. Not copied onto the payment intent or subscription.
+export function buildStripeSession({ booking, plan, kit, base, attribution = {} }) {
     const metadata = {
         source: SOURCE,
         booking_id: booking.id,
@@ -117,7 +120,7 @@ export function buildStripeSession({ booking, plan, kit, base }) {
     const params = {
         client_reference_id: booking.id,
         customer_email: booking.email,
-        metadata,
+        metadata: { ...attribution, ...metadata },
         success_url: `${base}${SUCCESS_ROUTE}?session_id={CHECKOUT_SESSION_ID}&b=${booking.id}`,
         cancel_url: `${base}${ROUTE}?cancelled=1#register`,
         allow_promotion_codes: false,

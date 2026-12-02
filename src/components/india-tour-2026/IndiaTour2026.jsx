@@ -4,6 +4,7 @@ import Navbar from '../Navbar';
 import Footer from '../Footer';
 import PartnerStack from '../power-game/PartnerStack';
 import ITHero from './ITHero';
+import ITQuestions from './ITQuestions';
 import ITVideos from './ITVideos';
 import ITInside from './ITInside';
 import ITQuote from './ITQuote';
@@ -32,6 +33,16 @@ const IndiaTour2026 = () => {
 
     // Public and indexable. Sets the title + description; cleans up the
     // description on unmount so it does not leak onto the next route.
+    // Links from ads and emails can go straight to a section: /tours#register (the booking
+    // form, "secure your place") or /tours#info-night (and /tours#pricing, #coaching, linked from /hpc). The page renders after the route
+    // loads, so wait a moment before scrolling.
+    useEffect(() => {
+        const id = window.location.hash.replace('#', '');
+        if (!['register', 'info-night', 'questions', 'pricing', 'coaching'].includes(id)) return undefined;
+        const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 400);
+        return () => clearTimeout(t);
+    }, []);
+
     useEffect(() => {
         document.title = 'Rajasthan Royals High Performance Centre Camp, 27 March – 10 April 2027 | Rajasthan Royals Academy Melbourne';
         let meta = document.querySelector('meta[name="description"]');
@@ -60,6 +71,8 @@ const IndiaTour2026 = () => {
                 <div id="inside"><ITInside copy={copy} /></div>
                 <div id="register"><ITBookingForm onTrack={trackEvent} /></div>
                 <div id="info-night"><ITInfoNight /></div>
+                {/* Andy, 2 Dec 2026: /tours is the one page; questions & answers and "Ask us anything" live here. */}
+                <div id="questions" className="scroll-mt-24"><ITQuestions onTrack={trackEvent} /></div>
                 <div id="september-2026"><ITSeptember2026 copy={copy} /></div>
                 <div id="home-of-the-royals"><ITHomeOfRoyals copy={copy} /></div>
                 <ITQuote quote={copy.quotes.iplStars} tone="light" />

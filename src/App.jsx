@@ -44,6 +44,7 @@ import ProgramFeedback from './components/program-feedback/ProgramFeedback';
 import SpinClub from './components/spin-club/SpinClub';
 import PowerLeague from './components/power-league/PowerLeague';
 import PostHogPageviewTracker from './components/PostHogPageviewTracker';
+import MetaPixelPageviewTracker from './components/MetaPixelPageviewTracker';
 
 // DNA Profile — lazy-loaded so it never impacts landing page bundle size
 const DNAProfileRoot = React.lazy(() => import('./DNAProfileApp/App.jsx'));
@@ -96,6 +97,8 @@ const LowerPlentyJrDayPay = React.lazy(() => import('./components/lower-plenty-j
 // Facts: components/premium-coaching/premiumCoachingData.js. Form → premium_private_coaching_requests.
 const ITSuccess = React.lazy(() => import('./components/india-tour-2026/ITSuccess'));
 const ITTerms = React.lazy(() => import('./components/india-tour-2026/ITTerms'));
+// HPC Camp 2027 free parent info nights (Zoom), Meta ads land here. Sessions: src/lib/hpcInfoNight.js.
+const ITInfoNight = React.lazy(() => import('./components/india-tour-2026/ITInfoNightPage'));
 const PremiumCoaching = React.lazy(() => import('./components/premium-coaching/PremiumCoaching'));
 const PremiumCoachingSuccess = React.lazy(() => import('./components/premium-coaching/PremiumCoachingSuccess'));
 const PremiumCoachingPartner = React.lazy(() => import('./components/premium-coaching/PremiumCoachingPartner'));
@@ -190,6 +193,7 @@ function App() {
   return (
     <div className="font-sans antialiased text-rr-dark bg-white selection:bg-rr-pink selection:text-white">
       <PostHogPageviewTracker />
+      <MetaPixelPageviewTracker />
       <RouteSeo />
       <ChunkReloadBoundary>
       <Routes>
@@ -375,6 +379,11 @@ function App() {
         {/* HPC Camp 2027 bookings (Andy, 2 Dec 2026): Stripe returns here; tour terms. */}
         <Route path="/tours/success" element={<React.Suspense fallback={<div className="min-h-screen bg-rr-dark" />}><ITSuccess /></React.Suspense>} />
         <Route path="/tours/terms" element={<React.Suspense fallback={<div className="min-h-screen bg-white" />}><ITTerms /></React.Suspense>} />
+        <Route path="/tours/info-night" element={<React.Suspense fallback={<div className="min-h-screen bg-rr-dark" />}><ITInfoNight /></React.Suspense>} />
+        {/* /tours is the one page for the HPC Camp (Andy, 2 Dec 2026). /hpc and /hpc-camp are short
+            links to it (also redirected in vercel.json); query and hash carry across. */}
+        <Route path="/hpc" element={<Navigate to={{ pathname: '/tours', search: window.location.search, hash: window.location.hash }} replace />} />
+        <Route path="/hpc-camp" element={<Navigate to={{ pathname: '/tours', search: window.location.search, hash: window.location.hash }} replace />} />
         <Route
           path="/india-tour-2026"
           element={<Navigate to={{ pathname: '/tours', search: window.location.search }} replace />}
