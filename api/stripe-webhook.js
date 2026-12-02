@@ -25,6 +25,12 @@ import { unpackApplication, buildPaidRow } from './_lib/pgpCheckout.js';
 import { sendPgpConfirmation } from './_lib/pgpEmail.js';
 import { isJrT3Session, classifyJrT3, completeJrT3Registration } from './_lib/jrTerm3.js';
 import { sendMetaPurchase } from './_lib/metaCapi.js';
+import { handlePrivateCoachingPaid } from './_lib/privateCoachingPayment.js';
+import { isHpcSession, handleHpcCampPaid, isHpcInvoice, recordHpcInvoice } from './_lib/hpcCamp.js';
+import {
+  SPIN_CLUB_SUBSCRIPTION_PLINK, SPIN_CLUB_PROGRAM, isSpinClubSession, recordSpinClubCheckout,
+  isSpinClubInvoice, recordSpinClubInvoice, recordSpinClubSubscriptionChange,
+} from './_lib/spinClubSubscription.js';
 
 // Stripe signature verification requires the *raw* request body. Vercel's
 // default body parser returns a parsed object, which would always fail
@@ -121,6 +127,10 @@ const PAYMENT_LINK_PROGRAMS = {
   // already has one (mandatory shirt rule, 9 Nov 2026; the link above now locks the shirt at 1).
   'plink_1Ua0GJIo52UEA50yubADf8P8': { program: 'junior_royals', program_variant: 'term_4_weekly', program_label: 'Junior Royals — weekly ($44.95 a week), has own shirt' },
   'plink_1UR3QNIo52UEA50yq6GKVkSy': { program: 'lower_plenty_jr_day', program_variant: null, program_label: 'Junior Royals are coming to Lower Plenty — $10 entry fee, Sun 25 Oct 2026' },
+  // Spin Club weekly subscription, $60 a week incl. GST (Alex, 27 Nov 2026). The
+  // checkout lands here AND in spin_club_subscriptions; later weeks are invoice
+  // events, handled before the checkout-only gate in the handler below.
+  [SPIN_CLUB_SUBSCRIPTION_PLINK]: SPIN_CLUB_PROGRAM,
 };
 
 // Registration table for the Lower Plenty morning. The form sends the row id as
@@ -307,6 +317,39 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: err.message });
   }
 
+  // ── Subscription weeks, pauses and cancellations ──
+  // A subscription's checkout is only its first week. Every later week is an
+  // invoice event and a pause/cancel is a subscription event. Only Spin Club
+  // records these so far; anything else is acknowledged and ignored as before.
+  if (event.type === 'invoice.paid' || event.type === 'invoice.payment_failed') {
+    try {
+      const supabase = getSupabase();
+      const invoice = event.data.object;
+      // HPC Camp 2027: later payments (50% balance or instalments).
+      if (isHpcInvoice(invoice)) {
+        const out = await recordHpcInvoice(supabase, invoice, event.type);
+        return res.status(200).json({ received: true, kind: 'hpc_camp_invoice', ...out });
+      }
+      if (!(await isSpinClubInvoice(supabase, invoice))) {
+        return res.status(200).json({ received: true, ignored: `${event.type}_not_spin_club` });
+      }
+      await recordSpinClubInvoice(supabase, invoice, event.type);
+      return res.status(200).json({ received: true, kind: 'spin_club_invoice', status: event.type });
+    } catch (err) {
+      console.error('Spin Club invoice record failed:', err.message);
+      return res.status(500).json({ error: 'spin club invoice record failed' });
+    }
+  }
+  if (event.type === 'customer.subscription.updated' || event.type === 'customer.subscription.deleted') {
+    try {
+      const out = await recordSpinClubSubscriptionChange(getSupabase(), event.data.object, event.type);
+      return res.status(200).json({ received: true, kind: 'spin_club_subscription', ...out });
+    } catch (err) {
+      console.error('Spin Club subscription update failed:', err.message);
+      return res.status(500).json({ error: 'spin club subscription update failed' });
+    }
+  }
+
   if (event.type !== 'checkout.session.completed') {
     return res.status(200).json({ received: true, ignored: event.type });
   }
@@ -327,7 +370,7 @@ export default async function handler(req, res) {
   // Vercel doesn't freeze the function before the request goes out.
   const metaPurchase = sendMetaPurchase(session, { contentName: metaContentName(session) });
   try {
-    return await fileSession(res, session);
+    return await fileSession(res, session, stripe);
   } finally {
     await metaPurchase;
   }
@@ -349,7 +392,32 @@ const metaContentName = (session) => {
 };
 
 // Files one paid Checkout Session (everything after signature check and expansion).
-async function fileSession(res, session) {
+async function fileSession(res, session, stripe) {
+  // ── HPC Camp 2027 (server checkout, api/hpc-camp-book.js) ──
+  // Booking paid; an instalment subscription is set to end after its last payment.
+  if (isHpcSession(session)) {
+    try {
+      const out = await handleHpcCampPaid(getSupabase(), stripe, session);
+      return res.status(200).json({ received: true, hpcCamp: out });
+    } catch (err) {
+      console.error('HPC camp webhook failed:', err.message);
+      return res.status(500).json({ error: 'hpc camp update failed' });
+    }
+  }
+
+  // ── Royals Private Coaching (server checkout, api/private-coaching-checkout.js) ──
+  // Booking paid → row paid + held hours booked; partner shirt paid → stamped. Handled
+  // here first so these sessions never fall into the program/holiday classification below.
+  if (String(session.metadata?.source || '').startsWith('premium-private-coaching')) {
+    try {
+      const out = await handlePrivateCoachingPaid(getSupabase(), session);
+      return res.status(200).json({ received: true, privateCoaching: out });
+    } catch (err) {
+      console.error('Private coaching webhook failed:', err.message);
+      return res.status(500).json({ error: 'private coaching update failed' });
+    }
+  }
+
   const customerName    = session.customer_details?.name || '';
   const customerEmail   = session.customer_details?.email || '';
   const customerPhone   = session.customer_details?.phone || '';
@@ -579,6 +647,18 @@ async function fileSession(res, session) {
     if (progErr) {
       console.error('program_registrations upsert failed:', progErr);
       return res.status(500).json({ error: progErr.message });
+    }
+
+    // Spin Club: the held spot, with the player's name and centre from the
+    // link's custom fields. Blocking on purpose — both writes are idempotent,
+    // so a retry from Stripe is safe and better than a spot with no player.
+    if (isSpinClubSession(session)) {
+      try {
+        await recordSpinClubCheckout(supabase, session);
+      } catch (e) {
+        console.error('Spin Club checkout record failed:', e.message);
+        return res.status(500).json({ error: 'spin club checkout record failed' });
+      }
     }
 
     // Junior Royals Term 3 — flip the matching jr_term3_* row to completed.

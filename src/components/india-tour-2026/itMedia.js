@@ -100,8 +100,8 @@ const CAPTIONS = {
         caption: 'Somi Bhinder, resident coach at the centre, running the session.',
     },
     '05-players-lounge.webp': {
-        alt: 'Rajasthan Royals Academy Melbourne players resting in the players’ lounge at the centre between sessions',
-        caption: 'Between sessions in the players’ lounge, the same room the Royals players use.',
+        alt: 'Rajasthan Royals Academy Melbourne players resting between sessions in the Royals change room at the centre',
+        caption: 'Between sessions in the Royals change room, the same room the Royals players use.',
     },
     '06-coach-and-batter-in-nets.webp': {
         alt: 'Indian cricket legend and former Royals cricketer Faiz Fazal talking a padded-up batter through the next drill in the nets',
@@ -189,35 +189,55 @@ export const SEPT_2026_MEDIA = Object.keys(files)
     });
 
 // ---------------------------------------------------------------------------
-// WHY GO PHOTOS: one photo per benefit card, from
-// src/assets/india-tour-2026/why-go/. Start each filename with the card number
-// (1-6, same order as the benefits in itCopy.js). Prepare each one with
-//   python3 scripts/prepare-why-go-photo.py <card> <photo> <short-name>
-// which crops it to exactly 1200x900 (4:3), so every card is the same size
-// whatever photo is sent. A card with no photo keeps its icon. Alt text below.
-const whyGoFiles = import.meta.glob(
-    '../../assets/india-tour-2026/why-go/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+// EVERYTHING IS ON SITE: one photo per tile, from src/assets/india-tour-2026/on-site/,
+// matched by the number at the start of the filename (1-8, same order as
+// copy.home.onSite). Prepare each with scripts/prepare-on-site-photo.py (crops to
+// 800x1000, 4:5). A tile with no photo shows its icon.
+const onSiteFiles = import.meta.glob(
+    '../../assets/india-tour-2026/on-site/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
     { eager: true, import: 'default' },
 );
-const WHY_GO_ALT = {
-    '1-team-talk.webp':
-        'Royals coaches talking Rajasthan Royals Academy Melbourne players through the session on the main ground at the Rajasthan Royals High Performance Centre',
-    // Stand-in from the carousel (photo 08) until Andy sends a card 2 photo.
-    '2-coach-hands-on.webp':
-        'A Royals coach guiding a Rajasthan Royals Academy Melbourne player\u2019s hands on the bat during a batting drill in the nets',
-    '3-royals-cafe.webp':
-        'Rajasthan Royals Academy Melbourne players at lunch in the Royals Cafe at the Rajasthan Royals High Performance Centre, under a wall of Royals legends',
-    '4-recovery-session.webp':
-        'Rajasthan Royals Academy Melbourne players lying on mats on the ground during a recovery and mindfulness session at the Rajasthan Royals High Performance Centre',
-    '6-tiger-safari.webp':
-        'Rajasthan Royals Academy Melbourne players eating at a table beside a lake during a tiger safari outing',
-    '5-turf-nets.webp':
-        'A Rajasthan Royals Academy Melbourne batter facing up in the turf nets at the Rajasthan Royals High Performance Centre while coaches and team-mates look on',
-};
-export const WHY_GO_PHOTOS = Object.keys(whyGoFiles).reduce((acc, path) => {
-    const name = path.split('/').pop();
-    const n = parseInt(name, 10);
-    if (n >= 1 && n <= 6) acc[n - 1] = { src: whyGoFiles[path], alt: WHY_GO_ALT[name] || '' };
+export const ON_SITE_PHOTOS = Object.keys(onSiteFiles).reduce((acc, path) => {
+    const n = parseInt(path.split('/').pop(), 10);
+    if (n >= 1 && n <= 8) acc[n - 1] = onSiteFiles[path];
     return acc;
 }, {});
 
+// ---------------------------------------------------------------------------
+// THE ROYALS EXPERIENCE: the 20-slide HPC camp carousel (Andy, 2 Dec 2026), shown
+// straight under the hero. Rendered at 1080x1350 from brand/templates/hpc-camp
+// (carousel.html + carousel.json) and saved as NN.webp (1080 wide) and NN-720.webp.
+// The words are in the picture, so each slide's alt text repeats them.
+// Slide 9 and 19 copy was corrected for the site (no video analysis or development
+// plan claim; the tiger safari is an optional day tour).
+const slideFiles = import.meta.glob('../../assets/india-tour-2026/hpc-carousel/*.webp', {
+    eager: true,
+    import: 'default',
+});
+const SLIDE_ALT = [
+    'Vaibhav Sooryavanshi batting at the Rajasthan Royals High Performance Centre. Where IPL stars train: Rajasthan Royals High Performance Centre Camp, Nagpur, India, 27 March to 10 April 2027.',
+    'The Royals museum. Steeped in history. Trophies, shirts and memorabilia from the Royals\u2019 greatest players.',
+    'The centre. Stay where the Royals stay. Stay on site, inside the Rajasthan Royals High Performance Centre.',
+    'Turf nets. Test yourself in Indian conditions. Extended net sessions against the pace and spin India is famous for.',
+    'Batting. Immerse yourself. Technical batting work, then extended nets against varied bowling.',
+    'Strength and conditioning. Built for performance. A fully equipped high performance gym, the way the Royals prepare for the IPL.',
+    'Nets. Train like the Royals. The facilities, routines and standards of a professional cricketer, every day.',
+    'Royals coaches. Learn from Royals coaches. Coached by the staff who work with the Royals\u2019 own players.',
+    'Feedback. Individual feedback. Coaches who watch every ball and tell you exactly what to work on next.',
+    'Royals staff. Expert coaching. Experienced Royals staff leading every session, on and off the field.',
+    'Centre wicket. Scenario based training. Structured centre-wicket sessions in a match environment.',
+    'Match play. Compete in the middle. Put your game to the test where aspiring Royals players trial for the franchise.',
+    'Recovery. Elite preparation. Physio-led recovery and injury management, so you stay on the park and keep improving.',
+    'Mental skills. Train the mental game. Focus, resilience and handling pressure in competitive moments.',
+    'The Royals Cafe. Fuel like a professional. Eat, rest and recover where the Royals do.',
+    'Halla Bol! The Royals environment. For your time at the centre, the Royals environment is your environment.',
+    'The facility. The Royals\u2019 home base. Turf wickets, nets and on-site accommodation in one place.',
+    'In the nets. The resident coaching team. Daily sessions run by the Royals\u2019 resident coaching team.',
+    'Explore India. Time to see India too, with optional day tours like a tiger safari.',
+    'Where IPL stars train. Rajasthan Royals High Performance Centre Camp, Nagpur, India, 27 March to 10 April 2027. Register now.',
+];
+export const HPC_SLIDES = SLIDE_ALT.map((alt, i) => {
+    const n = String(i + 1).padStart(2, '0');
+    const key = (suffix) => `../../assets/india-tour-2026/hpc-carousel/${n}${suffix}.webp`;
+    return { src: slideFiles[key('')], small: slideFiles[key('-720')], alt };
+}).filter((s) => s.src);

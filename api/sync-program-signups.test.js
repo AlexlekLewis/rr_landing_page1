@@ -27,6 +27,9 @@ import {
   jrTerm4CentreStatus,
   LP_JR_DAY_HEADERS,
   lpJrDayRow,
+  INVITATION_HEADERS,
+  invitationRow,
+  invitationAge,
   lpJrDayClub,
   allocateLpJrDay,
   isTourEntryInWindow,
@@ -155,6 +158,15 @@ const payment = (over = {}) => ({
   ...over,
 });
 
+const invite = (over = {}) => ({
+  id: 'inv-1', created_at: '2026-11-18T01:00:00.000Z', campaign: 'ravenhall-opening-session',
+  attendee_type: 'child', player_first_name: 'Arjun', player_last_name: 'Sharma', player_dob: '2014-03-02',
+  cricket_experience: 'club', club_name: 'Caroline Springs CC', contact_name: 'Priya Sharma',
+  email: 'priya@example.com', phone: '0400111222', lives_in_australia: true, lives_in_melbourne: true,
+  country: 'Australia', suburb: 'Caroline Springs', postcode: '3023', status: 'registered',
+  ...over,
+});
+
 // ------------------------------------------------------------
 // Program identifiers. A tab that silently empties is the worst failure here,
 // because it looks exactly like "nobody has signed up".
@@ -193,6 +205,7 @@ describe('row width matches its header block', () => {
     ['jr term 4', jrTerm4Row(jrT4()), JR_TERM4_HEADERS],
     ['lower plenty jr day', lpJrDayRow(lpReg()), LP_JR_DAY_HEADERS],
     ['power league', powerLeagueRow(plNom()), POWER_LEAGUE_HEADERS],
+    ['invitation list', invitationRow(invite()), INVITATION_HEADERS],
     ['payments', payRow(payment()), PAY_HEADERS],
   ])('%s', (_name, row, headers) => {
     expect(row).toHaveLength(headers.length);
@@ -271,9 +284,23 @@ describe('paymentCheck', () => {
 // Spin Club
 // ------------------------------------------------------------
 describe('spin club rows', () => {
-  it('says in words that nothing is owed', () => {
+  it('says a pre-subscription sign-up is not tracked here', () => {
     const row = spinClubRow(spinLead());
-    expect(row[SPIN_CLUB_HEADERS.indexOf('Payment')]).toBe('Nothing to pay — this is a registration of interest only');
+    expect(row[SPIN_CLUB_HEADERS.indexOf('Payment')]).toBe('Before the subscription — paid per night or block, not tracked here');
+  });
+
+  it('says a new sign-up with no payment has not started', () => {
+    const row = spinClubRow(spinLead({ created_at: '2026-11-28T01:00:00Z' }));
+    expect(row[SPIN_CLUB_HEADERS.indexOf('Payment')]).toBe('Not started — no subscription payment yet');
+  });
+
+  it('shows the subscription matched by the sign-up id, then by email', () => {
+    const sub = { application_id: 'sc-1', parent_email: 'parent@example.com', status: 'active', weeks_paid: 2, total_paid_cents: 12000, last_paid_at: '2026-12-10T08:00:00Z' };
+    const byApp = new Map([['sc-1', sub]]);
+    const line = spinClubRow(spinLead({ created_at: '2026-11-28T01:00:00Z' }), byApp)[SPIN_CLUB_HEADERS.indexOf('Payment')];
+    expect(line).toMatch(/^Subscribed — 2 weeks paid \(\$120(\.00)?\), last paid 2026-12-10$/);
+    const byEmail = new Map([['parent@example.com', { ...sub, status: 'payment_failed', weeks_paid: 1, total_paid_cents: 6000 }]]);
+    expect(spinClubRow(spinLead({ id: 'other' }), new Map(), byEmail)[SPIN_CLUB_HEADERS.indexOf('Payment')]).toMatch(/^PAYMENT FAILED — 1 week paid/);
   });
 
   it('names the venue, not the "north"/"south" code', () => {
@@ -334,7 +361,7 @@ describe('tour interest rows', () => {
   it('turns tour window ids into the words on the form', () => {
     const row = tourRowFromApplication({ id: 't1', tour_interest: ['2026-12-late-dec-jan', '2027-04-april'] });
     expect(row[TOUR_HEADERS.indexOf('Tours They Want')])
-      .toBe('Late December 2026 to early January 2027, April 2027');
+      .toBe('Late December 2026 to early January 2027, 27 March \u2013 10 April 2027');
   });
 
   it('never implies money has been taken', () => {
@@ -750,5 +777,37 @@ describe('power league rows', () => {
     const text = guideLines([], { powerLeague: 7 }).map((r) => r[0]).join('\n');
     expect(text).toContain(`${PROGRAM_LABELS['power-league']}: column ${colLetter(POWER_LEAGUE_HEADERS.length)} onwards`);
     expect(text).toContain('Currently 7 nominations');
+  });
+});
+
+// ------------------------------------------------------------
+// Invitation lists (Ravenhall opening session). Whoever chooses the invitations
+// reads age, postcode and status off this tab.
+// ------------------------------------------------------------
+describe('invitation list tab', () => {
+  const col = (row, name) => row[INVITATION_HEADERS.indexOf(name)];
+  const NOW = new Date('2026-11-18T03:00:00.000Z');
+
+  it('shows the age today, the postcode and a plain status', () => {
+    const row = invitationRow(invite(), NOW);
+    expect(String(col(row, 'Age Today'))).toContain('12');
+    expect(String(col(row, 'Date of Birth'))).toContain('02/03/2014');
+    expect(String(col(row, 'Postcode'))).toContain('3023');
+    expect(col(row, 'Lives in Melbourne?')).toBe('Yes');
+    expect(col(row, 'Cricket Experience')).toBe('Plays for a club');
+    expect(col(row, 'Invitation Status')).toMatch(/no decision yet/);
+  });
+
+  it('says so when an adult registered themself, when they do not live in Melbourne, and when invited', () => {
+    const row = invitationRow(invite({ attendee_type: 'self', lives_in_melbourne: false, lives_in_australia: null, country: 'Victoria', suburb: 'Geelong', status: 'invited' }), NOW);
+    expect(col(row, 'Who Is Attending')).toMatch(/adult/);
+    expect(col(row, 'Lives in Melbourne?')).toBe('No — lives in Geelong, Victoria');
+    expect(col(row, 'State / Country (if not Melbourne)')).toBe('Victoria');
+    expect(col(row, 'Invitation Status')).toBe('INVITED');
+  });
+
+  it('counts a birthday that has not happened yet this year', () => {
+    expect(invitationAge('2014-12-25', NOW)).toBe(11);
+    expect(invitationAge('', NOW)).toBe('');
   });
 });

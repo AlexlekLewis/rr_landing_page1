@@ -17,7 +17,7 @@ const LINKS = [
     { label: 'Home', to: '/' },
     { label: 'Performance Squads', to: '/performance-squads' },
     { label: 'Junior Royals', to: '/junior-royals' },
-    { label: 'Private Coaching', to: '/mickleham' },
+    { label: 'Private Coaching', to: '/private-coaching' },
     { label: 'Elite Program', to: '/elite-royals' },
     { label: 'Our Coaches', to: '/coaches' },
 ];
@@ -29,7 +29,8 @@ export const KNOWN_ROUTES = [
     '/performance-squads-open-trial',
     '/junior-royals',
     '/junior-royals-holiday',
-    '/mickleham',
+    '/mickleham', // redirects to /private-coaching
+    '/private-coaching',
     '/elite-royals',
     '/coaches',
     '/tours',

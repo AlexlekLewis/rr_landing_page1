@@ -56,7 +56,7 @@ const ITHero = ({ copy }) => {
     // intro first, then costs.
     const content = (
         <div className="max-w-3xl flex flex-col">
-            {/* The headline for the April 2027 tour: coming soon, register now. Tapping
+            {/* The headline for the 2027 tour (27 March – 10 April): coming soon, register now. Tapping
                 it goes straight to the form. On a closed page it shows the closed badge. */}
             {closed ? (
                 <motion.div
@@ -162,6 +162,10 @@ const ITHero = ({ copy }) => {
             >
                 {c.lead}
             </motion.p>
+
+            <p className="order-6 md:order-5 mt-3 text-sm md:text-base text-white font-bold max-w-xl" data-eligibility>
+                {c.eligibility}
+            </p>
 
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
