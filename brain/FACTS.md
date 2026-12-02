@@ -100,3 +100,13 @@ Check this before writing any on-screen claim. Add the source and date to every 
   - the Sooryavanshi clip that went viral in India (seen globally)
   - Mitch Clark: scouted during the program by Sid Lahiri, announced as going to the Royals High Performance Centre by the time the video runs
 - **Where it runs:** Melbourne, plus a Perth program. About 60s; world-class, emotional and exciting.
+- [2026-12-02] **T20 Elite video, Andy's answers:**
+  - **The viral Sooryavanshi moment** is the Indian TV news segment ("Aired Version"), which went live before a Royals game. It featured our "Head Coach Analysing V.Suryavanshi" footage.
+  - **Mitch Clark:** scouted through the program and the data we provide to the Royals development coaching team. Selected to train with the **Paarl Royals** (SA20). Spelling: PAARL. Announcement goes public soon; the Power Cricket journo agent has the details. Do not show it before it is public.
+  - **Fast bowlers:** we adhere to Cricket Victoria and Cricket Australia fast-bowling guidance.
+  - **2027 start date:** the first Tuesday after the April school holidays end. Early bird offer with a set date, details to come.
+  - **Voice:** mix real player and parent voices with Andy (Andy v2) lines.
+  - **Speakers wanted:** Kumar Sangakkara (be curious and creative, be brave, kids should learn the reverse sweep young); Sid Lahiri; Alex Lewis (we teach braveness and power).
+  - **Theme:** not just a coaching session. Players step into the Royals ecosystem and environment.
+  - **Cities:** one film for Melbourne and Perth. Don't mention Perth in the film.
+  - **Footage:** Content › T20 Elite program, including Cutting Edge Cricket Centre (7 lanes). Andy is adding more.
