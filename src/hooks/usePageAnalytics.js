@@ -127,7 +127,12 @@ const usePageAnalytics = (pagePath, options = {}) => {
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
-                    if (entry.isIntersecting && !firedSections.current.has(entry.target.id)) {
+                    // Seen = 30% of the section on screen, OR the section filling 40% of the
+                    // screen. Without the second rule a section taller than about 3 screens (a
+                    // long booking form) can never reach 30% and is never counted (2 Dec 2026).
+                    const fillsScreen = entry.intersectionRect.height >= 0.4 * window.innerHeight;
+                    const seen = entry.isIntersecting && (entry.intersectionRatio >= 0.3 || fillsScreen);
+                    if (seen && !firedSections.current.has(entry.target.id)) {
                         firedSections.current.add(entry.target.id);
                         enqueue('section_visible', {
                             section: entry.target.id,
@@ -136,7 +141,7 @@ const usePageAnalytics = (pagePath, options = {}) => {
                     }
                 });
             },
-            { threshold: 0.3 }
+            { threshold: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3] }
         );
 
         // Observe after a short delay to let DOM render
