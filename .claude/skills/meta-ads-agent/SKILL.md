@@ -55,7 +55,9 @@ telling me to do something. You need to be an absolute all-knowing expert in Met
 | Thing | Value |
 |---|---|
 | Ad account | `1316486643867278` "Rajasthan Royals Academy #2" (AUD), via Adspirer |
-| Pixel | `3125499870991789` "Rajasthan Royals Academy Pixel", in `index.html` |
+| Pixel (ours) | `1537230401638983` "RRA Melbourne", owned by our business 922747680290150, connected to act_896411026629005, in `index.html` since 2 Dec 2026. Use this for new campaigns once it has history. |
+| Pixel (agency) | `3125499870991789` "Rajasthan Royals Academy Pixel", OWNED BY Amplify Business (308439769509390), shared to act_896411026629005. Still in `index.html` so history keeps building; Andy is removing Amplify. |
+| Our ad account | `act_896411026629005` "Rajasthan Royals Academy", owned by our business, Mastercard *4936. Build all new campaigns here. |
 | Facebook Page | `1061091307079501` "Rajasthan Royals Academy Melbourne" |
 | Instagram | @rramelbourne `17841447117251392` |
 | Stripe | `acct_1T2jKFIo52UEA50y` (live) |
