@@ -44,5 +44,6 @@ export default async function handler(req, res) {
         kitSummary: row.kit_summary,
         kitCents: row.kit_cents,
         amountPaidCents: row.amount_paid_cents,
+        test: /^TEST/.test(row.notes || ''),
     });
 }

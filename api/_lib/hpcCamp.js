@@ -102,6 +102,7 @@ export function buildStripeSession({ booking, plan, kit, base }) {
         plan: plan.id,
         player_name: booking.player_name.slice(0, 100),
         member: booking.is_member ? 'yes' : 'no',
+        ...(/^TEST/.test(booking.notes || '') ? { test: 'yes' } : {}),
     };
     const kitItems = kit.map((l) => ({
         quantity: l.qty,
@@ -112,7 +113,7 @@ export function buildStripeSession({ booking, plan, kit, base }) {
         },
     }));
     const later = plan.schedule.slice(1);
-    const tourName = `${PROGRAM_NAME} · ${booking.player_name}`;
+    const tourName = `${/^TEST/.test(booking.notes || '') ? 'TEST $1 · ' : ''}${PROGRAM_NAME} · ${booking.player_name}`;
     const params = {
         client_reference_id: booking.id,
         customer_email: booking.email,
@@ -130,7 +131,7 @@ export function buildStripeSession({ booking, plan, kit, base }) {
             mode: 'payment',
             payment_intent_data: { metadata, description: tourName },
             line_items: [
-                { quantity: 1, price_data: { currency: 'aud', unit_amount: plan.schedule[0].cents, product_data: { name: PROGRAM_NAME, description: `${TOUR_DATES_LABEL} · ${booking.player_name} · paid in full` } } },
+                { quantity: 1, price_data: { currency: 'aud', unit_amount: plan.schedule[0].cents, product_data: { name: /^TEST/.test(booking.notes || '') ? `TEST ($1) · ${PROGRAM_NAME}` : PROGRAM_NAME, description: `${TOUR_DATES_LABEL} · ${booking.player_name} · paid in full` } } },
                 ...kitItems,
             ],
         };
@@ -278,7 +279,7 @@ export async function sendHpcConfirmation(row) {
             to: [row.email],
             bcc: process.env.RESEND_BCC ? [process.env.RESEND_BCC] : undefined,
             reply_to: 'info@rramelbourne.com',
-            subject: `Booked: ${row.player_name}, ${PROGRAM_NAME}`,
+            subject: `${/^TEST/.test(row.notes || '') ? 'TEST $1 · ' : ''}Booked: ${row.player_name}, ${PROGRAM_NAME}`,
             html,
         }),
     });

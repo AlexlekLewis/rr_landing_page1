@@ -38,7 +38,7 @@ const ITSuccess = () => {
 
     // Meta Purchase pixel, once per Stripe session, with the amount actually paid today.
     useEffect(() => {
-        if (!sessionId || fired.current) return undefined;
+        if (!sessionId || fired.current || info?.test) return undefined; // $1 test bookings never reach Meta
         const fire = (value) => {
             if (fired.current) return;
             fired.current = true;
@@ -51,6 +51,7 @@ const ITSuccess = () => {
             } catch { /* never blocks the page */ }
         };
         if (info?.paid && info.amountPaidCents) { fire(info.amountPaidCents / 100); return undefined; }
+        if (!info) return undefined; // wait for the server, so a test booking is never sent to Meta
         const t = setTimeout(() => fire((local.dueToday || 0) / 100), 9000);
         return () => clearTimeout(t);
     }, [sessionId, info, local]);
@@ -80,7 +81,7 @@ const ITSuccess = () => {
 
                     {info && (
                         <div className="bg-white rounded-2xl p-6 md:p-8 mb-6" data-booking-summary>
-                            <p className="text-xs font-black uppercase tracking-[0.25em] text-rr-pink mb-4">Your booking</p>
+                            <p className="text-xs font-black uppercase tracking-[0.25em] text-rr-pink mb-4">Your booking{info.test ? ' · TEST ($1)' : ''}</p>
                             <dl className="space-y-3 text-sm">
                                 <div className="flex justify-between gap-4"><dt className="text-rr-charcoal/70 font-medium">Payment option</dt><dd className="font-bold text-rr-dark text-right">{PLAN_LABELS[info.plan]}{info.member ? ' (member)' : ''}</dd></div>
                                 <div className="flex justify-between gap-4"><dt className="text-rr-charcoal/70 font-medium">Tour price</dt><dd className="font-bold text-rr-dark tabular-nums">{money(info.tourTotalCents)}</dd></div>
