@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Plane, BedDouble, Utensils, Target } from 'lucide-react';
 import ITRegisterButton from './ITRegisterButton';
@@ -6,8 +6,8 @@ import { plansFor, priceTier, money, headline, dueLabel, minimumKitCents, TERMS_
 
 // ---------------------------------------------------------------------------
 // What it costs (Andy, 2 Dec 2026: "on mobile it's a jumble ... find a better way").
-// One decision at a time: a switch for "New to the Academy" / "Academy member" shows just
-// that family's three options, each with one big price and a plain "today, then" line.
+// Both prices on every card, side by side, member price highlighted in pink (Andy: "why
+// aren't you allowing everyone to see the member prices"). Plain "today, then" lines.
 // Prices come from src/lib/hpcCamp2027.js, the rules the checkout charges. No caps, ever.
 // ---------------------------------------------------------------------------
 
@@ -20,22 +20,23 @@ const INCLUDED = [
 
 const shortDate = (iso) => dueLabel(iso).replace(' 2027', '').replace(/ (\w{3})\w*$/, ' $1');
 
-const whenLine = (p) => {
+// [when, new-to-academy amount, member amount] for each payment date.
+const whenRows = (p, m) => {
     const later = p.schedule.slice(1);
-    if (!later.length) return [['Today', money(p.schedule[0].cents)]];
-    if (later.length === 1) return [['Today', money(p.schedule[0].cents)], [shortDate(later[0].due), money(later[0].cents)]];
-    return [['Today', money(p.schedule[0].cents)], [`Then 3 × (${later.map((x) => shortDate(x.due)).join(', ')})`, money(later[0].cents)]];
+    const rows = [['Today', money(p.schedule[0].cents), money(m.schedule[0].cents)]];
+    if (later.length === 1) rows.push([shortDate(later[0].due), money(later[0].cents), money(m.schedule[1].cents)]);
+    if (later.length > 1) rows.push([`Then 3 × (${later.map((x) => shortDate(x.due)).join(', ')})`, money(later[0].cents), money(m.schedule[1].cents)]);
+    return rows;
 };
 
 const TAGS = { full: 'Best value', half: 'Popular', instalments: 'Lowest today' };
 const NAMES = { full: 'Pay in full', half: '50% now, 50% later', instalments: 'Pay over time' };
 
 const ITPricing = () => {
-    const [member, setMember] = useState(false);
     const tier = priceTier();
     if (tier === 'closed') return null;
-    const plans = plansFor({ member });
-    const dearest = Math.max(...plans.map((p) => p.totalCents));
+    const std = plansFor({ member: false });
+    const mem = plansFor({ member: true });
 
     return (
         <section className="py-16 md:py-24 bg-slate-50" data-pricing>
@@ -47,59 +48,58 @@ const ITPricing = () => {
                         </p>
                     )}
                     <h2 className="mt-4 text-3xl md:text-5xl font-black text-rr-dark uppercase tracking-tight leading-none">
-                        One price. <span className="text-rr-pink">Everything included.</span>
+                        Everything included. <span className="text-rr-pink">Members save $500.</span>
                     </h2>
                     <p className="mt-4 text-base md:text-lg text-rr-charcoal font-medium">
                         Flights, 14 nights at the centre, meals and coaching.
                     </p>
                 </div>
 
-                {/* Who's booking? */}
-                <div className="mt-8 flex justify-center">
-                    <div role="tablist" aria-label="Pricing for" className="grid grid-cols-2 w-full max-w-md bg-white border border-slate-200 rounded-full p-1.5 shadow-sm">
-                        {[[false, 'New to the Academy'], [true, 'Academy member']].map(([m, label]) => (
-                            <button
-                                key={label}
-                                type="button"
-                                role="tab"
-                                aria-selected={member === m}
-                                onClick={() => setMember(m)}
-                                data-cta={m ? 'pricing-member' : 'pricing-new'}
-                                className={`rounded-full py-3 text-xs sm:text-sm font-black uppercase tracking-wider transition-colors ${member === m ? 'bg-rr-dark text-white' : 'text-rr-charcoal hover:text-rr-dark'}`}
-                            >
-                                {label}
-                            </button>
-                        ))}
+                {/* Two prices, always both visible (Andy, 2 Dec 2026). */}
+                <div className="mt-8 rounded-2xl bg-white border-2 border-rr-pink/30 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+                    <p className="text-sm sm:text-base font-black text-rr-dark uppercase tracking-tight shrink-0">Two prices</p>
+                    <div className="grid grid-cols-2 gap-2 sm:gap-4 flex-1 text-xs sm:text-sm">
+                        <p className="rounded-xl bg-slate-100 px-3 py-2 font-bold text-rr-dark">New to the Academy</p>
+                        <p className="rounded-xl bg-rr-pink text-white px-3 py-2 font-bold">Academy member <span className="font-black">· save $500</span></p>
                     </div>
                 </div>
-                <p className="mt-3 text-center text-xs sm:text-sm text-rr-charcoal/75 font-medium">
-                    {member
-                        ? 'T20 Elite Program, Power Game Pre-Season or paid-up Performance Squads. Checked when you book.'
-                        : 'Academy members save $500 on every option.'}
+                <p className="mt-2 text-xs text-rr-charcoal/75 font-medium">
+                    Members: players who have been in the T20 Elite Program or Power Game Pre-Season, or are paid-up Performance Squads members. Checked when you book.
                 </p>
 
-                {/* The options */}
-                <ul className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-                    {plans.map((p) => {
-                        const saving = dearest - p.totalCents;
+                {/* The options: both prices on every card */}
+                <ul className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {std.map((p, i) => {
+                        const m = mem[i];
                         const best = p.id === 'full';
+                        const rows = whenRows(p, m);
                         return (
-                            <li key={p.id} className={`relative rounded-3xl p-6 ${best ? 'bg-rr-dark text-white shadow-[0_20px_50px_rgba(0,29,72,0.3)]' : 'bg-white border border-slate-200 text-rr-dark'}`} data-price-option={p.id}>
-                                <span className={`inline-block text-[10px] font-black uppercase tracking-[0.2em] px-2.5 py-1 rounded-full ${best ? 'bg-rr-pink text-white' : 'bg-slate-100 text-rr-charcoal'}`}>
-                                    {TAGS[p.id]}
-                                </span>
-                                <h3 className="mt-3 text-lg font-black uppercase tracking-tight">{NAMES[p.id]}</h3>
-                                <p className="mt-1 text-4xl font-black tabular-nums tracking-tight">{headline(p.totalCents)}</p>
-                                {saving > 0 && <p className={`text-xs font-bold mt-1 ${best ? 'text-rr-light-pink' : 'text-emerald-700'}`}>Save {headline(saving)} vs paying over time</p>}
-                                <dl className={`mt-5 pt-4 border-t space-y-2 text-sm ${best ? 'border-white/15' : 'border-slate-100'}`}>
-                                    {whenLine(p).map(([when, amt]) => (
-                                        <div key={when} className="flex justify-between gap-3">
-                                            <dt className={best ? 'text-white/70' : 'text-rr-charcoal/70'}>{when}</dt>
-                                            <dd className="font-bold tabular-nums">{amt}</dd>
+                            <li key={p.id} className={`rounded-3xl overflow-hidden ${best ? 'ring-2 ring-rr-pink shadow-[0_20px_50px_rgba(0,29,72,0.2)]' : 'border border-slate-200'} bg-white`} data-price-option={p.id}>
+                                <div className={`px-5 pt-5 pb-4 ${best ? 'bg-rr-dark text-white' : 'bg-white text-rr-dark'}`}>
+                                    <span className={`inline-block text-[10px] font-black uppercase tracking-[0.2em] px-2.5 py-1 rounded-full ${best ? 'bg-rr-pink text-white' : 'bg-slate-100 text-rr-charcoal'}`}>{TAGS[p.id]}</span>
+                                    <h3 className="mt-2.5 text-lg font-black uppercase tracking-tight">{NAMES[p.id]}</h3>
+                                    {p.id === 'full' && <p className="text-[11px] text-white/70 font-medium mt-0.5">Save $1,010 vs paying over time</p>}
+                                </div>
+                                <div className="grid grid-cols-2">
+                                    <div className="px-5 py-4 bg-slate-50">
+                                        <p className="text-[10px] font-black uppercase tracking-widest text-rr-charcoal/70">New to the Academy</p>
+                                        <p className="mt-1 text-2xl sm:text-3xl font-black text-rr-dark tabular-nums tracking-tight">{headline(p.totalCents)}</p>
+                                    </div>
+                                    <div className="px-5 py-4 bg-rr-pink/10 border-l border-rr-pink/20">
+                                        <p className="text-[10px] font-black uppercase tracking-widest text-rr-pink">Academy member</p>
+                                        <p className="mt-1 text-2xl sm:text-3xl font-black text-rr-pink tabular-nums tracking-tight">{headline(m.totalCents)}</p>
+                                    </div>
+                                </div>
+                                <dl className="px-5 py-4 border-t border-slate-100 space-y-1.5 text-xs sm:text-[13px]">
+                                    {rows.map(([when, a, b2]) => (
+                                        <div key={when} className="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-2.5 sm:gap-x-3 items-baseline">
+                                            <dt className="text-rr-charcoal/70 font-medium">{when}</dt>
+                                            <dd className="font-bold text-rr-dark tabular-nums text-right">{a}</dd>
+                                            <dd className="font-bold text-rr-pink tabular-nums text-right min-w-[4.5rem]">{b2}</dd>
                                         </div>
                                     ))}
                                 </dl>
-                                {p.id === 'full' && <p className="mt-3 text-[11px] text-white/60 font-medium">Or spread it with Zip, Afterpay or Klarna at checkout.</p>}
+                                {p.id === 'full' && <p className="px-5 pb-4 -mt-1 text-[11px] text-rr-charcoal/60 font-medium">Or spread it with Zip, Afterpay or Klarna at checkout.</p>}
                             </li>
                         );
                     })}
@@ -125,7 +125,7 @@ const ITPricing = () => {
                         <div>
                             <p className="font-black text-rr-dark">Plus: Royals training kit <span className="text-rr-pink">(compulsory)</span></p>
                             <p className="mt-1 text-rr-charcoal font-medium">
-                                At least 3 shirts, 2 shorts and a cap, ordered when you book. Minimum kit {money(minimumKitCents(member))}{member ? ' at player price' : ` (members ${money(minimumKitCents(true))})`}.
+                                At least 3 shirts, 2 shorts and a cap, ordered when you book. Minimum kit {money(minimumKitCents(false))}, or {money(minimumKitCents(true))} for members (player price).
                             </p>
                         </div>
                         <div>
