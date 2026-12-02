@@ -9,8 +9,8 @@
 //   goes up $500 and "pay over time" is no longer offered (its first payment is 5 January).
 //   Nothing ever starts with an 8: the top price is $7,999.
 //
-// Kit is compulsory and charged with the booking: minimum 3 training shirts, 2 training
-// shorts and 1 cap, less anything the player already has. Members pay the player price
+// Kit: Royals Academy clothing at every session is compulsory (minimum one shirt, shorts and cap;
+// 3 shirts, 2 shorts and a cap recommended), ordered with the booking. Members pay the player price
 // (api/_lib/uniformPricing.js), everyone else the shop price (academy-shop/shopConfig.js).
 //
 // No refunds and no adjusting prices down (Andy). No caps on places are ever shown.
@@ -104,17 +104,20 @@ export const planFor = (id, opts) => plansFor(opts).find((p) => p.id === id) || 
 // ---- Kit ---------------------------------------------------------------------
 // Andy, 2 Dec 2026: "how many would you like to order", with size dropdowns, presented like a
 // proper kit order (same pattern as the Performance Squads kit order). Full Royals kit every day
-// is compulsory: the family confirms the player will have at least 3 shirts, 2 shorts and a cap,
+// is compulsory. Andy, 2 Dec 2026 (later): wearing Royals Academy clothing at every session is
+// compulsory, with a compulsory MINIMUM of one set (shirt, shorts, cap); we RECOMMEND 3 shirts,
+// 2 shorts and a cap. The family confirms the player will have at least the minimum,
 // counting what they already own, and orders whatever they need. Pants and the fleece are extras.
-export const KIT_MINIMUM = { shirt: 3, shorts: 2, cap: 1 };
+export const KIT_MINIMUM = { shirt: 1, shorts: 1, cap: 1 }; // compulsory
+export const KIT_RECOMMENDED = { shirt: 3, shorts: 2, cap: 1 };
 export const MAX_PER_LINE = 6;
 
 const labels = (sizes) => [...(sizes?.junior || []), ...(sizes?.senior || [])].map((s) => s.label);
 
 export const KIT_ITEMS = [
-    { key: 'shirt', name: 'Royals Academy training shirt', short: 'Training shirt', image: '/shop/training-shirt-front.png', sizes: TOPS_SIZES, min: 3 },
-    { key: 'shorts', name: 'Royals Academy training shorts', short: 'Training shorts', image: '/shop/training-shorts-front.png', sizes: SHORTS_SIZES, min: 2 },
-    { key: 'cap', name: 'Royals Academy cap', short: 'Cap', image: '/shop/pink-cap-front.png', oneSize: true, min: 1 },
+    { key: 'shirt', name: 'Royals Academy training shirt', short: 'Training shirt', image: '/shop/training-shirt-front.png', sizes: TOPS_SIZES, min: 1, recommended: 3 },
+    { key: 'shorts', name: 'Royals Academy training shorts', short: 'Training shorts', image: '/shop/training-shorts-front.png', sizes: SHORTS_SIZES, min: 1, recommended: 2 },
+    { key: 'cap', name: 'Royals Academy cap', short: 'Cap', image: '/shop/pink-cap-front.png', oneSize: true, min: 1, recommended: 1 },
     { key: 'pants', name: 'Royals Academy training pants', short: 'Training pants', image: '/shop/training-pants-front.png', sizes: PANTS_SIZES, optional: true },
     { key: 'jacket', name: 'Royals Academy fleece jacket', short: 'Fleece jacket', image: '/shop/fleece-jacket-front.png', sizes: JACKET_SIZES, optional: true },
 ];
@@ -129,10 +132,12 @@ export const KIT_PRICES = {
     member: { shirt: 2995, shorts: 3500, cap: 2500, pants: 3700, jacket: 4900 },
     standard: { shirt: 6295, shorts: 5495, cap: 3850, pants: 7695, jacket: 9695 },
 };
-export const minimumKitCents = (member) => {
+const setCents = (set, member) => {
     const p = KIT_PRICES[member ? 'member' : 'standard'];
-    return KIT_MINIMUM.shirt * p.shirt + KIT_MINIMUM.shorts * p.shorts + KIT_MINIMUM.cap * p.cap;
+    return set.shirt * p.shirt + set.shorts * p.shorts + set.cap * p.cap;
 };
+export const minimumKitCents = (member) => setCents(KIT_MINIMUM, member);
+export const recommendedKitCents = (member) => setCents(KIT_RECOMMENDED, member);
 
 // kit = { lines: [{ key, size, qty }], confirmMinimum: true }
 export const EMPTY_KIT = { lines: [], confirmMinimum: false };
@@ -150,7 +155,7 @@ export const kitErrors = (kit) => {
         if (!item || !qtyOk || !sizeOk) { e.kit = 'Please check your kit order: choose a size and quantity for each item.'; break; }
     }
     if (kit?.confirmMinimum !== true) {
-        e.kitMinimum = 'Please confirm the player will have at least 3 training shirts, 2 training shorts and a cap.';
+        e.kitMinimum = 'Please confirm the player will have the compulsory minimum: a training shirt, training shorts and a cap.';
     }
     return e;
 };
