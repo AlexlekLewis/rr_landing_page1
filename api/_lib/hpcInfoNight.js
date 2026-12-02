@@ -235,15 +235,16 @@ export function buildFollowupEmail({ reg, session, recordingUrl = null, now = ne
 }
 
 // ---- Sending -----------------------------------------------------------------------------------
-export async function sendEmail({ to, subject, html, text, attachments }, { env = process.env, fetchImpl = globalThis.fetch } = {}) {
+// `to` may be one address or a list; `replyTo` defaults to info@ (api/hpc-question.js sets it to the asker).
+export async function sendEmail({ to, subject, html, text, attachments, replyTo }, { env = process.env, fetchImpl = globalThis.fetch } = {}) {
     if (!env.RESEND_API_KEY) throw new Error('RESEND_API_KEY not set');
     const r = await fetchImpl('https://api.resend.com/emails', {
         method: 'POST',
         headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
             from: env.RESEND_FROM_EMAIL || FROM_DEFAULT,
-            to: [to],
-            reply_to: REPLY_TO,
+            to: Array.isArray(to) ? to : [to],
+            reply_to: replyTo || REPLY_TO,
             subject,
             html,
             text,
