@@ -54,19 +54,19 @@
  },
  {
   "kind": "content",
-  "photo": "fasthands.jpg",
-  "pos": "50% 35%",
-  "lab": "Weighted balls",
-  "t": "Fast<br>hands",
-  "b": "Weighted ball training for faster hands through the ball."
+  "photo": "eyes.jpg",
+  "pos": "50% 50%",
+  "lab": "Neurovision",
+  "t": "Train<br>your eyes",
+  "b": "Priming the eyes to pick up the ball earlier, with exercises from Dr Shah, Neurovision."
  },
  {
   "kind": "content",
   "photo": "guest.jpg",
   "pos": "35% 40%",
-  "lab": "Guest coaches",
-  "t": "Specialist<br>coaches",
-  "b": "Guest specialists in power hitting and fast bowling."
+  "lab": "Head coach Alex Lewis",
+  "t": "Elite<br>coaching",
+  "b": "“Your first opportunity to be an elite trainer starts right now.”"
  },
  {
   "kind": "content",
@@ -122,15 +122,15 @@
   "pos": "50% 35%",
   "lab": "Technique",
   "t": "One-on-one<br>technique",
-  "b": "Dedicated technique time in small groups, built around your Individual Development Plan."
+  "b": "Small-group technique time with coaches who watch every ball and tell you what to work on next."
  },
  {
   "kind": "content",
   "photo": "idp.jpg",
   "pos": "50% 35%",
-  "lab": "Development plan",
-  "t": "Your<br>plan",
-  "b": "Coaches prepare detailed notes on every player after every session."
+  "lab": "Coaching",
+  "t": "Every<br>session counts",
+  "b": "Coaches plan every session, so you arrive knowing exactly what is ahead."
  },
  {
   "kind": "content",
