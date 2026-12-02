@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Ruler, Check, Loader2, Lock } from 'lucide-react';
 import DateOfBirthInput from '../DateOfBirthInput';
 import GovernanceConsents from '../shared/GovernanceConsents';
-import UniformSizeGuideModal from '../power-game/UniformSizeGuideModal';
+import ITKitOrder from './ITKitOrder';
 import { EMPTY_CONSENTS, consentErrors, consentColumns } from '../../lib/governance';
 import {
     plansFor, priceTier, kitErrors, kitLines, kitTotalCents, money, headline, dueLabel,
@@ -88,7 +88,6 @@ const ITBookingForm = ({ onTrack }) => {
     const [errors, setErrors] = useState({});
     const [busy, setBusy] = useState(false);
     const [formError, setFormError] = useState('');
-    const [guide, setGuide] = useState(false);
     const cancelled = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('cancelled') === '1';
     // Private $1 end-to-end test link: /tours?test=<key> (checked by the server).
     const testKey = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('test') || '' : '';
@@ -111,7 +110,6 @@ const ITBookingForm = ({ onTrack }) => {
     useEffect(() => { if (planId && !plan) setPlanId(''); }, [planId, plan]);
 
     const set = (k) => (v) => { setF((p) => ({ ...p, [k]: v })); if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined })); };
-    const setK = (k) => (v) => { setKit((p) => ({ ...p, [k]: v })); setErrors((e) => ({ ...e, [k]: undefined })); };
 
     const checkMember = async () => {
         if (f.player_name.trim().split(/\s+/).length < 2) { setErrors((e) => ({ ...e, player_name: 'Enter the player’s first and last name, exactly as in the player portal.' })); return; }
@@ -310,7 +308,7 @@ const ITBookingForm = ({ onTrack }) => {
                                         </span>
                                         <span className="block text-xs text-rr-charcoal/75 font-medium mt-1.5 leading-relaxed">
                                             {later.length === 0
-                                                ? 'One payment today.'
+                                                ? (testKey ? 'One payment today.' : 'One payment today. Prefer to spread it? Choose Zip, Afterpay or Klarna at checkout (subject to their approval).')
                                                 : `${money(p.schedule[0].cents)} today, then ${later.length === 1 ? money(later[0].cents) : `${later.length} payments of ${money(later[0].cents)}`} on ${later.map((x) => dueLabel(x.due).replace(' 2027', '')).join(', ')} 2027, taken automatically.`}
                                         </span>
                                     </button>
@@ -320,66 +318,17 @@ const ITBookingForm = ({ onTrack }) => {
                         <Err>{errors.plan}</Err>
                     </div>
 
-                    {/* 4. Kit */}
+                    {/* 4. Kit: a proper kit order (Andy, 2 Dec 2026) */}
                     <div>
                         <h3 className={heading}>Royals Training Kit</h3>
-                        <p className="text-sm text-rr-charcoal font-medium -mt-2 mb-5 leading-relaxed">
-                            Full Royals kit every day is compulsory: at least <b>3 training shirts, 2 training shorts and 1 cap</b>. Tell us what {firstName === 'the player' ? 'they' : firstName} already {firstName === 'the player' ? 'have' : 'has'} and we’ll add the rest
-                            {isMember ? ' at the player price.' : ' at the shop price (members pay the player price).'}{' '}
-                            <button type="button" onClick={() => setGuide(true)} className="inline-flex items-center gap-1 text-rr-pink font-bold hover:underline"><Ruler className="w-3.5 h-3.5" />Size guide</button>
-                        </p>
-                        <div className="space-y-6">
-                            <div data-error={!!(errors.shirtsOwned || errors.shirtSize)}>
-                                <p id="hpc-shirts" className={label}>Training shirts they already have <span className="text-rr-pink">*</span></p>
-                                <div className="flex flex-wrap items-center gap-3">
-                                    <Count id="hpc-shirts" value={kit.shirtsOwned} max={3} onChange={setK('shirtsOwned')} error={errors.shirtsOwned} />
-                                    {kit.shirtsOwned !== null && kit.shirtsOwned < 3 && (
-                                        <div className="w-44"><SizeSelect id="hpc-shirt-size" value={kit.shirtSize} options={SHIRT_SIZES} onChange={setK('shirtSize')} error={errors.shirtSize} placeholder="Shirt size…" /></div>
-                                    )}
-                                </div>
-                                <Err>{errors.shirtsOwned || errors.shirtSize}</Err>
-                            </div>
-                            <div data-error={!!(errors.shortsOwned || errors.shortsSize)}>
-                                <p id="hpc-shorts" className={label}>Training shorts they already have <span className="text-rr-pink">*</span></p>
-                                <div className="flex flex-wrap items-center gap-3">
-                                    <Count id="hpc-shorts" value={kit.shortsOwned} max={2} onChange={setK('shortsOwned')} error={errors.shortsOwned} />
-                                    {kit.shortsOwned !== null && kit.shortsOwned < 2 && (
-                                        <div className="w-44"><SizeSelect id="hpc-shorts-size" value={kit.shortsSize} options={SHORTS_SIZE_LABELS} onChange={setK('shortsSize')} error={errors.shortsSize} placeholder="Shorts size…" /></div>
-                                    )}
-                                </div>
-                                <Err>{errors.shortsOwned || errors.shortsSize}</Err>
-                            </div>
-                            <div data-error={!!errors.capOwned}>
-                                <p className={label}>Already has a Royals Academy cap? <span className="text-rr-pink">*</span></p>
-                                <div className="flex gap-2">
-                                    {[['Yes', true], ['No', false]].map(([t, v]) => (
-                                        <button key={t} type="button" aria-pressed={kit.capOwned === v} onClick={() => setK('capOwned')(v)}
-                                            className={`px-6 h-11 rounded-xl border-2 text-sm font-black transition-colors ${kit.capOwned === v ? 'border-rr-pink bg-rr-pink text-white' : `${errors.capOwned ? 'border-red-300' : 'border-slate-200'} bg-slate-50 text-rr-dark hover:border-rr-pink/60`}`}>{t}</button>
-                                    ))}
-                                </div>
-                                <Err>{errors.capOwned}</Err>
-                            </div>
-                            {Object.keys(kitErrors(kit)).length === 0 && (
-                                <div className="rounded-xl bg-slate-50 border border-slate-200 px-5 py-4 text-sm" data-kit-summary>
-                                    {lines.length ? (
-                                        <ul className="space-y-1">
-                                            {lines.map((l) => (
-                                                <li key={l.key} className="flex justify-between gap-4 text-rr-charcoal font-medium">
-                                                    <span>{l.qty} × {l.name}{l.size ? `, size ${l.size}` : ''}</span>
-                                                    <span className="tabular-nums">{money(l.totalCents)}</span>
-                                                </li>
-                                            ))}
-                                            <li className="flex justify-between gap-4 pt-2 mt-2 border-t border-slate-200 font-black text-rr-dark"><span>Kit, paid today</span><span className="tabular-nums">{money(kitCents)}</span></li>
-                                        </ul>
-                                    ) : (
-                                        <p className="font-bold text-rr-dark">Great, {firstName === 'the player' ? 'they have' : `${firstName} has`} the full kit. Nothing to add.</p>
-                                    )}
-                                </div>
-                            )}
-                            <p className={helper}>
-                                Player price: shirt {money(KIT_PRICES.member.shirt)}, shorts {money(KIT_PRICES.member.shorts)}, cap {money(KIT_PRICES.member.cap)}. Shop price: shirt {money(KIT_PRICES.standard.shirt)}, shorts {money(KIT_PRICES.standard.shorts)}, cap {money(KIT_PRICES.standard.cap)}.
-                            </p>
-                        </div>
+                        <ITKitOrder
+                            value={kit}
+                            onChange={(k) => { setKit(k); setErrors((e) => ({ ...e, kit: undefined, kitMinimum: undefined })); }}
+                            member={isMember}
+                            playerFirst={firstName === 'the player' ? '' : firstName}
+                            errors={errors}
+                            testMode={Boolean(testKey)}
+                        />
                     </div>
 
                     {/* 5. Parent */}
@@ -435,7 +384,6 @@ const ITBookingForm = ({ onTrack }) => {
                     </div>
                 </form>
             </div>
-            <UniformSizeGuideModal open={guide} onClose={() => setGuide(false)} />
         </section>
     );
 };

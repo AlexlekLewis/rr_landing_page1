@@ -14,7 +14,7 @@ const INCLUDED = ['Return flights', '14 nights at the Rajasthan Royals High Perf
 
 const later = (p) => {
     const l = p.schedule.slice(1);
-    if (!l.length) return 'One payment';
+    if (!l.length) return 'One payment, or spread it with Zip, Afterpay or Klarna';
     if (l.length === 1) return `${money(p.schedule[0].cents)} now, ${money(l[0].cents)} on ${dueLabel(l[0].due).replace(' 2027', '')}`;
     return `${money(p.schedule[0].cents)} deposit, then 3 × ${money(l[0].cents)} (5 Jan, 5 Feb, 5 Mar)`;
 };
@@ -79,7 +79,7 @@ const ITPricing = () => {
                     <div className="bg-white rounded-2xl border border-slate-200 p-6">
                         <h3 className="text-sm font-black text-rr-dark uppercase tracking-widest">Royals Kit (Compulsory)</h3>
                         <p className="mt-3 text-sm text-rr-charcoal font-medium leading-relaxed">
-                            At least 3 training shirts, 2 shorts and a cap, bought with your booking (less anything you already have). Members pay the player price: full kit {money(3 * KIT_PRICES.member.shirt + 2 * KIT_PRICES.member.shorts + KIT_PRICES.member.cap)}. Everyone else {money(3 * KIT_PRICES.standard.shirt + 2 * KIT_PRICES.standard.shorts + KIT_PRICES.standard.cap)}.
+                            Every player needs at least 3 training shirts, 2 shorts and a cap. Order what you need when you book; pants and a fleece are optional. Members pay the player price: minimum kit {money(3 * KIT_PRICES.member.shirt + 2 * KIT_PRICES.member.shorts + KIT_PRICES.member.cap)}. Everyone else {money(3 * KIT_PRICES.standard.shirt + 2 * KIT_PRICES.standard.shorts + KIT_PRICES.standard.cap)}.
                         </p>
                     </div>
                     <div className="bg-white rounded-2xl border border-slate-200 p-6">
