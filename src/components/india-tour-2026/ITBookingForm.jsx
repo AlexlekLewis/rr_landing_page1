@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Ruler, Check, Loader2, Lock } from 'lucide-react';
 import DateOfBirthInput from '../DateOfBirthInput';
@@ -73,7 +73,11 @@ const SizeSelect = ({ id, value, options, onChange, error, placeholder }) => (
 
 const EMPTY = { player_name: '', player_dob: '', player_club: '', medical_notes: '', parent_name: '', email: '', phone: '' };
 
-const ITBookingForm = () => {
+const ITBookingForm = ({ onTrack }) => {
+    // For the daily report: who starts the form, and who presses pay (api/hpc-camp-daily-report.js).
+    const started = useRef(false);
+    const track = (type, data) => { try { onTrack?.(type, { form: 'hpc-camp-2027', ...data }); } catch { /* never blocks */ } };
+    const onFirstTouch = () => { if (!started.current) { started.current = true; track('form_start'); } };
     const [f, setF] = useState(EMPTY);
     const [kit, setKit] = useState(EMPTY_KIT);
     const [consents, setConsents] = useState(EMPTY_CONSENTS);
@@ -149,6 +153,7 @@ const ITBookingForm = () => {
             return;
         }
         setBusy(true);
+        track('form_submit', { plan: plan.id, member: isMember });
         try {
             try { window.fbq?.('track', 'InitiateCheckout', { content_name: 'HPC Camp 2027', value: (plan.schedule[0].cents + kitCents) / 100, currency: 'AUD' }); } catch { /* never blocks */ }
             const r = await fetch('/api/hpc-camp-book', {
@@ -220,7 +225,7 @@ const ITBookingForm = () => {
                     </p>
                 )}
 
-                <form onSubmit={submit} noValidate className="bg-white rounded-2xl p-6 sm:p-8 md:p-10 space-y-10" data-booking-form>
+                <form onSubmit={submit} onFocusCapture={onFirstTouch} onPointerDownCapture={onFirstTouch} noValidate className="bg-white rounded-2xl p-6 sm:p-8 md:p-10 space-y-10" data-booking-form>
                     {/* 1. Player */}
                     <div>
                         <h3 className={heading}>The Player</h3>

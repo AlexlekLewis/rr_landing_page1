@@ -22,7 +22,7 @@ const META_DESCRIPTION =
     'to 10 April 2027. Two weeks during the IPL season. Now booking: Early Bird prices until 31 December 2026.';
 
 const IndiaTour2026 = () => {
-    usePageAnalytics('/tours', {
+    const { trackEvent } = usePageAnalytics('/tours', {
         sections: ['hero', 'inside', 'register', 'september-2026', 'home-of-the-royals', 'videos', 'coaching', 'what-to-bring', 'pricing'],
     });
 
@@ -57,7 +57,7 @@ const IndiaTour2026 = () => {
                 {/* Andy, 2 Dec 2026: the 20-slide carousel straight under the hero, then
                     the sign-up, then the photos, videos and detail for anyone exploring more. */}
                 <div id="inside"><ITInside copy={copy} /></div>
-                <div id="register"><ITBookingForm /></div>
+                <div id="register"><ITBookingForm onTrack={trackEvent} /></div>
                 <div id="september-2026"><ITSeptember2026 copy={copy} /></div>
                 <div id="home-of-the-royals"><ITHomeOfRoyals copy={copy} /></div>
                 <ITQuote quote={copy.quotes.iplStars} tone="light" />
