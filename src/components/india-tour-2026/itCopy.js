@@ -197,7 +197,7 @@ const PACKING_COPY = {
     groups: [
         {
             title: 'Royals Academy kit',
-            note: 'Worn every day of the tour. Not included in the tour price: if you need kit, you buy it at the player rate when you book.',
+            note: 'Worn every day of the tour. Not included in the tour price: order what you need when you book (Academy members pay the player price).',
             items: ['3 training shirts', '2 pairs of training shorts', '1 Royals Academy cap'],
         },
         {

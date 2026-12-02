@@ -292,7 +292,7 @@ const ITBookingForm = ({ onTrack }) => {
                     <div data-error={!!errors.plan}>
                         <h3 className={heading}>How Would You Like To Pay?</h3>
                         <p className="text-sm text-rr-charcoal font-medium -mt-2 mb-4">
-                            {isMember ? 'Member prices.' : 'Standard prices.'} Includes return flights, 14 nights at the centre, meals and coaching.
+                            {isMember ? <b className="text-rr-pink">Member prices applied ($500 off every option).</b> : <>Prices for players new to the Academy. <b className="text-rr-pink">Academy members pay $500 less</b>: tick Member pricing above.</>} Includes return flights, 14 nights at the centre, meals and coaching.
                             {tier === 'early' && ' Early Bird prices end 31 December 2026; from 1 January 2027, all prices go up by at least $500.'}
                         </p>
                         <div className="space-y-3" role="radiogroup" aria-label="Payment options">
@@ -346,7 +346,6 @@ const ITBookingForm = ({ onTrack }) => {
 
                     {/* 6. Agreements */}
                     <div>
-                        <h3 className={heading}>Agreements &amp; Consent</h3>
                         <GovernanceConsents value={consents} onChange={setConsents} errors={errors} />
                         <div id="consent-tour-terms" data-error={!!errors.accept_tour_terms}>
                             <label className="flex items-start gap-3 cursor-pointer">
@@ -376,9 +375,9 @@ const ITBookingForm = ({ onTrack }) => {
                         )}
                         {formError && <p role="alert" className="mt-5 rounded-xl bg-red-500/15 border border-red-400/40 text-red-100 text-sm font-medium px-4 py-3">{formError}</p>}
                         <button type="submit" disabled={busy} data-cta="hpc-book-pay"
-                            className="mt-6 w-full inline-flex items-center justify-center gap-3 bg-rr-pink hover:bg-rr-light-pink text-white font-black uppercase tracking-widest px-8 py-4 rounded-full transition-all disabled:opacity-60">
+                            className="mt-6 w-full inline-flex items-center justify-center gap-2.5 bg-rr-pink hover:bg-rr-light-pink text-white font-black uppercase tracking-wider text-sm sm:text-base px-6 py-4 rounded-full transition-all disabled:opacity-60 whitespace-nowrap">
                             {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <Lock className="w-4 h-4" />}
-                            {busy ? 'Opening secure payment…' : 'Continue to secure payment'}
+                            {busy ? 'Opening payment…' : 'Continue to payment'}
                         </button>
                         <p className="mt-3 text-center text-xs text-white/55 font-medium">Payments by Stripe. Tour operated by Whitewall Sport Tours.</p>
                     </div>
