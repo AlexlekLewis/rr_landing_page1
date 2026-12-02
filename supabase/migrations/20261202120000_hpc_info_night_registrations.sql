@@ -18,7 +18,7 @@ create table if not exists public.hpc_info_night_registrations (
   mobile                text not null check (char_length(mobile) <= 30),
   player_name           text check (player_name is null or char_length(player_name) <= 120),
   attendee_role         text not null check (attendee_role in ('player', 'parent')),
-  player_age_band       text not null check (player_age_band in ('12-14', '15-17', '18-24', '25+')),
+  player_age_band       text not null check (player_age_band in ('12-14', '15-17', '18-24')),
   academy_member        text not null check (academy_member in ('yes', 'no', 'not-sure')),
   question              text check (question is null or char_length(question) <= 1000),
   consent_emails        boolean not null check (consent_emails),

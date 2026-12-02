@@ -53,14 +53,14 @@ export const SESSIONS = [
 export const COVER = [
     'The centre and a day in the life',
     'The Royals coaches',
-    'Safety and supervision: players travel with Academy coaches, parents don’t travel',
+    'Safety and supervision: players travel and stay with Academy coaches the whole time',
     'What’s included: flights, 14 nights, meals, coaching',
     'Prices and payment plans. Early Bird ends 31 December',
     'How to book',
 ];
 
-// Who is signing up: players of any age (12 and over) come themselves; parents come for
-// younger players (Andy, 2 Dec 2026: "not everyone is 18 and under").
+// Who is signing up: players aged 12–24 and parents are all welcome (Andy, 2 Dec 2026:
+// "neutral language, and invites parents and adults u25 to attend").
 export const ROLES = [
     { value: 'player', label: 'I’m the player' },
     { value: 'parent', label: 'I’m a parent or guardian' },
@@ -70,7 +70,6 @@ export const AGE_BANDS = [
     { value: '12-14', label: '12–14' },
     { value: '15-17', label: '15–17' },
     { value: '18-24', label: '18–24' },
-    { value: '25+', label: '25+' },
 ];
 
 export const MEMBER_OPTIONS = [

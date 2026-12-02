@@ -63,7 +63,7 @@ const ITInfoNight = () => {
                         </motion.p>
                         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }}
                             className="mt-5 text-base md:text-xl text-white/80 font-medium leading-relaxed max-w-2xl">
-                            45 minutes online with your hosts, Andy Crook and Alex Lewis. The daily program, the coaches, safety and supervision, prices and payment plans. Bring your questions.
+                            For players aged 12 to 24 and their parents. 45 minutes online with your hosts, Andy Crook and Alex Lewis: the daily program, the coaches, safety and supervision, prices and payment plans. Bring your questions.
                         </motion.p>
                         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.18 }}
                             className="mt-6 flex flex-wrap gap-x-6 gap-y-3" aria-label="Your hosts">

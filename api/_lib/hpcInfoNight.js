@@ -109,6 +109,7 @@ export function buildConfirmationEmail({ reg, session, joinUrl, now = new Date()
         body: `
           <p style="margin:0 0 8px;color:#0a0a14;font-size:16px">Hi ${esc(firstName(reg.parent_name))},</p>
           <p style="${P}">Thanks for registering for our free Info Night about the Rajasthan Royals High Performance Centre Camp in Nagpur, 27 March – 10 April 2027.</p>
+          <p style="${P}">Players and parents are both welcome, so share the link with anyone else who'll be part of the decision.</p>
           ${whenBox(s)}
           ${zoomHtml}
           <h2 style="${H2}">Add to calendar</h2>
@@ -121,6 +122,7 @@ export function buildConfirmationEmail({ reg, session, joinUrl, now = new Date()
         `Hi ${firstName(reg.parent_name)},`,
         '',
         'Thanks for registering for our free Info Night about the Rajasthan Royals High Performance Centre Camp in Nagpur, 27 March – 10 April 2027.',
+        'Players and parents are both welcome, so share the link with anyone else who\'ll be part of the decision.',
         '',
         `When: ${fmtSessionLong(s)}`,
         `45 minutes, online on Zoom, with ${HOST}.`,

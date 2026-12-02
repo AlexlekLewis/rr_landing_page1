@@ -166,4 +166,5 @@ with `utm_source` / `page_referrer`), joined by `lower(trim(email))` to paid row
   - Name him as co-presenter everywhere.
   - Make him an alternative host / co-host on every Zoom meeting.
   - Include him on the daily HPC report and lead lists.
+- **Language (Andy, 2 Dec 2026):** everything public is neutral and invites both parents and players aged 12–24 ("adults u25"). Never write only to parents or about "your child". The age bands are 12–14, 15–17 and 18–24. Adult-player audiences are 18–24.
 - Sign-ups go to /tours/info-night (table `hpc_info_night_registrations`). The emails and reminders run from `api/hpc-info-night-cron.js`.
