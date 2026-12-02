@@ -40,7 +40,8 @@ export const DUE = {
 };
 
 export const MEMBER_PREMIUM = 500; // non-members pay this much more, on every option
-export const PRICE_RISE = 500; // from 1 January 2027
+// From 1 January 2027. Publicly worded as "at least $500" (Andy, 2 Dec 2026), so it can go higher.
+export const PRICE_RISE = 500;
 export const DEPOSIT = 1000; // pay over time
 
 // Early Bird member prices (dollars). Everything else is derived from these.

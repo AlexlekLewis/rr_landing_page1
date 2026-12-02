@@ -82,7 +82,7 @@ describe.each(["simple", "standard"] as const)("%s copy", (level) => {
   it("never mentions the dropped late December / early January tour, or a choice of tours", () => {
     // "31 December 2026" is the Early Bird deadline (Andy, 2 Dec 2026), not a tour.
     for (const str of allStrings(copy)) {
-      expect(str.replace(/31 December 2026/g, "")).not.toMatch(/december|january|one tour or both|two tours/i);
+      expect(str.replace(/31 December 2026|from 1 January/gi, "")).not.toMatch(/december|january|one tour or both|two tours/i);
     }
   });
   // What the page renders while INCLUSIONS_CONFIRMED is false: everything except
@@ -108,9 +108,9 @@ describe.each(["simple", "standard"] as const)("%s copy", (level) => {
     expect(copy.hero.tourLength).toBe("Two weeks \u00b7 14 nights");
     expect(copy.hero.comingSoonLabel).toBe("27 March \u2013 10 April 2027");
     // The only day-of-month dates in the copy are arrival (27 March), departure (10 April)
-    // and the Early Bird deadline (31 December 2026).
+    // the Early Bird deadline (31 December 2026) and the price rise (1 January).
     const dates = rendered.match(/\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December)\b/g) || [];
-    expect(new Set(dates)).toEqual(new Set(["27 March", "10 April", "31 December"]));
+    expect(new Set(dates)).toEqual(new Set(["27 March", "10 April", "31 December", "1 January"]));
     expect(rendered).not.toMatch(/dates (are )?not set|when the tour has dates|about 10 days|about ten days/i);
   });
 

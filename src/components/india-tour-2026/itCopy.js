@@ -297,7 +297,7 @@ const STANDARD = {
             'Once the clock runs out we close the list and write to everyone who registered.',
         ctaAfterCoaches: {
             heading: 'Book Your Place',
-            body: `${TOUR_DATES}. Early Bird prices end 31 December 2026, and Academy members save $500.`,
+            body: `${TOUR_DATES}. Early Bird prices end 31 December 2026; from 1 January, prices go up by at least $500. Academy members save $500.`,
         },
         ctaAfterPricing: {
             heading: 'Ready to put your player forward?',
@@ -516,7 +516,7 @@ const SIMPLE = {
             'When the clock hits zero we shut the list and write to everyone who signed up.',
         ctaAfterCoaches: {
             heading: 'Book Your Place',
-            body: `${TOUR_DATES}. Early Bird prices end 31 December 2026, and Academy members save $500.`,
+            body: `${TOUR_DATES}. Early Bird prices end 31 December 2026; from 1 January, prices go up by at least $500. Academy members save $500.`,
         },
         ctaAfterPricing: {
             heading: 'Want a spot?',

@@ -282,7 +282,7 @@ const ITBookingForm = ({ onTrack }) => {
                         <h3 className={heading}>How Would You Like To Pay?</h3>
                         <p className="text-sm text-rr-charcoal font-medium -mt-2 mb-4">
                             {isMember ? 'Member prices.' : 'Standard prices.'} Includes return flights, 14 nights at the centre, meals and coaching.
-                            {tier === 'early' && ' Early Bird prices end 31 December 2026; from 1 January all prices go up $500.'}
+                            {tier === 'early' && ' Early Bird prices end 31 December 2026; from 1 January 2027, all prices go up by at least $500.'}
                         </p>
                         <div className="space-y-3" role="radiogroup" aria-label="Payment options">
                             {plans.map((p) => {
