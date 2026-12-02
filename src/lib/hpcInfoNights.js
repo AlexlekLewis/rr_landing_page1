@@ -8,7 +8,7 @@
 // ============================================================
 
 export const SIGNUP_ROUTE = '/tours/info-night';
-export const SIGNUPS_OPEN = false;
+export const SIGNUPS_OPEN = true;
 export const HOSTS = 'Andy Crook (Academy Director) and Alex Lewis (Director of Cricket)';
 
 // 8:00pm Melbourne (daylight time, UTC+11) on each date.

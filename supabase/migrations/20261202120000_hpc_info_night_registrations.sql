@@ -1,5 +1,5 @@
 -- HPC Camp 2027 info nights (rramelbourne.com/tours/info-night): free 45-minute Zoom
--- sessions with Andy Crook. NOT YET APPLIED: apply before deploying the page and the API.
+-- sessions with Andy Crook. Applied to Supabase 2 Dec 2026.
 --
 -- Written only by api/hpc-info-night-register.js and api/hpc-info-night-cron.js with the
 -- service-role key (which bypasses RLS). The public key can neither read nor write this table;

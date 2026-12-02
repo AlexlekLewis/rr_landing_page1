@@ -1,5 +1,5 @@
 -- HPC Camp 2027 "Ask us anything" questions (rramelbourne.com/hpc#questions).
--- NOT YET APPLIED: apply before deploying api/hpc-question.js.
+-- Applied to Supabase 2 Dec 2026.
 --
 -- Why a new table: general_enquiries (20260312000000_homepage_leads.sql) is the home page's
 -- "register" drawer. It has no column for a question, who is asking (player or parent),
