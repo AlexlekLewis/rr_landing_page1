@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- HPC Camp launch carousel (Andy, 1 Dec 2026): cover + 14 inside-the-centre slides + CTA, 1080x1350.
+     Real photos from the September 2026 tour. Captions use facts from the /tours page (itCopy.js). -->
+<style>
+@font-face{font-family:M;src:url(../../fonts/montserrat-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:M;src:url(../../fonts/montserrat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:M;src:url(../../fonts/montserrat-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:M;src:url(../../fonts/montserrat-latin-900-normal.woff2);font-weight:900}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:M,sans-serif;color:#fff;background:#001D48}
+.f{position:relative;width:1080px;height:1350px;overflow:hidden;background:#001D48}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(1.06) brightness(.97)}
+.sh{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,20,52,.96) 0%,rgba(0,20,52,.85) 22%,rgba(0,20,52,.3) 42%,rgba(0,20,52,0) 56%),linear-gradient(180deg,rgba(0,20,52,.85),rgba(0,20,52,.5) 12%,rgba(0,20,52,0) 24%)}
+.logo{position:absolute;right:56px;top:48px;height:170px}
+.num{position:absolute;left:64px;top:60px;font-weight:800;font-size:24px;letter-spacing:.2em}
+.num b{color:#E11F8F}
+.cap{position:absolute;left:64px;top:96px;font-weight:700;font-size:18px;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;opacity:1;text-shadow:0 1px 6px rgba(0,20,52,.8)}
+.tx{position:absolute;left:64px;right:64px;bottom:72px}
+.lab{font-weight:800;font-size:26px;letter-spacing:.22em;text-transform:uppercase;color:#E11F8F}
+.rule{width:72px;height:5px;background:#E11F8F;margin:18px 0 20px}
+.t{font-weight:900;text-transform:uppercase;font-size:92px;line-height:.92;letter-spacing:-.015em}
+.b{font-weight:500;font-size:34px;line-height:1.35;margin-top:22px;max-width:900px;opacity:.95}
+.sub{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:34px;line-height:1.25;margin-top:26px}
+.meta{font-weight:500;font-size:32px;margin-top:12px;opacity:.95}
+.h span{color:#E11F8F;display:block}
+.cta{display:inline-flex;margin-top:34px}
+.cta b{background:#E11F8F;font-weight:900;letter-spacing:.08em;padding:22px 30px;font-size:28px}
+.cta i{font-style:normal;background:rgba(0,29,72,.85);font-weight:800;letter-spacing:.1em;padding:22px 30px;font-size:28px;border:2px solid rgba(255,255,255,.25);border-left:0}
+.swipe{font-weight:800;font-size:26px;letter-spacing:.18em;text-transform:uppercase;margin-top:34px;opacity:.9}
+.swipe em{font-style:normal;color:#E11F8F}
+</style></head><body><script>
+const P=window.P, N=P.total;
+const num=`<div class="num">${String(P.i).padStart(2,'0')} <b>/</b> ${String(N).padStart(2,'0')}</div>`;
+const shade=P.kind==='cta'?'linear-gradient(150deg,#001D48 0%,#1226AA 55%,#E11F8F 130%)':'';
+let tx='';
+if(P.kind==='cover') tx=`<div class="lab" style="font-size:21px;letter-spacing:.16em;color:#fff">Rajasthan Royals Academy Melbourne</div><div class="rule"></div>
+ <div class="t h" style="font-size:118px">T20 Elite<span>Program</span></div>
+ <div class="meta" style="color:#E11F8F;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:30px;margin-top:22px">Play T20 the Royals way</div>
+ <div class="swipe">Swipe to look inside <em>→</em></div>`;
+else if(P.kind==='cta') tx=`<div class="lab">Rajasthan Royals Academy Melbourne</div><div class="rule"></div>
+ <div class="t h" style="font-size:112px">T20 Elite<span>Program</span></div>
+ <div class="meta" style="color:#E11F8F;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:30px;margin-top:14px">Play T20 the Royals way</div>
+ <div class="cta"><b>REGISTER INTEREST</b><i>RRAMELBOURNE.COM</i></div>`;
+else tx=`<div class="lab">${P.lab}</div><div class="rule"></div><div class="t">${P.t}</div><div class="b">${P.b}</div>`;
+document.body.innerHTML=`<div class="f">
+${P.photo?`<img class="ph" src="${P.base||"photos/"}${P.photo}" style="object-position:${P.pos||'50% 50%'}">`:''}
+<div class="sh" style="${shade?'background:'+shade:''}${P.kind==='cta'&&P.photo?';opacity:.88':''}"></div>
+${P.kind==='cta'?'':num}${P.kind==='content'?'<div class="cap">T20 Elite Program<br><span style="color:#E11F8F;opacity:1">Rajasthan Royals Academy Melbourne</span></div>':''}${P.capt?'<div class="cap">'+P.capt+'</div>':''}
+<img class="logo" src="../../logos/rra-melbourne-white.svg" style="${P.kind==='cta'?'height:230px;top:64px':''}">
+<div class="tx">${tx}</div></div>`;
+document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{
+ const t=document.querySelector('.t');let f=parseFloat(getComputedStyle(t).fontSize);t.style.whiteSpace='nowrap';
+ const W=952;const lines=[...t.childNodes];while(t.scrollWidth>W&&f>40){f-=2;t.style.fontSize=f+'px'}t.style.whiteSpace='';
+ document.body.dataset.ready=1});
+</script></body></html>
