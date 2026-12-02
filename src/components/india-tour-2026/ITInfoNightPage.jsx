@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
 import { Video, Clock, CalendarDays } from 'lucide-react';
 import usePageAnalytics from '../../hooks/usePageAnalytics';
 import Navbar from '../Navbar';
@@ -109,7 +108,7 @@ const ITInfoNightPage = () => {
                                 ))}
                             </ul>
                             <p className="mt-6 text-sm text-rr-charcoal/80 font-medium leading-relaxed">
-                                Ready to book already? <Link to="/tours" className="text-rr-pink font-bold hover:underline">See the camp and prices</Link>.
+                                Ready to book already? <a href="/tours#register" data-cta="info-night-secure-place" className="text-rr-pink font-bold hover:underline">Secure your place now</a>.
                             </p>
                         </div>
                         <div id="register" className="scroll-mt-24">
