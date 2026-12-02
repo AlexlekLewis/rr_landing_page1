@@ -95,9 +95,14 @@ const ITBookingForm = ({ onTrack }) => {
 
     const isMember = claimed && member.state === 'yes';
     const tier = priceTier();
-    const plans = useMemo(() => plansFor({ member: isMember }), [isMember]);
+    // Test link: show exactly what the server charges (pay in full, $1, kit $0).
+    const plans = useMemo(() => {
+        const all = plansFor({ member: isMember });
+        if (!testKey) return all;
+        return all.filter((p) => p.id === 'full').map((p) => ({ ...p, label: `${p.label} (TEST)`, totalCents: 100, schedule: [{ due: null, cents: 100 }] }));
+    }, [isMember, testKey]);
     const plan = plans.find((p) => p.id === planId) || null;
-    const lines = kitLines(kit, isMember);
+    const lines = kitLines(kit, isMember).map((l) => (testKey ? { ...l, unitCents: 0, totalCents: 0 } : l));
     const kitCents = kitTotalCents(lines);
     const age = ageOn(f.player_dob, TOUR_START);
 
@@ -224,7 +229,7 @@ const ITBookingForm = ({ onTrack }) => {
 
                 {testKey && (
                     <p className="mb-6 rounded-xl bg-amber-300 text-rr-dark text-sm font-bold px-5 py-4" data-test-banner>
-                        TEST MODE: this booking charges $1 (pay in full, kit $0), whatever the prices below say. Fill it in as a family would and pay with a real card.
+                        TEST MODE: this booking charges $1 (pay in full, kit $0). Fill it in as a family would and pay the $1 with a real card. The Prices section further down still shows the real prices.
                     </p>
                 )}
                 {cancelled && (
