@@ -56,7 +56,7 @@ const ITInfoNight = () => {
                         </motion.p>
                         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }}
                             className="mt-5 text-base md:text-xl text-white/80 font-medium leading-relaxed max-w-2xl">
-                            45 minutes online with Andy Crook, Academy Director. The daily program, the coaches, safety and supervision, prices and payment plans. Bring your questions.
+                            45 minutes online with Andy Crook, Academy Director, and Alex Lewis, Head Coach. The daily program, the coaches, safety and supervision, prices and payment plans. Bring your questions.
                         </motion.p>
                         {next && (
                             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}

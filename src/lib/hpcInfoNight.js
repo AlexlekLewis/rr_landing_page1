@@ -1,5 +1,5 @@
 // ============================================================
-// HPC CAMP 2027 PARENT INFO NIGHTS: free 45-minute Zoom sessions with Andy Crook.
+// HPC CAMP 2027 PARENT INFO NIGHTS: free 45-minute Zoom sessions with Andy Crook and Alex Lewis.
 // One source of truth for the page (/tours/info-night), the sign-up API
 // (api/hpc-info-night-register.js), the reminder cron (api/hpc-info-night-cron.js) and
 // Andy's daily report. Plain ES module with .js imports so Node (Vercel) can load it too.
@@ -30,7 +30,8 @@ export const TOURS_URL = `${SITE_URL}/tours`;
 export const BOOKING_URL =
     `${TOURS_URL}?utm_source=infonight&utm_medium=email&utm_campaign=hpc-camp-2027&utm_content=followup`;
 export const TZ = 'Australia/Melbourne';
-export const HOST = 'Andy Crook, Academy Director';
+export const HOST = 'Andy Crook, Academy Director, and Alex Lewis, Head Coach';
+export const HOST_EMAILS = ['andy.crook@whitewallsport.com', 'alex.lewis@rramelbourne.com']; // both on every session (Andy, 2 Dec 2026)
 export const TITLE = 'HPC Camp Parent Info Night';
 export const EVENT_NAME = 'Rajasthan Royals HPC Camp 2027: Parent Info Night';
 

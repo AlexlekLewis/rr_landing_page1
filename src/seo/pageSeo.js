@@ -179,7 +179,7 @@ export const PAGE_SEO = {
   '/tours/info-night': {
     title: 'Free Parent Info Night | HPC Camp 2027 | Rajasthan Royals Academy Melbourne',
     description:
-      'A free 45-minute online info night with Andy Crook about the Rajasthan Royals High Performance Centre Camp in Nagpur, 27 March – 10 April 2027. Bring your questions.',
+      'A free 45-minute online info night with Andy Crook and Alex Lewis about the Rajasthan Royals High Performance Centre Camp in Nagpur, 27 March – 10 April 2027. Bring your questions.',
   },
   '/junior-royals': {
     title: 'Junior Cricket Coaching Melbourne | Rajasthan Royals',

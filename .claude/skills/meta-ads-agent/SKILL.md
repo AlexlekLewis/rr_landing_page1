@@ -158,3 +158,12 @@ Use Supabase paid rows, matched by UTM and by email, as the result. Attribution 
 first-touch source from the lead tables (`performance_squad_leads`, program registration tables
 with `utm_source` / `page_referrer`), joined by `lower(trim(email))` to paid rows (`paid`,
 `paid_at`, `amount_paid_cents`).
+
+## HPC Camp 2027 parent info nights (agreed 2 Dec 2026)
+
+- Sessions are Thu 17 Dec, Tue 29 Dec, Wed 13 Jan and Thu 4 Feb, all 8pm Melbourne time, 45 min, on Andy's paid Zoom.
+- **Alex Lewis (alex.lewis@rramelbourne.com) delivers with Andy on every session.**
+  - Name him as co-presenter everywhere.
+  - Make him an alternative host / co-host on every Zoom meeting.
+  - Include him on the daily HPC report and lead lists.
+- Sign-ups go to /tours/info-night (table `hpc_info_night_registrations`). The emails and reminders run from `api/hpc-info-night-cron.js`.
