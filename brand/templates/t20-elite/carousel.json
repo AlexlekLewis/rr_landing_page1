@@ -1,22 +1,156 @@
 [
- {"kind":"cover","photo":"cover.jpg","pos":"55% 35%"},
- {"kind":"content","photo":"huddle.jpg","pos":"50% 40%","lab":"The squad","t":"One<br>squad","b":"A committed squad that trains, competes and improves together."},
- {"kind":"content","photo":"scenario.jpg","pos":"50% 40%","lab":"Scenario based training","t":"Train for<br>the moment","b":"Constrained match scenarios that test your decisions under genuine pressure."},
- {"kind":"content","photo":"matchcentre.jpg","pos":"50% 30%","lab":"Match Centre","t":"See the<br>whole game","b":"Use the iPad to visualise the field, the scenario, where the ball was bowled and where it went."},
- {"kind":"content","photo":"matchups.jpg","pos":"50% 35%","lab":"1v1 · 1v2 · 1v3","t":"Win the<br>match-up","b":"Head-to-head battles between bat and ball, one against one, two and three."},
- {"kind":"content","photo":"power.jpg","pos":"50% 40%","lab":"Power hitting","t":"Hit it<br>harder","b":"Generate real power through the hips to hit the ball harder and further."},
- {"kind":"content","photo":"velocity.jpg","pos":"50% 40%","lab":"Velocity bat","t":"A fuller<br>swing","b":"Velocity bat training to build a bigger, fuller swing."},
- {"kind":"content","photo":"fasthands.jpg","pos":"50% 35%","lab":"Weighted balls","t":"Fast<br>hands","b":"Weighted ball training for faster hands through the ball."},
- {"kind":"content","photo":"guest.jpg","pos":"35% 40%","lab":"Guest coaches","t":"Specialist<br>coaches","b":"Guest specialists in power hitting and fast bowling."},
- {"kind":"content","photo":"spinmats.jpg","pos":"50% 50%","lab":"Spin mats","t":"Master<br>playing spin","b":"Closed-skill work on the spin mats to read turn and bounce."},
- {"kind":"content","photo":"playspin.jpg","pos":"50% 35%","lab":"Playing spin","t":"Use your<br>feet","b":"Facing spin in the nets, using your feet and the crease."},
- {"kind":"content","photo":"sweep.jpg","pos":"50% 55%","lab":"Sweeps & reverse sweeps","t":"Sweep and<br>reverse","b":"Closed-skill work on ramps, sweeps and reverse sweeps."},
- {"kind":"content","photo":"pace.jpg","pos":"50% 40%","lab":"Using pace","t":"Face<br>real pace","b":"Bowling machines on site to train against genuine pace."},
- {"kind":"content","photo":"fourball.jpg","pos":"50% 30%","lab":"3-ball & 4-ball drills","t":"Read. Decide.<br>Execute.","b":"Our 3-ball and 4-ball drills, ball after ball, under pressure."},
- {"kind":"content","photo":"analysis.jpg","pos":"50% 45%","lab":"Video analysis","t":"Learn from<br>the best","b":"Breaking down Vaibhav Sooryavanshi's batting with the squad."},
- {"kind":"content","photo":"feedback.jpg","pos":"50% 35%","lab":"Technique","t":"One-on-one<br>technique","b":"Dedicated technique time in small groups, built around your Individual Development Plan."},
- {"kind":"content","photo":"idp.jpg","pos":"50% 35%","lab":"Development plan","t":"Your<br>plan","b":"Coaches prepare detailed notes on every player after every session."},
- {"kind":"content","photo":"agility.jpg","pos":"50% 50%","lab":"Athletic development","t":"Quick<br>feet","b":"Speed and agility work built for the modern game."},
- {"kind":"content","photo":"portrait.jpg","pos":"50% 40%","lab":"Mindset","t":"Back<br>yourself","b":"Learn how elite T20 cricketers think, and transform results with an advanced mindset."},
- {"kind":"cta","photo":"cta.jpg","pos":"50% 50%"}
+ {
+  "kind": "cover",
+  "photo": "cover.jpg",
+  "pos": "50% 35%"
+ },
+ {
+  "kind": "content",
+  "photo": "huddle.jpg",
+  "pos": "50% 40%",
+  "lab": "The squad",
+  "t": "One<br>squad",
+  "b": "A committed squad that trains, competes and improves together."
+ },
+ {
+  "kind": "content",
+  "photo": "scenario.jpg",
+  "pos": "50% 40%",
+  "lab": "Scenario based training",
+  "t": "Train for<br>the moment",
+  "b": "Constrained match scenarios that test your decisions under genuine pressure."
+ },
+ {
+  "kind": "content",
+  "photo": "matchcentre.jpg",
+  "pos": "50% 30%",
+  "lab": "Match Centre",
+  "t": "See the<br>whole game",
+  "b": "Use the iPad to visualise the field, the scenario, where the ball was bowled and where it went."
+ },
+ {
+  "kind": "content",
+  "photo": "matchups.jpg",
+  "pos": "50% 35%",
+  "lab": "1v1 · 1v2 · 1v3",
+  "t": "Win the<br>match-up",
+  "b": "Head-to-head battles between bat and ball, one against one, two and three."
+ },
+ {
+  "kind": "content",
+  "photo": "power.jpg",
+  "pos": "50% 40%",
+  "lab": "Power hitting",
+  "t": "Hit it<br>harder",
+  "b": "Generate real power through the hips to hit the ball harder and further."
+ },
+ {
+  "kind": "content",
+  "photo": "velocity.jpg",
+  "pos": "50% 40%",
+  "lab": "Velocity bat",
+  "t": "A fuller<br>swing",
+  "b": "Velocity bat training to build a bigger, fuller swing."
+ },
+ {
+  "kind": "content",
+  "photo": "fasthands.jpg",
+  "pos": "50% 35%",
+  "lab": "Weighted balls",
+  "t": "Fast<br>hands",
+  "b": "Weighted ball training for faster hands through the ball."
+ },
+ {
+  "kind": "content",
+  "photo": "guest.jpg",
+  "pos": "35% 40%",
+  "lab": "Guest coaches",
+  "t": "Specialist<br>coaches",
+  "b": "Guest specialists in power hitting and fast bowling."
+ },
+ {
+  "kind": "content",
+  "photo": "spinmats.jpg",
+  "pos": "50% 50%",
+  "lab": "Spin mats",
+  "t": "Master<br>playing spin",
+  "b": "Closed-skill work on the spin mats to read turn and bounce."
+ },
+ {
+  "kind": "content",
+  "photo": "playspin.jpg",
+  "pos": "50% 50%",
+  "lab": "Playing spin",
+  "t": "Use your<br>feet",
+  "b": "Facing spin in the nets, using your feet and the crease."
+ },
+ {
+  "kind": "content",
+  "photo": "sweep.jpg",
+  "pos": "50% 55%",
+  "lab": "Sweeps & reverse sweeps",
+  "t": "Sweep and<br>reverse",
+  "b": "Closed-skill work on ramps, sweeps and reverse sweeps."
+ },
+ {
+  "kind": "content",
+  "photo": "pace.jpg",
+  "pos": "50% 40%",
+  "lab": "Using pace",
+  "t": "Face<br>real pace",
+  "b": "Bowling machines on site to train against genuine pace."
+ },
+ {
+  "kind": "content",
+  "photo": "fourball.jpg",
+  "pos": "50% 45%",
+  "lab": "3-ball & 4-ball drills",
+  "t": "Read. Decide.<br>Execute.",
+  "b": "Our 3-ball and 4-ball drills, ball after ball, under pressure."
+ },
+ {
+  "kind": "content",
+  "photo": "analysis.jpg",
+  "pos": "50% 45%",
+  "lab": "Video analysis",
+  "t": "Learn from<br>the best",
+  "b": "Breaking down Vaibhav Sooryavanshi's batting with the squad."
+ },
+ {
+  "kind": "content",
+  "photo": "feedback.jpg",
+  "pos": "50% 35%",
+  "lab": "Technique",
+  "t": "One-on-one<br>technique",
+  "b": "Dedicated technique time in small groups, built around your Individual Development Plan."
+ },
+ {
+  "kind": "content",
+  "photo": "idp.jpg",
+  "pos": "50% 35%",
+  "lab": "Development plan",
+  "t": "Your<br>plan",
+  "b": "Coaches prepare detailed notes on every player after every session."
+ },
+ {
+  "kind": "content",
+  "photo": "agility.jpg",
+  "pos": "50% 50%",
+  "lab": "Athletic development",
+  "t": "Quick<br>feet",
+  "b": "Speed and agility work built for the modern game."
+ },
+ {
+  "kind": "content",
+  "photo": "portrait.jpg",
+  "pos": "50% 40%",
+  "lab": "Mindset",
+  "t": "Back<br>yourself",
+  "b": "Learn how elite T20 cricketers think, and transform results with an advanced mindset."
+ },
+ {
+  "kind": "cta",
+  "photo": "cta.jpg",
+  "pos": "50% 50%"
+ }
 ]
