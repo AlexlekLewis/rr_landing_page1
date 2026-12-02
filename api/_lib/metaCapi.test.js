@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import crypto from 'node:crypto';
 import {
   META_CAPI_URL, sha256, normEmail, normPhone, normText, splitName, eventSourceUrl,
-  buildPurchasePayload, sendMetaPurchase, attributionMetadata,
+  buildPurchasePayload, sendMetaPurchase, attributionMetadata, buildLeadPayload, sendMetaLead,
 } from './metaCapi.js';
 
 const h = (v) => crypto.createHash('sha256').update(v).digest('hex');
@@ -147,5 +147,31 @@ describe('attributionMetadata', () => {
     });
     expect(attributionMetadata({}, null)).toEqual({});
     expect(attributionMetadata({ headers: { 'user-agent': 'x'.repeat(900) } }).client_user_agent).toHaveLength(500);
+  });
+});
+
+describe('Lead (free sign-ups)', () => {
+  const lead = {
+    eventId: 'reg-123',
+    person: { email: ' Parent@Example.COM ', phone: '0412 345 678', name: 'Priya Sharma', fbc: 'fb.1.1.ABC', fbp: 'fb.1.2.3', ip: '1.2.3.4', userAgent: 'UA' },
+    sourceUrl: 'https://rramelbourne.com/tours/info-night',
+    contentName: 'HPC Camp 2027 info night',
+  };
+  it('hashes personal data and keeps the registration id as event_id', () => {
+    const p = buildLeadPayload({ ...lead, now: 1700000000000 });
+    const e = p.data[0];
+    expect(e).toMatchObject({ event_name: 'Lead', event_id: 'reg-123', event_time: 1700000000, action_source: 'website', event_source_url: 'https://rramelbourne.com/tours/info-night' });
+    expect(e.user_data).toMatchObject({ em: [h('parent@example.com')], ph: [h('61412345678')], fn: h('priya'), ln: h('sharma'), fbc: 'fb.1.1.ABC', fbp: 'fb.1.2.3', client_ip_address: '1.2.3.4', client_user_agent: 'UA' });
+    expect(JSON.stringify(p)).not.toContain('Parent@');
+  });
+  it('is skipped without a token and never throws', async () => {
+    expect(await sendMetaLead(lead, { env: {} })).toEqual({ skipped: 'no_token' });
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const down = vi.fn().mockRejectedValue(new Error('ECONNRESET'));
+    expect(await sendMetaLead(lead, { env: { META_CAPI_ACCESS_TOKEN: 't' }, fetchImpl: down })).toMatchObject({ ok: false });
+    err.mockRestore();
+    const ok = vi.fn().mockResolvedValue({ ok: true });
+    expect(await sendMetaLead(lead, { env: { META_CAPI_ACCESS_TOKEN: 't' }, fetchImpl: ok })).toEqual({ ok: true });
+    expect(JSON.parse(ok.mock.calls[0][1].body).data[0].event_name).toBe('Lead');
   });
 });

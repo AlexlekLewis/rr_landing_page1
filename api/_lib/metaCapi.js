@@ -1,5 +1,6 @@
 // ============================================================
-// Meta Conversions API: server-side Purchase for every paid Stripe Checkout.
+// Meta Conversions API: server-side Purchase for every paid Stripe Checkout,
+// and Lead for free sign-ups (sendMetaLead, at the bottom).
 // ============================================================
 // Called from api/stripe-webhook.js on checkout.session.completed. event_id is
 // the Checkout Session id, the same eventID the success pages give the browser
@@ -170,4 +171,67 @@ export function attributionMetadata(req, attribution) {
   put('client_ip_address', (fwd || '').split(',')[0] || headers['x-real-ip'], 64);
   put('client_user_agent', headers['user-agent'], 500);
   return out;
+}
+
+// ---- Lead (free sign-ups) -------------------------------------------------------------
+// Server-side Lead for sign-ups with no payment (first: the HPC Camp parent info nights,
+// api/hpc-info-night-register.js). event_id = the registration id, the same eventID the
+// page gives the browser Pixel Lead, so Meta counts it once.
+// `person` = { email, phone, name, fbc, fbp, ip, userAgent }.
+export function buildLeadPayload({ eventId, person = {}, sourceUrl, contentName, testEventCode, now = Date.now() }) {
+  const { first, last } = splitName(person.name);
+  const em = normEmail(person.email);
+  const ph = normPhone(person.phone);
+  const hashed = (v) => (v ? sha256(v) : null);
+  const event = {
+    event_name: 'Lead',
+    event_time: Math.floor(now / 1000),
+    event_id: String(eventId),
+    action_source: 'website',
+    event_source_url: sourceUrl || SITE_URL,
+    user_data: clean({
+      em: em ? [sha256(em)] : null,
+      ph: ph ? [sha256(ph)] : null,
+      fn: hashed(normText(first)),
+      ln: hashed(normText(last)),
+      country: sha256('au'),
+      client_ip_address: person.ip || null,
+      client_user_agent: person.userAgent || null,
+      fbc: person.fbc || null,
+      fbp: person.fbp || null,
+    }),
+    custom_data: clean({ content_name: contentName || null, currency: 'aud', value: 0 }),
+  };
+  return clean({ data: [event], test_event_code: testEventCode || null });
+}
+
+// Never throws. Same token, timeout and logging rules as sendMetaPurchase.
+export async function sendMetaLead({ eventId, person, sourceUrl, contentName }, { env = process.env, fetchImpl = globalThis.fetch, timeoutMs = 3000, now } = {}) {
+  try {
+    if (!eventId) return { skipped: 'no_event_id' };
+    const token = env.META_CAPI_ACCESS_TOKEN;
+    if (!token) return { skipped: 'no_token' };
+    const payload = buildLeadPayload({ eventId, person, sourceUrl, contentName, testEventCode: env.META_TEST_EVENT_CODE, now });
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const r = await fetchImpl(META_CAPI_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...payload, access_token: token }),
+        signal: ctrl.signal,
+      });
+      if (!r.ok) {
+        const text = await r.text().catch(() => '');
+        console.error(`Meta CAPI Lead ${eventId} failed: ${r.status} ${text.slice(0, 300)}`);
+        return { ok: false, status: r.status };
+      }
+      return { ok: true };
+    } finally {
+      clearTimeout(timer);
+    }
+  } catch (err) {
+    console.error(`Meta CAPI Lead ${eventId} error:`, err?.message || err);
+    return { ok: false, error: err?.message || String(err) };
+  }
 }
