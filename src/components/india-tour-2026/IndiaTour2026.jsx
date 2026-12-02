@@ -33,11 +33,11 @@ const IndiaTour2026 = () => {
     // Public and indexable. Sets the title + description; cleans up the
     // description on unmount so it does not leak onto the next route.
     // Links from ads and emails can go straight to a section: /tours#register (the booking
-    // form, "secure your place") or /tours#info-night. The page renders after the route
+    // form, "secure your place") or /tours#info-night (and /tours#pricing, #coaching, linked from /hpc). The page renders after the route
     // loads, so wait a moment before scrolling.
     useEffect(() => {
         const id = window.location.hash.replace('#', '');
-        if (!['register', 'info-night'].includes(id)) return undefined;
+        if (!['register', 'info-night', 'pricing', 'coaching'].includes(id)) return undefined;
         const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 400);
         return () => clearTimeout(t);
     }, []);

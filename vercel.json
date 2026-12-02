@@ -185,6 +185,11 @@
       "permanent": true
     },
     {
+      "source": "/hpc-camp",
+      "destination": "/hpc",
+      "permanent": true
+    },
+    {
       "source": "/eliteprogram2026/playerDNAprofile",
       "destination": "https://rramsdnaprofile.vercel.app",
       "permanent": false

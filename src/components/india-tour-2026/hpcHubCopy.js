@@ -27,6 +27,9 @@ export const BOOK_HREF = '/tours#register';
 export const PRICES_HREF = '/tours#pricing';
 export const HEADLINE = 'Where IPL stars train.';
 export const SUBLINE = `Rajasthan Royals High Performance Centre Camp · Nagpur, India · ${TOUR_DATES_LABEL} · Players aged 12–24`;
+// Smooth-scroll to a section of /hpc.
+export const scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
 export const COVER_FALLBACK = 'We’ll cover this at the Info Night, or ask us below.';
 
 // Info night hosts, titles as on the Coaches page (same as ITInfoNightPage).

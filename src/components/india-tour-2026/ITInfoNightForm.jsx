@@ -68,7 +68,9 @@ const downloadIcs = (session, id) => {
     } catch { /* nothing to do */ }
 };
 
-const ITInfoNightForm = ({ onTrack, now }) => {
+// scrollTargetId: the section to bring into view after a sign-up ('register' on /tours/info-night,
+// 'info-night' on /hpc).
+const ITInfoNightForm = ({ onTrack, now, scrollTargetId = 'register' }) => {
     const sessions = useMemo(() => openSessions(now || new Date()), [now]);
     const preselect = useMemo(() => {
         try {
@@ -160,7 +162,7 @@ const ITInfoNightForm = ({ onTrack, now }) => {
             }
             setDone({ id: j.id, session: j.session });
             setBusy(false);
-            setTimeout(() => document.getElementById('register')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+            setTimeout(() => document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
         } catch {
             setFormError('We couldn’t reach our server. Please check your connection and try again.');
             setBusy(false);
