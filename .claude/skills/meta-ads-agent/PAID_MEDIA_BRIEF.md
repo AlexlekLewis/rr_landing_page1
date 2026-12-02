@@ -15,7 +15,11 @@ If you see a Meta problem before Stage 3, tell Andy. Don't fix it.
 **State on 3 Dec:**
 - **Agency account.** Andy is removing the agency (Amplify Business). It owns ad account #2 (1316486643867278) and the old Pixel 3125499870991789.
 - **Andy's own account.** He owns ad account `act_896411026629005` ("Rajasthan Royals Academy", Mastercard *4936) and Pixel `1537230401638983` ("RRA Melbourne", live on the site since 2 Dec).
-- **Open question.** Does Stage 3 apply to Andy's own account for the HPC Info Night campaign? Ask Andy and don't build until he answers.
+- **Decided by Andy, 3 Dec:**
+  - Stage 3 has started for **act_896411026629005 only**. Build the HPC Info Night campaign there: paused, $50/day test.
+  - Amplify is being removed today. Account #2 stays observe-only.
+  - The nightly report moves to **9pm**: plain English for a layperson, with recommendations. It's scheduled task trig_01J9BBHYdS79ZCi8S2q9ZZLu and runs at 8:52pm.
+  - Google goes **direct through Google's own API** (no connector). Guide Andy through it step by step.
 
 ## Guardrails (both channels)
 - **Without asking:** read, audit, research and report. On Google, and on Meta after handover, you may also pause wasteful or broken things and add negatives; tell Andy the same day.
