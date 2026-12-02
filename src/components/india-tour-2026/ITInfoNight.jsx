@@ -11,6 +11,13 @@ import heroTeamTalk from '../../assets/india-tour-2026/hero-team-talk.webp';
 import heroTeamTalkSm from '../../assets/india-tour-2026/hero-team-talk-sm.webp';
 import heroTeamTalkSmJpg from '../../assets/india-tour-2026/hero-team-talk-sm.jpg';
 
+// Your hosts for every info night (Andy, 2 Dec 2026: "put both Alex and I in the information
+// sessions as the hosts in the marketing"). Titles as on the Coaches page.
+const HOSTS = [
+    { name: 'Andy Crook', role: 'Academy Director', img: '/assets/coaches/andy-crook-leader-v3.jpg' },
+    { name: 'Alex Lewis', role: 'Director of Cricket · Academy Head Coach', img: '/assets/coaches/alex-lewis.jpg' },
+];
+
 // /tours/info-night: free parent info nights for the Rajasthan Royals HPC Camp 2027
 // (Meta ads send parents here). Same look as /tours: dark hero with the September 2026
 // team-talk photo, the brand pink/blue, Montserrat. Phone first: most visitors arrive from
@@ -56,8 +63,21 @@ const ITInfoNight = () => {
                         </motion.p>
                         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }}
                             className="mt-5 text-base md:text-xl text-white/80 font-medium leading-relaxed max-w-2xl">
-                            45 minutes online with Andy Crook, Academy Director, and Alex Lewis, Head Coach. The daily program, the coaches, safety and supervision, prices and payment plans. Bring your questions.
+                            45 minutes online with your hosts, Andy Crook and Alex Lewis. The daily program, the coaches, safety and supervision, prices and payment plans. Bring your questions.
                         </motion.p>
+                        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.18 }}
+                            className="mt-6 flex flex-wrap gap-x-6 gap-y-3" aria-label="Your hosts">
+                            {HOSTS.map((h) => (
+                                <div key={h.name} className="flex items-center gap-3 min-w-0">
+                                    <img src={h.img} alt={h.name} width="56" height="56" loading="eager"
+                                        className="w-14 h-14 rounded-full object-cover object-top border-2 border-rr-pink/70 shrink-0" />
+                                    <div className="min-w-0">
+                                        <div className="text-white font-black uppercase tracking-wide text-sm leading-tight">{h.name}</div>
+                                        <div className="text-white/70 text-xs font-semibold leading-snug">{h.role}</div>
+                                    </div>
+                                </div>
+                            ))}
+                        </motion.div>
                         {next && (
                             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
                                 className="mt-7 flex flex-col sm:flex-row sm:items-center gap-4">
