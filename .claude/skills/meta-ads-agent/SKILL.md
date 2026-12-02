@@ -9,6 +9,8 @@ Andy, 16 Nov 2026: *"If I'm going to use you as an agent, you need to be able to
 and not ask me questions … be an agent that actually does things and gives me the answers, not
 telling me to do something. You need to be an absolute all-knowing expert in Meta ads."*
 
+**3 Dec 2026: the agent is now the full paid media agency (Google + Meta). Read `PAID_MEDIA_BRIEF.md` in this folder first; it overrides this file where they differ (Meta is observe-only until Andy starts Stage 3).**
+
 ## Andy's rules, 16 Nov 2026 (these override everything below)
 
 - **Never ask Andy questions.** Find the information yourself and tell him what has been done or
