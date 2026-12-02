@@ -31,6 +31,7 @@ const Cafe = ({ alt, className }) => (
 );
 import { CAMP_PDF, TOUR_STATUS, REGISTRATIONS_CLOSE_AT } from './itCopy';
 import ITCountdown from './ITCountdown';
+import { upcomingSessions } from '../../lib/hpcInfoNights';
 
 const scrollToRegister = () =>
     document.getElementById('register')?.scrollIntoView({ behavior: 'smooth' });
@@ -183,6 +184,17 @@ const ITHero = ({ copy }) => {
                         <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                         </svg>
+                    </button>}
+
+                    {/* Free online info night (Andy, 2 Dec 2026): the easy next step for anyone not ready to book. */}
+                    {!closed && upcomingSessions().length > 0 && <button
+                        type="button"
+                        onClick={() => document.getElementById('info-night')?.scrollIntoView({ behavior: 'smooth' })}
+                        data-cta="hero-info-night"
+                        className="inline-flex items-center justify-center gap-2 text-white border border-white/35 hover:border-rr-pink rounded-full px-6 py-4 font-bold uppercase tracking-widest text-sm transition-colors w-full sm:w-auto"
+                    >
+                        <span className="w-2 h-2 rounded-full bg-rr-pink" aria-hidden="true" />
+                        Free online info night
                     </button>}
 
                     {/* The official camp document. Size is stated up front — it is a big

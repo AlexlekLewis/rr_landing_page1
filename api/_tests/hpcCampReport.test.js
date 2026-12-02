@@ -49,3 +49,18 @@ describe('funnel', () => {
         expect(r.html).toContain('b@x');
     });
 });
+
+describe('info night sign-ups', () => {
+    it('counts per session, and says when the page is not live yet', async () => {
+        const { infoNightSummary } = await import('../_lib/hpcCampReport.js');
+        const rows = [
+            { created_at: at(2), session_date: '2026-12-17' },
+            { created_at: at(-40), session_starts_at: '2026-12-29T20:00:00+11:00' },
+            { created_at: at(3), session_date: '2026-12-17', notes: 'TEST' },
+        ];
+        const s = infoNightSummary(rows, reportWindows(NOW));
+        expect(s).toMatchObject({ total: 2, yesterday: 1, week: 2 });
+        expect(s.bySession.slice(0, 2)).toEqual([['Thu 17 Dec · 8:00pm', 1], ['Tue 29 Dec · 8:00pm', 1]]);
+        expect(renderReport({ events, bookings, infoNights: null, now: NOW }).html).toContain('sign-up page isn’t live yet');
+    });
+});

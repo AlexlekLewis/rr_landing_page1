@@ -40,7 +40,11 @@ export default async function handler(req, res) {
     if (bErr) return res.status(500).json({ error: bErr.message });
     const real = (bookings || []).filter((b) => !/^TEST/i.test(b.notes || ''));
 
-    const report = renderReport({ events, bookings: real });
+    // Info night sign-ups: null until the Meta agent's table exists.
+    const { data: inRows, error: inErr } = await sb.from('hpc_info_night_registrations').select('*').limit(5000);
+    const infoNights = inErr ? null : inRows || [];
+
+    const report = renderReport({ events, bookings: real, infoNights });
     if (req.query?.dry === '1') return res.status(200).json({ subject: report.subject, html: report.html });
 
     const to = (cfg.recipients || []).filter(Boolean);
