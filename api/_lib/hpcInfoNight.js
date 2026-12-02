@@ -8,8 +8,8 @@
 //   SUPABASE_SERVICE_ROLE_KEY      writes hpc_info_night_registrations
 //   RESEND_API_KEY                 sends the emails
 //   RESEND_FROM_EMAIL              optional; default "Royals Melbourne Academy <info@rramelbourne.com>"
-//   HPC_INFO_NIGHT_ZOOM_LINKS      {"2026-12-17":"https://...zoom.us/j/..."}  (server only, never on the page)
-//   HPC_INFO_NIGHT_RECORDINGS      optional {"2026-12-17":"https://..."} for "Sorry we missed you"
+//   HPC_INFO_NIGHT_ZOOM_LINKS      {"2026-12-16":"https://...zoom.us/j/..."}  (server only, never on the page)
+//   HPC_INFO_NIGHT_RECORDINGS      optional {"2026-12-16":"https://..."} for "Sorry we missed you"
 //   META_CAPI_ACCESS_TOKEN         optional, server-side Lead (api/_lib/metaCapi.js)
 // ============================================================
 import { createClient } from '@supabase/supabase-js';
