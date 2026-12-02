@@ -174,7 +174,7 @@ const ITInfoNightForm = ({ onTrack, now, scrollTargetId = 'register' }) => {
             {/* 1. The night */}
             <div data-error={!!errors.session_id}>
                 <p id="in-session" className={label}>Choose a night <Req /></p>
-                <p className="text-xs text-rr-charcoal/70 font-medium -mt-1 mb-3">All 8:00pm Melbourne time, 45 minutes, on Zoom.</p>
+                <p className="text-xs text-rr-charcoal/70 font-medium -mt-1 mb-3">All 8:15pm Melbourne time, 45 minutes, on Zoom.</p>
                 <div role="radiogroup" aria-labelledby="in-session" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {sessions.map((s) => {
                         const on = f.session_id === s.id;

@@ -3,7 +3,7 @@
 // GET /api/hpc-info-night-cron: HPC Camp 2027 info night emails. Vercel cron, every
 // 15 minutes (vercel.json). Sends, once each (the *_sent_at columns):
 //   the confirmation again if the sign-up's own send failed,
-//   the 24h reminder ("Tomorrow night, 8:00pm"), the 1h reminder ("We start at 8:00pm"),
+//   the 24h reminder ("Tomorrow night, 8:15pm"), the 1h reminder ("We start at 8:15pm"),
 //   the follow-up 2h after the session ends ("Thanks for coming" if attended is true,
 //   otherwise "Sorry we missed you" with the recording and the next night).
 // Timing rules: dueEmail() in src/lib/hpcInfoNight.js. Cancelled rows are never emailed.
