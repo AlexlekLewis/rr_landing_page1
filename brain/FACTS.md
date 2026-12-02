@@ -84,3 +84,19 @@ Check this before writing any on-screen claim. Add the source and date to every 
 - [2026-12-01] Sooryavanshi AT the HPC: `public/tours/hpc-home-of-the-royals.mp4` (Royals' own HPC film on rramelbourne.com/tours, 720x1080), 0.0–1.2s: thigh pad reads "VAIBHAV 12". Burnt-in caption "BECAUSE DREAMS" at ~80% height (cover with our caption, never blur). Andy approved one shot of it for the HPC promo (1 Dec 2026), overriding the STYLE.md "don't use" note for that shot. Tours page copy: the HPC is "where Brijesh Sharma and Vaibhav Sooryavanshi were discovered" and where aspiring Royals players trial.
 - [2026-12-01] Sooryavanshi also appears in `public/tours/hpc-home-of-the-royals.mp4` at ~14.5–16.0s, batting in front of the HPC building ("SPORT IS SPIRITUAL"); burnt-in caption "DREAM". Confirmed by Andy, 1 Dec 2026.
 - [2026-12-02] The Royals are fine with the Sooryavanshi HPC clips (from hpc-home-of-the-royals.mp4) being used in the HPC promo, including paid ads. SOURCE: Andy, 2 Dec 2026.
+
+## T20 Elite Program 2027: video brief (Andy, 2 Dec 2026)
+- **Format:** 12-week program; 48–60 hours of content; 4 hours of contact time a week. Launched 2026 and a huge hit; player and parent feedback overwhelming (testimonials in Drive).
+- **Membership:** members become eligible for other programs. It is part of the Royals Scouting program for training partners.
+- **Positioning:** immersive, high energy, high impact, highly intense, transformational. It's called T20, but it's built for short-format cricket: pull on power when required, use 360 when required, at the right time of year to learn new skills.
+- **Content:**
+  - power, 360, and thinking through challenging game scenarios
+  - technology
+  - group work
+  - 1-on-1, 1-on-2 and 1-on-3 matchups
+  - scenario sessions for execution, built by head coach Alex Lewis
+- **Bowling:** right for all types of bowlers. Spinners have a significant section (lots of bowling). Fast and medium pacers follow Cricket Victoria rules, so frame fast-bowling workload carefully.
+- **Must include:**
+  - the Sooryavanshi clip that went viral in India (seen globally)
+  - Mitch Clark: scouted during the program by Sid Lahiri, announced as going to the Royals High Performance Centre by the time the video runs
+- **Where it runs:** Melbourne, plus a Perth program. About 60s; world-class, emotional and exciting.
