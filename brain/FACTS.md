@@ -111,3 +111,22 @@ Check this before writing any on-screen claim. Add the source and date to every 
   - **Cities:** one film for Melbourne and Perth. Don't mention Perth in the film.
   - **Footage:** Content › T20 Elite program, including Cutting Edge Cricket Centre (7 lanes). Andy is adding more.
 - [2026-12-02] T20 Elite 2027 start = Tuesday 13 April 2027 (first Tuesday after the Victorian April school holidays; government Term 2 starts Mon 12 Apr 2027 per vic.gov.au / education.vic.gov.au). Derived by Claude from Andy's rule: confirm with Andy before it goes on screen.
+
+## T20 Elite: verified quotes (Whisper, 2 Dec 2026; files in Content › T20 Elite Program)
+- **Alex Lewis, head coach**, group debrief, `Website working copies/PANA2316_00720672.mp4`:
+  - ~1:35: "The sweep shot in the 90s was a revolution. The reverse sweep in the 2000s was almost rude. Now, it is part of the game. You need to have it."
+  - ~1:56: "Hitting with power sometimes just requires you to experience it."
+  - ~2:50: "This is the environment where you let go of judgement and you run towards it."
+  - ~1:08: "You've got 12 weeks."
+- **Alex**, `PANA2317_00725952.mp4`: "In any elite system, you won't have enough coaches to throw. You have to be really good for your mate. … So your first opportunity to be an elite trainer starts right now."
+- **Alex**, `Andy and Alex.mp4`:
+  - ~0:07: "they're running towards exactly what we want them to run towards, which is making mistakes, going outside their comfort zone, exploring their game."
+  - ~2:19: "They all want to be challenged. They all want to be pushed outside their comfort zone."
+- **Alex**, team room, `Head Coach Analysing V.Suryavanshi.MOV`: "we're teaching you how to reach for power … if I need power, how am I going to reach for it?"
+- **Andy**, `Andy Questions and Answers.mp4`:
+  - ~1:18: "It really is a T20 program, very power-based … it will change their game."
+  - ~2:23: "T20 cricket and short format cricket is obviously in the DNA of the Royals."
+- **Neurovision warm-up**, `IMG_2946`: "priming the eyes" (exercises from Dr Shah, Neurovision).
+- **Player**, `PANA2207`: "Just a bit of a different experience to usual club cricket … over the last few years my cricket just hasn't really progressed as much. So I'm hoping to get a new outlook."
+- **Mum** (testimonials): "a lot more shots, a lot more challenges, a lot more power … it's been absolutely amazing watching their growth." Her opening names her son: never use it.
+- **Dad** (testimonials): "Coaches have challenged the boys in different aspects of the T20 game style." His other lines name his son: never use them.
