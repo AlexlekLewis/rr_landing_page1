@@ -164,7 +164,7 @@ with `utm_source` / `page_referrer`), joined by `lower(trim(email))` to paid row
 
 ## HPC Camp 2027 parent info nights (agreed 2 Dec 2026)
 
-- Sessions are Thu 17 Dec, Tue 29 Dec, Wed 13 Jan and Thu 4 Feb, all 8pm Melbourne time, 45 min, on Andy's paid Zoom.
+- Sessions are Wed 16 Dec, Tue 29 Dec, Wed 13 Jan and Wed 3 Feb, all 8:15pm Melbourne time (hosts join 8:00pm), 45 min, on Andy's paid Zoom (changed by Andy 2 Dec; was Thu 17 Dec and Thu 4 Feb at 8pm). Dates live in src/lib/hpcInfoNights.js; HPC_INFO_NIGHT_ZOOM_LINKS is keyed by these ids.
 - **Alex Lewis (alex.lewis@rramelbourne.com) delivers with Andy on every session.**
   - Name him as co-presenter everywhere.
   - Make him an alternative host / co-host on every Zoom meeting.
