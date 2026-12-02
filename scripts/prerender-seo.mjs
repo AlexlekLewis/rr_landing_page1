@@ -44,7 +44,7 @@ const NEWS_ROUTES = ['/news', ...NEWS_STORIES.map((n) => `/news/${n.slug}`)];
 // centre's own title, description and address.
 const { LOCATION_ROUTES } = await import('../src/components/locations/venues.js');
 
-const ROUTES = [...NEWS_ROUTES, ...LOCATION_ROUTES, '/programs', '/performance-squads', '/performance-squads-open-trial', '/sid-juniors', '/junior-royals', '/spin-club', '/power-league', '/lower-plenty-junior-royals-day'];
+const ROUTES = [...NEWS_ROUTES, ...LOCATION_ROUTES, '/programs', '/performance-squads', '/performance-squads-open-trial', '/sid-juniors', '/junior-royals', '/spin-club', '/power-league', '/lower-plenty-junior-royals-day', '/tours/info-night'];
 
 const escapeAttr = (s) =>
     String(s)

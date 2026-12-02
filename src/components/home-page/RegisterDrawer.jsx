@@ -4,6 +4,8 @@ import { X, ArrowRight, ChevronLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { PROGRAM_ROW as LP_JR_DAY_ROW, LP_JR_DAY_ROUTE, lpJrDayOpen } from '../lower-plenty-junior-royals-day/lpJrDayPromo';
+import { utmSearchParams } from '../../lib/attribution';
+import { track } from '../../lib/metaPixel';
 
 const AGE_GROUPS = ['U10', 'U12', 'U14', 'U16', 'U18', 'Adult'];
 const SKILL_LEVELS = ['Beginner', 'Intermediate', 'Advanced', 'Elite'];
@@ -20,7 +22,7 @@ const GENDER_OPTIONS = ['Male Cricket', 'Female Cricket', 'No Preference'];
 // 9:00pm (lpJrDayOpen). REVIEW 26 OCT 2026 — delete it and its import.
 const PROGRAMS = [
     ...(lpJrDayOpen() ? [{ label: LP_JR_DAY_ROW.heroLabel, route: LP_JR_DAY_ROUTE, urgency: LP_JR_DAY_ROW.drawerUrgency }] : []),
-    { label: 'Spin Club', route: '/spin-club', urgency: 'Spin bowlers 10 to 25 — Wednesday nights until 25 Nov at Mickleham and Cranbourne North, $60 a night incl. GST' },
+    { label: 'Spin Club', route: '/spin-club', urgency: 'Spin bowlers 10 to 25 — every Wednesday at Mickleham and Cranbourne North, $60 a week incl. GST' },
     { label: 'Performance Squads', route: '/performance-squads', urgency: 'Register your interest for the next intake' },
     { label: 'Junior Royals', route: '/junior-royals', urgency: 'Join any week — Mondays at Mickleham, Wednesdays at Cranbourne North, 5–7pm, $44.95 a week incl. GST' },
 ];
@@ -129,7 +131,7 @@ const PathUpcoming = ({ onBack, onSuccess }) => {
         setLoading(true);
         setError('');
         try {
-            const params = new URLSearchParams(window.location.search);
+            const params = utmSearchParams();
             const { error: err } = await supabase.from('upcoming_program_interest').insert([{
                 ...form,
                 utm_source: params.get('utm_source') || null,
@@ -138,6 +140,7 @@ const PathUpcoming = ({ onBack, onSuccess }) => {
                 page_referrer: document.referrer || null,
             }]);
             if (err) throw err;
+            track('Lead', { content_name: 'Home register: upcoming programs', content_category: 'upcoming-program-interest' });
             onSuccess('We\'ll be in touch as soon as new programs are announced. Our team will match you to the right opportunity.');
         } catch {
             setError('Something went wrong. Please try again or email us directly.');
@@ -201,7 +204,7 @@ const PathMoreInfo = ({ onBack, onSuccess }) => {
         setLoading(true);
         setError('');
         try {
-            const params = new URLSearchParams(window.location.search);
+            const params = utmSearchParams();
             const { error: err } = await supabase.from('general_enquiries').insert([{
                 ...form,
                 utm_source: params.get('utm_source') || null,
@@ -210,6 +213,7 @@ const PathMoreInfo = ({ onBack, onSuccess }) => {
                 page_referrer: document.referrer || null,
             }]);
             if (err) throw err;
+            track('Lead', { content_name: 'Home register: more information', content_category: 'general-enquiry' });
             onSuccess('Thanks for reaching out. One of our team will be in touch within 48 hours to help find the right program for you.');
         } catch {
             setError('Something went wrong. Please try again or email us directly.');

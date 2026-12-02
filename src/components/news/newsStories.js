@@ -47,6 +47,62 @@ const IMG = '/assets/news';
 
 export const NEWS_STORIES = [
     {
+        slug: 'weekly-wrap-23-29-november',
+        sites: ['rra-melbourne'],
+        brand: 'Weekly Wrap',
+        type: 'article',
+        publishedAt: '2026-11-30',
+        title: 'Ghotra’s 6/21 and Gandhi’s unbeaten 82 headline the Weekly Wrap',
+        excerpt:
+            'Jaskaran Ghotra took 6/21, Ranen Gandhi made 82 not out and Aadhya Patel hit 78 not out in a rain-hit week of club cricket for our program players.',
+        heroImage: `${IMG}/weekly-wrap-23-29-nov-header.jpg`,
+        heroAlt: 'Weekly Wrap, 23 to 29 November: our top performers in club cricket',
+        gallery: [
+            { src: `${IMG}/weekly-wrap-23-29-nov-top-knocks.jpg`, alt: 'Top knocks, 23 to 29 November' },
+            { src: `${IMG}/weekly-wrap-23-29-nov-top-spells.jpg`, alt: 'Top spells, 23 to 29 November' },
+        ],
+        galleryAspect: '4/5',
+        body: paragraphs(
+            'Jaskaran Ghotra’s 6/21 and Ranen Gandhi’s unbeaten 82 led the way as players from our T20 Elite Program, Power Game Pre-Season and Performance Squads made the most of a rain-hit week of club cricket from 23 to 29 November.',
+            'Ghotra ripped through Oakleigh with 6/21 from 7.3 overs as Moorabbin Saints’ Under-17s won by 60 runs. Shivang Kotnala backed him up with 3/2 from five overs in the same innings.',
+            'Kotnala had already starred for Moorabbin’s Under-18s, hitting 51 not out off 23 balls, taking 1/16 and holding two catches in a six-wicket win.',
+            'Gandhi steered Parkdale’s Under-17s to a 10-wicket win over Clayton District, finishing 82 not out off 59 balls.',
+            'Aadhya Patel made 78 not out off 58 balls, with 14 fours, for West Point Titans’ Under-16 girls, and took two catches before the game was abandoned.',
+            'Siddhant Goel followed last week’s unbeaten 86 with 68 off 84 balls in a First XI win by 47 runs, and Yamun Yadev hit 60 off 72 as Eastern Rebels’ Grade 4B side beat United Stars by 58 runs.',
+            'Gurjaap Goraya made 50 not out for Cranbourne Meadows’ Under-14s in a 45-run win, and Anuki Dassanayake smashed 49 not out off 25 balls, with four sixes, as Glen Waverley’s Under-18s won by 21 runs.',
+            'Sanveer Cheema batted through for 38 not out off 65 balls for Ivanhoe’s Under-13s, and Saisha Hans made 31 not out off 20 balls in Edinburgh’s 59-run win in girls’ Stage 2.',
+        ),
+    },
+    {
+        // RRA Melbourne only (Andy, 27 Nov 2026): Academy games outside the Power League are not on Power Cricket.
+        // Quotes approved by Andy. Hero: still from Drive "Every 6 from 28th September" (banner behind).
+        slug: 'rra-melbourne-xi-v-fitzroy-doncaster-showcase',
+        sites: ['rra-melbourne'],
+        brand: 'Match Preview',
+        type: 'article',
+        publishedAt: '2026-11-27',
+        title: 'RRA Melbourne XI to take on Fitzroy Doncaster’s Dowling Shield side in T20 showcase',
+        excerpt:
+            'A Rajasthan Royals Academy Melbourne XI meets Fitzroy Doncaster’s Under-16 Dowling Shield team in a T20 showcase on Sunday 6 December, with Andy Edwards called up after back-to-back club hundreds.',
+        heroImage: `${IMG}/rra-xi-v-fitzroy-hero.jpg`,
+        heroAlt: 'A batter swings hard in front of the Power League and rramelbourne.com boundary banner',
+        gallery: [
+            { src: `${IMG}/rra-xi-v-fitzroy-bowler.jpg`, alt: 'A bowler runs in with the rramelbourne.com banner behind' },
+            { src: `${IMG}/rra-xi-v-fitzroy-team.jpg`, alt: 'Academy players walk off in front of the rramelbourne.com and Whitewall banners' },
+            { src: `${IMG}/rra-xi-v-fitzroy-banner.jpg`, alt: 'An Academy player in front of the Rajasthan Royals Academy banner' },
+            { src: `${IMG}/rra-xi-v-fitzroy-tent.jpg`, alt: 'A fielder throws beside the Royals Academy tent' },
+        ],
+        body: paragraphs(
+            'A Rajasthan Royals Academy Melbourne XI will take on Fitzroy Doncaster’s Under-16 Dowling Shield team in a T20 showcase match on Sunday 6 December.',
+            'The game gives players from the Academy’s programs and Performance Squads the chance to test themselves against one of Victoria’s top under-16 sides, away from the Power League.',
+            '“These are the types of games we want our players to have the opportunity to play in,” Academy Director Andy Crook said. “Showcase games like this let players from our programs across the year, and from our Performance Squads, show what they can do in a different environment, outside the Power League.”',
+            '“Playing a Dowling Shield side over 20 overs is a real test, and exactly the kind of challenge we want for the group.”',
+            'Captain-coach Jinang Shah leads the side, and Andy Edwards comes in on the back of consecutive club hundreds for Mill Park.',
+            'Squad: Jinang Shah (c, captain-coach), Andy Edwards, Aston Burns, Ryan Setia, Leith Salwathura, Priyam Sharma, Harry Hume (wk), Veersumatt Singh Sidhu, Jake Frederiksen, Aarnav Porwal, Cooper Lewin, Jake Keena.',
+            'Play starts at 9:30am on Sunday 6 December at Schramms Reserve, Ground 2.',
+        ),
+    },
+    {
         // Also in Power Cricket's feed (tagged for both sites). Andy, 25 Nov 2026; image supplied by Andy.
         slug: 'sooryavanshi-204-off-53-record-night',
         sites: ['rra-melbourne'],
@@ -188,10 +244,10 @@ export const NEWS_STORIES = [
             'In September 2026, our first touring group spent a week training at the Rajasthan Royals High Performance Centre in Nagpur, the home training and high performance base of the Rajasthan Royals.',
             'Over seven nights at the centre, the group had six full coaching days and played a match on turf. Days were built around turf nets and centre-wicket sessions, against the pace and spin that India is famous for.',
             'The coaching came from inside the Royals. Faiz Fazal, Indian cricket legend and former Royals cricketer, worked one-on-one with batters on everything from the grip to a plan at the crease. Siddharth Trivedi, legendary Rajasthan Royals bowler, watched every ball in the bowling nets. Somi Bhinder, resident coach at the centre, ran sessions on the training ground, and Sid Lahiri, Head of International Player Development at the Rajasthan Royals, ran net sessions on turf.',
-            'A professional set-up coaches more than batting, so the plan went beyond the nets: strength and conditioning, focus under match-day pressure, hydration and recovery, and video analysis with individual feedback.',
+            'A professional set-up coaches more than batting, so the plan went beyond the nets: strength and conditioning, focus under match-day pressure, and hydration and recovery.',
             'Between sessions the players rested in the players’ lounge, the same room the Royals players use. There was time to see India too: members of the group went on a tiger safari.',
-            'Our next tour is planned for April 2027 and runs for about ten days. Exact dates are not set yet. Register your interest and we will write to you with the dates, the price and what it includes. It costs nothing and commits you to nothing.',
+            'Our next tour runs for two weeks, from 27 March to 10 April 2027, during the IPL season. Register your interest and we will write to you with the price and what it includes. It costs nothing and commits you to nothing.',
         ),
-        cta: { label: 'See the April 2027 tour', href: '/tours' },
+        cta: { label: 'See the 2027 tour', href: '/tours' },
     },
 ];

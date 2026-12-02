@@ -9,7 +9,7 @@ describe('weekend wrap', () => {
         expect(wrapFromFeed(null)).toBeNull();
     });
     it('shows the newer weekend', () => {
-        const next = { ...LOCAL_WRAP, id: '2026-11-27', to: '2026-11-29' };
+        const next = { ...LOCAL_WRAP, id: '2099-01-01', to: '2099-01-03' };
         expect(newerWrap(LOCAL_WRAP, next)).toBe(next);
         expect(newerWrap(next, LOCAL_WRAP)).toBe(next);
         expect(newerWrap(LOCAL_WRAP, null)).toBe(LOCAL_WRAP);

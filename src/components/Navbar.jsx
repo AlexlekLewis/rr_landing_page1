@@ -25,11 +25,12 @@ const LC_NAV = [
 
 // India Tour 2026 — on-page section anchors (ids set in IndiaTour2026.jsx)
 const IT_NAV = [
-    { label: 'SEPT 2026', id: 'september-2026' },
-    { label: 'VIDEOS', id: 'videos' },
-    { label: 'WHY GO', id: 'benefits' },
+    // Andy, 2 Dec 2026: "very bunched up", so four links. Sept 2026, videos and packing
+    // are a scroll away under these.
+    { label: 'EXPERIENCE', id: 'inside' },
+    { label: 'THE HPC', id: 'home-of-the-royals' },
     { label: 'COACHES', id: 'coaching' },
-    { label: 'COSTS', id: 'pricing' },
+    { label: 'PRICES', id: 'pricing' },
 ];
 
 const HOME_NAV = [
@@ -80,12 +81,12 @@ const PC_NAV = [
 //                        (Alex, 16 Oct 2026). The row hides itself when
 //                        registrations close, Fri 23 Oct 9:00pm (lpJrDayOpen).
 //                        REVIEW 26 OCT 2026: pull the row and its import.
-//   Spin Club          — Wednesdays 7 Oct – 25 Nov 2026, sold one night at a
-//                        time, $60 incl. GST (Alex, 9 Oct 2026; spin-club/
-//                        scOptions.js). REVIEW 26 NOV 2026: pull the badge.
+//   Spin Club          — every Wednesday, weekly subscription, $60 incl. GST
+//                        (Alex, 27 Nov 2026; spin-club/scOptions.js).
+//                        REVIEW 18 DEC 2026: Christmas break until 27 Jan.
 export const PROGRAMS_DROPDOWN = [
     ...(lpJrDayOpen() ? [{ label: LP_JR_DAY_ROW.navLabel, route: LP_JR_DAY_ROUTE, badge: LP_JR_DAY_ROW.navBadge, badgeColor: 'bg-rr-pink' }] : []),
-    { label: 'Spin Club · Spinners 10-25', route: '/spin-club', badge: 'Wednesdays · $60 a night', badgeColor: 'bg-rr-pink' },
+    { label: 'Spin Club · Spinners 10-25', route: '/spin-club', badge: 'Wednesdays · $60 a week', badgeColor: 'bg-rr-pink' },
     // REVIEW 16 Dec 2026 — last Term 4 session; the badge is wrong after that.
     // Holiday camp (/junior-royals-holiday) taken off every promo surface 5 Oct 2026
     // (Alex): that camp finished 2 Oct. The page stays at its address for old links.
@@ -93,7 +94,7 @@ export const PROGRAMS_DROPDOWN = [
     { label: 'Performance Squads', route: '/performance-squads', badge: 'Register Your Interest', badgeColor: 'bg-green-500' },
     { label: 'Private Coaching', route: '/private-coaching', badge: 'Enquire now · all four centres', badgeColor: 'bg-green-500' },
     // Closed but real — it belongs here rather than in the home-page modal.
-    { label: 'Rajasthan Royals High Performance Centre Camp · India', route: '/tours', badge: 'Coming Soon · Register Now', badgeColor: 'bg-green-500' },
+    { label: 'Rajasthan Royals High Performance Centre Camp · India', route: '/tours', badge: 'Now Booking · Early Bird', badgeColor: 'bg-green-500' },
 ];
 
 // navLinksOverride replaces the variant's section links (e.g. /junior-royals).
@@ -138,7 +139,7 @@ const Navbar = ({ variant = 'lp1', onRegisterClick, ctaLabelOverride, ctaTargetO
     // Junior Royals (isLittleCrickets): the CTA points at the Term 4 booking form
     // (Mondays at Mickleham, Wednesdays at Cranbourne North, paid from 19 Oct 2026). One
     // label on the whole page: "Secure Your Place".
-    const ctaLabel = ctaLabelOverride || (isPSWelcome ? 'CONFIRM YOUR PLACE' : isMasterclass ? 'BOOK YOUR PLACE' : isPerformanceSquads ? 'REGISTER INTEREST' : (isHome || isIndiaTour) ? 'REGISTER NOW' : isMickleham ? 'BOOK ELITE TRIAL' : isCoaches ? 'EXPLORE PROGRAMS' : isLittleCrickets ? 'SECURE YOUR PLACE' : isLP2 ? 'SECURE YOUR PLACE NOW' : isHoliday ? 'SECURE YOUR PLACE' : 'REGISTER INTEREST');
+    const ctaLabel = ctaLabelOverride || (isPSWelcome ? 'CONFIRM YOUR PLACE' : isMasterclass ? 'BOOK YOUR PLACE' : isPerformanceSquads ? 'REGISTER INTEREST' : isIndiaTour ? 'BOOK NOW' : isHome ? 'REGISTER NOW' : isMickleham ? 'BOOK ELITE TRIAL' : isCoaches ? 'EXPLORE PROGRAMS' : isLittleCrickets ? 'SECURE YOUR PLACE' : isLP2 ? 'SECURE YOUR PLACE NOW' : isHoliday ? 'SECURE YOUR PLACE' : 'REGISTER INTEREST');
     const ctaTarget = ctaTargetOverride || (isPSWelcome ? 'confirm' : isMasterclass ? 'register' : isPerformanceSquads ? 'register-pay' : isIndiaTour ? 'register' : isMickleham ? 'register' : isCoaches ? 'join' : isPrivateCoaching ? 'eoi-form' : isLP2 ? 'checkout' : isHoliday ? 'secure-form' : isLittleCrickets ? 'registration-form' : 'apply-form');
 
     const scrollToForm = () => {

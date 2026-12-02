@@ -8,6 +8,8 @@ import { AT, TAGS, mediaAt, programsAt, coachesAt, allVenues, searchVenues } fro
 // @ts-expect-error plain JS data
 import { PROGRAMS_DROPDOWN } from '../Navbar';
 // @ts-expect-error plain JS data
+import { NIGHT_DATES } from '../spin-club/scOptions';
+// @ts-expect-error plain JS data
 import { INVITATION_ROUTES } from '../invitation/invitations.js';
 
 // Our centres (Andy, 27 Nov 2026). These tests keep the centre pages honest as the site
@@ -51,7 +53,9 @@ describe('centre pages', () => {
     });
 
     it('drops a program from the centre pages once its last night has been played', () => {
-        const after = new Date('2026-11-27T12:00:00+11:00'); // Spin Club's last night was 25 Nov
+        const last = NIGHT_DATES[NIGHT_DATES.length - 1].iso; // Spin Club's last night
+        const after = new Date(`${last}T12:00:00+11:00`);
+        after.setDate(after.getDate() + 1);
         expect(programsAt('mickleham', after).map((p: any) => p.route)).not.toContain('/spin-club');
     });
 

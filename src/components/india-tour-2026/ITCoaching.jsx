@@ -42,7 +42,7 @@ const COACHES = [
         image: '/assets/rra/romi-bhinder.png',
         bio:
             'Romi lives at the Rajasthan Royals High Performance Centre and trains the Royals players there all year ' +
-            'round. He is the legal guardian of Vaibhav Sooryavanshi.',
+            'round.',
     },
     {
         name: 'Faiz Fazal',
@@ -114,7 +114,7 @@ const ITCoaching = ({ copy }) => (
                     On our first tour in September 2026, these coaches ran the sessions at the Rajasthan
                     Royals High Performance Centre. Several work there all year with the Royals&rsquo; own
                     players, so you get the same coaching, drills and feedback they do. Who coaches the
-                    April 2027 tour is not set yet.
+                    2027 tour is not set yet.
                 </motion.p>
             </div>
 
