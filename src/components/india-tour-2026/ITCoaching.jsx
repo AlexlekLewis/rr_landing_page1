@@ -42,7 +42,7 @@ const COACHES = [
         image: '/assets/rra/romi-bhinder.png',
         bio:
             'Romi lives at the Rajasthan Royals High Performance Centre and trains the Royals players there all year ' +
-            'round. He is the legal guardian of Vaibhav Sooryavanshi.',
+            'round.',
     },
     {
         name: 'Faiz Fazal',
