@@ -20,6 +20,17 @@ import Stripe from 'stripe';
 import { consentErrors, consentColumns } from '../src/lib/governance.js';
 import { planFor, kitErrors, kitLines, kitTotalCents, kitSummary, priceTier } from '../src/lib/hpcCamp2027.js';
 import { TABLE, getSupabase, checkMember, buildStripeSession, baseFor } from './_lib/hpcCamp.js';
+import { attributionMetadata } from './_lib/metaCapi.js';
+
+// Ad attribution for the Stripe session metadata (the browser's getAttribution(), with the
+// request's ip and user agent). hpc_camp_2027_bookings has no utm/fbc columns, so this is
+// not saved on the booking row; `source` still keeps the landing query string.
+export function bookingAttribution(req, attribution) {
+    const out = attributionMetadata(req, attribution);
+    const fbclid = attribution && typeof attribution.fbclid === 'string' ? attribution.fbclid.trim().slice(0, 255) : '';
+    if (fbclid) out.fbclid = fbclid;
+    return out;
+}
 
 const TOUR_START = '2027-03-27';
 const MIN_AGE = 12;
@@ -132,7 +143,7 @@ export default async function handler(req, res) {
 
     try {
         const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-        const session = await stripe.checkout.sessions.create(buildStripeSession({ booking, plan, kit, base: baseFor(req) }));
+        const session = await stripe.checkout.sessions.create(buildStripeSession({ booking, plan, kit, base: baseFor(req), attribution: bookingAttribution(req, body.attribution) }));
         await sb.from(TABLE).update({ status: 'sent_to_stripe', stripe_session_id: session.id }).eq('id', booking.id);
         return res.status(200).json({ url: session.url, id: booking.id });
     } catch (e) {
