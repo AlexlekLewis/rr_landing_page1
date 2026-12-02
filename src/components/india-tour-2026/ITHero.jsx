@@ -212,7 +212,7 @@ const ITHero = ({ copy }) => {
                 {/* Meta ads send parents to the free Zoom info nights; a quiet way in from here too. */}
                 {!closed && openSessions().length > 0 && (
                     <Link to="/tours/info-night" data-cta="hero-info-night" className="inline-block mt-4 text-sm text-white/75 hover:text-white font-semibold underline decoration-rr-pink/70 underline-offset-4">
-                        Not ready to book? Join a free parent info night
+                        Not ready to book? Join a free info night
                     </Link>
                 )}
             </motion.div>

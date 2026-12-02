@@ -1,6 +1,6 @@
 /* global process */
 // ============================================================
-// GET /api/hpc-info-night-cron: HPC Camp 2027 parent info night emails. Vercel cron, every
+// GET /api/hpc-info-night-cron: HPC Camp 2027 info night emails. Vercel cron, every
 // 15 minutes (vercel.json). Sends, once each (the *_sent_at columns):
 //   the confirmation again if the sign-up's own send failed,
 //   the 24h reminder ("Tomorrow night, 8:00pm"), the 1h reminder ("We start at 8:00pm"),

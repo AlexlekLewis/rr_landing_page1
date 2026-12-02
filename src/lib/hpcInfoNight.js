@@ -1,5 +1,5 @@
 // ============================================================
-// HPC CAMP 2027 PARENT INFO NIGHTS: free 45-minute Zoom sessions with Andy Crook and Alex Lewis.
+// HPC CAMP 2027 INFO NIGHTS: free 45-minute Zoom sessions with Andy Crook and Alex Lewis.
 // One source of truth for the page (/tours/info-night), the sign-up API
 // (api/hpc-info-night-register.js), the reminder cron (api/hpc-info-night-cron.js) and
 // Andy's daily report. Plain ES module with .js imports so Node (Vercel) can load it too.
@@ -32,8 +32,8 @@ export const BOOKING_URL =
 export const TZ = 'Australia/Melbourne';
 export const HOST = 'your hosts Andy Crook (Academy Director) and Alex Lewis (Director of Cricket and Academy Head Coach)';
 export const HOST_EMAILS = ['andy.crook@whitewallsport.com', 'alex.lewis@rramelbourne.com']; // both on every session (Andy, 2 Dec 2026)
-export const TITLE = 'HPC Camp Parent Info Night';
-export const EVENT_NAME = 'Rajasthan Royals HPC Camp 2027: Parent Info Night';
+export const TITLE = 'HPC Camp Info Night';
+export const EVENT_NAME = 'Rajasthan Royals HPC Camp 2027: Info Night';
 
 // Early Bird end (11:59pm 31 Dec 2026, Melbourne), from the camp's own price rules.
 import { EARLY_BIRD_ENDS } from './hpcCamp2027.js';
@@ -59,10 +59,18 @@ export const COVER = [
     'How to book',
 ];
 
+// Who is signing up: players of any age (12 and over) come themselves; parents come for
+// younger players (Andy, 2 Dec 2026: "not everyone is 18 and under").
+export const ROLES = [
+    { value: 'player', label: 'I’m the player' },
+    { value: 'parent', label: 'I’m a parent or guardian' },
+];
+
 export const AGE_BANDS = [
     { value: '12-14', label: '12–14' },
     { value: '15-17', label: '15–17' },
-    { value: '18+', label: '18+' },
+    { value: '18-24', label: '18–24' },
+    { value: '25+', label: '25+' },
 ];
 
 export const MEMBER_OPTIONS = [
@@ -153,6 +161,7 @@ export function validateRegistration(body = {}, { now = new Date(), checkSession
     const mobileRaw = str(body.mobile, MAX.mobile);
     const mobile = normMobile(mobileRaw);
     const player_name = str(body.player_name, MAX.player_name);
+    const attendee_role = str(body.attendee_role, 10);
     const player_age_band = str(body.player_age_band, 10);
     const academy_member = str(body.academy_member, 10);
     const question = str(body.question, MAX.question);
@@ -165,8 +174,9 @@ export function validateRegistration(body = {}, { now = new Date(), checkSession
     else if (!EMAIL_RE.test(email)) errors.email = 'That email doesn’t look right. Please check it.';
     if (!mobileRaw) errors.mobile = 'Please enter your mobile number.';
     else if (!mobile) errors.mobile = 'Please enter an Australian mobile, like 0412 345 678.';
-    if (!AGE_BANDS.some((a) => a.value === player_age_band)) errors.player_age_band = 'Please choose your player’s age.';
-    if (!MEMBER_OPTIONS.some((m) => m.value === academy_member)) errors.academy_member = 'Please tell us if your player is an Academy member.';
+    if (!ROLES.some((r) => r.value === attendee_role)) errors.attendee_role = 'Please tell us if you’re the player or a parent.';
+    if (!AGE_BANDS.some((a) => a.value === player_age_band)) errors.player_age_band = 'Please choose the player’s age.';
+    if (!MEMBER_OPTIONS.some((m) => m.value === academy_member)) errors.academy_member = 'Please tell us if the player is an Academy member.';
     if (body.consent_emails !== true) errors.consent_emails = 'Please tick the box so we can email you the Zoom link.';
 
     return {
@@ -177,6 +187,7 @@ export function validateRegistration(body = {}, { now = new Date(), checkSession
             email,
             mobile: mobile || mobileRaw,
             player_name: player_name || null,
+            attendee_role,
             player_age_band,
             academy_member,
             question: question || null,

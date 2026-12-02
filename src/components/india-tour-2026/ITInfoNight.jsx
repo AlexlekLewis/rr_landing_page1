@@ -18,8 +18,8 @@ const HOSTS = [
     { name: 'Alex Lewis', role: 'Director of Cricket · Academy Head Coach', img: '/assets/coaches/alex-lewis.jpg' },
 ];
 
-// /tours/info-night: free parent info nights for the Rajasthan Royals HPC Camp 2027
-// (Meta ads send parents here). Same look as /tours: dark hero with the September 2026
+// /tours/info-night: free info nights for the Rajasthan Royals HPC Camp 2027
+// (Meta ads send players and parents here). Same look as /tours: dark hero with the September 2026
 // team-talk photo, the brand pink/blue, Montserrat. Phone first: most visitors arrive from
 // the Instagram/Facebook in-app browser, so the form sits straight under a short hero.
 // Title and description: src/seo/pageSeo.js. Sessions and rules: src/lib/hpcInfoNight.js.
@@ -54,7 +54,7 @@ const ITInfoNight = () => {
                         </motion.div>
                         <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.05 }}
                             className="text-4xl sm:text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-[0.95]">
-                            Free Parent <span className="block text-rr-pink">Info Night</span>
+                            Free <span className="block text-rr-pink">Info Night</span>
                         </motion.h1>
                         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}
                             className="mt-5 flex items-start gap-3 text-sm md:text-lg font-black text-white uppercase tracking-[0.12em] leading-snug max-w-3xl">

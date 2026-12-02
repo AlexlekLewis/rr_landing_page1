@@ -1,6 +1,6 @@
 /* global process, Buffer */
 // ============================================================
-// HPC Camp 2027 parent info nights: server side. Emails (confirmation, 24h and 1h
+// HPC Camp 2027 info nights: server side. Emails (confirmation, 24h and 1h
 // reminders, follow-up), Zoom links, the cron's send loop and markAttendance().
 // Sessions, timing rules and the .ics live in src/lib/hpcInfoNight.js (shared with the page).
 //
@@ -67,7 +67,7 @@ const shell = ({ heading, body }) => `<!DOCTYPE html>
       <table width="100%" style="max-width:560px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.06)">
         <tr><td style="padding:32px;background:linear-gradient(135deg,#E11F8F,#1226AA);text-align:center">
           <img src="https://rramelbourne.com/assets/Logo_White_Transparent.png" alt="Rajasthan Royals Academy Melbourne" width="96" style="display:inline-block;width:96px;height:auto;margin:0 0 12px" />
-          <p style="margin:0;color:rgba(255,255,255,.85);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase">HPC Camp 2027 · Parent Info Night</p>
+          <p style="margin:0;color:rgba(255,255,255,.85);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase">HPC Camp 2027 · Info Night</p>
           <h1 style="margin:8px 0 0;color:#fff;font-size:26px;font-weight:900;letter-spacing:-0.5px">${esc(heading)}</h1>
         </td></tr>
         <tr><td style="padding:32px">${body}
@@ -108,7 +108,7 @@ export function buildConfirmationEmail({ reg, session, joinUrl, now = new Date()
         heading: 'You’re in.',
         body: `
           <p style="margin:0 0 8px;color:#0a0a14;font-size:16px">Hi ${esc(firstName(reg.parent_name))},</p>
-          <p style="${P}">Thanks for registering for our free Parent Info Night about the Rajasthan Royals High Performance Centre Camp in Nagpur, 27 March – 10 April 2027.</p>
+          <p style="${P}">Thanks for registering for our free Info Night about the Rajasthan Royals High Performance Centre Camp in Nagpur, 27 March – 10 April 2027.</p>
           ${whenBox(s)}
           ${zoomHtml}
           <h2 style="${H2}">Add to calendar</h2>
@@ -120,7 +120,7 @@ export function buildConfirmationEmail({ reg, session, joinUrl, now = new Date()
     const text = [
         `Hi ${firstName(reg.parent_name)},`,
         '',
-        'Thanks for registering for our free Parent Info Night about the Rajasthan Royals High Performance Centre Camp in Nagpur, 27 March – 10 April 2027.',
+        'Thanks for registering for our free Info Night about the Rajasthan Royals High Performance Centre Camp in Nagpur, 27 March – 10 April 2027.',
         '',
         `When: ${fmtSessionLong(s)}`,
         `45 minutes, online on Zoom, with ${HOST}.`,
@@ -155,14 +155,14 @@ export function buildReminderEmail({ kind, reg, session, joinUrl }) {
             heading: `Tomorrow night, ${time}`,
             body: `
           <p style="margin:0 0 8px;color:#0a0a14;font-size:16px">Hi ${esc(firstName(reg.parent_name))},</p>
-          <p style="${P}">A reminder that our free Parent Info Night for the HPC Camp 2027 is tomorrow night.</p>
+          <p style="${P}">A reminder that our free Info Night for the HPC Camp 2027 is tomorrow night.</p>
           ${whenBox(s)}
           ${zoomHtml}
           <p style="${P}"><b>Bring your questions.</b> Andy will cover the daily program, the coaches, safety and supervision, prices and payment plans, and how to book.</p>`,
         });
         const text = [
             `Hi ${firstName(reg.parent_name)},`, '',
-            'A reminder that our free Parent Info Night for the HPC Camp 2027 is tomorrow night.', '',
+            'A reminder that our free Info Night for the HPC Camp 2027 is tomorrow night.', '',
             `When: ${fmtSessionLong(s)} (45 minutes, on Zoom)`, '',
             joinUrl ? `Join on Zoom: ${joinUrl}` : noLink, '',
             'Bring your questions.',
@@ -174,10 +174,10 @@ export function buildReminderEmail({ kind, reg, session, joinUrl }) {
     const html = shell({
         heading: `We start at ${time}`,
         body: `
-          <p style="${P}">Hi ${esc(firstName(reg.parent_name))}, the HPC Camp Parent Info Night starts at ${esc(time)} Melbourne time.</p>
+          <p style="${P}">Hi ${esc(firstName(reg.parent_name))}, the HPC Camp Info Night starts at ${esc(time)} Melbourne time.</p>
           ${zoomHtml}`,
     });
-    const text = `Hi ${firstName(reg.parent_name)}, the HPC Camp Parent Info Night starts at ${time} Melbourne time.\n\n${joinUrl ? `Join on Zoom: ${joinUrl}` : noLink}` + textFooter;
+    const text = `Hi ${firstName(reg.parent_name)}, the HPC Camp Info Night starts at ${time} Melbourne time.\n\n${joinUrl ? `Join on Zoom: ${joinUrl}` : noLink}` + textFooter;
     return { subject, html, text };
 }
 
@@ -193,14 +193,14 @@ export function buildFollowupEmail({ reg, session, recordingUrl = null, now = ne
             heading: 'Thanks for coming.',
             body: `
           <p style="margin:0 0 8px;color:#0a0a14;font-size:16px">Hi ${esc(firstName(reg.parent_name))},</p>
-          <p style="${P}">Thanks for joining us for the HPC Camp Parent Info Night. When you’re ready, you can book online in a few minutes.</p>
+          <p style="${P}">Thanks for joining us for the HPC Camp Info Night. When you’re ready, you can book online in a few minutes.</p>
           ${button(BOOKING_URL, 'Book a place')}
           ${early ? `<p style="${P}"><b>${esc(earlyLine)}</b></p>` : ''}
           <p style="${P}">Still have a question? Just reply to this email and Andy or the team will get back to you.</p>`,
         });
         const text = [
             `Hi ${firstName(reg.parent_name)},`, '',
-            'Thanks for joining us for the HPC Camp Parent Info Night. When you’re ready, you can book online in a few minutes:',
+            'Thanks for joining us for the HPC Camp Info Night. When you’re ready, you can book online in a few minutes:',
             BOOKING_URL, '',
             ...(early ? [earlyLine, ''] : []),
             'Still have a question? Just reply to this email and Andy or the team will get back to you.',
@@ -213,7 +213,7 @@ export function buildFollowupEmail({ reg, session, recordingUrl = null, now = ne
         heading: 'Sorry we missed you.',
         body: `
           <p style="margin:0 0 8px;color:#0a0a14;font-size:16px">Hi ${esc(firstName(reg.parent_name))},</p>
-          <p style="${P}">We’re sorry we missed you at the HPC Camp Parent Info Night on ${esc(fmtSessionLabel(session, ', '))}.</p>
+          <p style="${P}">We’re sorry we missed you at the HPC Camp Info Night on ${esc(fmtSessionLabel(session, ', '))}.</p>
           ${recordingUrl ? `<h2 style="${H2}">Watch the recording</h2>${button(recordingUrl, 'Watch the recording')}` : ''}
           ${next ? `<h2 style="${H2}">Join the next one</h2><p style="${P}">The next info night is <b>${esc(fmtSessionLong(next))}</b>.</p>${button(nextSessionUrl(next), `Save my place: ${fmtSessionLabel(next, ', ')}`)}` : ''}
           <h2 style="${H2}">Ready to book?</h2>
@@ -222,7 +222,7 @@ export function buildFollowupEmail({ reg, session, recordingUrl = null, now = ne
     });
     const text = [
         `Hi ${firstName(reg.parent_name)},`, '',
-        `We’re sorry we missed you at the HPC Camp Parent Info Night on ${fmtSessionLabel(session, ', ')}.`, '',
+        `We’re sorry we missed you at the HPC Camp Info Night on ${fmtSessionLabel(session, ', ')}.`, '',
         ...(recordingUrl ? [`Watch the recording: ${recordingUrl}`, ''] : []),
         ...(next ? [`The next info night is ${fmtSessionLong(next)}. Save your place: ${nextSessionUrl(next)}`, ''] : []),
         `Ready to book? ${BOOKING_URL}`,

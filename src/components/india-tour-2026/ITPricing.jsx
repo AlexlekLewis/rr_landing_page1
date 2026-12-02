@@ -98,7 +98,7 @@ const ITPricing = () => {
                     </p>
                 </div>
                 {openSessions().length > 0 && <p className="mt-5 text-sm text-rr-charcoal/80 font-medium">
-                    <Link to="/tours/info-night" data-cta="pricing-info-night" className="text-rr-pink font-bold hover:underline">Not ready to book? Join a free parent info night</Link>
+                    <Link to="/tours/info-night" data-cta="pricing-info-night" className="text-rr-pink font-bold hover:underline">Not ready to book? Join a free info night</Link>
                 </p>}
             </div>
         </section>

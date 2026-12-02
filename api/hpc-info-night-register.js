@@ -1,6 +1,6 @@
 /* global process */
 // ============================================================
-// POST /api/hpc-info-night-register: sign-up for a free HPC Camp 2027 parent info night
+// POST /api/hpc-info-night-register: sign-up for a free HPC Camp 2027 info night
 // (rramelbourne.com/tours/info-night). Free, so no shirt step and no governance boxes.
 //
 // 1. validate (same rules as the page, src/lib/hpcInfoNight.js); the night must still be open;
@@ -72,7 +72,7 @@ export default async function handler(req, res) {
         eventId: reg.id,
         person: { email: reg.email, phone: reg.mobile, name: reg.parent_name, fbc: reg.fbc, fbp: reg.fbp, ip: reg.client_ip, userAgent: reg.user_agent },
         sourceUrl: PAGE_URL,
-        contentName: 'HPC Camp 2027 parent info night',
+        contentName: 'HPC Camp 2027 info night',
     }).catch(() => null);
 
     // Confirmation. If it fails, the place is still saved and the cron retries in ~15 minutes.

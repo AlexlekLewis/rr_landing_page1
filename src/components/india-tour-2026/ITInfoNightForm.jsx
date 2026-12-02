@@ -4,10 +4,10 @@ import { Check, Loader2, CalendarPlus, ArrowLeft } from 'lucide-react';
 import { getAttribution } from '../../lib/attribution';
 import { track as pixel } from '../../lib/metaPixel';
 import {
-    openSessions, sessionById, fmtSessionLabel, validateRegistration, buildIcs, AGE_BANDS, MEMBER_OPTIONS, MAX,
+    openSessions, sessionById, fmtSessionLabel, validateRegistration, buildIcs, ROLES, AGE_BANDS, MEMBER_OPTIONS, MAX,
 } from '../../lib/hpcInfoNight';
 
-// Sign-up for a free HPC Camp 2027 parent info night (/tours/info-night).
+// Sign-up for a free HPC Camp 2027 info night (/tours/info-night).
 // FREE, so no training-shirt step and no governance boxes (CLAUDE.md). The Zoom link is
 // never on the page: api/hpc-info-night-register.js emails it.
 
@@ -52,7 +52,7 @@ const Pills = ({ id, title, options, value, onChange, error }) => (
     </div>
 );
 
-const EMPTY = { session_id: '', parent_name: '', email: '', mobile: '', player_age_band: '', player_name: '', academy_member: '', question: '', consent_emails: false, website: '' };
+const EMPTY = { session_id: '', parent_name: '', email: '', mobile: '', attendee_role: '', player_age_band: '', player_name: '', academy_member: '', question: '', consent_emails: false, website: '' };
 
 const downloadIcs = (session, id) => {
     try {
@@ -201,7 +201,7 @@ const ITInfoNightForm = ({ onTrack, now }) => {
 
             {/* 2. You */}
             <div className="space-y-4">
-                <Field id="in-name" title="Your name" value={f.parent_name} onChange={set('parent_name')} error={errors.parent_name} placeholder="Parent or guardian" autoComplete="name" maxLength={MAX.parent_name} />
+                <Field id="in-name" title="Your name" value={f.parent_name} onChange={set('parent_name')} error={errors.parent_name} placeholder="Your full name" autoComplete="name" maxLength={MAX.parent_name} />
                 <Field id="in-email" title="Email" type="email" inputMode="email" value={f.email} onChange={set('email')} error={errors.email} placeholder="you@example.com" autoComplete="email" maxLength={MAX.email} />
                 <div>
                     <Field id="in-mobile" title="Mobile" type="tel" inputMode="tel" value={f.mobile} onChange={set('mobile')} error={errors.mobile} placeholder="0412 345 678" autoComplete="tel" maxLength={MAX.mobile} />
@@ -211,9 +211,10 @@ const ITInfoNightForm = ({ onTrack, now }) => {
 
             {/* 3. The player */}
             <div className="space-y-5">
+                <Pills id="in-role" title="Who’s coming?" options={ROLES} value={f.attendee_role} onChange={set('attendee_role')} error={errors.attendee_role} />
                 <Pills id="in-age" title="Player’s age" options={AGE_BANDS} value={f.player_age_band} onChange={set('player_age_band')} error={errors.player_age_band} />
-                <Field id="in-player" title="Player’s name" optional value={f.player_name} onChange={set('player_name')} placeholder="First name is fine" autoComplete="off" maxLength={MAX.player_name} />
-                <Pills id="in-member" title="Is your player an Academy member?" options={MEMBER_OPTIONS} value={f.academy_member} onChange={set('academy_member')} error={errors.academy_member} />
+                <Field id="in-player" title="Player’s name (if it’s not you)" optional value={f.player_name} onChange={set('player_name')} placeholder="First name is fine" autoComplete="off" maxLength={MAX.player_name} />
+                <Pills id="in-member" title="Is the player an Academy member?" options={MEMBER_OPTIONS} value={f.academy_member} onChange={set('academy_member')} error={errors.academy_member} />
                 <div>
                     <label htmlFor="in-question" className={label}>Anything you’d like us to cover? <Optional /></label>
                     <textarea id="in-question" rows={3} value={f.question} onChange={(e) => set('question')(e.target.value)} maxLength={MAX.question} placeholder="e.g. what a typical day looks like, food, phones" className={`${inputCls(false)} resize-y`} />

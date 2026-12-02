@@ -1,4 +1,4 @@
-// HPC Camp parent info nights: emails, the sign-up API and the cron's send loop.
+// HPC Camp info nights: emails, the sign-up API and the cron's send loop.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import {
     buildConfirmationEmail, buildReminderEmail, buildFollowupEmail, buildEmailFor, runInfoNightCron,
@@ -45,7 +45,7 @@ function fakeSb(rows = []) {
 describe('emails', () => {
     it('confirmation: subject, Zoom button, .ics attachment, plain text', () => {
         const e = buildConfirmationEmail({ reg: REG, session: S17, joinUrl: 'https://us06web.zoom.us/j/111', now: new Date('2026-12-02T00:00:00Z') });
-        expect(e.subject).toBe("You're in: HPC Camp Parent Info Night, Thu 17 Dec, 8:00pm");
+        expect(e.subject).toBe("You're in: HPC Camp Info Night, Thu 17 Dec, 8:00pm");
         expect(e.html).toContain('href="https://us06web.zoom.us/j/111"');
         expect(e.html).toContain('Thursday 17 December 2026, 8:00pm Melbourne time');
         expect(e.html).toContain('https://rramelbourne.com/tours');
@@ -65,15 +65,15 @@ describe('emails', () => {
     });
     it('reminders', () => {
         const r24 = buildReminderEmail({ kind: 'reminder_24h', reg: REG, session: S17, joinUrl: 'https://z/1' });
-        expect(r24.subject).toBe('Tomorrow night, 8:00pm: HPC Camp Parent Info Night');
+        expect(r24.subject).toBe('Tomorrow night, 8:00pm: HPC Camp Info Night');
         expect(r24.text).toContain('Bring your questions.');
         const r1 = buildReminderEmail({ kind: 'reminder_1h', reg: REG, session: S17, joinUrl: 'https://z/1' });
-        expect(r1.subject).toBe('We start at 8:00pm: HPC Camp Parent Info Night');
+        expect(r1.subject).toBe('We start at 8:00pm: HPC Camp Info Night');
         expect(r1.text).toContain('https://z/1');
     });
     it('follow-up for someone who came: booking link and the Early Bird while it lasts', () => {
         const before = buildFollowupEmail({ reg: { ...REG, attended: true }, session: S17, now: new Date('2026-12-17T12:00:00Z') });
-        expect(before.subject).toBe('Thanks for coming: HPC Camp Parent Info Night');
+        expect(before.subject).toBe('Thanks for coming: HPC Camp Info Night');
         expect(before.html).toContain('utm_source=infonight&amp;utm_medium=email&amp;utm_campaign=hpc-camp-2027&amp;utm_content=followup');
         expect(before.text).toContain('Early Bird prices end');
         const after = buildFollowupEmail({ reg: { ...REG, attended: true }, session: sessionById('2027-01-13'), now: new Date('2027-01-13T12:00:00Z') });
@@ -81,7 +81,7 @@ describe('emails', () => {
     });
     it('follow-up for someone who missed it: recording, next night, booking link', () => {
         const e = buildFollowupEmail({ reg: { ...REG, attended: null }, session: S17, recordingUrl: 'https://zoom.us/rec/abc', now: new Date('2026-12-17T12:00:00Z') });
-        expect(e.subject).toBe('Sorry we missed you: HPC Camp Parent Info Night');
+        expect(e.subject).toBe('Sorry we missed you: HPC Camp Info Night');
         expect(e.text).toContain('https://zoom.us/rec/abc');
         expect(e.text).toContain(nextSessionUrl(sessionById('2026-12-29')));
         expect(e.text).toContain('utm_content=followup');
@@ -96,7 +96,7 @@ describe('emails', () => {
 
 describe('sign-up API', () => {
     const body = {
-        session_id: '2026-12-17', parent_name: 'Priya Shah', email: 'Priya@Example.com', mobile: '0412 345 678',
+        session_id: '2026-12-17', parent_name: 'Priya Shah', attendee_role: 'parent', email: 'Priya@Example.com', mobile: '0412 345 678',
         player_age_band: '15-17', academy_member: 'no', consent_emails: true,
         attribution: { utm_source: 'facebook', fbc: 'fb.1.1.abc', fbp: 'fb.1.2.3', fbclid: 'abc', landing_page: 'ignored' },
     };
@@ -139,7 +139,7 @@ describe('cron send loop', () => {
         const out = await runInfoNightCron(sb, { now, env: ENV, send, pauseMs: 0 });
         expect(out.sent).toEqual({ reminder_24h: 1 });
         expect(send).toHaveBeenCalledTimes(1);
-        expect(send.mock.calls[0][0].subject).toBe('Tomorrow night, 8:00pm: HPC Camp Parent Info Night');
+        expect(send.mock.calls[0][0].subject).toBe('Tomorrow night, 8:00pm: HPC Camp Info Night');
         expect(sb.db.rows[0].reminder_24h_sent_at).toBe(now.toISOString());
         const again = await runInfoNightCron(sb, { now, env: ENV, send, pauseMs: 0 });
         expect(again.sent).toEqual({});

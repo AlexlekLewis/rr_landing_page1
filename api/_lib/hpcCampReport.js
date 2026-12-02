@@ -101,7 +101,7 @@ const infoNightHtml = (info) => {
     const sessionRows = info.perSession.map(({ session, count }) =>
         `<tr><td style="padding:4px 16px 4px 0">${esc(fmtSessionLabel(session))}</td><td style="font-weight:700">${count}</td></tr>`).join('');
     const person = (r) =>
-        `<li style="margin-bottom:8px"><b>${esc(r.parent_name)}</b> (<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>, ${esc(r.mobile)})<br><span style="color:#555">${esc(fmtSessionLabel(r.session_start || r.session_id))} · player ${esc(AGE_LABEL[r.player_age_band] || r.player_age_band)}${r.player_name ? ` (${esc(r.player_name)})` : ''} · member: ${esc(MEMBER_LABEL[r.academy_member] || r.academy_member)} · source: ${esc(r.utm_source || 'none')}</span>${r.question ? `<br><span style="color:#555">Question: “${esc(r.question)}”</span>` : ''}</li>`;
+        `<li style="margin-bottom:8px"><b>${esc(r.parent_name)}</b>${r.attendee_role ? ` (${r.attendee_role === 'player' ? 'player' : 'parent'})` : ''} (<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>, ${esc(r.mobile)})<br><span style="color:#555">${esc(fmtSessionLabel(r.session_start || r.session_id))} · player ${esc(AGE_LABEL[r.player_age_band] || r.player_age_band)}${r.player_name ? ` (${esc(r.player_name)})` : ''} · member: ${esc(MEMBER_LABEL[r.academy_member] || r.academy_member)} · source: ${esc(r.utm_source || 'none')}</span>${r.question ? `<br><span style="color:#555">Question: “${esc(r.question)}”</span>` : ''}</li>`;
     return `
   <h3 style="margin:26px 0 8px">Info night sign-ups</h3>
   <table style="border-collapse:collapse;font-size:14px">${sessionRows}

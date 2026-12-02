@@ -1,4 +1,4 @@
--- HPC Camp 2027 parent info nights (rramelbourne.com/tours/info-night): free 45-minute Zoom
+-- HPC Camp 2027 info nights (rramelbourne.com/tours/info-night): free 45-minute Zoom
 -- sessions with Andy Crook. NOT YET APPLIED: apply before deploying the page and the API.
 --
 -- Written only by api/hpc-info-night-register.js and api/hpc-info-night-cron.js with the
@@ -17,7 +17,8 @@ create table if not exists public.hpc_info_night_registrations (
   email                 text not null check (char_length(email) between 5 and 200 and email = lower(email)),
   mobile                text not null check (char_length(mobile) <= 30),
   player_name           text check (player_name is null or char_length(player_name) <= 120),
-  player_age_band       text not null check (player_age_band in ('12-14', '15-17', '18+')),
+  attendee_role         text not null check (attendee_role in ('player', 'parent')),
+  player_age_band       text not null check (player_age_band in ('12-14', '15-17', '18-24', '25+')),
   academy_member        text not null check (academy_member in ('yes', 'no', 'not-sure')),
   question              text check (question is null or char_length(question) <= 1000),
   consent_emails        boolean not null check (consent_emails),

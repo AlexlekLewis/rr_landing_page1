@@ -1,4 +1,4 @@
-// HPC Camp 2027 parent info nights: sessions, Melbourne labels, validation, .ics and
+// HPC Camp 2027 info nights: sessions, Melbourne labels, validation, .ics and
 // the reminder timing the cron runs on.
 import { describe, it, expect } from 'vitest';
 import {
@@ -45,7 +45,7 @@ describe('openSessions', () => {
 describe('validateRegistration', () => {
     const now = new Date('2026-12-02T00:00:00Z');
     const good = {
-        session_id: '2026-12-17', parent_name: 'Priya Shah', email: ' Priya@Example.com ', mobile: '+61 412 345 678',
+        session_id: '2026-12-17', parent_name: 'Priya Shah', attendee_role: 'parent', email: ' Priya@Example.com ', mobile: '+61 412 345 678',
         player_age_band: '12-14', academy_member: 'not-sure', consent_emails: true,
     };
     it('accepts a good sign-up and tidies it', () => {
@@ -55,7 +55,7 @@ describe('validateRegistration', () => {
     });
     it('explains each missing field in plain English', () => {
         const { errors } = validateRegistration({}, { now });
-        expect(Object.keys(errors).sort()).toEqual(['academy_member', 'consent_emails', 'email', 'mobile', 'parent_name', 'player_age_band', 'session_id']);
+        expect(Object.keys(errors).sort()).toEqual(['academy_member', 'attendee_role', 'consent_emails', 'email', 'mobile', 'parent_name', 'player_age_band', 'session_id']);
         expect(errors.email).toMatch(/Zoom link/);
     });
     it('rejects a closed session and a non-mobile number', () => {
