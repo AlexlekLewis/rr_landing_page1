@@ -10,6 +10,9 @@
 //   RESEND_FROM_EMAIL              optional; default "Royals Melbourne Academy <info@rramelbourne.com>"
 //   HPC_INFO_NIGHT_ZOOM_LINKS      {"2026-12-16":"https://...zoom.us/j/..."}  (server only, never on the page)
 //   HPC_INFO_NIGHT_RECORDINGS      optional {"2026-12-16":"https://..."} for "Sorry we missed you"
+//   Either can instead live in the table hpc_info_night_links (session_id, join_url, recording_url),
+//   read with the service role. The env var wins where both are set. The repo is public, so the
+//   Zoom links are never committed to code.
 //   META_CAPI_ACCESS_TOKEN         optional, server-side Lead (api/_lib/metaCapi.js)
 // ============================================================
 import { createClient } from '@supabase/supabase-js';
@@ -32,6 +35,30 @@ export const getSupabase = () =>
 
 export const zoomLinkFor = (sessionId, env = process.env) => parseLinks(env.HPC_INFO_NIGHT_ZOOM_LINKS)[sessionId] || null;
 export const recordingFor = (sessionId, env = process.env) => parseLinks(env.HPC_INFO_NIGHT_RECORDINGS)[sessionId] || null;
+
+export const LINKS_TABLE = 'hpc_info_night_links';
+
+// env, with the Zoom and recording links from hpc_info_night_links filled in where the env vars
+// don't already have them. Never throws: on any error the emails go out without a link, as before.
+export async function envWithLinks(sb, env = process.env) {
+    try {
+        if (!sb || typeof sb.from !== 'function') return env;
+        const { data, error } = await sb.from(LINKS_TABLE).select('session_id, join_url, recording_url');
+        if (error || !Array.isArray(data) || !data.length) return env;
+        const zoom = {}, rec = {};
+        for (const r of data) {
+            if (r.join_url) zoom[r.session_id] = r.join_url;
+            if (r.recording_url) rec[r.session_id] = r.recording_url;
+        }
+        return {
+            ...env,
+            HPC_INFO_NIGHT_ZOOM_LINKS: JSON.stringify({ ...zoom, ...parseLinks(env.HPC_INFO_NIGHT_ZOOM_LINKS) }),
+            HPC_INFO_NIGHT_RECORDINGS: JSON.stringify({ ...rec, ...parseLinks(env.HPC_INFO_NIGHT_RECORDINGS) }),
+        };
+    } catch {
+        return env;
+    }
+}
 
 export const clientIp = (req) => {
     const h = req?.headers || {};
@@ -275,6 +302,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // and the next run retries.
 export async function runInfoNightCron(sb, { now = new Date(), env = process.env, send = sendEmail, pauseMs = 550, maxSends = 300 } = {}) {
     const out = { checked: 0, sent: {}, failed: 0, errors: [] };
+    env = await envWithLinks(sb, env);
     const since = new Date(now.getTime() - 4 * 86400000).toISOString();
     const { data: rows, error } = await sb.from(TABLE).select('*').is('cancelled_at', null).gte('session_start', since).order('created_at').limit(5000);
     if (error) throw new Error(error.message);

@@ -13,7 +13,7 @@
 //      META_CAPI_ACCESS_TOKEN (optional). The migration must be applied first.
 // ============================================================
 import { validateRegistration, sessionById, fmtSessionLabel, PAGE_URL } from '../src/lib/hpcInfoNight.js';
-import { TABLE, getSupabase, clientIp, buildEmailFor, sendEmail } from './_lib/hpcInfoNight.js';
+import { TABLE, getSupabase, clientIp, buildEmailFor, sendEmail, envWithLinks } from './_lib/hpcInfoNight.js';
 import { sendMetaLead } from './_lib/metaCapi.js';
 
 const ATTR = { utm_source: 200, utm_medium: 200, utm_campaign: 200, utm_content: 200, utm_term: 200, fbclid: 255, fbc: 255, fbp: 255 };
@@ -77,7 +77,7 @@ export default async function handler(req, res) {
 
     // Confirmation. If it fails, the place is still saved and the cron retries in ~15 minutes.
     try {
-        const email = buildEmailFor('confirmation', reg, { now });
+        const email = buildEmailFor('confirmation', reg, { now, env: await envWithLinks(sb) });
         await sendEmail({ to: reg.email, ...email });
         await sb.from(TABLE).update({ confirmation_sent_at: new Date().toISOString() }).eq('id', reg.id);
     } catch (e) {
