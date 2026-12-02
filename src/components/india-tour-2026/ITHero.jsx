@@ -102,7 +102,7 @@ const ITHero = ({ copy }) => {
                 className="order-3 flex items-center gap-3 mt-5"
             >
                 <span className="h-px w-10 bg-gradient-to-r from-rr-pink to-rr-blue shrink-0" />
-                <span className="text-base md:text-xl font-black text-white uppercase tracking-[0.22em]">
+                <span className="text-sm sm:text-base md:text-xl font-black text-white uppercase tracking-[0.16em] sm:tracking-[0.22em] whitespace-nowrap">
                     {c.dateline}
                 </span>
             </motion.div>

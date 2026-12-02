@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Video, MessageCircle } from 'lucide-react';
 import { SIGNUP_ROUTE, SIGNUPS_OPEN, HOSTS, upcomingSessions, sessionLabel } from '../../lib/hpcInfoNights';
-import { SMS_NUMBER, SMS_DISPLAY } from '../../lib/academyContact';
+import { SMS_NUMBER } from '../../lib/academyContact';
 
 // "Not ready to book? Join a free online info night" — straight after the booking form, so
 // anyone who isn't ready yet has an easy next step (Andy, 2 Dec 2026).
@@ -48,8 +48,8 @@ const ITInfoNight = () => {
                             <p className="mt-4 text-xs text-white/70 font-medium">You’ll get the Zoom link by email straight away.</p>
                         ) : (
                             <a href={`sms:${SMS_NUMBER}?&body=${smsBody}`} data-cta="info-night-text"
-                                className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-rr-pink hover:bg-rr-light-pink text-white font-black uppercase tracking-widest text-sm px-6 py-3.5 rounded-full">
-                                <MessageCircle className="w-4 h-4" /> Text {SMS_DISPLAY} to save a place
+                                className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-rr-pink hover:bg-rr-light-pink text-white font-black uppercase tracking-wider text-xs sm:text-sm px-4 py-3.5 rounded-full whitespace-nowrap">
+                                <MessageCircle className="w-4 h-4" /> Text us to save a place
                             </a>
                         )}
                     </div>
