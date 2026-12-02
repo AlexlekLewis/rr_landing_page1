@@ -60,7 +60,7 @@ const ITPricing = () => {
                     </h2>
                     <p className="text-base md:text-lg text-rr-charcoal font-medium leading-relaxed">
                         Flights, 14 nights at the centre, meals and coaching, in one price. Academy members save $500 on every option.
-                        {tier === 'early' && ' Early Bird prices end 11:59pm, 31 December 2026. From 1 January 2027, all prices go up $500.'}
+                        {tier === 'early' && ' Early Bird prices end 11:59pm, 31 December 2026. From 1 January 2027, all prices go up by at least $500.'}
                     </p>
                 </div>
 

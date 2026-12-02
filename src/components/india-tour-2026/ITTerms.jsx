@@ -54,11 +54,11 @@ const ITTerms = () => {
 
                     <h2 className="text-xl font-black text-rr-dark uppercase tracking-tight mb-4">Prices</h2>
                     <PriceTable title="Early Bird: book by 11:59pm, 31 December 2026 (Melbourne time)" rows={PRICE_TABLE.early} />
-                    <PriceTable title="From 1 January 2027" rows={PRICE_TABLE.later} />
+                    <p className="font-medium mb-8"><b>From 1 January 2027:</b> all prices increase by at least $500. The current price is always shown on the booking form before you pay.</p>
 
                     <h2 className="text-xl font-black text-rr-dark uppercase tracking-tight mb-4">Terms</h2>
                     <ol className="list-decimal pl-5 space-y-4 leading-relaxed font-medium">
-                        <li><b>Early Bird.</b> Early Bird prices end at 11:59pm on 31 December 2026 (Melbourne time). From 1 January 2027 all tour prices increase by $500, and the pay-over-time option is no longer offered.</li>
+                        <li><b>Early Bird.</b> Early Bird prices end at 11:59pm on 31 December 2026 (Melbourne time). From 1 January 2027 all tour prices increase by at least $500, and the pay-over-time option is no longer offered. The price shown when you book is the price you pay.</li>
                         <li><b>Member pricing.</b> Member prices are for players who have been in the T20 Elite Program or Power Game Pre-Season, or who are currently paid-up Performance Squads members. Membership is checked against our records using the player’s name exactly as it appears in the player portal (and date of birth where we hold one).</li>
                         <li><b>Price and refunds.</b> The price is fixed at the time of booking. Payments are non-refundable, except where the law requires otherwise.</li>
                         <li><b>Later payments.</b> If you choose to pay 50% now or pay over time, the remaining payments are taken automatically from the card used at booking, at 9am (Melbourne time) on the dates shown. They must be paid by those dates. If a payment fails, we will contact you to arrange it.</li>
