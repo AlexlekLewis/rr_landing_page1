@@ -110,3 +110,4 @@ Check this before writing any on-screen claim. Add the source and date to every 
   - **Theme:** not just a coaching session. Players step into the Royals ecosystem and environment.
   - **Cities:** one film for Melbourne and Perth. Don't mention Perth in the film.
   - **Footage:** Content › T20 Elite program, including Cutting Edge Cricket Centre (7 lanes). Andy is adding more.
+- [2026-12-02] T20 Elite 2027 start = Tuesday 13 April 2027 (first Tuesday after the Victorian April school holidays; government Term 2 starts Mon 12 Apr 2027 per vic.gov.au / education.vic.gov.au). Derived by Claude from Andy's rule: confirm with Andy before it goes on screen.
