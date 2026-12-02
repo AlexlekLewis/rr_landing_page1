@@ -1,4 +1,4 @@
-/* global process */
+/* global process, Buffer */
 // ============================================================
 // HPC Camp 2027 parent info nights: server side. Emails (confirmation, 24h and 1h
 // reminders, follow-up), Zoom links, the cron's send loop and markAttendance().
