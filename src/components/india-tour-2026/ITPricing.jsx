@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import ITRegisterButton from './ITRegisterButton';
+import { openSessions } from '../../lib/hpcInfoNight';
 import { plansFor, priceTier, money, headline, dueLabel, PLAN_LABELS, KIT_PRICES, TERMS_ROUTE } from '../../lib/hpcCamp2027';
 
 // ---------------------------------------------------------------------------
@@ -96,6 +97,9 @@ const ITPricing = () => {
                         <Link to={TERMS_ROUTE} className="text-rr-pink font-bold hover:underline">Terms and conditions apply.</Link> Payments are non-refundable except where the law requires.
                     </p>
                 </div>
+                {openSessions().length > 0 && <p className="mt-5 text-sm text-rr-charcoal/80 font-medium">
+                    <Link to="/tours/info-night" data-cta="pricing-info-night" className="text-rr-pink font-bold hover:underline">Not ready to book? Join a free parent info night</Link>
+                </p>}
             </div>
         </section>
     );
