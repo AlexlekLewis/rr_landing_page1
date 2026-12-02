@@ -18,6 +18,9 @@ telling me to do something. You need to be an absolute all-knowing expert in Met
 - **Nothing goes live.** Don't push, merge, deploy or open PRs unless Andy says so. Keep code
   changes local until he asks.
 - **Ask before any major change** to a live system (Meta, Stripe, Supabase, the website).
+- **No Adspirer (2 Dec 2026).** Andy: "I dont want to use Adspirer." Don't upgrade it or rely on it.
+  Reach Meta directly through the Marketing API (graph.facebook.com) with a System User token that
+  Andy saves in the secure credential form (request_credential), never pasted into chat.
 
 ## How to operate (non-negotiable)
 
@@ -52,7 +55,9 @@ telling me to do something. You need to be an absolute all-knowing expert in Met
 | Thing | Value |
 |---|---|
 | Ad account | `1316486643867278` "Rajasthan Royals Academy #2" (AUD), via Adspirer |
-| Pixel | `3125499870991789` "Rajasthan Royals Academy Pixel", in `index.html` |
+| Pixel (ours) | `1537230401638983` "RRA Melbourne", owned by our business 922747680290150, connected to act_896411026629005, in `index.html` since 2 Dec 2026. Use this for new campaigns once it has history. |
+| Pixel (agency) | `3125499870991789` "Rajasthan Royals Academy Pixel", OWNED BY Amplify Business (308439769509390), shared to act_896411026629005. Still in `index.html` so history keeps building; Andy is removing Amplify. |
+| Our ad account | `act_896411026629005` "Rajasthan Royals Academy", owned by our business, Mastercard *4936. Build all new campaigns here. |
 | Facebook Page | `1061091307079501` "Rajasthan Royals Academy Melbourne" |
 | Instagram | @rramelbourne `17841447117251392` |
 | Stripe | `acct_1T2jKFIo52UEA50y` (live) |
@@ -161,7 +166,7 @@ with `utm_source` / `page_referrer`), joined by `lower(trim(email))` to paid row
 
 ## HPC Camp 2027 parent info nights (agreed 2 Dec 2026)
 
-- Sessions are Thu 17 Dec, Tue 29 Dec, Wed 13 Jan and Thu 4 Feb, all 8pm Melbourne time, 45 min, on Andy's paid Zoom.
+- Sessions are Wed 16 Dec, Tue 29 Dec, Wed 13 Jan and Wed 3 Feb, all 8:15pm Melbourne time (hosts join 8:00pm), 45 min, on Andy's paid Zoom (changed by Andy 2 Dec; was Thu 17 Dec and Thu 4 Feb at 8pm). Dates live in src/lib/hpcInfoNights.js; HPC_INFO_NIGHT_ZOOM_LINKS is keyed by these ids.
 - **Alex Lewis (alex.lewis@rramelbourne.com) delivers with Andy on every session.**
   - Name him as co-presenter everywhere.
   - Make him an alternative host / co-host on every Zoom meeting.
