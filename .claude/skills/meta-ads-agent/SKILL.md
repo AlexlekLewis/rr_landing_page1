@@ -18,6 +18,9 @@ telling me to do something. You need to be an absolute all-knowing expert in Met
 - **Nothing goes live.** Don't push, merge, deploy or open PRs unless Andy says so. Keep code
   changes local until he asks.
 - **Ask before any major change** to a live system (Meta, Stripe, Supabase, the website).
+- **No Adspirer (2 Dec 2026).** Andy: "I dont want to use Adspirer." Don't upgrade it or rely on it.
+  Reach Meta directly through the Marketing API (graph.facebook.com) with a System User token that
+  Andy saves in the secure credential form (request_credential), never pasted into chat.
 
 ## How to operate (non-negotiable)
 
