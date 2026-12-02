@@ -29,7 +29,7 @@ const good = {
     player_name: 'Sam Player', player_dob: '2013-01-15', parent_name: 'Pat Parent', email: 'pat@example.com', phone: '0400 000 000',
     consents: { accept_terms: true, accept_player_code: true, accept_parent_code: true, accept_social_media: true },
     accept_tour_terms: true, plan: 'full',
-    kit: { shirtsOwned: 0, shirtSize: '28', shortsOwned: 1, shortsSize: 'S', capOwned: true },
+    kit: { lines: [{ key: 'shirt', size: '28', qty: 3 }, { key: 'shorts', size: 'S', qty: 1 }], confirmMinimum: true },
 };
 
 describe('booking validation', () => {
@@ -46,7 +46,7 @@ describe('booking validation', () => {
         expect(validateBooking({ ...good, player_dob: '2015-03-27' }).errors.player_dob).toBeUndefined();
     });
     it('kit cannot be skipped', () => {
-        expect(validateBooking({ ...good, kit: {} }).errors.shirtsOwned).toBeTruthy();
+        expect(validateBooking({ ...good, kit: {} }).errors.kitMinimum).toBeTruthy();
     });
 });
 
