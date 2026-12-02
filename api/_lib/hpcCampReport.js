@@ -7,7 +7,7 @@
 // api/hpc-camp-daily-report.js loads the rows and sends the email.
 // ============================================================
 import { money, PLAN_LABELS } from '../../src/lib/hpcCamp2027.js';
-import { SESSIONS, fmtSessionLabel, AGE_BANDS, MEMBER_OPTIONS } from '../../src/lib/hpcInfoNight.js';
+import { SESSIONS, sessionLabel } from '../../src/lib/hpcInfoNights.js';
 
 const TZ = 'Australia/Melbourne';
 
@@ -82,42 +82,28 @@ export const topSources = (events, w, n = 5) => {
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pct = (a, b) => (b ? `${Math.round((a / b) * 100)}%` : '–');
 
-// Info night sign-ups (hpc_info_night_registrations): live count per night, and who signed
-// up since the last report (`since`, an ISO time). Cancelled rows don't count.
-export const infoNightSummary = (registrations = [], since) => {
-    const live = registrations.filter((r) => !r.cancelled_at);
-    const t = since ? new Date(since).getTime() : 0;
+// Info night sign-ups (table built by the Meta Ads Manager agent). Column names vary, so read
+// the session date from whichever one is present. rows = null when the table doesn't exist yet.
+export const sessionOf = (r) => String(r.session_date || r.session_starts_at || r.session_at || r.session || r.session_id || '').slice(0, 10);
+
+export const infoNightSummary = (rows, w) => {
+    if (!rows) return null;
+    const real = rows.filter((r) => !r.cancelled_at && !/^test/i.test(r.notes || ''));
     return {
-        perSession: SESSIONS.map((s) => ({ session: s, count: live.filter((r) => r.session_id === s.id).length })),
-        total: live.length,
-        newRows: live.filter((r) => new Date(r.created_at).getTime() >= t).sort((a, b) => new Date(a.created_at) - new Date(b.created_at)),
+        total: real.length,
+        yesterday: real.filter((r) => within(r.created_at, w.day)).length,
+        week: real.filter((r) => within(r.created_at, w.week)).length,
+        bySession: SESSIONS.map((s) => [sessionLabel(s), real.filter((r) => sessionOf(r) === s.id).length]),
     };
 };
 
-const AGE_LABEL = Object.fromEntries(AGE_BANDS.map((a) => [a.value, a.label]));
-const MEMBER_LABEL = Object.fromEntries(MEMBER_OPTIONS.map((m) => [m.value, m.label]));
-
-const infoNightHtml = (info) => {
-    const sessionRows = info.perSession.map(({ session, count }) =>
-        `<tr><td style="padding:4px 16px 4px 0">${esc(fmtSessionLabel(session))}</td><td style="font-weight:700">${count}</td></tr>`).join('');
-    const person = (r) =>
-        `<li style="margin-bottom:8px"><b>${esc(r.parent_name)}</b>${r.attendee_role ? ` (${r.attendee_role === 'player' ? 'player' : 'parent'})` : ''} (<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>, ${esc(r.mobile)})<br><span style="color:#555">${esc(fmtSessionLabel(r.session_start || r.session_id))} · player ${esc(AGE_LABEL[r.player_age_band] || r.player_age_band)}${r.player_name ? ` (${esc(r.player_name)})` : ''} · member: ${esc(MEMBER_LABEL[r.academy_member] || r.academy_member)} · source: ${esc(r.utm_source || 'none')}</span>${r.question ? `<br><span style="color:#555">Question: “${esc(r.question)}”</span>` : ''}</li>`;
-    return `
-  <h3 style="margin:26px 0 8px">Info night sign-ups</h3>
-  <table style="border-collapse:collapse;font-size:14px">${sessionRows}
-    <tr><td style="padding:4px 16px 4px 0;border-top:1px solid #eee">Total</td><td style="font-weight:700;border-top:1px solid #eee">${info.total}</td></tr>
-  </table>
-  <p style="margin:14px 0 6px;font-weight:700">New since the last report</p>
-  ${info.newRows.length ? `<ul style="padding-left:18px;margin:0">${info.newRows.map(person).join('')}</ul>` : '<p style="margin:0;color:#555">No new sign-ups.</p>'}`;
-};
-
-export function renderReport({ events, bookings, now = new Date(), infoNights = null }) {
+export function renderReport({ events, bookings, infoNights = null, now = new Date() }) {
     const w = reportWindows(now);
     const d = funnel(events, bookings, w.day);
     const wk = funnel(events, bookings, w.week);
     const t = totals(bookings);
     const src = topSources(events, w.day);
-    const info = infoNights ? infoNightSummary(infoNights.registrations, infoNights.since || w.day.from.toISOString()) : null;
+    const inf = infoNightSummary(infoNights, w);
 
     const row = (label, a, b, note = '') =>
         `<tr><td style="padding:8px 12px;border-bottom:1px solid #eee">${label}</td><td style="padding:8px 12px;border-bottom:1px solid #eee;text-align:right;font-weight:700">${a}</td><td style="padding:8px 12px;border-bottom:1px solid #eee;text-align:right;color:#555">${b}</td><td style="padding:8px 12px;border-bottom:1px solid #eee;color:#888;font-size:12px">${note}</td></tr>`;
@@ -157,11 +143,14 @@ export function renderReport({ events, bookings, now = new Date(), infoNights = 
     ${t.failedPayments ? `<tr><td style="padding:4px 16px 4px 0;color:#c00">Failed instalments to chase</td><td style="font-weight:700;color:#c00">${t.failedPayments}</td></tr>` : ''}
   </table>
 
+  <h3 style="margin:26px 0 8px">Free info night sign-ups</h3>
+  ${inf ? `<p style="margin:0 0 6px">Yesterday <b>${inf.yesterday}</b> · last 7 days <b>${inf.week}</b> · total <b>${inf.total}</b></p>
+  <table style="border-collapse:collapse;font-size:14px">${inf.bySession.map(([l, n]) => `<tr><td style="padding:3px 16px 3px 0">${esc(l)}</td><td style="font-weight:700">${n}</td></tr>`).join('')}</table>` : '<p style="margin:0;color:#555">The info night sign-up page isn’t live yet.</p>'}
+
   <h3 style="margin:26px 0 8px">Where yesterday’s visitors came from</h3>
   ${src.length ? `<p style="margin:0">${src.map(([s, n]) => `${esc(s)}: <b>${n}</b>`).join(' · ')}</p>` : '<p style="margin:0;color:#555">No visits yesterday.</p>'}
-${info ? infoNightHtml(info) : ''}
 
   <p style="font-size:12px;color:#888;margin-top:28px">Visitors are counted once per browser session. Sent every morning at about 7am. To add or remove people, edit the daily_reports table in Supabase.</p>
 </div>`;
-    return { subject, html, day: d, week: wk, totals: t, infoNights: info };
+    return { subject, html, day: d, week: wk, totals: t };
 }

@@ -1,7 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { openSessions } from '../../lib/hpcInfoNight';
 import heroTeamTalk from '../../assets/india-tour-2026/hero-team-talk.webp';
 import heroTeamTalkSm from '../../assets/india-tour-2026/hero-team-talk-sm.webp';
 import heroCafe from '../../assets/india-tour-2026/hero-royals-cafe.webp';
@@ -33,6 +31,7 @@ const Cafe = ({ alt, className }) => (
 );
 import { CAMP_PDF, TOUR_STATUS, REGISTRATIONS_CLOSE_AT } from './itCopy';
 import ITCountdown from './ITCountdown';
+import { upcomingSessions } from '../../lib/hpcInfoNights';
 
 const scrollToRegister = () =>
     document.getElementById('register')?.scrollIntoView({ behavior: 'smooth' });
@@ -187,6 +186,17 @@ const ITHero = ({ copy }) => {
                         </svg>
                     </button>}
 
+                    {/* Free online info night (Andy, 2 Dec 2026): the easy next step for anyone not ready to book. */}
+                    {!closed && upcomingSessions().length > 0 && <button
+                        type="button"
+                        onClick={() => document.getElementById('info-night')?.scrollIntoView({ behavior: 'smooth' })}
+                        data-cta="hero-info-night"
+                        className="inline-flex items-center justify-center gap-2 text-white border border-white/35 hover:border-rr-pink rounded-full px-6 py-4 font-bold uppercase tracking-widest text-sm transition-colors w-full sm:w-auto"
+                    >
+                        <span className="w-2 h-2 rounded-full bg-rr-pink" aria-hidden="true" />
+                        Free online info night
+                    </button>}
+
                     {/* The official camp document. Size is stated up front — it is a big
                         file and a parent on mobile data deserves the warning. Hidden while
                         CAMP_PDF is null (the only booklet we have is the dated one). */}
@@ -209,12 +219,6 @@ const ITHero = ({ copy }) => {
                         </span>
                     </a>}
                 </div>
-                {/* Meta ads send parents to the free Zoom info nights; a quiet way in from here too. */}
-                {!closed && openSessions().length > 0 && (
-                    <Link to="/tours/info-night" data-cta="hero-info-night" className="inline-block mt-4 text-sm text-white/75 hover:text-white font-semibold underline decoration-rr-pink/70 underline-offset-4">
-                        Not ready to book? Join a free info night
-                    </Link>
-                )}
             </motion.div>
         </div>
     );

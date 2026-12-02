@@ -7,7 +7,8 @@
 // A FREE sign-up: no training-shirt step and no governance boxes (CLAUDE.md scope).
 // The page asks for a privacy acknowledgement and a required "happy to receive emails" tick.
 //
-// BEFORE DEPLOYING: apply supabase/migrations/20261202120000_hpc_info_night_registrations.sql.
+// BEFORE DEPLOYING: apply supabase/migrations/20261202120000_hpc_info_night_registrations.sql,
+// then set SIGNUPS_OPEN = true in src/lib/hpcInfoNights.js so /tours links here.
 // The API writes to hpc_info_night_registrations and fails without it.
 //
 // ZOOM LINKS (Vercel env, server-side only; the page never shows a link, it is emailed):
@@ -19,8 +20,8 @@
 //   HPC_INFO_NIGHT_RECORDINGS = {"2026-12-17":"https://zoom.us/rec/share/..."}
 // Changing either env var needs a redeploy (or "Redeploy" in Vercel) to take effect.
 //
-// TO ADD A SESSION: add it to SESSIONS (id = Melbourne date, startIso in UTC), add its Zoom
-// link to HPC_INFO_NIGHT_ZOOM_LINKS. Registrations close 2 hours before each start.
+// TO ADD A SESSION: add its date to SESSIONS in src/lib/hpcInfoNights.js (the single list,
+// shared with /tours), then add its Zoom link to HPC_INFO_NIGHT_ZOOM_LINKS. Registrations close 2 hours before each start.
 // ============================================================
 
 export const PAGE_ROUTE = '/tours/info-night';
@@ -42,13 +43,19 @@ export { EARLY_BIRD_ENDS };
 export const DURATION_MIN = 45;
 export const CLOSE_BEFORE_MIN = 120; // registrations close 2 hours before the start
 
-// All 8:00pm Melbourne (AEDT, UTC+11).
-export const SESSIONS = [
-    { id: '2026-12-17', startIso: '2026-12-17T09:00:00Z', durationMin: DURATION_MIN, label: null, note: null },
-    { id: '2026-12-29', startIso: '2026-12-29T09:00:00Z', durationMin: DURATION_MIN, label: 'Last chance before Early Bird prices end', note: 'Early Bird prices end 31 December' },
-    { id: '2027-01-13', startIso: '2027-01-13T09:00:00Z', durationMin: DURATION_MIN, label: null, note: null },
-    { id: '2027-02-04', startIso: '2027-02-04T09:00:00Z', durationMin: DURATION_MIN, label: null, note: null },
-];
+// The dates live in ONE place: src/lib/hpcInfoNights.js (shared with the /tours info night
+// section). This adds what the sign-up page, emails and cron need on top.
+import { SESSIONS as SHARED_SESSIONS } from './hpcInfoNights.js';
+const SESSION_EXTRAS = {
+    '2026-12-29': { label: 'Last chance before Early Bird prices end', note: 'Early Bird prices end 31 December' },
+};
+export const SESSIONS = SHARED_SESSIONS.map((s) => ({
+    id: s.id,
+    startIso: new Date(s.startsAt).toISOString(),
+    durationMin: DURATION_MIN,
+    label: SESSION_EXTRAS[s.id]?.label || null,
+    note: SESSION_EXTRAS[s.id]?.note || null,
+}));
 
 export const COVER = [
     'The centre and a day in the life',

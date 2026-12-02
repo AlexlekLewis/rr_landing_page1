@@ -40,13 +40,9 @@ export default async function handler(req, res) {
     if (bErr) return res.status(500).json({ error: bErr.message });
     const real = (bookings || []).filter((b) => !/^TEST/i.test(b.notes || ''));
 
-    // Info night sign-ups (/tours/info-night). If the table isn't there yet (migration not
-    // applied) the report still goes, without that section.
-    let infoNights = null;
-    const { data: infoRows, error: iErr } = await sb.from('hpc_info_night_registrations')
-        .select('session_id, session_start, parent_name, attendee_role, email, mobile, player_name, player_age_band, academy_member, question, utm_source, created_at, cancelled_at');
-    if (iErr) console.warn('hpc info night rows not loaded:', iErr.message);
-    else infoNights = { registrations: infoRows || [], since: cfg.last_sent_at || null };
+    // Info night sign-ups: null until the Meta agent's table exists.
+    const { data: inRows, error: inErr } = await sb.from('hpc_info_night_registrations').select('*').limit(5000);
+    const infoNights = inErr ? null : inRows || [];
 
     const report = renderReport({ events, bookings: real, infoNights });
     if (req.query?.dry === '1') return res.status(200).json({ subject: report.subject, html: report.html });

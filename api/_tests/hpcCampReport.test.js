@@ -1,6 +1,6 @@
 // HPC Camp daily report: Melbourne days, the funnel counts, and the email.
 import { describe, it, expect } from 'vitest';
-import { reportWindows, funnel, totals, renderReport, infoNightSummary } from '../_lib/hpcCampReport.js';
+import { reportWindows, funnel, totals, renderReport } from '../_lib/hpcCampReport.js';
 
 // 7am Melbourne, Thursday 10 December 2026 (UTC+11) = 20:00 UTC on the 9th.
 const NOW = new Date('2026-12-09T20:00:00Z');
@@ -51,40 +51,16 @@ describe('funnel', () => {
 });
 
 describe('info night sign-ups', () => {
-    const reg = (over) => ({ session_id: '2026-12-17', session_start: '2026-12-17T09:00:00+00:00', parent_name: 'Priya Shah', email: 'priya@x.com', mobile: '0412345678', player_age_band: '15-17', academy_member: 'not-sure', question: 'Food?', utm_source: 'facebook', created_at: at(3), cancelled_at: null, ...over });
-    const registrations = [
-        reg(),
-        reg({ email: 'old@x.com', parent_name: 'Old', created_at: at(-30) }),
-        reg({ session_id: '2026-12-29', session_start: '2026-12-29T09:00:00Z', email: 'z@x.com', parent_name: 'Zed', utm_source: null, question: null }),
-        reg({ email: 'gone@x.com', cancelled_at: at(4) }),
-    ];
-    it('counts per night and lists who is new since the last report', () => {
-        const s = infoNightSummary(registrations, at(-1));
-        expect(s.perSession.map((p) => p.count)).toEqual([2, 1, 0, 0]);
-        expect(s.total).toBe(3);
-        expect(s.newRows.map((r) => r.parent_name)).toEqual(['Priya Shah', 'Zed']);
-    });
-    it('adds the section to the email, leaving the rest as it was', () => {
-        const without = renderReport({ events, bookings, now: NOW });
-        const withInfo = renderReport({ events, bookings, now: NOW, infoNights: { registrations, since: at(-1) } });
-        expect(without.html).not.toContain('Info night sign-ups');
-        expect(withInfo.subject).toBe(without.subject);
-        expect(withInfo.html).toContain('Info night sign-ups');
-        expect(withInfo.html).toContain('Thu 17 Dec · 8:00pm');
-        expect(withInfo.html).toContain('priya@x.com');
-        expect(withInfo.html).toContain('0412345678');
-        expect(withInfo.html).toContain('15–17');
-        expect(withInfo.html).toContain('member: Not sure');
-        expect(withInfo.html).toContain('“Food?”');
-        expect(withInfo.html).toContain('source: facebook');
-        expect(withInfo.html).not.toContain('old@x.com');
-        expect(withInfo.html).not.toContain('gone@x.com');
-        // Everything up to and including the sources section is unchanged.
-        const head = without.html.split('<p style="font-size:12px;color:#888;margin-top:28px">')[0].trimEnd();
-        expect(withInfo.html.startsWith(head)).toBe(true);
-    });
-    it('defaults "new" to yesterday when no report has been sent yet', () => {
-        const r = renderReport({ events, bookings, now: NOW, infoNights: { registrations } });
-        expect(r.infoNights.newRows.map((x) => x.parent_name)).toEqual(['Priya Shah', 'Zed']);
+    it('counts per session, and says when the page is not live yet', async () => {
+        const { infoNightSummary } = await import('../_lib/hpcCampReport.js');
+        const rows = [
+            { created_at: at(2), session_date: '2026-12-17' },
+            { created_at: at(-40), session_starts_at: '2026-12-29T20:00:00+11:00' },
+            { created_at: at(3), session_date: '2026-12-17', notes: 'TEST' },
+        ];
+        const s = infoNightSummary(rows, reportWindows(NOW));
+        expect(s).toMatchObject({ total: 2, yesterday: 1, week: 2 });
+        expect(s.bySession.slice(0, 2)).toEqual([['Thu 17 Dec · 8:00pm', 1], ['Tue 29 Dec · 8:00pm', 1]]);
+        expect(renderReport({ events, bookings, infoNights: null, now: NOW }).html).toContain('sign-up page isn’t live yet');
     });
 });

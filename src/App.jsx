@@ -98,7 +98,7 @@ const LowerPlentyJrDayPay = React.lazy(() => import('./components/lower-plenty-j
 const ITSuccess = React.lazy(() => import('./components/india-tour-2026/ITSuccess'));
 const ITTerms = React.lazy(() => import('./components/india-tour-2026/ITTerms'));
 // HPC Camp 2027 free parent info nights (Zoom), Meta ads land here. Sessions: src/lib/hpcInfoNight.js.
-const ITInfoNight = React.lazy(() => import('./components/india-tour-2026/ITInfoNight'));
+const ITInfoNight = React.lazy(() => import('./components/india-tour-2026/ITInfoNightPage'));
 const PremiumCoaching = React.lazy(() => import('./components/premium-coaching/PremiumCoaching'));
 const PremiumCoachingSuccess = React.lazy(() => import('./components/premium-coaching/PremiumCoachingSuccess'));
 const PremiumCoachingPartner = React.lazy(() => import('./components/premium-coaching/PremiumCoachingPartner'));
