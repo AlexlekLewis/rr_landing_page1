@@ -24,6 +24,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+main{overflow-x:clip}
 body{margin:0;background:var(--light);color:var(--text);font:500 16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
@@ -73,42 +74,71 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes tick{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.track{animation:none}}
 
-/* Hero */
-.hero-band{background:linear-gradient(180deg,var(--ink) 0%,var(--dark) 60%,var(--light) 60%);padding-block:22px 0}
-.hero{position:relative;border-radius:22px;overflow:hidden;background:var(--navy);color:#fff;isolation:isolate}
-.hero .art{position:absolute;inset:0;background:url(assets/dusk.jpg) 30% 30%/cover no-repeat;filter:saturate(1.2) brightness(.95);z-index:-2}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,29,72,.97) 0%,rgba(0,29,72,.86) 38%,rgba(0,29,72,.15) 72%),linear-gradient(0deg,rgba(17,25,33,.85) 0%,rgba(17,25,33,0) 40%)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:center;padding:clamp(28px,5vw,64px)}
-.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(225,31,143,.12);border:1px solid rgba(225,31,143,.4);border-radius:999px;padding:7px 14px;
-  font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#ff8cc9;margin:0 0 18px}
+/* Hero: full-screen festival opener (same build as the rramelbourne.com home hero:
+   full-bleed photo, dark gradient from the left, glass program chooser), plus stage lights. */
+.hero{position:relative;min-height:min(100svh,980px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--dark);color:#fff;isolation:isolate}
+.hero .art{position:absolute;inset:0;background:url(assets/dusk.jpg) 30% 35%/cover no-repeat;filter:saturate(1.25) brightness(.9);z-index:-4;transform:scale(1.04);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-3;background:
+  linear-gradient(90deg,rgba(10,18,48,.97) 0%,rgba(10,18,48,.85) 34%,rgba(10,18,48,.25) 70%,rgba(10,18,48,.1) 100%),
+  linear-gradient(0deg,rgba(10,18,48,1) 0%,rgba(10,18,48,.55) 30%,rgba(10,18,48,0) 60%),
+  radial-gradient(60% 50% at 80% 10%,rgba(225,31,143,.35),transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-2;background:var(--stripes);opacity:.7;pointer-events:none}
+.beams{position:absolute;inset:-20% -10% auto auto;width:80%;height:140%;z-index:-2;pointer-events:none;mix-blend-mode:screen}
+.beams i{position:absolute;top:0;right:30%;width:30%;height:100%;transform-origin:50% 0;
+  background:linear-gradient(180deg,rgba(255,120,200,.55),rgba(225,31,143,0) 75%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);filter:blur(6px);opacity:.55;animation:sweep 9s ease-in-out infinite alternate}
+.beams i:nth-child(2){right:8%;animation-duration:11s;animation-delay:-4s;background:linear-gradient(180deg,rgba(140,160,255,.5),rgba(18,38,170,0) 75%)}
+.beams i:nth-child(3){right:52%;animation-duration:13s;animation-delay:-7s;opacity:.35}
+@keyframes sweep{from{transform:rotate(-24deg)}to{transform:rotate(22deg)}}
+@media (prefers-reduced-motion:reduce){.hero .art,.beams i{animation:none}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:end;padding-top:clamp(48px,9vh,110px)}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(225,31,143,.12);border:1px solid rgba(225,31,143,.45);border-radius:999px;padding:7px 14px;
+  font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#ff8cc9;margin:0 0 20px;backdrop-filter:blur(6px)}
 .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pink);animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.25}}
-.month{font-weight:900;font-size:clamp(64px,11vw,142px);line-height:.82;letter-spacing:-.05em;text-transform:uppercase;margin:0;color:#fff}
-.days{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:14px 0 0;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1}
-.days span{font-size:clamp(28px,4.4vw,52px);color:var(--pink)}
-.days small{font-size:clamp(14px,1.5vw,18px);letter-spacing:.2em;color:#fff;font-weight:800}
-.where{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-weight:800;font-size:15px;letter-spacing:.24em;text-transform:uppercase}
-.where svg{width:40px;height:10px}
-.tagline{font-weight:700;font-size:clamp(17px,1.8vw,22px);margin:22px 0 6px}
-.blurb{color:rgba(255,255,255,.78);margin:0 0 26px;max-width:52ch}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.month{display:inline-block;padding-right:.06em;font-weight:900;font-size:clamp(60px,8.8vw,132px);line-height:.8;letter-spacing:-.055em;text-transform:uppercase;margin:0 0 0 -.04em;
+  background:linear-gradient(180deg,#fff 40%,#ffc6e6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 80px rgba(225,31,143,.25)}
+.days{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:18px 0 0;font-weight:900;text-transform:uppercase;line-height:1}
+.days span{font-size:clamp(30px,5vw,64px);letter-spacing:-.03em;color:var(--pink);text-shadow:0 0 40px rgba(225,31,143,.45)}
+.days small{font-size:clamp(12px,1.2vw,14px);letter-spacing:.22em;color:#fff;font-weight:800;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 14px}
+.where{display:flex;align-items:center;gap:12px;margin:22px 0 0;font-weight:900;font-size:clamp(18px,2vw,24px);letter-spacing:.3em;text-transform:uppercase}
+.where svg{width:56px;height:14px}
+.tagline{font-weight:700;font-size:clamp(16px,1.6vw,20px);margin:24px 0 0;color:rgba(255,255,255,.9);max-width:46ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
 .ctas em{font-style:normal;font-weight:800;font-size:12px;letter-spacing:.16em;color:rgba(255,255,255,.55)}
-.logo-side{display:grid;justify-items:center}
-.logo-side img{width:min(420px,100%);filter:drop-shadow(0 20px 50px rgba(0,0,0,.55))}
-.chooser{margin-top:26px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);border-radius:18px;padding:16px;width:100%;max-width:420px}
+.logo-side{display:grid;justify-items:center;gap:22px}
+.logo-side img{width:min(460px,100%);filter:drop-shadow(0 24px 60px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(225,31,143,.25))}
+.count{display:flex;gap:10px}
+.count div{min-width:78px;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 8px;backdrop-filter:blur(8px)}
+.count b{display:block;font-weight:900;font-size:30px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.count small{display:block;margin-top:6px;font-weight:800;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.chooser{margin:clamp(28px,5vh,48px) 0 clamp(20px,4vh,36px);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);border-radius:20px;padding:16px 18px}
 .chooser p{margin:0 0 10px;font-weight:900;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-.chooser a{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:11px 14px;margin-top:8px;transition:background .2s}
-.chooser a:hover{background:rgba(255,255,255,.18)}
-.chooser a span{display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-.chooser a span::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--pink)}
-.chooser a svg{width:16px;height:16px;opacity:.5;flex:none}
+.chooser .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chooser a{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px;transition:background .2s,border-color .2s}
+.chooser a:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35)}
+.chooser a span{display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
+.chooser a span::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.chooser a svg{width:16px;height:16px;opacity:.5;flex:none;transition:transform .2s,opacity .2s}
+.chooser a:hover svg{opacity:1;transform:translateX(3px)}
 @media (max-width:900px){
-  .hero-grid{grid-template-columns:1fr}
-  .logo-side{justify-items:start}
-  .logo-side img{width:min(280px,75%)}
-  .chooser{max-width:none}
-  .hero::before{background:linear-gradient(180deg,rgba(0,29,72,.7) 0%,rgba(0,29,72,.9) 45%,rgba(0,29,72,.97) 100%)}
+  .hero{min-height:0}
+  .hero-grid{grid-template-columns:1fr;padding-top:40px}
+  .logo-side{justify-items:start;order:2}
+  .logo-side img{width:min(300px,78%)}
+  .chooser .opts{grid-template-columns:1fr}
+  .hero::before{background:linear-gradient(180deg,rgba(10,18,48,.55) 0%,rgba(10,18,48,.85) 40%,rgba(10,18,48,1) 100%),radial-gradient(80% 40% at 90% 0%,rgba(225,31,143,.35),transparent 70%)}
+  .beams{width:140%}
 }
+@media (max-width:420px){.count div{min-width:0;flex:1}.count b{font-size:24px}}
+
+/* Festival marquee */
+.marquee{background:var(--pink);color:#fff;overflow:hidden;border-block:3px solid var(--ink);transform:rotate(-1.2deg);margin:-14px -10px 0;position:relative;z-index:2;box-shadow:0 14px 40px rgba(225,31,143,.35)}
+.marquee .run{display:flex;gap:34px;white-space:nowrap;padding-block:16px;animation:tick 32s linear infinite;width:max-content}
+.marquee span{font:italic 900 clamp(22px,3vw,38px)/1 var(--font);text-transform:uppercase;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:34px}
+.marquee span::after{content:"✦";font-style:normal;font-size:.7em;color:var(--ink)}
+.marquee span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px #fff}
+@media (prefers-reduced-motion:reduce){.marquee .run{animation:none}}
 
 /* Light section: what's on */
 .section{padding-block:72px}
@@ -181,17 +211,36 @@ form .thanks{margin:0;background:#fdeaf4;color:var(--pink-deep);border-radius:10
 @media (max-width:900px){.signup .in{grid-template-columns:1fr}}
 @media (max-width:460px){form{grid-template-columns:1fr}}
 
-/* Presented-by banner */
-.presented{position:relative;overflow:hidden;border-radius:20px;color:#fff;background:linear-gradient(110deg,var(--blue) 0%,#2a1a9a 55%,var(--plum) 100%);margin-top:22px}
-.presented::before{content:"";position:absolute;inset:0;background:var(--stripes);pointer-events:none}
-.presented .in{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:clamp(24px,4vw,44px)}
-.presented .eyebrow{color:#ffb3dc}
-.presented .h2{font-size:clamp(24px,3.2vw,38px);margin-bottom:10px}
-.presented p{margin:0 0 18px;color:rgba(255,255,255,.82);max-width:56ch}
-.presented img{width:96px}
+/* Partner stack: mirrors PartnerStack on rramelbourne.com (badge, "Powered by our partners", tier dividers, logo tiles) */
+.partners{background:#fff;padding-block:clamp(72px,9vw,120px);margin-top:72px}
+.partners .top{text-align:center;margin-bottom:56px}
+.partners .chip{display:inline-flex;align-items:center;gap:8px;background:rgba(225,31,143,.1);border:1px solid rgba(225,31,143,.3);border-radius:999px;padding:8px 16px;margin-bottom:22px;font-weight:800;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--pink)}
+.partners .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pink);animation:pulse 1.6s ease-in-out infinite}
+.partners .h2{font-size:clamp(34px,5.2vw,60px)}
+.partners .lead{margin:0 auto;text-align:center;font-size:18px}
+.tier{max-width:900px;margin:0 auto 52px}
+.tier:last-child{margin-bottom:0}
+.tier .rule{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.tier .rule::before,.tier .rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#e2e8f0)}
+.tier .rule::after{background:linear-gradient(270deg,transparent,#e2e8f0)}
+.tier .rule span{font-weight:900;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.tiles{display:grid;gap:22px;justify-content:center}
+.tiles.one{grid-template-columns:minmax(0,420px)}
+.tiles.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px;margin:0 auto}
+.tile{display:flex;align-items:center;justify-content:center;border-radius:18px;border:1px solid #e2e8f0;background:#fff;padding:18px 26px;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.tile:hover{border-color:rgba(225,31,143,.4);box-shadow:0 8px 30px rgba(225,31,143,.1)}
+.tile.lg{height:clamp(150px,16vw,190px)}
+.tile.md{height:clamp(104px,11vw,120px)}
+.tile.dark{background:var(--ink);border-color:rgba(255,255,255,.1)}
+.tile img{max-height:100%;max-width:100%;width:auto;object-fit:contain}
+.tile.dark img{max-height:46%}
+.tile.hold{flex-direction:column;gap:4px;background:repeating-linear-gradient(135deg,#fafbfc 0 12px,#f3f4f7 12px 13px);border-style:dashed;border-color:#cbd2de}
+.tile.hold small{font-weight:800;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(17,25,33,.4)}
+.tile.hold b{font-weight:900;font-size:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);text-align:center}
+@media (max-width:600px){.tiles.two{grid-template-columns:1fr}}
 
 /* Footer */
-footer{background:var(--magenta);color:#fff;margin-top:72px}
+footer{background:var(--magenta);color:#fff}
 footer .top{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px;padding-block:48px}
 footer .own{font-weight:700;font-size:15px;max-width:40ch;margin:12px 0 0}
 footer .own b{color:#ffb3dc}
@@ -216,6 +265,7 @@ footer .bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wr
       <a href="#whats-on">What's on</a>
       <a href="#power-game">Power Game</a>
       <a href="#who">Who can play</a>
+      <a href="#partners">Partners</a>
       <a class="pill solid" href="#sign-up">Sign up</a>
     </nav>
   </div>
@@ -240,37 +290,48 @@ footer .bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wr
 </div>
 
 <main id="top">
-  <div class="hero-band">
+  <section class="hero" aria-label="Break the Boundary, January">
+    <div class="art" role="img" aria-label="The coast at dusk"></div>
+    <div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap">
-      <section class="hero" aria-label="Break the Boundary, January">
-        <div class="art" role="img" aria-label="The coast at dusk"></div>
-        <div class="hero-grid">
-          <div>
-            <p class="badge">Places are limited</p>
-            <h1 class="month">January</h1>
-            <p class="days"><span>Sun 17 &amp; Mon 18</span><small>Two days</small></p>
-            <p class="where"><svg viewBox="0 0 120 24" aria-hidden="true"><path d="M2 14 Q 17 0 32 14 T 62 14 T 92 14 T 118 14" fill="none" stroke="#E11F8F" stroke-width="6" stroke-linecap="round"/></svg>Geelong</p>
-            <p class="tagline">Break the Boundary, presented by Rajasthan Royals Academy.</p>
-            <p class="blurb">A T10 Senior tournament, the T20 Power Game session and the Junior and Senior Modern Cricket Coaching Clinic. Players welcome from around Victoria.</p>
-            <div class="ctas">
-              <a class="pill solid" href="#sign-up">Sign up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8l4 4-4 4M3 12h18"/></svg></a>
-              <em>or</em>
-              <a class="pill line" href="#whats-on">See what's on</a>
-            </div>
-          </div>
-          <div class="logo-side">
-            <img src="assets/btb-logo.png" alt="Rajasthan Royals Academy · Break the Boundary Festival" width="900" height="753">
-            <div class="chooser">
-              <p>Choose your session</p>
-              <a href="#power-game"><span>T20 Power Game session</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-              <a href="#sign-up" data-session="T10 Senior tournament"><span>T10 Senior tournament</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-              <a href="#sign-up" data-session="Junior and Senior Modern Cricket Coaching Clinic"><span>Coaching Clinic</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            </div>
+      <div class="hero-grid">
+        <div>
+          <p class="badge">Places are limited</p>
+          <h1 class="month">January</h1>
+          <p class="days"><span>Sun 17 &amp; Mon 18</span><small>Two days</small></p>
+          <p class="where"><svg viewBox="0 0 120 24" aria-hidden="true"><path d="M2 14 Q 17 0 32 14 T 62 14 T 92 14 T 118 14" fill="none" stroke="#E11F8F" stroke-width="6" stroke-linecap="round"/></svg>Geelong</p>
+          <p class="tagline">Break the Boundary, presented by Rajasthan Royals Academy. Players welcome from around Victoria.</p>
+          <div class="ctas">
+            <a class="pill solid" href="#sign-up">Sign up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8l4 4-4 4M3 12h18"/></svg></a>
+            <em>or</em>
+            <a class="pill line" href="#whats-on">See what's on</a>
           </div>
         </div>
-      </section>
+        <div class="logo-side">
+          <img src="assets/btb-logo.png" alt="Rajasthan Royals Academy · Break the Boundary Festival" width="900" height="753">
+          <div class="count" id="count" aria-label="Countdown to Sunday 17 January" hidden>
+            <div><b data-u="d">0</b><small>Days</small></div>
+            <div><b data-u="h">0</b><small>Hours</small></div>
+            <div><b data-u="m">0</b><small>Mins</small></div>
+            <div><b data-u="s">0</b><small>Secs</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="chooser">
+        <p>Choose your session</p>
+        <div class="opts">
+          <a href="#power-game"><span>T20 Power Game session</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#sign-up" data-session="T10 Senior tournament"><span>T10 Senior tournament</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#sign-up" data-session="Junior and Senior Modern Cricket Coaching Clinic"><span>Coaching Clinic</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="run">
+    <span>Break the Boundary</span><span>January 17 &amp; 18</span><span>Geelong</span><span>T10 Senior tournament</span><span>T20 Power Game</span><span>Coaching Clinic</span>
+    <span>Break the Boundary</span><span>January 17 &amp; 18</span><span>Geelong</span><span>T10 Senior tournament</span><span>T20 Power Game</span><span>Coaching Clinic</span>
+  </div></div>
 
   <section class="section" id="whats-on">
     <div class="wrap">
@@ -377,15 +438,26 @@ footer .bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wr
       </div>
     </div>
 
-    <div class="presented">
-      <div class="in">
-        <div>
-          <p class="eyebrow">Presented by</p>
-          <h2 class="h2">Rajasthan Royals Academy</h2>
-          <p>Break the Boundary is a Whitewall Sport-owned property, presented by Rajasthan Royals Academy.</p>
-          <a class="pill line" href="https://rramelbourne.com" target="_blank" rel="noopener">Visit rramelbourne.com</a>
+  </section>
+  <section class="partners" id="partners" aria-labelledby="partners-h">
+    <div class="wrap">
+      <div class="top">
+        <span class="chip">Our Partners</span>
+        <h2 class="h2" id="partners-h">Powered by our <span class="pink">partners</span></h2>
+        <p class="lead">Break the Boundary is a Whitewall Sport-owned property, presented by Rajasthan Royals Academy.</p>
+      </div>
+      <div class="tier">
+        <div class="rule"><span>Presenting Partner</span></div>
+        <div class="tiles one">
+          <a class="tile lg" href="https://rramelbourne.com" target="_blank" rel="noopener"><img src="assets/rra-academy-blue.png" alt="Rajasthan Royals Academy" width="300" height="532"></a>
         </div>
-        <img src="assets/rra-academy-crest.png" alt="Rajasthan Royals Academy" width="237" height="420">
+      </div>
+      <div class="tier">
+        <div class="rule"><span>Major Sponsors</span></div>
+        <div class="tiles two">
+          <div class="tile md dark"><img src="assets/whitewall-sport.png" alt="Whitewall Sport" width="655" height="97"></div>
+          <div class="tile md hold" title="Logo to come"><small>Logo</small><b>Whitewall Sport Tours</b></div>
+        </div>
       </div>
     </div>
   </section>
@@ -402,8 +474,8 @@ footer .bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wr
       <ul><li><a href="#whats-on">What's on</a></li><li><a href="#power-game">T20 Power Game session</a></li><li><a href="#who">Who can play</a></li><li><a href="#sign-up">Sign up</a></li></ul>
     </div>
     <div>
-      <h4>Presented by</h4>
-      <ul><li><a href="https://rramelbourne.com" target="_blank" rel="noopener">Rajasthan Royals Academy</a></li><li>rramelbourne.com</li></ul>
+      <h4>Partners</h4>
+      <ul><li><a href="https://rramelbourne.com" target="_blank" rel="noopener">Rajasthan Royals Academy</a> · Presenting Partner</li><li>Whitewall Sport · Major Sponsor</li><li>Whitewall Sport Tours · Major Sponsor</li></ul>
     </div>
   </div>
   <div class="bottom"><div class="wrap"><span>breaktheboundary.com</span><span>© Whitewall Sport. All rights reserved.</span></div></div>
@@ -419,6 +491,14 @@ document.querySelectorAll('[data-session]').forEach(function(a){
 document.getElementById('signup-form').addEventListener('submit',function(e){
   e.preventDefault();document.getElementById('thanks').hidden=false;
 });
+// Countdown to the first day (Sunday 17 January, 8am Geelong time, AEDT +11:00). Hidden once it has started.
+(function(){
+  var t=new Date('2027-01-17T08:00:00+11:00').getTime(),el=document.getElementById('count');
+  function tick(){var d=t-Date.now();if(d<=0){el.hidden=true;return false}el.hidden=false;
+    var v={d:Math.floor(d/864e5),h:Math.floor(d/36e5)%24,m:Math.floor(d/6e4)%60,s:Math.floor(d/1e3)%60};
+    el.querySelectorAll('[data-u]').forEach(function(b){var n=v[b.getAttribute('data-u')];b.textContent=b.getAttribute('data-u')==='d'?n:String(n).padStart(2,'0')});return true}
+  if(tick())setInterval(tick,1000);
+})();
 </script>
 </body>
 </html>
