@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Break the Boundary</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Break the Boundary, presented by Rajasthan Royals Academy. T10 Senior tournament, Junior and Senior coaching clinic, scholarship offers. Geelong, Sunday 17 and Monday 18 January.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;0,900;1,900&display=swap">
+<style>
+/* Layout: the flyer, extended for the web. Logo and facts on the left, the coast at dusk on the right,
+   then one band per idea: what's on, our players, register. Single dark look by choice (event branding). */
+:root{
+  --navy:#001D48; --ink:#000A24; --blue:#1226AA; --pink:#E11F8F; --white:#FFFFFF;
+  --muted:rgba(255,255,255,.72); --line:rgba(255,255,255,.16); --panel:rgba(0,29,72,.55);
+  --display:"Montserrat",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --body:"Montserrat",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ink);color:var(--white);font:500 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+main,footer{overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.it{font-family:var(--display);font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.95}
+.pink{color:var(--pink)}
+h2{font-size:clamp(34px,5vw,58px);margin:0 0 28px;text-wrap:balance}
+.eyebrow{font-weight:800;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--pink);margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--pink);color:var(--white);text-decoration:none;
+  font:italic 900 17px/1 var(--display);text-transform:uppercase;letter-spacing:.08em;padding:18px 28px;border:0;cursor:pointer;
+  clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.btn:hover{background:#c8137b}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px var(--white)}
+
+/* Mock-up strip */
+.mock{background:var(--pink);color:var(--white);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding-block:8px}
+
+/* Header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(0,10,36,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--ink)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.brand{font:italic 900 clamp(15px,4.4vw,18px)/1 var(--display);text-transform:uppercase;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+nav{display:flex;align-items:center;gap:26px;font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1}
+nav .btn{font-size:14px;padding:12px 20px}
+@media (max-width:760px){nav a:not(.btn){display:none}}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:var(--ink)}
+.hero-art{position:absolute;inset:0 0 0 auto;width:62%;background:url(assets/dusk.jpg) 30% 35%/cover no-repeat}
+.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(0,10,36,.55) 28%,rgba(0,10,36,0) 60%),linear-gradient(0deg,var(--ink) 0%,rgba(0,10,36,0) 30%)}
+.hero .wrap{position:relative;display:grid;align-content:center;min-height:min(760px,92vh);padding-block:56px 72px}
+.hero-copy{max-width:540px;display:grid;gap:26px;justify-items:start}
+.hero-logo{width:min(440px,78vw)}
+.presented{font-weight:800;font-size:15px;letter-spacing:.24em;text-transform:uppercase;margin:0;display:flex;align-items:center;gap:14px}
+.presented::before{content:"";width:34px;height:3px;background:var(--pink);transform:skewX(-20deg)}
+.when{font-size:clamp(30px,4.2vw,46px);margin:0}
+.where{display:flex;align-items:center;gap:12px;font:italic 900 20px/1 var(--display);text-transform:uppercase;letter-spacing:.2em;margin:0}
+.where svg{width:44px;height:10px;flex:none}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.limited{font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:860px){
+  .hero-art{width:100%;opacity:.55}
+  .hero-art::after{background:linear-gradient(180deg,rgba(0,10,36,.75) 0%,rgba(0,10,36,.35) 40%,var(--ink) 100%)}
+  .hero .wrap{min-height:0;padding-block:40px 56px}
+}
+
+/* What's on */
+.band{padding-block:88px}
+.whats{background:linear-gradient(180deg,var(--ink),var(--navy))}
+.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.event{position:relative;background:var(--panel);border-top:4px solid var(--pink);padding:30px 28px 32px;min-width:0}
+.event h3{font-size:clamp(24px,2.6vw,32px);margin:0;text-wrap:balance}
+.event.lead{grid-column:1/-1;background:linear-gradient(110deg,var(--blue),var(--navy) 70%);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.event.lead h3{font-size:clamp(36px,5.4vw,64px)}
+.t10{font:italic 900 clamp(70px,11vw,140px)/.8 var(--display);color:var(--pink);letter-spacing:-.04em}
+@media (max-width:700px){.events{grid-template-columns:1fr}}
+
+/* Players */
+.players{background:var(--navy)}
+.players .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.players figure{margin:0;position:relative}
+.players figure img{width:100%;aspect-ratio:7/8;object-fit:cover;clip-path:polygon(0 0,100% 0,100% 100%,0 94%)}
+.players figure::before{content:"";position:absolute;left:-14px;top:24px;bottom:60px;width:6px;background:var(--pink);transform:skewX(-8deg)}
+.players figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.facts{display:grid;gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.facts li{font:italic 900 clamp(24px,3vw,34px)/1.1 var(--display);text-transform:uppercase;padding-block:22px;border-bottom:1px solid var(--line)}
+@media (max-width:860px){.players .wrap{grid-template-columns:1fr;gap:36px}}
+
+/* Register */
+.register{background:linear-gradient(160deg,var(--navy) 0%,var(--blue) 60%,var(--pink) 130%)}
+.register .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.register p.lede{font-size:19px;color:var(--white);max-width:44ch;margin:0 0 18px}
+form{background:rgba(0,10,36,.6);padding:28px;display:grid;gap:16px;min-width:0}
+label{display:grid;gap:6px;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+input,select{font:600 17px/1.3 var(--body);color:var(--white);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);padding:14px;border-radius:0;width:100%}
+select option{color:#000}
+.note{font-size:13px;color:var(--muted);margin:0}
+.thanks{font-weight:800;color:var(--white);background:var(--pink);padding:14px}
+@media (max-width:860px){.register .wrap{grid-template-columns:1fr}}
+
+/* Footer */
+footer{background:var(--ink);border-top:1px solid var(--line);padding-block:44px 56px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:flex-end}
+.owned{font-weight:800;font-size:16px;margin:0 0 6px}
+.owned b{color:var(--pink)}
+footer small{color:var(--muted);font-size:13px}
+footer .links{display:flex;gap:22px;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+
+@media (prefers-reduced-motion:no-preference){
+  .hero-copy>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+  .hero-copy>*:nth-child(2){animation-delay:.08s}.hero-copy>*:nth-child(3){animation-delay:.16s}
+  .hero-copy>*:nth-child(4){animation-delay:.24s}.hero-copy>*:nth-child(5){animation-delay:.32s}
+  @keyframes rise{from{transform:translateY(14px)}to{transform:none}}
+}
+</style>
+</head>
+<body>
+
+<div class="mock">Mock-up for Andy's approval · not live</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Break the <span class="pink">Boundary</span></a>
+    <nav aria-label="Main">
+      <a href="#whats-on">What's on</a>
+      <a href="#players">Players</a>
+      <a class="btn" href="#register">Register</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Break the Boundary">
+    <div class="hero-art" role="img" aria-label="The coast at dusk"></div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <img class="hero-logo" src="assets/btb-logo.png" alt="Rajasthan Royals Academy · Break the Boundary Festival" width="900" height="753">
+        <p class="presented">Presented by Rajasthan Royals Academy</p>
+        <p class="when it">Sunday 17 <span class="pink">&amp;</span><br>Monday 18 January</p>
+        <p class="where"><svg viewBox="0 0 120 24" aria-hidden="true"><path d="M2 14 Q 17 0 32 14 T 62 14 T 92 14 T 118 14" fill="none" stroke="#E11F8F" stroke-width="6" stroke-linecap="round"/></svg>Geelong</p>
+        <div class="hero-cta">
+          <a class="btn" href="#register">Register your interest</a>
+          <span class="limited">Places are limited</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band whats" id="whats-on">
+    <div class="wrap">
+      <p class="eyebrow">What's on</p>
+      <div class="events">
+        <article class="event lead">
+          <h3 class="it">T10 Senior<br>tournament</h3>
+          <span class="t10" aria-hidden="true">T10</span>
+        </article>
+        <article class="event"><h3 class="it">Junior and Senior Modern Cricket Coaching Clinic</h3></article>
+        <article class="event"><h3 class="it">Scholarship offers for players</h3></article>
+        <article class="event" style="grid-column:1/-1"><h3 class="it">Private coaching session with Rajasthan Royals IPL coaches <span class="pink">awarded</span></h3></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band players" id="players">
+    <div class="wrap">
+      <figure>
+        <img src="assets/academy-bowler.jpg" alt="A Rajasthan Royals Academy player bowling" width="1050" height="1200" loading="lazy">
+        <figcaption>Rajasthan Royals Academy player. Photo: JJ Photography.</figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow">Who can play</p>
+        <h2 class="it">Players welcome from <span class="pink">around Victoria</span></h2>
+        <ul class="facts">
+          <li>Places are limited</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band register" id="register">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" style="color:var(--white)">Register</p>
+        <h2 class="it">Sunday 17 &amp; Monday 18 January · Geelong</h2>
+        <p class="lede">Places are limited. Leave your details and we'll send you registration details as soon as they open.</p>
+      </div>
+      <form id="interest" novalidate>
+        <label for="f-name">Player name<input id="f-name" name="name" autocomplete="name" required></label>
+        <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+        <label for="f-for">Interested in
+          <select id="f-for" name="interest">
+            <option>T10 Senior tournament</option>
+            <option>Junior and Senior Modern Cricket Coaching Clinic</option>
+          </select>
+        </label>
+        <button class="btn" type="submit">Register your interest</button>
+        <p class="note">Mock-up: this form does not send anything yet.</p>
+        <p class="thanks" id="thanks" hidden>Thanks. In the live site this would save your details.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="owned">Break the Boundary is a <b>Whitewall Sport</b>-owned property.</p>
+      <p class="owned">Presented by Rajasthan Royals Academy.</p>
+      <small>© Whitewall Sport</small>
+    </div>
+    <div class="links">
+      <a href="https://rramelbourne.com" target="_blank" rel="noopener">rramelbourne.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('interest').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('thanks').hidden=false;
+});
+</script>
+</body>
+</html>
