@@ -52,8 +52,9 @@ nav .btn{font-size:14px;padding:12px 20px}
 
 /* Hero */
 .hero{position:relative;overflow:hidden;background:var(--ink)}
-.hero-art{position:absolute;inset:0 0 0 auto;width:62%;background:url(assets/dusk.jpg) 30% 35%/cover no-repeat}
-.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(0,10,36,.55) 28%,rgba(0,10,36,0) 60%),linear-gradient(0deg,var(--ink) 0%,rgba(0,10,36,0) 30%)}
+/* Same background and treatment as the flyer key art (hero.html): dusk.jpg, 30% 30%, saturate 1.2 */
+.hero-art{position:absolute;inset:0;background:url(assets/dusk.jpg) 30% 30%/cover no-repeat;filter:saturate(1.2) brightness(.95)}
+.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,10,36,.96) 0%,rgba(0,10,36,.78) 36%,rgba(0,10,36,0) 62%),linear-gradient(180deg,rgba(0,10,36,.7) 0%,rgba(0,10,36,0) 22%),linear-gradient(0deg,var(--ink) 0%,rgba(0,10,36,0) 22%)}
 .hero .wrap{position:relative;display:grid;align-content:center;min-height:min(760px,92vh);padding-block:56px 72px}
 .hero-copy{max-width:540px;display:grid;gap:26px;justify-items:start}
 .hero-logo{width:min(440px,78vw)}
@@ -65,7 +66,7 @@ nav .btn{font-size:14px;padding:12px 20px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .limited{font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:860px){
-  .hero-art{width:100%;opacity:.55}
+  .hero-art{opacity:.7}
   .hero-art::after{background:linear-gradient(180deg,rgba(0,10,36,.75) 0%,rgba(0,10,36,.35) 40%,var(--ink) 100%)}
   .hero .wrap{min-height:0;padding-block:40px 56px}
 }
