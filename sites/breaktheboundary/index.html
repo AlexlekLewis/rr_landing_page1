@@ -55,10 +55,10 @@ header.solid{background:rgba(143,26,110,.96);box-shadow:0 6px 24px rgba(0,0,0,.2
 
 /* HERO: full-bleed sunset six */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;isolation:isolate;overflow:hidden;background:#3a1430}
-.hero .bg{position:absolute;inset:0;z-index:-2;background:url(assets/hero-sunset-six.jpg) 72% 50%/cover no-repeat;animation:push 22s ease-out both}
+.hero .bg{position:absolute;inset:0;z-index:-2;background:url(assets/royals-squad.jpg) 60% 30%/cover no-repeat;animation:push 22s ease-out both}
 @keyframes push{from{transform:scale(1.12)}to{transform:scale(1)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  linear-gradient(90deg,rgba(10,18,48,.82) 0%,rgba(10,18,48,.45) 42%,rgba(10,18,48,0) 70%),
+  linear-gradient(90deg,rgba(10,18,48,.92) 0%,rgba(10,18,48,.7) 45%,rgba(10,18,48,.15) 80%),
   linear-gradient(0deg,rgba(10,18,48,.92) 0%,rgba(10,18,48,.25) 38%,rgba(10,18,48,0) 60%),
   linear-gradient(180deg,rgba(10,18,48,.45) 0%,rgba(10,18,48,0) 18%)}
 @media (prefers-reduced-motion:reduce){.hero .bg{animation:none}}
@@ -83,7 +83,7 @@ header.solid{background:rgba(143,26,110,.96);box-shadow:0 6px 24px rgba(0,0,0,.2
 .count small{display:block;margin-top:6px;font-weight:800;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 @media (max-width:700px){
   .hero{min-height:max(100svh,720px)}
-  .hero .bg{background-position:80% 50%}
+  .hero .bg{background-position:62% 30%}
   .hero::before{background:linear-gradient(0deg,rgba(10,18,48,.95) 0%,rgba(10,18,48,.6) 45%,rgba(10,18,48,.15) 75%,rgba(10,18,48,.4) 100%)}
   .ctas{width:100%}.ctas .pill{flex:1}
   .when .sep{display:none}.when{flex-direction:column;align-items:flex-start}
@@ -101,7 +101,7 @@ header.solid{background:rgba(143,26,110,.96);box-shadow:0 6px 24px rgba(0,0,0,.2
 
 /* What's on: editorial tiles */
 .section{padding-block:clamp(72px,9vw,120px)}
-.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:34px}
+.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:34px}
 .tile{position:relative;border-radius:22px;overflow:hidden;color:#fff;text-decoration:none;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;isolation:isolate;background:var(--navy)}
 .tile .ph{position:absolute;inset:0;z-index:-2;background:center/cover no-repeat;transition:transform .6s ease}
 .tile:hover .ph{transform:scale(1.05)}
@@ -109,36 +109,12 @@ header.solid{background:rgba(143,26,110,.96);box-shadow:0 6px 24px rgba(0,0,0,.2
 .tile h3{margin:0;font-weight:900;font-size:clamp(24px,2.6vw,36px);line-height:.98;letter-spacing:-.02em;text-transform:uppercase;max-width:16ch}
 .tile .go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--pink-soft)}
 .tile .go svg{width:15px;height:15px;transition:transform .2s}.tile:hover .go svg{transform:translateX(4px)}
-.tile.t10{grid-column:span 4;min-height:440px}
-.tile.pg{grid-column:span 2;min-height:440px}
-.tile.clinic{grid-column:span 2}
-.tile.flat{grid-column:span 2;background:linear-gradient(140deg,var(--purple) 0%,var(--plum) 55%,var(--pink) 140%)}
-.tile.flat::before{background:var(--stripes)}
-.tile.flat.pinkish{background:linear-gradient(140deg,#a3126b 0%,var(--pink) 70%,#ff7ac0 140%)}
-.tile.flat.alt{background:linear-gradient(140deg,var(--navy) 0%,#1226AA 60%,var(--pink) 150%)}
-.tile.flat h3{font-size:clamp(22px,2.2vw,30px)}
-@media (max-width:980px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.t10,.tile.pg,.tile.clinic,.tile.flat{grid-column:span 1;min-height:320px}.tile.t10{grid-column:1/-1}}
-@media (max-width:560px){.tiles{grid-template-columns:1fr}.tile.t10{min-height:380px}.tile.pg,.tile.clinic{min-height:300px}.tile.flat{min-height:200px}}
-
-/* Power Game: split with tall image */
-.pg-band{position:relative;color:#fff;background:linear-gradient(115deg,var(--purple) 0%,var(--plum) 55%,#5a0f45 100%);overflow:hidden}
-.pg-band::before{content:"";position:absolute;inset:0;background:var(--stripes);pointer-events:none}
-.pg-band .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,80px);align-items:center;padding-block:clamp(72px,9vw,120px)}
-.pg-pic{position:relative;margin:0}
-.pg-pic img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:26px;box-shadow:0 40px 80px rgba(0,0,0,.4)}
-.pg-band .eyebrow{color:var(--pink-soft)}
-.pg-band .lead{font-size:18px;color:rgba(255,255,255,.85);margin:0 0 28px;max-width:52ch}
-.learn{list-style:none;margin:0 0 34px;padding:0;display:grid;gap:12px}
-.learn li{display:flex;align-items:center;gap:16px;font-weight:900;font-size:clamp(18px,2vw,24px);text-transform:uppercase;letter-spacing:-.01em;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.18)}
-.learn li span{flex:none;font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--pink-soft);width:30px}
-@media (max-width:860px){.pg-band .wrap{grid-template-columns:1fr}.pg-pic{max-width:520px}.pg-pic img{aspect-ratio:4/3}}
-
-/* Full-bleed festival band */
-.fest{position:relative;min-height:clamp(420px,56vw,680px);display:flex;align-items:flex-end;color:#fff;isolation:isolate;overflow:hidden}
-.fest .ph{position:absolute;inset:0;z-index:-2;background:url(assets/festival-huddle.jpg) center 55%/cover no-repeat}
-.fest::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,18,48,.85) 0%,rgba(10,18,48,.2) 50%,rgba(10,18,48,0) 75%)}
-.fest .wrap{width:100%;padding-block:clamp(40px,6vw,72px);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.fest .h2{margin:0;font-size:clamp(40px,6.5vw,92px)}
+.tile.big{grid-column:span 6;min-height:460px}
+.tile.sm{grid-column:span 3;min-height:340px}
+.tile.sm h3{font-size:clamp(20px,1.9vw,26px)}
+.tile p{margin:10px 0 0;font-weight:700;font-size:14px;color:rgba(255,255,255,.85)}
+@media (max-width:980px){.tile.big{grid-column:1/-1;min-height:400px}.tile.sm{grid-column:span 6;min-height:300px}}
+@media (max-width:560px){.tiles{grid-template-columns:1fr}.tile.big,.tile.sm{grid-column:1/-1;min-height:300px}}
 
 /* Sign-up */
 .signup{position:relative;overflow:hidden;border-radius:26px;color:#fff;background:linear-gradient(110deg,#a3126b 0%,var(--plum) 45%,var(--purple) 100%)}
@@ -200,7 +176,6 @@ footer .bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wr
     <a class="brand" href="#top" aria-label="Break the Boundary home"><img src="assets/rra-academy-white.png" alt="" width="240" height="426"><b>Break the <i>Boundary</i></b></a>
     <nav class="links" aria-label="Main">
       <a href="#whats-on">What's on</a>
-      <a href="#power-game">Power Game</a>
       <a href="#partners">Partners</a>
       <a class="pill solid" href="#sign-up">Sign up</a>
     </nav>
@@ -209,7 +184,7 @@ footer .bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wr
 
 <main id="top">
   <section class="hero" aria-label="Break the Boundary Festival, January, Torquay">
-    <div class="bg" role="img" aria-label="A batter hits a six on a clifftop oval above the ocean at sunset"></div>
+    <div class="bg" role="img" aria-label="Rajasthan Royals Academy players and coaches"></div>
     <div class="wrap">
       <div class="lockup" role="img" aria-label="Rajasthan Royals Academy · Break the Boundary Festival">
         <img class="rra" src="assets/rra-academy-white.png" alt="" width="240" height="426">
@@ -240,80 +215,62 @@ footer .bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wr
     <div class="wrap">
       <h2 class="h2 rv">What's <span class="pink">on</span></h2>
       <div class="tiles">
-        <a class="tile t10 rv" href="#sign-up" data-session="T10 Senior tournament">
-          <div class="ph" style="background-image:url(assets/sunset-batter.jpg);background-position:center 40%"></div>
+        <a class="tile big rv" href="#sign-up" data-session="T10 Senior tournament">
+          <div class="ph" style="background-image:url(assets/t10-senior.jpg);background-position:center 30%"></div>
           <h3>T10 Senior tournament</h3>
           <span class="go">Sign up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="tile pg rv" href="#power-game">
-          <div class="ph" style="background-image:url(assets/power-tees.jpg);background-position:62% center"></div>
-          <h3>T20 Power Game session</h3>
-          <span class="go">Find out more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="tile flat pinkish rv" href="#sign-up" data-session="Junior and Senior Modern Cricket Coaching Clinic">
-          <h3>Junior and Senior Modern Cricket Coaching Clinic</h3>
+        <a class="tile big rv" href="#sign-up" data-session="T20 Power Game">
+          <div class="ph" style="background-image:url(assets/power-hitting.jpg);background-position:35% center"></div>
+          <h3>T20 Power Game</h3>
+          <p>Power hitting · 360-degree batting · Long hitting off tees</p>
           <span class="go">Sign up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="tile flat rv" href="#sign-up">
-          <h3>Scholarship offers for players</h3>
+        <a class="tile sm rv" href="#sign-up" data-session="Junior coaching clinic">
+          <div class="ph" style="background-image:url(assets/junior-clinic.jpg);background-position:center"></div>
+          <h3>Junior coaching clinic</h3>
           <span class="go">Sign up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="tile flat alt rv" href="#sign-up">
-          <h3>Private coaching with Rajasthan Royals IPL coaches awarded</h3>
+        <a class="tile sm rv" href="#sign-up" data-session="Senior coaching clinic">
+          <div class="ph" style="background-image:url(assets/senior-clinic.jpg);background-position:center 30%"></div>
+          <h3>Senior coaching clinic</h3>
+          <span class="go">Sign up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="tile sm rv" href="#sign-up">
+          <div class="ph" style="background-image:url(assets/academy-bowler.jpg);background-position:center 30%"></div>
+          <h3>Scholarship offers</h3>
+          <span class="go">Sign up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="tile sm rv" href="#sign-up">
+          <div class="ph" style="background-image:url(assets/private-coaching.jpg);background-position:center"></div>
+          <h3>Private coaching with Royals IPL coaches awarded</h3>
           <span class="go">Sign up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="pg-band" id="power-game">
-    <div class="wrap">
-      <figure class="pg-pic rv">
-        <img src="assets/power-drive.jpg" alt="A batter drives the ball over the boundary on a seaside ground" width="1400" height="1867" loading="lazy">
-      </figure>
-      <div class="rv">
-        <p class="eyebrow">A batting-focused session</p>
-        <h2 class="h2">T20 <span class="pink">Power Game</span> session</h2>
-        <p class="lead">Whether you're young or old, learn the power techniques of the Rajasthan Royals, delivered by our Rajasthan Royals Academy coaches. In the session you'll learn:</p>
-        <ul class="learn">
-          <li><span>01</span>Power hitting techniques</li>
-          <li><span>02</span>360-degree batting</li>
-          <li><span>03</span>Long hitting off tees</li>
-        </ul>
-        <a class="pill solid" href="#sign-up" data-session="T20 Power Game session">Sign up for Power Game <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8l4 4-4 4M3 12h18"/></svg></a>
-      </div>
-    </div>
-  </section>
 
-  <section class="fest" aria-label="Places are limited">
-    <div class="ph" role="img" aria-label="Players celebrate on a seaside oval at sunset with spectators on the boundary"></div>
-    <div class="wrap">
-      <h2 class="h2 rv">Places are<br><span class="pink">limited</span></h2>
-      <a class="pill solid rv" href="#sign-up">Sign up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8l4 4-4 4M3 12h18"/></svg></a>
-    </div>
-  </section>
 
-  <section class="wrap" id="sign-up" style="scroll-margin-top:90px;margin-top:clamp(72px,9vw,120px)">
+  <section class="wrap" id="sign-up" style="scroll-margin-top:90px">
     <div class="signup rv">
       <div class="in">
         <div>
           <p class="eyebrow">Sign up</p>
-          <h2 class="h2">Register your details here to sign up</h2>
+          <h2 class="h2">Register your details</h2>
         </div>
         <form id="signup-form" novalidate>
           <label class="full" for="f-session">I want to sign up for
             <select id="f-session" name="session">
-              <option>T20 Power Game session</option>
               <option>T10 Senior tournament</option>
-              <option>Junior and Senior Modern Cricket Coaching Clinic</option>
+              <option>T20 Power Game</option>
+              <option>Junior coaching clinic</option>
+              <option>Senior coaching clinic</option>
             </select>
           </label>
           <label for="f-first">First name<input id="f-first" name="first" autocomplete="given-name" placeholder="First name"></label>
           <label for="f-last">Last name<input id="f-last" name="last" autocomplete="family-name" placeholder="Last name"></label>
-          <label for="f-age">Junior or Senior
-            <select id="f-age" name="age"><option>Senior</option><option>Junior</option></select>
-          </label>
-          <label for="f-phone">Mobile<input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="04xx xxx xxx"></label>
+          <label class="full" for="f-phone">Mobile<input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="04xx xxx xxx"></label>
           <label class="full" for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@email.com"></label>
           <button class="pill solid full" type="submit">Sign up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8l4 4-4 4M3 12h18"/></svg></button>
           <p class="note full">Mock-up: session times, cost and payment come next. This form does not send anything yet.</p>
@@ -351,7 +308,7 @@ footer .bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wr
     <a class="brand" href="#top"><img src="assets/rra-academy-white.png" alt="" width="240" height="426"><b>Break the <i>Boundary</i></b></a>
     <p class="own">A <b>Whitewall Sport</b>-owned property.</p>
   </div>
-  <div class="bottom"><div class="wrap"><span>breaktheboundary.com</span><span>© Whitewall Sport</span></div></div>
+  <div class="bottom"><div class="wrap"><span>breaktheboundary.com · Photos: Rajasthan Royals Academy, JJ Photography</span><span>© Whitewall Sport</span></div></div>
 </footer>
 
 <div class="mock">Mock-up · not live</div>
