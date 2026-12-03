@@ -47,6 +47,46 @@ const IMG = '/assets/news';
 
 export const NEWS_STORIES = [
     {
+        // Andy approved for both sites, 4 Dec 2026. Figures: Alex Lewis's Spin Club PDF (Play Cricket,
+        // 7 Oct-29 Nov v 2025). Alex's quote written at Andy's request. Spin Club sign-ups tick the
+        // photo/social consent (GovernanceConsents in SCForm). Power Cricket has its own copy.
+        slug: 'spin-club-improvement-tracking-first-eight-weeks',
+        sites: ['rra-melbourne'],
+        brand: 'Spin Club',
+        type: 'article',
+        publishedAt: '2026-12-04',
+        title: 'Spin Club improvement tracking: 37% more wickets, and seven of eight now bowling in senior cricket',
+        excerpt:
+            'The Academy’s improvement tracking shows Spin Club bowlers have taken 37% more wickets in the first eight weeks of the season than at the same point last year, with seven of the eight now bowling in senior cricket.',
+        heroImage: `${IMG}/spin-club-improvement-header.jpg`,
+        heroAlt: 'Spin Club improvement tracking: 37% more wickets',
+        gallery: [
+            { src: `${IMG}/02-spin-club-team.jpg`, alt: 'Spin Club team numbers, first eight weeks v 2025' },
+            { src: `${IMG}/03-spin-club-gurshaan.jpg`, alt: 'Gurshaan Singh Rahal, 2025 v 2026' },
+            { src: `${IMG}/04-spin-club-upraj.jpg`, alt: 'Upraj Kaura, 2025 v 2026' },
+            { src: `${IMG}/05-spin-club-tanish.jpg`, alt: 'Tanish Billa, 2025 v 2026' },
+            { src: `${IMG}/06-spin-club-tanay.jpg`, alt: 'Tanay Sai Yalamanchili, 2025 v 2026' },
+            { src: `${IMG}/07-spin-club-harvey.jpg`, alt: 'Harvey Mehla, 2025 v 2026' },
+        ],
+        galleryAspect: '4/5',
+        cta: { label: 'About Spin Club', href: '/spin-club' },
+        body: paragraphs(
+            'Rajasthan Royals Academy Melbourne’s Spin Club bowlers have taken 37% more wickets in the first eight weeks of the season than over the same eight weeks last year, from almost exactly the same number of overs.',
+            'The figures come from the Academy’s improvement tracking, which compares each player’s Play Cricket record from 7 October to 29 November with the same weeks in 2025. The eight players who bowled spin in both seasons have gone from 52 wickets to 71, in 305 overs against 296 last year.',
+            'They are taking a wicket every 26 balls, down from every 34, and each wicket now costs 17.4 runs, down from 23.3. Their economy rate has held at just over four runs an over.',
+            'Seven of the eight now bowl in senior cricket, up from four. Their overs against adults are up 64%, from 115 to 189, and senior cricket now makes up 62% of their bowling, up from 39%. Their senior wickets have more than doubled, from 17 to 37.',
+            'Rain cut into the season, with washouts on the players’ records rising from 14 matches to 23, so the group bowled as many overs as last year in fewer completed games.',
+            '“The wickets are up, but what I’m proudest of is where they’re coming from,” Academy Head Coach Alex Lewis, who built the Spin Club, said. “Seven of the eight are now bowling in senior cricket, and they’re still taking wickets more often than they did last year.”',
+            '“That’s why we track every player’s numbers. It tells us whether what we work on at training is showing up on match day. Every player is a year older, so we don’t take all the credit, but Callum Stow and Harkirat Bajwa have done a terrific job at Mickleham and Cranbourne North, and the players have earned every one of those wickets.”',
+            'Gurshaan Singh Rahal has gone from three wickets to 11, and his runs per wicket have dropped from 33.7 to 8.1. Last season he played under-13s and under-14s only; this season he is also bowling for Wallan’s senior Club Grade side.',
+            'Upraj Kaura has lifted his tally from 12 wickets to 20 after moving from Donnybrook to Coburg’s 2nd and 3rd XIs in sub-district cricket. More than three-quarters of his overs now come against adults, and his runs per wicket have fallen from 23.2 to 16.2.',
+            'Tanish Billa is now bowling in Indigos’ A and B Grade sides, with 74% of his overs against adults, up from 31%. He has taken 13 wickets at 19.5, against 12 at 21.1 last year, and his economy rate is down from 4.46 to 4.09.',
+            'Tanay Sai Yalamanchili bowled only in junior cricket last season. This season two-thirds of his 37 overs have come in senior C Grade, and his economy rate has improved from 4.38 to 3.38.',
+            'Harvey Mehla has stepped up from under-12s to under-13s, under-14s and senior E Grade, where he took 2/14 from six overs, two of them maidens. Across the season he has conceded 2.53 runs an over, despite losing six of his 21 games to rain.',
+            'Jedda Hubball bowled pace last season and is in his first year as a spinner, with Plenty Valley’s 4th XI and in under-17s and under-18s. His figures are left out of the comparison and set his starting point for next year.',
+        ),
+    },
+    {
         slug: 'weekly-wrap-23-29-november',
         sites: ['rra-melbourne'],
         brand: 'Weekly Wrap',
