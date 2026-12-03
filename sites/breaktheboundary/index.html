@@ -91,7 +91,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .beams i:nth-child(3){right:52%;animation-duration:13s;animation-delay:-7s;opacity:.35}
 @keyframes sweep{from{transform:rotate(-24deg)}to{transform:rotate(22deg)}}
 @media (prefers-reduced-motion:reduce){.hero .art,.beams i{animation:none}}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:end}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:end;padding-bottom:clamp(48px,8vh,88px)}
 .hero .wrap{padding-top:clamp(36px,7vh,80px)}
 .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(225,31,143,.12);border:1px solid rgba(225,31,143,.45);border-radius:999px;padding:7px 14px;
   font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#ff8cc9;margin:0 0 20px;backdrop-filter:blur(6px)}
@@ -181,7 +181,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* Dark feature band: Power Game */
 .feature{position:relative;overflow:hidden;color:#fff;background:linear-gradient(90deg,var(--purple) 0%,var(--plum) 48%,#5a0f45 100%)}
 .feature::before{content:"";position:absolute;inset:0;background:var(--stripes);pointer-events:none}
-.feature .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:76px}
+.feature .wrap{position:relative;padding-block:80px}
+.feature .lead{max-width:62ch}
+.feature .learn{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.feature .learn{grid-template-columns:1fr}}
 .feature .h2{font-size:clamp(34px,5vw,60px)}
 .feature .lead{color:rgba(255,255,255,.82);margin-bottom:24px}
 .learn{display:grid;gap:10px;margin:0 0 30px;padding:0;list-style:none}
@@ -196,6 +199,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .shot .stamp small{font-size:11px;letter-spacing:.18em}
 @media (max-width:900px){.feature .wrap{grid-template-columns:1fr;gap:36px;padding-block:56px}.shot{margin-left:12px}}
 
+.bigtype{justify-self:center;text-align:center;line-height:.82;text-transform:uppercase;font-weight:900;letter-spacing:-.05em}
+.bigtype b{display:block;font-size:clamp(120px,18vw,260px);background:linear-gradient(180deg,#fff 30%,#ffb3dc);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 80px rgba(225,31,143,.35)}
+.bigtype span{display:block;font-size:clamp(44px,6.5vw,96px);font-style:italic;color:transparent;-webkit-text-stroke:2px #fff}
+.bigtype span+span{color:var(--pink);-webkit-text-stroke:0}
+@media (max-width:900px){.bigtype{justify-self:start;text-align:left}}
 /* Fact strip */
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:30px}
 .fact{background:var(--card);border-radius:16px;padding:22px;border-top:4px solid var(--pink);box-shadow:0 10px 30px rgba(0,29,72,.06)}
@@ -256,8 +264,8 @@ form .thanks{margin:0;background:#fdeaf4;color:var(--pink-deep);border-radius:10
 
 /* Footer */
 footer{background:var(--magenta);color:#fff}
-footer .top{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px;padding-block:48px}
-footer .own{font-weight:700;font-size:15px;max-width:40ch;margin:12px 0 0}
+footer .top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:36px}
+footer .own{font-weight:700;font-size:15px;margin:0}
 footer .own b{color:#ffb3dc}
 footer h4{margin:0 0 12px;font-weight:900;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;color:rgba(255,255,255,.82)}
@@ -271,7 +279,6 @@ footer .bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wr
 </head>
 <body>
 
-<div class="util"><div class="wrap"><span>Presented by Rajasthan Royals Academy</span><span>A Whitewall Sport property</span></div></div>
 
 <header>
   <div class="wrap nav">
@@ -279,30 +286,12 @@ footer .bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wr
     <nav class="links" aria-label="Main">
       <a href="#whats-on">What's on</a>
       <a href="#power-game">Power Game</a>
-      <a href="#who">Who can play</a>
       <a href="#partners">Partners</a>
       <a class="pill solid" href="#sign-up">Sign up</a>
     </nav>
   </div>
 </header>
 
-<div class="ticker" aria-label="What's on">
-  <div class="tag">What's on</div>
-  <div class="track" aria-hidden="true">
-    <span><b>January</b> Sunday 17 &amp; Monday 18 · Torquay</span>
-    <span><b>T10 Senior tournament</b></span>
-    <span><b>T20 Power Game session</b> Batting focused</span>
-    <span><b>Coaching Clinic</b> Junior and Senior Modern Cricket</span>
-    <span><b>Scholarship offers</b> for players</span>
-    <span><b>Private coaching</b> with Rajasthan Royals IPL coaches awarded</span>
-    <span><b>January</b> Sunday 17 &amp; Monday 18 · Torquay</span>
-    <span><b>T10 Senior tournament</b></span>
-    <span><b>T20 Power Game session</b> Batting focused</span>
-    <span><b>Coaching Clinic</b> Junior and Senior Modern Cricket</span>
-    <span><b>Scholarship offers</b> for players</span>
-    <span><b>Private coaching</b> with Rajasthan Royals IPL coaches awarded</span>
-  </div>
-</div>
 
 <main id="top">
   <section class="hero" aria-label="Break the Boundary, January">
@@ -320,7 +309,7 @@ footer .bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wr
           <h1 class="month">January</h1>
           <p class="days"><span>Sun 17 &amp; Mon 18</span><small>Two days</small></p>
           <p class="where"><svg viewBox="0 0 120 24" aria-hidden="true"><path d="M2 14 Q 17 0 32 14 T 62 14 T 92 14 T 118 14" fill="none" stroke="#E11F8F" stroke-width="6" stroke-linecap="round"/></svg>Torquay</p>
-          <p class="tagline">Break the Boundary, presented by Rajasthan Royals Academy. Players welcome from around Victoria.</p>
+          <p class="tagline">Players welcome from around Victoria.</p>
           <div class="ctas">
             <a class="pill solid" href="#sign-up">Sign up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8l4 4-4 4M3 12h18"/></svg></a>
             <em>or</em>
@@ -339,39 +328,24 @@ footer .bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wr
           </div>
         </figure>
       </div>
-      <div class="chooser">
-        <p>Choose your session</p>
-        <div class="opts">
-          <a href="#power-game"><span>T20 Power Game session</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a href="#sign-up" data-session="T10 Senior tournament"><span>T10 Senior tournament</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a href="#sign-up" data-session="Junior and Senior Modern Cricket Coaching Clinic"><span>Coaching Clinic</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-      </div>
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true"><div class="run">
-    <span>Break the Boundary</span><span>January 17 &amp; 18</span><span>Torquay</span><span>T10 Senior tournament</span><span>T20 Power Game</span><span>Coaching Clinic</span>
-    <span>Break the Boundary</span><span>January 17 &amp; 18</span><span>Torquay</span><span>T10 Senior tournament</span><span>T20 Power Game</span><span>Coaching Clinic</span>
-  </div></div>
+  <div class="marquee" aria-hidden="true"><div class="run"><span>Break the Boundary</span><span>Break the Boundary</span><span>Break the Boundary</span><span>Break the Boundary</span><span>Break the Boundary</span><span>Break the Boundary</span><span>Break the Boundary</span><span>Break the Boundary</span><span>Break the Boundary</span><span>Break the Boundary</span></div></div>
 
   <section class="section" id="whats-on">
     <div class="wrap">
       <div class="head">
-        <div>
-          <p class="eyebrow">January · Sunday 17 &amp; Monday 18</p>
-          <h2 class="h2">What's <span class="pink">on</span></h2>
-        </div>
-        <a class="pill solid" href="#sign-up">Sign up</a>
+        <h2 class="h2">What's <span class="pink">on</span></h2>
       </div>
       <div class="cards">
         <article class="card wide">
           <div class="pic" style="background-image:url(assets/coast.jpg);background-position:center 70%"><h3>T10 Senior tournament</h3></div>
-          <div class="body"><p>Players welcome from around Victoria. Places are limited.</p><a class="go" href="#sign-up" data-session="T10 Senior tournament">Sign up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          <div class="body"><a class="go" href="#sign-up" data-session="T10 Senior tournament">Sign up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </article>
-        <article class="card">
-          <div class="pic" style="background-image:url(assets/power-hitting.jpg);background-position:30% center"><h3>T20 Power Game session</h3></div>
-          <div class="body"><p>Power hitting techniques, 360-degree batting and long hitting off tees.</p><a class="go" href="#power-game">Find out more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <article class="card flat">
+          <h3>T20 Power Game session</h3>
+          <a class="go" href="#power-game">Find out more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="card">
           <div class="pic" style="background-image:url(assets/academy-bowler.jpg);background-position:center 30%"><h3>Junior and Senior Modern Cricket Coaching Clinic</h3></div>
@@ -402,41 +376,17 @@ footer .bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wr
         </ul>
         <a class="pill solid" href="#sign-up" data-session="T20 Power Game session">Sign up for Power Game <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8l4 4-4 4M3 12h18"/></svg></a>
       </div>
-      <figure class="shot">
-        <span class="stamp"><b>T20</b><small>Power Game</small></span>
-        <img src="assets/power-hitting.jpg" alt="A Rajasthan Royals Academy batter playing a big shot" width="1600" height="1006" loading="lazy">
-        <figcaption>Rajasthan Royals Academy player, Power League. Photo: JJ Photography.</figcaption>
-      </figure>
+
     </div>
   </section>
 
-  <section class="section" id="who">
-    <div class="wrap who">
-      <div>
-        <p class="eyebrow">Who can play</p>
-        <h2 class="h2">Players welcome from <span class="pink">around Victoria</span></h2>
-        <p class="lead">Places are limited.</p>
-        <div class="facts">
-          <div class="fact"><b>Jan</b><span>Sunday 17 &amp; Monday 18</span></div>
-          <div class="fact"><b>Torquay</b><span>Victoria</span></div>
-          <div class="fact"><b>T10 · T20</b><span>Tournament and Power Game</span></div>
-        </div>
-      </div>
-      <figure>
-        <img src="assets/academy-bowler.jpg" alt="A Rajasthan Royals Academy player bowling" width="1050" height="1200" loading="lazy">
-        <figcaption>Rajasthan Royals Academy player. Photo: JJ Photography.</figcaption>
-      </figure>
-    </div>
-  </section>
 
-  <section class="wrap" id="sign-up" style="scroll-margin-top:80px">
+  <section class="wrap" id="sign-up" style="scroll-margin-top:80px;margin-top:72px">
     <div class="signup">
       <div class="in">
         <div>
           <p class="eyebrow">Sign up</p>
           <h2 class="h2">Register your details here to sign up</h2>
-          <p class="lead">Choose the T20 Power Game session, the T10 Senior tournament or the Junior and Senior Modern Cricket Coaching Clinic.</p>
-          <ul><li>January</li><li>Sun 17 &amp; Mon 18</li><li>Torquay</li><li>Places are limited</li></ul>
         </div>
         <form id="signup-form" novalidate>
           <label class="full" for="f-session">I want to sign up for
@@ -466,7 +416,6 @@ footer .bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wr
       <div class="top">
         <span class="chip">Our Partners</span>
         <h2 class="h2" id="partners-h">Powered by our <span class="pink">partners</span></h2>
-        <p class="lead">Break the Boundary is a Whitewall Sport-owned property, presented by Rajasthan Royals Academy.</p>
       </div>
       <div class="tier">
         <div class="rule"><span>Presenting Partner</span></div>
@@ -487,20 +436,10 @@ footer .bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wr
 
 <footer>
   <div class="wrap top">
-    <div>
-      <a class="brand" href="#top"><img src="assets/rra-academy-crest.png" alt="" width="237" height="420"><b>Break the <i>Boundary</i></b></a>
-      <p class="own">Break the Boundary is a <b>Whitewall Sport</b>-owned property. Presented by Rajasthan Royals Academy.</p>
-    </div>
-    <div>
-      <h4>Break the Boundary</h4>
-      <ul><li><a href="#whats-on">What's on</a></li><li><a href="#power-game">T20 Power Game session</a></li><li><a href="#who">Who can play</a></li><li><a href="#sign-up">Sign up</a></li></ul>
-    </div>
-    <div>
-      <h4>Partners</h4>
-      <ul><li><a href="https://rramelbourne.com" target="_blank" rel="noopener">Rajasthan Royals Academy</a> · Presenting Partner</li><li>Whitewall Sport · Major Sponsor</li><li>Whitewall Sport Tours · Major Sponsor</li></ul>
-    </div>
+    <a class="brand" href="#top"><img src="assets/rra-academy-crest.png" alt="" width="237" height="420"><b>Break the <i>Boundary</i></b></a>
+    <p class="own">A <b>Whitewall Sport</b>-owned property.</p>
   </div>
-  <div class="bottom"><div class="wrap"><span>breaktheboundary.com</span><span>© Whitewall Sport. All rights reserved.</span></div></div>
+  <div class="bottom"><div class="wrap"><span>breaktheboundary.com</span><span>© Whitewall Sport</span></div></div>
 </footer>
 
 <div class="mock">Mock-up · not live</div>
