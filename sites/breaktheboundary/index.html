@@ -96,7 +96,7 @@ nav .btn{font-size:14px;padding:12px 20px}
 /* Register */
 .register{background:linear-gradient(160deg,var(--navy) 0%,var(--blue) 60%,var(--pink) 130%)}
 .register .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
-.register p.lede{font-size:19px;color:var(--white);max-width:44ch;margin:0 0 18px}
+.register p.lede{font-size:19px;color:var(--white);max-width:44ch;margin:0 0 14px}
 form{background:rgba(0,10,36,.6);padding:28px;display:grid;gap:16px;min-width:0}
 label{display:grid;gap:6px;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 input,select{font:600 17px/1.3 var(--body);color:var(--white);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);padding:14px;border-radius:0;width:100%}
@@ -131,7 +131,7 @@ footer .links{display:flex;gap:22px;font-weight:800;font-size:13px;letter-spacin
     <nav aria-label="Main">
       <a href="#whats-on">What's on</a>
       <a href="#players">Players</a>
-      <a class="btn" href="#register">Register</a>
+      <a class="btn" href="#register">Sign up</a>
     </nav>
   </div>
 </header>
@@ -146,7 +146,7 @@ footer .links{display:flex;gap:22px;font-weight:800;font-size:13px;letter-spacin
         <p class="when it">Sunday 17 <span class="pink">&amp;</span><br>Monday 18 January</p>
         <p class="where"><svg viewBox="0 0 120 24" aria-hidden="true"><path d="M2 14 Q 17 0 32 14 T 62 14 T 92 14 T 118 14" fill="none" stroke="#E11F8F" stroke-width="6" stroke-linecap="round"/></svg>Geelong</p>
         <div class="hero-cta">
-          <a class="btn" href="#register">Register your interest</a>
+          <a class="btn" href="#register">Sign up</a>
           <span class="limited">Places are limited</span>
         </div>
       </div>
@@ -187,22 +187,36 @@ footer .links{display:flex;gap:22px;font-weight:800;font-size:13px;letter-spacin
   <section class="band register" id="register">
     <div class="wrap">
       <div>
-        <p class="eyebrow" style="color:var(--white)">Register</p>
-        <h2 class="it">Sunday 17 &amp; Monday 18 January · Geelong</h2>
-        <p class="lede">Places are limited. Leave your details and we'll send you registration details as soon as they open.</p>
+        <p class="eyebrow" style="color:var(--white)">Sign up</p>
+        <h2 class="it">T20 <span class="pink">Power Game</span> session</h2>
+        <p class="lede">A Rajasthan Royals Academy training session. Whether you're young or old, learn the power techniques of the Rajasthan Royals, delivered by our coaches.</p>
+        <p class="lede">Register your details here to sign up.</p>
+        <ul class="facts" style="margin-top:28px">
+          <li>Sunday 17 &amp; Monday 18 January</li>
+          <li>Geelong</li>
+          <li>Places are limited</li>
+        </ul>
       </div>
       <form id="interest" novalidate>
-        <label for="f-name">Player name<input id="f-name" name="name" autocomplete="name" required></label>
-        <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
-        <label for="f-for">Interested in
-          <select id="f-for" name="interest">
+        <label for="f-session">I want to sign up for
+          <select id="f-session" name="session">
+            <option>T20 Power Game session</option>
             <option>T10 Senior tournament</option>
             <option>Junior and Senior Modern Cricket Coaching Clinic</option>
           </select>
         </label>
-        <button class="btn" type="submit">Register your interest</button>
-        <p class="note">Mock-up: this form does not send anything yet.</p>
-        <p class="thanks" id="thanks" hidden>Thanks. In the live site this would save your details.</p>
+        <label for="f-name">Player name<input id="f-name" name="name" autocomplete="name" required></label>
+        <label for="f-age">Junior or Senior
+          <select id="f-age" name="age">
+            <option>Junior</option>
+            <option>Senior</option>
+          </select>
+        </label>
+        <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+        <label for="f-phone">Mobile<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+        <button class="btn" type="submit">Sign up</button>
+        <p class="note">Mock-up: session times, cost and payment are added when we build the sign-up. This form does not send anything yet.</p>
+        <p class="thanks" id="thanks" hidden>Thanks. In the live site this is where the sign-up and payment continue.</p>
       </form>
     </div>
   </section>
