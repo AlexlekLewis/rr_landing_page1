@@ -91,7 +91,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .beams i:nth-child(3){right:52%;animation-duration:13s;animation-delay:-7s;opacity:.35}
 @keyframes sweep{from{transform:rotate(-24deg)}to{transform:rotate(22deg)}}
 @media (prefers-reduced-motion:reduce){.hero .art,.beams i{animation:none}}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:end;padding-top:clamp(48px,9vh,110px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:end}
+.hero .wrap{padding-top:clamp(36px,7vh,80px)}
 .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(225,31,143,.12);border:1px solid rgba(225,31,143,.45);border-radius:999px;padding:7px 14px;
   font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#ff8cc9;margin:0 0 20px;backdrop-filter:blur(6px)}
 .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pink);animation:pulse 1.6s ease-in-out infinite}
@@ -106,12 +107,24 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tagline{font-weight:700;font-size:clamp(16px,1.6vw,20px);margin:24px 0 0;color:rgba(255,255,255,.9);max-width:46ch}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
 .ctas em{font-style:normal;font-weight:800;font-size:12px;letter-spacing:.16em;color:rgba(255,255,255,.55)}
-.logo-side{display:grid;justify-items:center;gap:22px}
-.logo-side img{width:min(460px,100%);filter:drop-shadow(0 24px 60px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(225,31,143,.25))}
-.count{display:flex;gap:10px}
-.count div{min-width:78px;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 8px;backdrop-filter:blur(8px)}
-.count b{display:block;font-weight:900;font-size:30px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.count small{display:block;margin-top:6px;font-weight:800;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+/* Lockup: RRA Academy logo | pink rule | Break the Boundary Festival wordmark */
+.lockup{display:flex;align-items:center;gap:clamp(18px,2.6vw,34px);margin:0 0 clamp(30px,5vh,52px)}
+.lockup .rra{height:clamp(84px,9vw,128px);width:auto;filter:drop-shadow(0 6px 20px rgba(0,0,0,.45))}
+.lockup .rule{flex:none;width:3px;align-self:stretch;min-height:70px;border-radius:3px;background:linear-gradient(180deg,rgba(225,31,143,0),var(--pink) 18%,var(--pink) 82%,rgba(225,31,143,0));box-shadow:0 0 18px rgba(225,31,143,.7)}
+.lockup .btb{height:clamp(84px,9vw,128px);width:auto;filter:drop-shadow(0 8px 26px rgba(0,0,0,.5))}
+/* Action card on the right: real Academy batting photo, tilted, with the countdown */
+.action{position:relative;margin:0 0 6px;justify-self:end;width:min(500px,100%);display:grid;gap:18px;justify-items:center}
+.action .frame{width:100%;border-radius:20px;overflow:hidden;transform:rotate(2.5deg);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.08),0 0 60px rgba(225,31,143,.35)}
+.action .frame img{width:100%}
+.action .stamp{position:absolute;top:-14px;left:-18px;background:var(--pink);border-radius:14px;padding:10px 14px;font-weight:900;line-height:1;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:rotate(-4deg)}
+.action .stamp b{display:block;font-size:30px;letter-spacing:-.03em}
+.action .stamp small{font-size:10px;letter-spacing:.18em}
+.action figcaption{justify-self:end;margin-top:-10px;font-size:11px;color:rgba(255,255,255,.55)}
+.count{display:flex;gap:8px;background:rgba(10,18,48,.6);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:8px;backdrop-filter:blur(10px)}
+.count[hidden]{display:none}
+.count div{min-width:64px;text-align:center;padding:6px 4px}
+.count b{display:block;font-weight:900;font-size:28px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.count small{display:block;margin-top:5px;font-weight:800;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65)}
 .chooser{margin:clamp(28px,5vh,48px) 0 clamp(20px,4vh,36px);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);border-radius:20px;padding:16px 18px}
 .chooser p{margin:0 0 10px;font-weight:900;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .chooser .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -123,14 +136,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .chooser a:hover svg{opacity:1;transform:translateX(3px)}
 @media (max-width:900px){
   .hero{min-height:0}
-  .hero-grid{grid-template-columns:1fr;padding-top:40px}
-  .logo-side{justify-items:start;order:2}
-  .logo-side img{width:min(300px,78%)}
+  .hero-grid{grid-template-columns:1fr;gap:20px}
+  .hero .wrap{padding-top:28px}
+  .action{justify-self:start;width:min(360px,92%);margin:18px 0 30px 6px}
+  .lockup .rra,.lockup .btb{height:clamp(58px,17vw,84px)}
+  .lockup .rule{min-height:50px}
   .chooser .opts{grid-template-columns:1fr}
   .hero::before{background:linear-gradient(180deg,rgba(10,18,48,.55) 0%,rgba(10,18,48,.85) 40%,rgba(10,18,48,1) 100%),radial-gradient(80% 40% at 90% 0%,rgba(225,31,143,.35),transparent 70%)}
   .beams{width:140%}
 }
-@media (max-width:420px){.count div{min-width:0;flex:1}.count b{font-size:24px}}
+@media (max-width:420px){.count div{min-width:52px}.count b{font-size:22px}}
 
 /* Festival marquee */
 .marquee{background:var(--pink);color:#fff;overflow:hidden;border-block:3px solid var(--ink);transform:rotate(-1.2deg);margin:-14px -10px 0;position:relative;z-index:2;box-shadow:0 14px 40px rgba(225,31,143,.35)}
@@ -294,6 +309,11 @@ footer .bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wr
     <div class="art" role="img" aria-label="The coast at dusk"></div>
     <div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap">
+      <div class="lockup" role="img" aria-label="Rajasthan Royals Academy · Break the Boundary Festival">
+        <img class="rra" src="assets/rra-academy-white.png" alt="" width="240" height="426">
+        <span class="rule" aria-hidden="true"></span>
+        <img class="btb" src="assets/btb-wordmark.png" alt="" width="900" height="337">
+      </div>
       <div class="hero-grid">
         <div>
           <p class="badge">Places are limited</p>
@@ -307,15 +327,17 @@ footer .bottom .wrap{display:flex;justify-content:space-between;gap:12px;flex-wr
             <a class="pill line" href="#whats-on">See what's on</a>
           </div>
         </div>
-        <div class="logo-side">
-          <img src="assets/btb-logo.png" alt="Rajasthan Royals Academy · Break the Boundary Festival" width="900" height="753">
+        <figure class="action">
+          <div class="frame"><img src="assets/power-hitting.jpg" alt="A Rajasthan Royals Academy batter playing a big shot" width="1600" height="1006"></div>
+          <span class="stamp"><b>T20</b><small>Power Game</small></span>
+          <figcaption>Photo: JJ Photography</figcaption>
           <div class="count" id="count" aria-label="Countdown to Sunday 17 January" hidden>
             <div><b data-u="d">0</b><small>Days</small></div>
             <div><b data-u="h">0</b><small>Hours</small></div>
             <div><b data-u="m">0</b><small>Mins</small></div>
             <div><b data-u="s">0</b><small>Secs</small></div>
           </div>
-        </div>
+        </figure>
       </div>
       <div class="chooser">
         <p>Choose your session</p>
