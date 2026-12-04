@@ -40,8 +40,8 @@ export const PROGRAM = {
     weeks: 12,
     start: 'Starts Tuesday 13 April 2027', // from the film's end card; session times per venue tbc
     startShort: 'Tue 13 April 2027',
-    ages: 'Ages 8 and up', // tbc: range, and grouped by skill or age
-    agesTbc: true,
+    ages: 'Ages 10 to 25', // Andy, 4 Dec 2026
+    agesTbc: false,
     city: 'Melbourne',
 };
 
@@ -127,6 +127,19 @@ export const PROMO_SLIDES = [
         img: '/assets/elite-program/coach-briefing.webp', alt: 'Coach briefing Elite Program players in the nets', pos: '40% 35%',
     },
 ];
+
+// The entry standard (Andy, 4 Dec 2026), shown as its own section before the price.
+export const ENTRY = {
+    eyebrow: 'The entry standard',
+    title: ['A benchmark', 'to get in.'],
+    points: [
+        { k: 'Ages', v: '10 to 25' },
+        { k: 'Minimum playing standard', v: 'VMCU / Country representative cricket or higher, or senior club cricket at Premier, Sub-District or association 2nd XI level and up' },
+        { k: 'At sign-up', v: 'Each participant nominates where they have played: their club, highest representative level and highest club grade' },
+        { k: 'Reviewed', v: 'Our coaching team reviews every participant against the benchmark' },
+    ],
+    note: 'If a participant isn’t yet at this standard, we reserve the right to recommend a more suitable Royals program, or, if they’d prefer not to continue, to refund the program fee less a $50 administration fee.',
+};
 
 // News & features strip (Andy, 4 Dec 2026: "so people can see ... what's happening").
 export const NEWS = {
@@ -224,23 +237,20 @@ export const VIDEOS = [
     { key: 'andy-alex', title: 'Andy Crook and Alex Lewis', note: 'Interview', poster: '/assets/elite-program/video-andy-alex.webp', src: '/assets/elite-program/video-andy-alex.mp4', ready: true, sound: true },
 ];
 
+// Coaches: the SAME coaches as the home page (Andy, 4 Dec 2026: "similar to the coaches section
+// on the front page ... all the coaches that we've used previously"). The leaders and coaching
+// team are imported from home-v2/homeV2Data.js in EliteProgram.jsx, never copied here, so the
+// two pages can't drift. Guest coaches are framed but not named until they are announced.
 export const COACHES = {
-    title: 'The people running it',
-    people: [
-        {
-            name: 'Andy Crook',
-            role: 'Rajasthan Royals Academy Melbourne',
-            roleTbc: false,
-            img: '/assets/coaches/andy-crook-leader-v3.jpg',
-            facts: ['Australian Institute of Sport', 'South Australia Redbacks', 'Lancashire and Northamptonshire', 'T20 Masters World Cup winner'],
-        },
-        {
-            name: 'Alex Lewis',
-            role: 'Director of Cricket · Head Coach',
-            img: '/assets/coaches/alex-lewis.jpg',
-            facts: ['Leads coaching across all Melbourne centres', '22+ years coaching'],
-        },
-    ],
+    eyebrow: 'Coaches',
+    title: ['World-class coaching.', 'Royals coaches.'],
+    sub: 'The Elite Program is coached by the Royals Academy leadership and coaching team, with guest coaches joining across the 12 weeks.',
+    guest: {
+        eyebrow: 'In addition',
+        title: 'Guest coaches',
+        body: 'Guest coaches will join the Elite Program across the 12 weeks, in addition to our coaching team. Coaches will be announced very shortly.',
+        slots: 3,
+    },
 };
 
 // Photos: all stills from the program's own footage. Consent for each player to be checked
@@ -267,7 +277,7 @@ export const INCLUDED = [
     '12 weeks of the Elite Program, starting Tuesday 13 April 2027',
     'Power, 360, speed, spin and fielding',
     'Individualised sessions, with improvement measured',
-    'Match Centre data and video of your player',
+    'Match Centre data and video of each participant',
 ];
 
 
@@ -276,13 +286,14 @@ export const HEARD = ['Instagram or Facebook', 'Google', 'Email from the Academy
 
 export const FAQS = [
     { q: 'Is it just T20?', a: 'No. The Elite Program is designed to create modern all-format players. Players build the power, range and skills of the short formats, and learn to use them in every format of the game.' },
-    { q: 'How much is it, and what is the early bird offer?', a: 'The early bird offer holds the 2026 price of $2,995 incl. GST for the 2027 program. Pay in full and your player also gets a free Royals Academy cap, training shirt and training shorts.' },
+    { q: 'How much is it, and what is the early bird offer?', a: 'The early bird offer holds the 2026 price of $2,995 incl. GST for the 2027 program. Pay in full and the participant also gets a free Royals Academy cap, training shirt and training shorts.' },
     { q: 'Can I pay in instalments?', a: 'Yes. Pay a $1,000 deposit today, then the rest in equal monthly payments on the 1st of each month, with the last one on 1 June 2027. Paying by instalments costs $150 more ($3,145 incl. GST in total). The payments come off the card you book with, automatically, and stop after the last one.' },
-    { q: 'Who is the Elite Program for?', a: 'Players aged 8 and up who play club cricket and want to become modern all-format players.' },
+    { q: 'Who is the Elite Program for?', a: 'Participants aged 10 to 25 who meet the program’s playing standard and want to become modern all-format players. Participants 18 and over book for themselves; under 18, a parent or guardian books.' },
+    { q: 'What is the playing standard?', a: 'The minimum playing standard is VMCU / Country representative cricket or higher, or senior club cricket at Premier, Sub-District or association 2nd XI level and up. At sign-up each participant nominates where they have played, and our coaching team reviews every participant against this benchmark. If a participant isn’t yet at this standard, we reserve the right to recommend a more suitable Royals program, or, if they’d prefer not to continue, to refund the program fee less a $50 administration fee.' },
     { q: 'Where and when is it?', a: 'Mickleham or Ravenhall, for 12 weeks from Tuesday 13 April 2027. We confirm session days and times for each venue before the program starts.' },
-    { q: 'What if we miss a week?', a: 'Tell your coach as early as you can and we will help your player catch up.' },
+    { q: 'What if a participant misses a week?', a: 'Tell your coach as early as you can and we will help the participant catch up.' },
     { q: 'What is the refund policy?', a: 'Our Terms & Conditions set out refunds and changes. Nothing in them limits your rights under the Australian Consumer Law.' },
-    { q: 'What does my player need?', a: 'Their own cricket gear and the Royals Academy training shirt. Pay in full and the shirt, shorts and cap are free; on instalments the shirt is $29.95 incl. GST if your player needs one.' },
+    { q: 'What does a participant need?', a: 'Their own cricket gear and the Royals Academy training shirt. Pay in full and the shirt, shorts and cap are free; on instalments the shirt is $29.95 incl. GST if they need one.' },
 ];
 
 // The film's closing line and Sid's sign-off, as spoken.

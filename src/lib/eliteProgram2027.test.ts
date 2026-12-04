@@ -40,6 +40,7 @@ describe('Elite Program 2027 server checks', () => {
     const ok = {
         parent_name: 'Pat Parent', email: 'pat@example.com', phone: '0400 000 000',
         player_first_name: 'Sam', player_last_name: 'Player', player_age: '13', venue: 'mickleham',
+        club: 'Greenvale Kangaroos', club_grade_code: 'SD1', club_grade: 'Sub-District 1st XI', accept_playing_standard: true,
         plan: 'full', shirt: { has: 'yes', size: '' }, free_shirt_size: '28', shorts_size: '12–14',
         consents: { accept_terms: true, accept_player_code: true, accept_parent_code: true, accept_social_media: true },
     };
@@ -47,6 +48,16 @@ describe('Elite Program 2027 server checks', () => {
         expect(validateBooking(ok).errors).toEqual({});
         const e = validateBooking({ ...ok, consents: {}, shirt: { has: '' }, shorts_size: '' }).errors;
         expect(Object.keys(e).sort()).toEqual(['accept_parent_code', 'accept_player_code', 'accept_social_media', 'accept_terms', 'shirt', 'shorts_size'].sort());
+    });
+
+    it('ages 10 to 25; 18+ book for themselves and skip the Parent/Guardian Code; the playing standard is required', () => {
+        expect(validateBooking({ ...ok, player_age: '9' }).errors.player_age).toBeTruthy();
+        expect(validateBooking({ ...ok, player_age: '26' }).errors.player_age).toBeTruthy();
+        const adult = validateBooking({ ...ok, player_age: '19', consents: { ...ok.consents, accept_parent_code: false } });
+        expect(adult.errors).toEqual({});
+        expect(adult.clean.booked_by).toBe('participant');
+        expect(validateBooking(ok).clean.booked_by).toBe('parent');
+        expect(Object.keys(validateBooking({ ...ok, accept_playing_standard: false, club: '', club_grade: '' }).errors).sort()).toEqual(['accept_playing_standard', 'club', 'club_grade']);
     });
 
     it('instalments open a subscription: deposit + shirt today, monthly from 1 Jan, ending after 1 June', () => {

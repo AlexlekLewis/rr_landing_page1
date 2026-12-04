@@ -120,5 +120,27 @@ export const VENUES = [
 ];
 export const venueName = (slug) => VENUES.find((v) => v.slug === slug)?.name || slug;
 
-export const MIN_AGE = 8;
+// Ages 10 to 25 (Andy, 4 Dec 2026). 18 and over book for themselves and skip the
+// Parent/Guardian Code (governance.js { adult: true }); under 18 a parent or guardian books.
+export const MIN_AGE = 10;
 export const MAX_AGE = 25;
+export const ADULT_AGE = 18;
+export const isAdult = (age) => parseInt(age, 10) >= ADULT_AGE;
+
+// ---- Entry standard --------------------------------------------------------------
+// Andy, 4 Dec 2026: "players need to meet a certain standard, as per our previous edition ...
+// they have to nominate ... where they played ... if they don't meet the benchmark, basically we
+// reserve the right to recommend a different program for them."
+// Wording from the 2026 editions: the T20 Elite Program ("the minimum playing standard for this
+// program is VMCU / Country representative cricket or higher") and the Power Game Program
+// (club grades that clear the floor; "guided toward another Royals program, or ... a refund of
+// the program fee less a $50 administration fee").
+export const STANDARD = {
+    floor: 'VMCU / Country representative cricket or higher, or senior club cricket at Premier, Sub-District or association 2nd XI level and up',
+    agreement:
+        'I understand the minimum playing standard for the Elite Program is VMCU / Country representative cricket or higher, ' +
+        'or senior club cricket at Premier, Sub-District or association 2nd XI level and up. The coaching team reviews every ' +
+        'participant against this benchmark. If a participant isn’t yet at this standard, Rajasthan Royals Academy Melbourne ' +
+        'reserves the right to recommend a more suitable Royals program, or, if they’d prefer not to continue, to refund the ' +
+        'program fee less a $50 administration fee.',
+};

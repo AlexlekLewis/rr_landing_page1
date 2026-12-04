@@ -6,14 +6,17 @@ import { EMPTY_CONSENTS, consentErrors, consentColumns } from '../../lib/governa
 import { EMPTY_SHIRT, shirtError, needsShirt, suggestedSize, TRAINING_SHIRT } from '../../lib/kit/trainingShirt';
 import { SMS_NUMBER, SMS_DISPLAY, INFO_EMAIL } from '../../lib/academyContact';
 import { getAttribution } from '../../lib/attribution';
+import { REP_GROUPS, CLUB_GROUPS, clearsFloor } from '../power-game/apply/levels';
 import {
     plansFor, isOpen, earlyBirdLive, money, dueLabel, instalmentLine, VENUES, venueName, PROGRAM_NAME,
-    SHIRT_SIZE_LABELS, SHORTS_SIZE_LABELS, INSTALMENT_EXTRA, MIN_AGE, MAX_AGE,
+    SHIRT_SIZE_LABELS, SHORTS_SIZE_LABELS, INSTALMENT_EXTRA, MIN_AGE, MAX_AGE, isAdult, STANDARD,
 } from '../../lib/eliteProgram2027';
 import { HEARD, CTA } from './eliteData';
 
 // ─────────────────────────────────────────────────────────────
-// ELITE PROGRAM 2027 sign-up: parent → player → venue → how you pay → kit → agreements.
+// ELITE PROGRAM 2027 sign-up: participant → contact → cricket profile and playing standard →
+// venue → how you pay → kit → agreements. Ages 10 to 25: 18 and over book for themselves,
+// under 18 a parent or guardian books (Andy, 4 Dec 2026).
 //
 // The browser only SHOWS prices; api/elite-program-book.js decides and charges them (same
 // rules, src/lib/eliteProgram2027.js). Pay in full: $2,995 plus a free cap, training shirt
@@ -25,7 +28,10 @@ import { HEARD, CTA } from './eliteData';
 const EMPTY = {
     parent_name: '', email: '', phone: '', player_first_name: '', player_last_name: '',
     player_age: '', club: '', venue: '', plan: '', heard: '', free_shirt_size: '', shorts_size: '',
+    rep_level_code: '', club_grade_code: '', rep_history: '', profile_link: '',
 };
+
+const labelOf = (groups, code) => groups.flatMap((g) => g.options).find((o) => o.code === code)?.label || '';
 
 const input = (err) => `w-full bg-slate-50 border ${err ? 'border-red-400' : 'border-slate-200'} rounded-xl px-4 py-3 text-rr-dark font-medium focus:outline-none focus:border-rr-pink text-sm`;
 const Label = ({ htmlFor, children }) => <label htmlFor={htmlFor} className="mb-2 block text-xs font-black uppercase tracking-widest text-rr-dark">{children}</label>;
@@ -47,9 +53,13 @@ const EliteForm = () => {
     const [errors, setErrors] = useState({});
     const [formError, setFormError] = useState('');
     const [busy, setBusy] = useState(false);
+    const [standardOk, setStandardOk] = useState(false);
     const set = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.value }));
 
     const plan = plans.find((p) => p.id === f.plan) || null;
+    const ageNum = parseInt(f.player_age, 10);
+    const ageKnown = ageNum >= MIN_AGE && ageNum <= MAX_AGE;
+    const adult = ageKnown && isAdult(ageNum);
     const full = plan?.id === 'full';
     const shirtCents = plan && !full && needsShirt(shirt) ? Math.round(TRAINING_SHIRT.price * 100) : 0;
     const dueToday = plan ? plan.schedule[0].cents + shirtCents : 0;
@@ -64,20 +74,22 @@ const EliteForm = () => {
 
     const validate = () => {
         const e = {};
-        if (!f.parent_name.trim()) e.parent_name = 'Please enter your name.';
+        if (!f.parent_name.trim()) e.parent_name = adult ? 'Please enter your name.' : 'Please enter the parent or guardian’s name.';
         if (!/^\S+@\S+\.\S+$/.test(f.email)) e.email = 'Please enter a valid email.';
         if (f.phone.replace(/\D/g, '').length < 9) e.phone = 'Please enter a mobile number.';
-        if (!f.player_first_name.trim()) e.player_first_name = 'Please enter the player’s first name.';
-        if (!f.player_last_name.trim()) e.player_last_name = 'Please enter the player’s last name.';
-        const age = parseInt(f.player_age, 10);
-        if (!(age >= MIN_AGE && age <= MAX_AGE)) e.player_age = `The Elite Program is for players aged ${MIN_AGE} and up.`;
+        if (!f.player_first_name.trim()) e.player_first_name = 'Please enter the participant’s first name.';
+        if (!f.player_last_name.trim()) e.player_last_name = 'Please enter the participant’s last name.';
+        if (!ageKnown) e.player_age = `The Elite Program is for participants aged ${MIN_AGE} to ${MAX_AGE}.`;
+        if (!f.club.trim()) e.club = 'Please enter the participant’s current club.';
+        if (!f.club_grade_code) e.club_grade = 'Please choose the highest club grade played.';
+        if (!standardOk) e.accept_playing_standard = 'Please confirm you understand the playing standard.';
         if (!f.venue) e.venue = 'Please choose a venue.';
         if (!plan) e.plan = 'Please choose how you’d like to pay.';
         const s = shirtError(shirt);
         if (s) e.shirt = s;
         if (full && !SHIRT_SIZE_LABELS.includes(f.free_shirt_size)) e.free_shirt_size = 'Please choose a shirt size for the free kit.';
         if (full && !SHORTS_SIZE_LABELS.includes(f.shorts_size)) e.shorts_size = 'Please choose a shorts size for the free kit.';
-        return { ...e, ...consentErrors(consents) };
+        return { ...e, ...consentErrors(consents, { adult }) };
     };
 
     const submit = async (ev) => {
@@ -98,6 +110,10 @@ const EliteForm = () => {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     ...f,
+                    rep_level: labelOf(REP_GROUPS, f.rep_level_code),
+                    club_grade: labelOf(CLUB_GROUPS, f.club_grade_code),
+                    meets_standard: clearsFloor(f.rep_level_code) || clearsFloor(f.club_grade_code),
+                    accept_playing_standard: standardOk,
                     shirt,
                     consents: consentColumns(consents),
                     source: window.location.search.slice(0, 300),
@@ -169,27 +185,55 @@ const EliteForm = () => {
                 <p className="text-xs font-black uppercase tracking-[0.28em] text-rr-pink">Sign up</p>
                 <h2 className="mt-4 text-4xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-6xl">{CTA}</h2>
                 <p className="mt-4 max-w-xl text-base font-semibold text-white/80">
-                    {earlyBirdLive() ? 'Early bird offer: the 2026 price of $2,995 for 2027. ' : ''}Pay in full and get a free cap, training shirt and shorts, or pay a $1,000 deposit and the rest monthly to June.
+                    {earlyBirdLive() ? 'Early bird offer: the 2026 price of $2,995 for 2027. ' : ''}Pay in full and get a free cap, training shirt and shorts, or pay a $1,000 deposit and the rest monthly to June. For participants aged {MIN_AGE} to {MAX_AGE} who meet the program&apos;s playing standard.
                 </p>
 
                 <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1fr_360px]">
                     <form onSubmit={submit} noValidate className="rounded-3xl bg-white p-6 sm:p-10">
-                        <Legend>1. Parent or guardian</Legend>
+                        <Legend>1. Participant</Legend>
                         <div className="grid gap-4 sm:grid-cols-2">
-                            <div className="sm:col-span-2"><Label htmlFor="ep_parent">Your name *</Label><input id="ep_parent" autoComplete="name" value={f.parent_name} onChange={set('parent_name')} className={input(errors.parent_name)} /><Err msg={errors.parent_name} /></div>
+                            <div><Label htmlFor="ep_first">First name *</Label><input id="ep_first" value={f.player_first_name} onChange={set('player_first_name')} className={input(errors.player_first_name)} /><Err msg={errors.player_first_name} /></div>
+                            <div><Label htmlFor="ep_last">Last name *</Label><input id="ep_last" value={f.player_last_name} onChange={set('player_last_name')} className={input(errors.player_last_name)} /><Err msg={errors.player_last_name} /></div>
+                            <div><Label htmlFor="ep_age">Age at April 2027 *</Label><input id="ep_age" inputMode="numeric" value={f.player_age} onChange={set('player_age')} className={input(errors.player_age)} /><Err msg={errors.player_age} /><p className="mt-1 text-xs font-medium text-slate-500">Ages {MIN_AGE} to {MAX_AGE}.</p></div>
+                        </div>
+
+                        <div className="mt-10"><Legend>2. {adult ? 'Your contact details' : 'Parent or guardian'}</Legend></div>
+                        <p className="-mt-3 mb-4 text-xs font-medium text-slate-500">{adult ? 'Participants 18 and over book for themselves.' : 'Participants under 18 are booked by a parent or guardian.'}</p>
+                        <div className="grid gap-4 sm:grid-cols-2">
+                            <div className="sm:col-span-2"><Label htmlFor="ep_parent">{adult ? 'Your name' : 'Parent or guardian name'} *</Label><input id="ep_parent" autoComplete="name" value={f.parent_name} onChange={set('parent_name')} className={input(errors.parent_name)} /><Err msg={errors.parent_name} /></div>
                             <div><Label htmlFor="ep_email">Email *</Label><input id="ep_email" type="email" autoComplete="email" value={f.email} onChange={set('email')} className={input(errors.email)} /><Err msg={errors.email} /></div>
                             <div><Label htmlFor="ep_phone">Mobile *</Label><input id="ep_phone" type="tel" autoComplete="tel" value={f.phone} onChange={set('phone')} className={input(errors.phone)} /><Err msg={errors.phone} /></div>
                         </div>
 
-                        <div className="mt-10"><Legend>2. Player</Legend></div>
+                        <div className="mt-10"><Legend>3. Cricket profile and playing standard</Legend></div>
+                        <p className="-mt-3 mb-4 text-sm font-medium text-rr-charcoal">Tell us where the participant has played. Our coaching team reviews every participant against the program&apos;s benchmark.</p>
                         <div className="grid gap-4 sm:grid-cols-2">
-                            <div><Label htmlFor="ep_first">First name *</Label><input id="ep_first" value={f.player_first_name} onChange={set('player_first_name')} className={input(errors.player_first_name)} /><Err msg={errors.player_first_name} /></div>
-                            <div><Label htmlFor="ep_last">Last name *</Label><input id="ep_last" value={f.player_last_name} onChange={set('player_last_name')} className={input(errors.player_last_name)} /><Err msg={errors.player_last_name} /></div>
-                            <div><Label htmlFor="ep_age">Age at April 2027 *</Label><input id="ep_age" inputMode="numeric" value={f.player_age} onChange={set('player_age')} className={input(errors.player_age)} /><Err msg={errors.player_age} /></div>
-                            <div><Label htmlFor="ep_club">Cricket club</Label><input id="ep_club" value={f.club} onChange={set('club')} className={input()} /></div>
+                            <div className="sm:col-span-2"><Label htmlFor="ep_club">Current club(s) *</Label><input id="ep_club" value={f.club} onChange={set('club')} className={input(errors.club)} /><Err msg={errors.club} /></div>
+                            <div>
+                                <Label htmlFor="ep_rep">Highest representative level</Label>
+                                <select id="ep_rep" value={f.rep_level_code} onChange={set('rep_level_code')} className={input()}>
+                                    <option value="">None yet</option>
+                                    {REP_GROUPS.map((g) => <optgroup key={g.label} label={g.label}>{g.options.map((o) => <option key={o.code} value={o.code}>{o.label}</option>)}</optgroup>)}
+                                </select>
+                            </div>
+                            <div>
+                                <Label htmlFor="ep_grade">Highest club grade *</Label>
+                                <select id="ep_grade" value={f.club_grade_code} onChange={set('club_grade_code')} className={input(errors.club_grade)}>
+                                    <option value="">Select grade</option>
+                                    {CLUB_GROUPS.map((g) => <optgroup key={g.label} label={g.label}>{g.options.map((o) => <option key={o.code} value={o.code}>{o.label}</option>)}</optgroup>)}
+                                </select>
+                                <Err msg={errors.club_grade} />
+                            </div>
+                            <div className="sm:col-span-2"><Label htmlFor="ep_history">Representative history and achievements</Label><textarea id="ep_history" rows={3} value={f.rep_history} onChange={set('rep_history')} placeholder="Teams, carnivals, seasons and standout performances" className={input()} /></div>
+                            <div className="sm:col-span-2"><Label htmlFor="ep_link">PlayHQ / MyCricket profile link</Label><input id="ep_link" inputMode="url" value={f.profile_link} onChange={set('profile_link')} placeholder="https://" className={input()} /></div>
                         </div>
+                        <label className={`mt-5 flex cursor-pointer items-start gap-3 rounded-xl border-2 p-4 ${errors.accept_playing_standard && !standardOk ? 'border-red-300' : standardOk ? 'border-rr-pink bg-rr-pink/5' : 'border-slate-200'}`}>
+                            <input type="checkbox" checked={standardOk} onChange={(e) => setStandardOk(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-rr-pink" />
+                            <span className="text-sm font-medium leading-relaxed text-rr-charcoal"><b className="text-rr-dark">Playing standard *</b> {STANDARD.agreement} <a href="/junior-royals" target="_blank" rel="noreferrer" className="text-rr-pink underline">Not there yet? Start with Junior Royals.</a></span>
+                        </label>
+                        <Err msg={!standardOk ? errors.accept_playing_standard : null} />
 
-                        <div className="mt-10"><Legend>3. Venue</Legend></div>
+                        <div className="mt-10"><Legend>4. Venue</Legend></div>
                         <div className="grid gap-3 sm:grid-cols-2">
                             {VENUES.map((v) => (
                                 <Choice key={v.slug} name="venue" on={f.venue === v.slug} error={errors.venue} onChange={() => setF((s) => ({ ...s, venue: v.slug }))}>
@@ -201,7 +245,7 @@ const EliteForm = () => {
                         <Err msg={errors.venue} />
                         <p className="mt-2 text-xs font-medium text-slate-500">We’ll confirm session days and times for your venue before the program starts on Tuesday 13 April 2027.</p>
 
-                        <div className="mt-10"><Legend>4. How you pay</Legend></div>
+                        <div className="mt-10"><Legend>5. How you pay</Legend></div>
                         <div className="grid gap-3 sm:grid-cols-2">
                             {plans.map((p) => (
                                 <Choice key={p.id} name="plan" on={f.plan === p.id} error={errors.plan} onChange={() => choosePlan(p.id)}>
@@ -230,7 +274,7 @@ const EliteForm = () => {
                             </select>
                         </div>
 
-                        <div className="mt-10"><Legend>5. Training kit</Legend></div>
+                        <div className="mt-10"><Legend>6. Training kit</Legend></div>
                         <TrainingShirtStep value={shirt} onChange={setShirt} playerName={f.player_first_name} playerAge={f.player_age} error={errors.shirt} />
                         {full && (
                             <div className="mt-6 rounded-2xl border-2 border-rr-pink/40 bg-rr-pink/5 p-5">
@@ -258,7 +302,7 @@ const EliteForm = () => {
                         )}
 
                         <div className="mt-10">
-                            <GovernanceConsents value={consents} onChange={setConsents} errors={errors} />
+                            <GovernanceConsents value={consents} onChange={setConsents} errors={errors} adult={adult} />
                         </div>
 
                         <div className="lg:hidden">{summary}</div>
