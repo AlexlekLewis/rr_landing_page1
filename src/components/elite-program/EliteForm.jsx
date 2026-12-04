@@ -245,7 +245,7 @@ const EliteForm = () => {
                             ))}
                         </div>
                         <Err msg={errors.venue} />
-                        <p className="mt-2 text-xs font-medium text-slate-500">We’ll confirm session days and times for your venue before the program starts on Tuesday 13 April 2027.</p>
+                        <p className="mt-2 text-xs font-medium text-slate-500">Session days and times are to be confirmed. We’ll send them for your venue before the program starts on Tuesday 13 April 2027.</p>
 
                         <div className="mt-10"><Legend>5. How you pay</Legend></div>
                         <div className="grid gap-3 sm:grid-cols-2">

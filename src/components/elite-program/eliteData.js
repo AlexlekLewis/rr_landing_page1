@@ -60,9 +60,9 @@ export const OFFER = {
     badge: 'Early bird offer',
     headline: ['2026 set the standard.', '2027 will be our biggest program yet.'],
     body: 'Early bird offer: secure your place at the 2026 price of $2,995. Pay in full and get a free cap, training shirt and shorts, or pay a $1,000 deposit and the rest monthly up to June.',
-    deadline: '2026-12-24T23:59:00+11:00', // EARLY_BIRD_ENDS in src/lib/eliteProgram2027.js
-    deadlineLabel: 'midnight, Thursday 24 December 2026',
-    deadlineShort: '24 Dec',
+    deadline: '2026-12-31T23:59:00+11:00', // EARLY_BIRD_ENDS in src/lib/eliteProgram2027.js
+    deadlineLabel: 'midnight, Thursday 31 December 2026',
+    deadlineShort: '31 Dec',
 };
 export const offerLive = (now = new Date()) => OFFER.live && now < new Date(OFFER.deadline);
 
@@ -208,7 +208,7 @@ export const INSIDE = {
         { label: 'Length', value: '12 weeks' },
         { label: 'Starts', value: 'Tuesday 13 April 2027' },
         { label: 'Contact time', value: '4 hours a week', tbc: true },
-        { label: 'Sessions', value: 'Days and times per venue', tbc: true },
+        { label: 'Sessions', value: 'Days and times to be confirmed', tbc: true },
     ],
 };
 
@@ -291,7 +291,7 @@ export const FAQS = [
     { q: 'Can I pay in instalments?', a: 'Yes. Pay a $1,000 deposit today, then the rest in equal monthly payments on the 1st of each month, with the last one on 1 June 2027. Paying by instalments costs $150 more ($3,145 incl. GST in total). The payments come off the card you book with, automatically, and stop after the last one.' },
     { q: 'Who is the Elite Program for?', a: 'Participants aged 10 to 25 who meet the program’s playing standard and want to become modern all-format players. Participants 18 and over book for themselves; under 18, a parent or guardian books.' },
     { q: 'What is the playing standard?', a: 'The minimum playing standard is VMCU / Country representative cricket or higher, or senior club cricket at Premier, Sub-District or association 2nd XI level and up. At sign-up each participant nominates where they have played, and our coaching team reviews every participant against this benchmark. If a participant isn’t yet at this standard, we reserve the right to recommend a more suitable Royals program, or, if they’d prefer not to continue, to refund the program fee less a $50 administration fee.' },
-    { q: 'Where and when is it?', a: 'Choose any of three venues: M9 Sports Centre in Ravenhall, Mickleham Indoor Sports Centre in Mickleham, or Elite Cricket Centre in Hallam, with more venues to come. The program runs for 12 weeks from Tuesday 13 April 2027, and we confirm session days and times for each venue before it starts.' },
+    { q: 'Where and when is it?', a: 'Choose any of three venues: M9 Sports Centre in Ravenhall, Mickleham Indoor Sports Centre in Mickleham, or Elite Cricket Centre in Hallam, with more venues to come. The program runs for 12 weeks from Tuesday 13 April 2027, Session days and times are to be confirmed, and we will let every participant know them for their venue before it starts.' },
     { q: 'What if a participant misses a week?', a: 'Tell your coach as early as you can and we will help the participant catch up.' },
     { q: 'What is the refund policy?', a: 'Our Terms & Conditions set out refunds and changes. Nothing in them limits your rights under the Australian Consumer Law.' },
     { q: 'What does a participant need?', a: 'Their own cricket gear and the Royals Academy training shirt. Pay in full and the shirt, shorts and cap are free; on instalments the shirt is $29.95 incl. GST if they need one.' },

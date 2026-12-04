@@ -34,7 +34,7 @@ export const INSTALMENT_EXTRA = 150; // default until Andy sets it (see above)
 export const TRAINING_SHIRT_CENTS = 2995; // UNIFORM_CATALOG.shirt, api/_lib/uniformPricing.js
 
 // Early bird: the badge and bar on the page. Melbourne is on daylight time (UTC+11).
-export const EARLY_BIRD_ENDS = '2026-12-24T12:59:59Z'; // 11:59:59pm Thu 24 Dec 2026, Melbourne
+export const EARLY_BIRD_ENDS = '2026-12-31T12:59:59Z'; // 11:59:59pm Thu 31 Dec 2026, Melbourne
 export const BOOKINGS_CLOSE = '2027-04-12T13:59:59Z'; // 11:59:59pm Mon 12 Apr 2027 (AEST, UTC+10)
 
 // Instalments are taken at 9am Melbourne on the 1st of each month, January to June 2027.

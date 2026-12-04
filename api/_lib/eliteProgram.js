@@ -211,7 +211,7 @@ export async function sendEliteConfirmation(row) {
   <p style="margin:0">${esc(shirtLine(row))}</p>
   <p style="margin:18px 0 6px"><b>What happens next</b></p>
   <ul style="padding-left:18px;margin:0">
-    <li>We'll confirm session days and times for ${esc(venueName(row.venue))} before the program starts.</li>
+    <li>Session days and times are to be confirmed. We'll send them for ${esc(venueName(row.venue))} before the program starts.</li>
     <li>Kit is handed out at the first session.</li>
   </ul>
   <p style="margin-top:18px">Questions? Text us on 0421 261 825 or email <a href="mailto:info@rramelbourne.com">info@rramelbourne.com</a>.</p>

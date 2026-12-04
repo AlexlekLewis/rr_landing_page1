@@ -101,7 +101,7 @@ const EliteSuccess = () => {
                         <p className="text-xs font-black uppercase tracking-[0.25em] text-rr-pink mb-4">What happens next</p>
                         <ol className="space-y-3 text-sm text-white/85 font-medium list-decimal pl-5">
                             <li>Check your inbox for your confirmation email and Stripe receipt.</li>
-                            <li>We’ll confirm session days and times for your venue before the program starts on Tuesday 13 April 2027.</li>
+                            <li>Session days and times are to be confirmed. We’ll send them for your venue before the program starts on Tuesday 13 April 2027.</li>
                             <li>Kit is handed out at the first session.</li>
                         </ol>
                     </div>
