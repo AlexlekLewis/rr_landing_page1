@@ -13,27 +13,28 @@ import { useEffect, useState } from 'react';
 export const PARTNER_WRAP_URL = 'https://powercricket.com.au/assets/network/weekend-wrap.json';
 
 export const LOCAL_WRAP = {
-    id: '2026-11-20',
-    label: '20-22 November',
-    from: '2026-11-20',
-    to: '2026-11-22',
-    storySlug: 'weekend-wrap-20-22-november',
-    headline: 'Unbeaten eighties and a five-for headline a big weekend',
+    id: '2026-11-23',
+    label: '23-29 November',
+    from: '2026-11-23',
+    to: '2026-11-29',
+    storySlug: 'weekly-wrap-23-29-november',
+    headline: 'Ghotra’s 6/21 and Gandhi’s unbeaten 82 headline the week',
     knocks: [
-        { name: 'Siddhant Goel', figure: '86*', detail: 'off 107 · Richmond U18 Premier · Sun' },
-        { name: 'Dhruva Bezawada', figure: '81*', detail: 'off 98 · Camberwell Magpies U18 Premier · Sun' },
-        { name: 'Ranen Gandhi', figure: '75', detail: 'off 129 · School 1st XI · Sat' },
-        { name: 'Guransh Singh', figure: '58', detail: 'off 67 · Point Cook Centrals Sunday XI · Sun' },
-        { name: 'Sridhar P. Srivatsan', figure: '52 & 50*', detail: 'Burnside Springs United 1st XI (Sat) · Werribee Sunday XI (Sun)' },
-        { name: 'Anuki Dassanayake', figure: '50', detail: 'off 71 · Greenvale Kangaroos Women’s Premier 2nds · Sun' },
-        { name: 'Syed Shayan Ahmad', figure: '38', detail: 'off 39 · Northcote U18 Premier · Sun' },
-        { name: 'Sahasra Pulibandla', figure: '37*', detail: 'off 19 · Carlton Women’s Premier 2nds · Sun' },
+        { name: 'Ranen Gandhi', figure: '82*', detail: 'off 59 · Parkdale U17 · 10-wicket win' },
+        { name: 'Aadhya Patel', figure: '78*', detail: 'off 58 · West Point Titans U16 Girls' },
+        { name: 'Siddhant Goel', figure: '68', detail: 'off 84 · First XI · 47-run win' },
+        { name: 'Yamun Yadev', figure: '60', detail: 'off 72 · Eastern Rebels Grade 4B · 58-run win' },
+        { name: 'Shivang Kotnala', figure: '51*', detail: 'off 23 · Moorabbin U18 · 6-wicket win' },
+        { name: 'Gurjaap Goraya', figure: '50*', detail: 'Cranbourne Meadows U14 · 45-run win' },
+        { name: 'Anuki Dassanayake', figure: '49*', detail: 'off 25 · Glen Waverley U18 · 21-run win' },
+        { name: 'Sanveer Cheema', figure: '38*', detail: 'off 65 · Ivanhoe U13' },
+        { name: 'Saisha Hans', figure: '31*', detail: 'off 20 · Edinburgh Girls Stage 2 · 59-run win' },
     ],
     spells: [
-        { name: 'Jake Frederiksen', figure: '5/45', detail: '8 overs · Diamond Creek 1st XI · Sat' },
-        { name: 'Angad Singh Pantlya', figure: '3/13', detail: '6 overs, 2 maidens · Indigos 3 · Sun' },
+        { name: 'Jaskaran Ghotra', figure: '6/21', detail: '7.3 overs · Moorabbin Saints U17 · 60-run win' },
+        { name: 'Shivang Kotnala', figure: '3/2', detail: '5 overs · Moorabbin Saints U17 · 60-run win' },
     ],
-    fielding: [{ name: 'Vishar Bellur', figure: '3', detail: '2 catches, 1 stumping · Western Lions U13 · Sun' }],
+    fielding: [],
 };
 
 /** A wrap from the feed, if it's well formed. */

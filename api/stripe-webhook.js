@@ -14,6 +14,8 @@
 //   SUPABASE_SERVICE_ROLE_KEY = eyJ...
 //   RESEND_API_KEY            = re_...   (optional, enables auto emails)
 //   ZAPIER_SHOP_WEBHOOK_URL   = ...      (optional)
+//   META_CAPI_ACCESS_TOKEN    = ...      (optional, Meta Conversions API Purchase)
+//   META_TEST_EVENT_CODE      = TEST...  (optional, Meta Test Events only)
 // ============================================================
 
 import Stripe from 'stripe';
@@ -22,7 +24,9 @@ import { sendOrderConfirmation } from './_lib/orderEmail.js';
 import { unpackApplication, buildPaidRow } from './_lib/pgpCheckout.js';
 import { sendPgpConfirmation } from './_lib/pgpEmail.js';
 import { isJrT3Session, classifyJrT3, completeJrT3Registration } from './_lib/jrTerm3.js';
+import { sendMetaPurchase } from './_lib/metaCapi.js';
 import { handlePrivateCoachingPaid } from './_lib/privateCoachingPayment.js';
+import { isHpcSession, handleHpcCampPaid, isHpcInvoice, recordHpcInvoice } from './_lib/hpcCamp.js';
 import {
   SPIN_CLUB_SUBSCRIPTION_PLINK, SPIN_CLUB_PROGRAM, isSpinClubSession, recordSpinClubCheckout,
   isSpinClubInvoice, recordSpinClubInvoice, recordSpinClubSubscriptionChange,
@@ -321,6 +325,11 @@ export default async function handler(req, res) {
     try {
       const supabase = getSupabase();
       const invoice = event.data.object;
+      // HPC Camp 2027: later payments (50% balance or instalments).
+      if (isHpcInvoice(invoice)) {
+        const out = await recordHpcInvoice(supabase, invoice, event.type);
+        return res.status(200).json({ received: true, kind: 'hpc_camp_invoice', ...out });
+      }
       if (!(await isSpinClubInvoice(supabase, invoice))) {
         return res.status(200).json({ received: true, ignored: `${event.type}_not_spin_club` });
       }
@@ -353,6 +362,47 @@ export default async function handler(req, res) {
   } catch (err) {
     console.error('Session expansion failed:', err.message);
     return res.status(500).json({ error: 'Session expansion failed' });
+  }
+
+  // Meta Conversions API Purchase. Started here so it runs alongside the
+  // Supabase/Sheets filing, never in front of it; sendMetaPurchase never throws
+  // and times out in 3s. Awaited only after fileSession has answered Stripe, so
+  // Vercel doesn't freeze the function before the request goes out.
+  const metaPurchase = sendMetaPurchase(session, { contentName: metaContentName(session) });
+  try {
+    return await fileSession(res, session, stripe);
+  } finally {
+    await metaPurchase;
+  }
+}
+
+// What the payment was for, as Meta's content_name: the program label when the
+// session classifies as a program, else its source tag or first line item.
+const metaContentName = (session) => {
+  try {
+    const items = (session.line_items?.data || []).map((i) => ({ description: i.description, price_id: i.price?.id }));
+    return classifyAsProgram(session, items)?.program_label
+      || session.metadata?.program_label
+      || session.metadata?.source
+      || items[0]?.description
+      || null;
+  } catch {
+    return null;
+  }
+};
+
+// Files one paid Checkout Session (everything after signature check and expansion).
+async function fileSession(res, session, stripe) {
+  // ── HPC Camp 2027 (server checkout, api/hpc-camp-book.js) ──
+  // Booking paid; an instalment subscription is set to end after its last payment.
+  if (isHpcSession(session)) {
+    try {
+      const out = await handleHpcCampPaid(getSupabase(), stripe, session);
+      return res.status(200).json({ received: true, hpcCamp: out });
+    } catch (err) {
+      console.error('HPC camp webhook failed:', err.message);
+      return res.status(500).json({ error: 'hpc camp update failed' });
+    }
   }
 
   // ── Royals Private Coaching (server checkout, api/private-coaching-checkout.js) ──

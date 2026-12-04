@@ -3,9 +3,15 @@ import { supabase } from '../../lib/supabase';
 import { CLUBS, PROGRAM, SPIN_TYPES, SQUAD_STATUS, SQUAD_NOTE, PRICES, CHRISTMAS_BREAK, subscriptionCheckoutUrl, upcomingNights } from './scOptions';
 import GovernanceConsents from '../shared/GovernanceConsents';
 import { EMPTY_CONSENTS, consentErrors, consentColumns } from '../../lib/governance';
+import { utmSearchParams } from '../../lib/attribution';
+import { track } from '../../lib/metaPixel';
+
+// Meta Pixel: program and price only. NIGHT_PRICE follows the price on the page.
+const PROGRAM_PIXEL_NAME = 'Spin Club';
+const NIGHT_PRICE = Number(PRICES[0].headline.replace(/[^0-9.]/g, '')) || undefined;
 
 const getUTMParams = () => {
-    const p = new URLSearchParams(window.location.search);
+    const p = utmSearchParams();
     return {
         utm_source: p.get('utm_source') || null,
         utm_medium: p.get('utm_medium') || null,
@@ -114,6 +120,7 @@ const SCForm = () => {
             setError('Something went wrong sending your sign-up. Please try again, or email info@rramelbourne.com and we will add you by hand.');
             return;
         }
+        track('Lead', { content_name: PROGRAM_PIXEL_NAME, content_category: `spin-club-${club?.key || 'unknown'}`, value: NIGHT_PRICE, currency: 'AUD' });
         setApplicationId(id || null);
         setSubmitted(true);
     };
@@ -139,6 +146,7 @@ const SCForm = () => {
                         href={subscriptionCheckoutUrl(applicationId, form.email.trim().toLowerCase())}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => track('InitiateCheckout', { content_name: PROGRAM_PIXEL_NAME, value: NIGHT_PRICE, currency: 'AUD' })}
                         className="inline-flex items-center justify-center gap-3 bg-rr-pink hover:bg-rr-light-pink text-white font-bold uppercase tracking-widest px-10 py-5 rounded-full transition-colors duration-300 mb-5"
                     >
                         Start my subscription &middot; {PRICES[0].headline} a week

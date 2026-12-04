@@ -306,16 +306,19 @@ export const WeekendWrap = () => {
         <section className="strip ww" id="weekend-wrap">
             <div className="wrap">
                 <div className="strip-head">
-                    <div><span className="eyebrow">{wrap.label} · Club cricket</span><h2>WEEKEND WRAP</h2></div>
-                    {wrap.storySlug && <Link className="more" to={storyPath(wrap.storySlug)} data-cta="home-weekend-wrap">Read the weekend wrap</Link>}
+                    <div><span className="eyebrow">{wrap.label} · Club cricket</span><h2>WEEKLY WRAP</h2></div>
+                    {wrap.storySlug && <Link className="more" to={storyPath(wrap.storySlug)} data-cta="home-weekend-wrap">Read the weekly wrap</Link>}
                 </div>
                 <p className="strip-sub">{wrap.headline}.</p>
-                <div className="wwg">
+                {/* A quiet (rain-hit) weekend may have only knocks: then they take the full width. */}
+                <div className={wrap.spells?.length || wrap.fielding?.length ? 'wwg' : 'wwg wwg--one'}>
                     <WrapList title="Top knocks" items={wrap.knocks.slice(0, 8)} />
-                    <div className="wws">
-                        <WrapList title="Top spells" items={wrap.spells} />
-                        <WrapList title="In the field" items={wrap.fielding} />
-                    </div>
+                    {(wrap.spells?.length > 0 || wrap.fielding?.length > 0) && (
+                        <div className="wws">
+                            <WrapList title="Top spells" items={wrap.spells} />
+                            <WrapList title="In the field" items={wrap.fielding} />
+                        </div>
+                    )}
                 </div>
             </div>
         </section>

@@ -1,0 +1,257 @@
+import React, { useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Check, Loader2, CalendarPlus, ArrowLeft } from 'lucide-react';
+import { getAttribution } from '../../lib/attribution';
+import { track as pixel } from '../../lib/metaPixel';
+import {
+    openSessions, sessionById, fmtSessionLabel, validateRegistration, buildIcs, ROLES, AGE_BANDS, MEMBER_OPTIONS, MAX,
+} from '../../lib/hpcInfoNight';
+
+// Sign-up for a free HPC Camp 2027 info night (/tours/info-night).
+// FREE, so no training-shirt step and no governance boxes (CLAUDE.md). The Zoom link is
+// never on the page: api/hpc-info-night-register.js emails it.
+
+const label = 'block text-xs font-black text-rr-dark uppercase tracking-widest mb-2';
+const helper = 'text-xs text-rr-charcoal/60 font-medium mt-1';
+const inputCls = (err) =>
+    `w-full bg-slate-50 border ${err ? 'border-red-400' : 'border-slate-200'} rounded-xl px-4 py-3 text-rr-dark font-medium focus:outline-none focus:border-rr-pink focus:ring-2 focus:ring-rr-pink/20 transition-all text-base placeholder-slate-400`;
+const Err = ({ id, children }) => (children ? <p id={id} role="alert" className="text-red-500 text-xs font-medium mt-1.5">{children}</p> : null);
+const Optional = () => <span className="normal-case tracking-normal font-medium text-rr-charcoal/50">(optional)</span>;
+const Req = () => <span className="text-rr-pink">*</span>;
+
+const Field = ({ id, title, value, onChange, error, type = 'text', placeholder, optional, autoComplete, inputMode, maxLength }) => (
+    <div data-error={!!error}>
+        <label htmlFor={id} className={label}>{title} {optional ? <Optional /> : <Req />}</label>
+        <input
+            id={id} name={id} type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder}
+            autoComplete={autoComplete} inputMode={inputMode} maxLength={maxLength} aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined}
+            className={inputCls(error)}
+        />
+        <Err id={`${id}-err`}>{error}</Err>
+    </div>
+);
+
+// Pill radios for short choices (age band, member).
+const Pills = ({ id, title, options, value, onChange, error }) => (
+    <div data-error={!!error}>
+        <p id={id} className={label}>{title} <Req /></p>
+        <div role="radiogroup" aria-labelledby={id} className="grid grid-cols-3 gap-2">
+            {options.map((o) => {
+                const on = value === o.value;
+                return (
+                    <button
+                        key={o.value} type="button" role="radio" aria-checked={on} onClick={() => onChange(o.value)} data-value={o.value}
+                        className={`h-12 rounded-xl border-2 text-sm font-black transition-colors ${on ? 'border-rr-pink bg-rr-pink text-white' : `${error ? 'border-red-300' : 'border-slate-200'} bg-slate-50 text-rr-dark hover:border-rr-pink/60`}`}
+                    >
+                        {o.label}
+                    </button>
+                );
+            })}
+        </div>
+        <Err>{error}</Err>
+    </div>
+);
+
+const EMPTY = { session_id: '', parent_name: '', email: '', mobile: '', attendee_role: '', player_age_band: '', player_name: '', academy_member: '', question: '', consent_emails: false, website: '' };
+
+const downloadIcs = (session, id) => {
+    try {
+        const blob = new Blob([buildIcs(session, { uid: id })], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'hpc-info-night.ics';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+    } catch { /* nothing to do */ }
+};
+
+// scrollTargetId: the section to bring into view after a sign-up ('register' on /tours/info-night,
+// 'info-night' on /hpc).
+const ITInfoNightForm = ({ onTrack, now, scrollTargetId = 'register' }) => {
+    const sessions = useMemo(() => openSessions(now || new Date()), [now]);
+    const preselect = useMemo(() => {
+        try {
+            const want = new URLSearchParams(window.location.search).get('session');
+            return sessions.some((s) => s.id === want) ? want : '';
+        } catch { return ''; }
+    }, [sessions]);
+
+    const [f, setF] = useState(() => ({ ...EMPTY, session_id: preselect || (sessions.length === 1 ? sessions[0].id : '') }));
+    const [errors, setErrors] = useState({});
+    const [formError, setFormError] = useState('');
+    const [busy, setBusy] = useState(false);
+    const [done, setDone] = useState(null); // { id, session }
+    const started = useRef(false);
+    const leadSent = useRef(false);
+
+    const track = (type, data) => { try { onTrack?.(type, { form: 'hpc-info-night', ...data }); } catch { /* never blocks */ } };
+    const onFirstTouch = () => { if (!started.current) { started.current = true; track('form_start'); } };
+    const set = (k) => (v) => { setF((x) => ({ ...x, [k]: v })); if (errors[k]) setErrors((x) => ({ ...x, [k]: undefined })); };
+
+    if (!sessions.length && !done) {
+        return (
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-[0_8px_30px_rgba(0,0,0,0.06)] p-7 sm:p-10 text-center" data-closed>
+                <h2 className="text-2xl md:text-3xl font-black text-rr-dark uppercase tracking-tight">Registrations for info nights are closed</h2>
+                <p className="text-rr-charcoal font-medium mt-4">You can still read all about the camp and book online.</p>
+                <Link to="/tours" className="inline-flex items-center gap-2 mt-7 bg-rr-pink hover:bg-rr-light-pink text-white font-black uppercase tracking-widest px-8 py-4 rounded-full transition-colors">
+                    See the camp
+                </Link>
+            </div>
+        );
+    }
+
+    if (done) {
+        const s = sessionById(done.session?.id) || sessionById(f.session_id);
+        const when = s ? fmtSessionLabel(s, ', ') : '';
+        return (
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-[0_8px_30px_rgba(0,0,0,0.06)] p-7 sm:p-10 text-center" data-success role="status">
+                <span className="mx-auto flex items-center justify-center w-14 h-14 rounded-full bg-rr-pink text-white"><Check className="w-7 h-7" strokeWidth={3} /></span>
+                <h2 className="mt-5 text-2xl md:text-3xl font-black text-rr-dark tracking-tight">You’re in: {when}.</h2>
+                <p className="mt-3 text-rr-charcoal font-medium leading-relaxed">We’ve emailed you the Zoom link. Can’t see it? Check your junk folder, or email <a className="text-rr-pink font-bold" href="mailto:info@rramelbourne.com">info@rramelbourne.com</a>.</p>
+                <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+                    {s && (
+                        <button type="button" onClick={() => { downloadIcs(s, done.id); track('cta_click', { cta: 'add-to-calendar' }); }} data-cta="info-night-calendar"
+                            className="inline-flex items-center justify-center gap-2 bg-rr-pink hover:bg-rr-light-pink text-white font-black uppercase tracking-widest text-sm px-7 py-4 rounded-full transition-colors">
+                            <CalendarPlus className="w-5 h-5" /> Add to calendar
+                        </button>
+                    )}
+                    <Link to="/tours" data-cta="info-night-back" className="inline-flex items-center justify-center gap-2 border-2 border-slate-200 hover:border-rr-pink text-rr-dark font-black uppercase tracking-widest text-sm px-7 py-4 rounded-full transition-colors">
+                        <ArrowLeft className="w-4 h-4" /> Back to the camp
+                    </Link>
+                </div>
+            </div>
+        );
+    }
+
+    const submit = async (e) => {
+        e.preventDefault();
+        setFormError('');
+        const { errors: errs } = validateRegistration(f, { now: new Date() });
+        if (Object.keys(errs).length) {
+            setErrors(errs);
+            setFormError('Please fix the highlighted fields.');
+            setTimeout(() => document.querySelector('[data-info-night-form] [data-error="true"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 30);
+            return;
+        }
+        setBusy(true);
+        track('form_submit', { session: f.session_id });
+        try {
+            const a = getAttribution();
+            const r = await fetch('/api/hpc-info-night-register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    ...f,
+                    page_referrer: (typeof document !== 'undefined' && document.referrer) || null,
+                    attribution: { utm_source: a.utm_source, utm_medium: a.utm_medium, utm_campaign: a.utm_campaign, utm_content: a.utm_content, utm_term: a.utm_term, fbclid: a.fbclid, fbc: a.fbc, fbp: a.fbp },
+                }),
+            });
+            const j = await r.json().catch(() => ({}));
+            if (!r.ok || !j.ok) {
+                if (j.errors) setErrors(j.errors);
+                setFormError(j.error || 'Something went wrong. Please try again.');
+                setBusy(false);
+                return;
+            }
+            if (!leadSent.current) {
+                leadSent.current = true;
+                pixel('Lead', { content_name: 'HPC Camp 2027 info night', content_category: 'hpc-info-night' }, { eventID: j.id });
+            }
+            setDone({ id: j.id, session: j.session });
+            setBusy(false);
+            setTimeout(() => document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+        } catch {
+            setFormError('We couldn’t reach our server. Please check your connection and try again.');
+            setBusy(false);
+        }
+    };
+
+    return (
+        <form onSubmit={submit} onFocusCapture={onFirstTouch} onPointerDownCapture={onFirstTouch} noValidate className="relative bg-white rounded-2xl border border-slate-200 shadow-[0_8px_30px_rgba(0,0,0,0.06)] p-5 sm:p-8 space-y-7" data-info-night-form>
+            {/* 1. The night */}
+            <div data-error={!!errors.session_id}>
+                <p id="in-session" className={label}>Choose a night <Req /></p>
+                <p className="text-xs text-rr-charcoal/70 font-medium -mt-1 mb-3">All 8:15pm Melbourne time, 45 minutes, on Zoom.</p>
+                <div role="radiogroup" aria-labelledby="in-session" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {sessions.map((s) => {
+                        const on = f.session_id === s.id;
+                        return (
+                            <button
+                                key={s.id} type="button" role="radio" aria-checked={on} onClick={() => set('session_id')(s.id)} data-session={s.id}
+                                className={`relative text-left rounded-xl border-2 px-4 py-4 transition-all ${on ? 'border-rr-pink bg-rr-pink/5' : `${errors.session_id ? 'border-red-300' : 'border-slate-200'} bg-slate-50 hover:border-rr-pink/60`}`}
+                            >
+                                <span className="flex items-start gap-3">
+                                    <span className={`mt-0.5 w-5 h-5 shrink-0 rounded-full border-2 flex items-center justify-center ${on ? 'border-rr-pink bg-rr-pink' : 'border-slate-300 bg-white'}`}>
+                                        {on && <span className="w-2 h-2 rounded-full bg-white" />}
+                                    </span>
+                                    <span>
+                                        <span className="block text-base font-black text-rr-dark">{fmtSessionLabel(s)}</span>
+                                        {s.label
+                                            ? <span className="block mt-1 text-xs font-bold text-rr-pink">{s.label}</span>
+                                            : <span className="block mt-1 text-xs font-medium text-rr-charcoal/60">45 min · Zoom</span>}
+                                    </span>
+                                </span>
+                            </button>
+                        );
+                    })}
+                </div>
+                <Err>{errors.session_id}</Err>
+            </div>
+
+            {/* 2. You */}
+            <div className="space-y-4">
+                <Field id="in-name" title="Your name" value={f.parent_name} onChange={set('parent_name')} error={errors.parent_name} placeholder="Your full name" autoComplete="name" maxLength={MAX.parent_name} />
+                <Field id="in-email" title="Email" type="email" inputMode="email" value={f.email} onChange={set('email')} error={errors.email} placeholder="you@example.com" autoComplete="email" maxLength={MAX.email} />
+                <div>
+                    <Field id="in-mobile" title="Mobile" type="tel" inputMode="tel" value={f.mobile} onChange={set('mobile')} error={errors.mobile} placeholder="0412 345 678" autoComplete="tel" maxLength={MAX.mobile} />
+                    {!errors.mobile && <p className={helper}>For a text if anything changes on the night.</p>}
+                </div>
+            </div>
+
+            {/* 3. The player */}
+            <div className="space-y-5">
+                <Pills id="in-role" title="Who’s coming?" options={ROLES} value={f.attendee_role} onChange={set('attendee_role')} error={errors.attendee_role} />
+                <Pills id="in-age" title="Player’s age" options={AGE_BANDS} value={f.player_age_band} onChange={set('player_age_band')} error={errors.player_age_band} />
+                <Field id="in-player" title="Player’s name (if it’s not you)" optional value={f.player_name} onChange={set('player_name')} placeholder="First name is fine" autoComplete="off" maxLength={MAX.player_name} />
+                <Pills id="in-member" title="Is the player an Academy member?" options={MEMBER_OPTIONS} value={f.academy_member} onChange={set('academy_member')} error={errors.academy_member} />
+                <div>
+                    <label htmlFor="in-question" className={label}>Anything you’d like us to cover? <Optional /></label>
+                    <textarea id="in-question" rows={3} value={f.question} onChange={(e) => set('question')(e.target.value)} maxLength={MAX.question} placeholder="e.g. what a typical day looks like, food, phones" className={`${inputCls(false)} resize-y`} />
+                </div>
+            </div>
+
+            {/* Honeypot: hidden from people, bots fill it in. */}
+            <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                <label htmlFor="in-website">Website</label>
+                <input id="in-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={f.website} onChange={(e) => set('website')(e.target.value)} />
+            </div>
+
+            {/* 4. Consent */}
+            <div data-error={!!errors.consent_emails} className="pt-5 border-t border-slate-100">
+                <label className="flex items-start gap-3 cursor-pointer">
+                    <input type="checkbox" className="mt-0.5 w-5 h-5 accent-rr-pink shrink-0" checked={f.consent_emails} onChange={(e) => set('consent_emails')(e.target.checked)} />
+                    <span className="text-sm text-rr-charcoal font-medium leading-relaxed">I’m happy to receive emails about the camp. <Req /></span>
+                </label>
+                <Err>{errors.consent_emails}</Err>
+                <p className="text-xs text-rr-charcoal/60 font-medium mt-3 leading-relaxed">
+                    We use your details to send your Zoom link and reminders, and information about the camp. See our{' '}
+                    <a href="/privacy-policy" target="_blank" rel="noreferrer" className="text-rr-pink font-bold hover:underline">Privacy Policy</a>.
+                </p>
+            </div>
+
+            {formError && <p role="alert" className="rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium px-4 py-3">{formError}</p>}
+
+            <button type="submit" disabled={busy} data-cta="info-night-submit"
+                className="w-full inline-flex items-center justify-center gap-3 bg-rr-pink hover:bg-rr-light-pink disabled:opacity-70 text-white font-black uppercase tracking-widest text-base px-8 py-4 rounded-full transition-all duration-300 hover:shadow-[0_0_28px_rgba(229,6,149,0.45)]">
+                {busy && <Loader2 className="w-5 h-5 animate-spin" />}
+                Save my place
+            </button>
+            <p className="text-center text-xs text-rr-charcoal/60 font-medium -mt-3">Free. No obligation to book.</p>
+        </form>
+    );
+};
+
+export default ITInfoNightForm;

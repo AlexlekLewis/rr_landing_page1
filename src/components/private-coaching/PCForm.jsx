@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { supabase } from '../../lib/supabase';
 import { CENTRE, DAY_AVAILABILITY } from './pcOptions';
+import { utmSearchParams } from '../../lib/attribution';
+import { track } from '../../lib/metaPixel';
 
 const getUTMParams = () => {
-    const p = new URLSearchParams(window.location.search);
+    const p = utmSearchParams();
     return {
         utm_source: p.get('utm_source') || null,
         utm_medium: p.get('utm_medium') || null,
@@ -105,6 +107,7 @@ const PCForm = () => {
             }]);
         } catch (_) { /* non-blocking */ }
 
+        track('Lead', { content_name: 'Private Coaching enquiry', content_category: `private-coaching-${CENTRE.slug}` });
         setSubmitting(false);
         setSubmitted(true);
     };

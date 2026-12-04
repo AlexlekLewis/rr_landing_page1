@@ -289,7 +289,8 @@ export const COACHES = [
         specialism: 'Pace bowling and talent development',
         img: '/assets/coaches/siddhartha-banerjee-halla.jpg', // Andy's photo, standard HALLA BOL! wall + training shirt
         // From his profile sheet (Andy, 22 Nov 2026).
-        bio: 'An ICC-certified coach and a member of Cricket Coaches Australia for 20 years, Sid has played, trained and coached in India, England, Canada and Australia. He trained under fast bowling greats Dennis Lillee and Graham McKenzie at the MRF Pace Foundation and Pace Australia, and was a squad member of the MRF Indian Combined XI. He coaches every age, from juniors to seniors, and in 2025 won gold with Victoria at the Cricket Australia Masters National Championship (Over 50s) as the tournament’s highest scorer.',
+        // Andy, 3 Dec 2026: Sid's updated bio.
+        bio: 'An ICC-certified and Cricket Australia accredited coach, and a member of Cricket Coaches Australia for 20 years, Sid has played, trained and coached in India, England, Canada and Australia. He trained under fast bowling greats Dennis Lillee and Graham McKenzie at the MRF Pace Foundation and Pace Australia, and was a squad member of the MRF Indian Combined XI. He coaches every age, from juniors to seniors. In 2025 he won gold at the GBF Masters Games in Queensland, as the highest scorer in his category, and he represented Victoria at the Cricket Australia Masters National Championship (Over 50s) in 2025 and 2026.',
     },
     {
         // Added Andy, 20 Nov 2026 (Mickleham). Profile from his coaching CV; no contact

@@ -15,6 +15,9 @@
     },
     "api/sync-jr-term4.js": {
       "maxDuration": 60
+    },
+    "api/hpc-info-night-cron.js": {
+      "maxDuration": 300
     }
   },
   "crons": [
@@ -45,6 +48,14 @@
     {
       "path": "/api/notify-private-coaching-bookings",
       "schedule": "*/10 * * * *"
+    },
+    {
+      "path": "/api/hpc-camp-daily-report",
+      "schedule": "0 20 * * *"
+    },
+    {
+      "path": "/api/hpc-info-night-cron",
+      "schedule": "*/15 * * * *"
     }
   ],
   "headers": [
@@ -170,6 +181,16 @@
     },
     {
       "source": "/india-tour-2026",
+      "destination": "/tours",
+      "permanent": true
+    },
+    {
+      "source": "/hpc-camp",
+      "destination": "/tours",
+      "permanent": true
+    },
+    {
+      "source": "/hpc",
       "destination": "/tours",
       "permanent": true
     },
