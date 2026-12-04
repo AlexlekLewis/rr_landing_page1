@@ -213,13 +213,14 @@ export const INSIDE = {
 };
 
 // THE FILM: the Elite Program 2027 film from the Video Studio agent (approved voice line
-// and end card, 3-4 Dec 2026; 9:16, about 1:42). Shown straight after the hero.
-// `ready: false` until the final render is approved and copied here as FILM.src.
+// and end card, 3-4 Dec 2026). Shown straight after the hero.
+// Live: draft 15, which Andy approved for this page on 4 Dec 2026 (9:16, 1:46). Web encode
+// 1080x1920 H.264, about 22 MB, faststart so it starts playing before it has fully loaded.
 export const FILM = {
     title: 'Elite Program 2027',
     src: '/assets/elite-program/elite-program-2027-film.mp4',
     poster: '/assets/elite-program/film-poster.webp', // portrait, like the film
-    ready: false,
+    ready: true,
     // The film's on-screen cards for its closing line, shown beside it.
     cards: ['Designed to create modern all\u2011format players', '2026 set the standard', '2027 · our biggest program yet', 'Don\u2019t miss out'],
 };
