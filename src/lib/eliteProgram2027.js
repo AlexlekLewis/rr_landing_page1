@@ -114,11 +114,16 @@ export const instalmentLine = (plan) => {
         : `then ${later.length} monthly payments of ${money(later[0].cents)}, ${shortDue(later[0].due)} to ${shortDue(later[later.length - 1].due)}`;
 };
 
+// Participants choose any of the three venues (Andy, 4 Dec 2026: "a person can select any venue
+// out of 3 ... look out for more venues"). Add a venue here and the form, checkout, email and
+// sheet all follow.
 export const VENUES = [
-    { slug: 'mickleham', name: 'Mickleham', detail: 'Mickleham Indoor Sports Centre, Mickleham VIC 3064' },
-    { slug: 'ravenhall', name: 'Ravenhall', detail: 'M9 Cricket Centre, Ravenhall VIC' },
+    { slug: 'ravenhall', name: 'Ravenhall', venue: 'M9 Sports Centre', detail: 'Ravenhall VIC' },
+    { slug: 'mickleham', name: 'Mickleham', venue: 'Mickleham Indoor Sports Centre', detail: 'Mickleham VIC 3064' },
+    { slug: 'hallam', name: 'Hallam', venue: 'Elite Cricket Centre', detail: '8-9 Becon Ct, Hallam VIC 3803' },
 ];
-export const venueName = (slug) => VENUES.find((v) => v.slug === slug)?.name || slug;
+export const VENUES_LINE = 'M9 Sports Centre, Ravenhall · Mickleham Indoor Sports Centre, Mickleham · Elite Cricket Centre, Hallam';
+export const venueName = (slug) => { const v = VENUES.find((x) => x.slug === slug); return v ? `${v.venue}, ${v.name}` : slug; };
 
 // Ages 10 to 25 (Andy, 4 Dec 2026). 18 and over book for themselves and skip the
 // Parent/Guardian Code (governance.js { adult: true }); under 18 a parent or guardian books.

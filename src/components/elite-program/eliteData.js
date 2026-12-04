@@ -42,7 +42,7 @@ export const PROGRAM = {
     startShort: 'Tue 13 April 2027',
     ages: 'Ages 10 to 25', // Andy, 4 Dec 2026
     agesTbc: false,
-    city: 'Melbourne',
+    city: 'Ravenhall · Mickleham · Hallam',
 };
 
 export const CTA = 'Secure your place now'; // the film's end card (the early bird stays on this page, not in the film: Andy, 4 Dec 2026)
@@ -87,7 +87,7 @@ export const PROMO_SLIDES = [
         key: 'program', tab: 'Elite Program', h1: true, kicker: 'Rajasthan Royals Academy Melbourne · Elite Program 2027',
         title: ['Designed to create', 'modern all\u2011format', 'players.'], accent: 1,
         line: 'One complete program: 360 power hitting, speed, spin and fielding. This isn\u2019t just a coaching session. This is the Royals environment.',
-        facts: 'Starts Tuesday 13 April 2027 · 12 weeks · Melbourne',
+        facts: 'Starts Tuesday 13 April 2027 · 12 weeks · Ravenhall · Mickleham · Hallam',
         img: '/assets/elite-program/power-hit.webp', alt: 'Elite Program batter finishing a lofted hit in the nets', pos: '40% 35%',
     },
     {
@@ -134,6 +134,7 @@ export const ENTRY = {
     title: ['A benchmark', 'to get in.'],
     points: [
         { k: 'Ages', v: '10 to 25' },
+        { k: 'Venues', v: 'Choose from M9 Sports Centre, Ravenhall; Mickleham Indoor Sports Centre, Mickleham; or Elite Cricket Centre, Hallam. More venues to come.' },
         { k: 'Minimum playing standard', v: 'VMCU / Country representative cricket or higher, or senior club cricket at Premier, Sub-District or association 2nd XI level and up' },
         { k: 'At sign-up', v: 'Each participant nominates where they have played: their club, highest representative level and highest club grade' },
         { k: 'Reviewed', v: 'Our coaching team reviews every participant against the benchmark' },
@@ -290,7 +291,7 @@ export const FAQS = [
     { q: 'Can I pay in instalments?', a: 'Yes. Pay a $1,000 deposit today, then the rest in equal monthly payments on the 1st of each month, with the last one on 1 June 2027. Paying by instalments costs $150 more ($3,145 incl. GST in total). The payments come off the card you book with, automatically, and stop after the last one.' },
     { q: 'Who is the Elite Program for?', a: 'Participants aged 10 to 25 who meet the program’s playing standard and want to become modern all-format players. Participants 18 and over book for themselves; under 18, a parent or guardian books.' },
     { q: 'What is the playing standard?', a: 'The minimum playing standard is VMCU / Country representative cricket or higher, or senior club cricket at Premier, Sub-District or association 2nd XI level and up. At sign-up each participant nominates where they have played, and our coaching team reviews every participant against this benchmark. If a participant isn’t yet at this standard, we reserve the right to recommend a more suitable Royals program, or, if they’d prefer not to continue, to refund the program fee less a $50 administration fee.' },
-    { q: 'Where and when is it?', a: 'Mickleham or Ravenhall, for 12 weeks from Tuesday 13 April 2027. We confirm session days and times for each venue before the program starts.' },
+    { q: 'Where and when is it?', a: 'Choose any of three venues: M9 Sports Centre in Ravenhall, Mickleham Indoor Sports Centre in Mickleham, or Elite Cricket Centre in Hallam, with more venues to come. The program runs for 12 weeks from Tuesday 13 April 2027, and we confirm session days and times for each venue before it starts.' },
     { q: 'What if a participant misses a week?', a: 'Tell your coach as early as you can and we will help the participant catch up.' },
     { q: 'What is the refund policy?', a: 'Our Terms & Conditions set out refunds and changes. Nothing in them limits your rights under the Australian Consumer Law.' },
     { q: 'What does a participant need?', a: 'Their own cricket gear and the Royals Academy training shirt. Pay in full and the shirt, shorts and cap are free; on instalments the shirt is $29.95 incl. GST if they need one.' },
