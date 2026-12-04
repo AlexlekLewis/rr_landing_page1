@@ -53,7 +53,7 @@ const Pills = ({ id, title, options, value, onChange, error }) => (
     </div>
 );
 
-const EMPTY = { session_id: '', parent_name: '', email: '', mobile: '', attendee_role: '', player_age_band: '', player_name: '', academy_member: '', question: '', consent_emails: false, website: '' };
+const EMPTY = { session_id: '', parent_name: '', email: '', mobile: '', attendee_role: '', player_age_band: '', player_name: '', academy_member: '', suburb: '', question: '', consent_emails: false, website: '' };
 
 const downloadIcs = (session, id) => {
     try {
@@ -211,6 +211,7 @@ const ITInfoNightForm = ({ onTrack, now, scrollTargetId = 'register' }) => {
                     <Field id="in-mobile" title="Mobile" type="tel" inputMode="tel" value={f.mobile} onChange={set('mobile')} error={errors.mobile} placeholder="0412 345 678" autoComplete="tel" maxLength={MAX.mobile} />
                     {!errors.mobile && <p className={helper}>For a text if anything changes on the night.</p>}
                 </div>
+                <Field id="in-suburb" title="Your suburb" optional value={f.suburb} onChange={set('suburb')} placeholder="e.g. Point Cook" autoComplete="address-level2" maxLength={MAX.suburb} />
             </div>
 
             {/* 3. The player */}
