@@ -2,10 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import heroTeamTalk from '../../assets/india-tour-2026/hero-team-talk.webp';
 import heroTeamTalkSm from '../../assets/india-tour-2026/hero-team-talk-sm.webp';
-import heroCafe from '../../assets/india-tour-2026/hero-royals-cafe.webp';
 import heroTeamTalkJpg from '../../assets/india-tour-2026/hero-team-talk.jpg';
 import heroTeamTalkSmJpg from '../../assets/india-tour-2026/hero-team-talk-sm.jpg';
-import heroCafeJpg from '../../assets/india-tour-2026/hero-royals-cafe.jpg';
 
 // WebP first, JPEG for any phone that cannot show WebP (iOS 13 and older).
 // Never lazy-loaded: these sit at the top of the page.
@@ -23,24 +21,14 @@ const TeamTalk = ({ sizes, alt = '', className, ...rest }) => (
         />
     </picture>
 );
-const Cafe = ({ alt, className }) => (
-    <picture>
-        <source type="image/webp" srcSet={heroCafe} />
-        <img src={heroCafeJpg} alt={alt} decoding="async" className={className} />
-    </picture>
-);
 import { CAMP_PDF, TOUR_STATUS, REGISTRATIONS_CLOSE_AT } from './itCopy';
 import ITCountdown from './ITCountdown';
+import ITHeroFilm from './ITHeroFilm';
+import { upcomingSessions } from '../../lib/hpcInfoNights';
 
 const scrollToRegister = () =>
     document.getElementById('register')?.scrollIntoView({ behavior: 'smooth' });
 
-const HERO_FEATURE_ALT =
-    'Royals coaches talking to Rajasthan Royals Academy Melbourne players on the main ground at the ' +
-    'Rajasthan Royals High Performance Centre in Nagpur, September 2026';
-const HERO_INSET_ALT =
-    'Our touring group at lunch in the Royals Cafe at the Rajasthan Royals High Performance Centre, under a wall of ' +
-    'Royals legends';
 
 const ITHero = ({ copy }) => {
     const c = copy.hero;
@@ -56,7 +44,7 @@ const ITHero = ({ copy }) => {
     // intro first, then costs.
     const content = (
         <div className="max-w-3xl flex flex-col">
-            {/* The headline for the April 2027 tour: coming soon, register now. Tapping
+            {/* The headline for the 2027 tour (27 March – 10 April): coming soon, register now. Tapping
                 it goes straight to the form. On a closed page it shows the closed badge. */}
             {closed ? (
                 <motion.div
@@ -114,32 +102,19 @@ const ITHero = ({ copy }) => {
                 className="order-3 flex items-center gap-3 mt-5"
             >
                 <span className="h-px w-10 bg-gradient-to-r from-rr-pink to-rr-blue shrink-0" />
-                <span className="text-base md:text-xl font-black text-white uppercase tracking-[0.22em]">
+                <span className="text-sm sm:text-base md:text-xl font-black text-white uppercase tracking-[0.16em] sm:tracking-[0.22em] whitespace-nowrap">
                     {c.dateline}
                 </span>
             </motion.div>
 
-            {/* Phones and tablets: the same two photos as the desktop pair, stacked so
-                they tell the story at a glance: the team talk, with lunch in the Royals
-                Cafe overlapping its corner. Sits under the title, above the opening line. */}
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
-                className="order-4 lg:hidden relative mt-7 mb-2 pb-14 sm:pb-20 max-w-xl"
+                className="order-4 lg:hidden mt-7 mb-2"
             >
-                <TeamTalk
-                    sizes="(min-width: 640px) 520px, 88vw"
-                    alt={HERO_FEATURE_ALT}
-                    className="block ml-auto w-[88%] aspect-[4/3] object-cover object-[35%_50%] rounded-2xl border-4 border-white/10"
-                />
-                <Cafe
-                    alt={HERO_INSET_ALT}
-                    className="absolute left-0 bottom-0 w-[55%] aspect-[4/3] object-cover object-[60%_50%] rounded-2xl border-4 border-rr-dark"
-                />
-                <span className="absolute right-2 bottom-3 sm:bottom-6 bg-rr-pink text-white text-[10px] sm:text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded-full">
-                    {c.photoTag}
-                </span>
+                {/* Phones: the 9:16 film (Andy, 2 Dec 2026), replacing the photo pair. */}
+                <ITHeroFilm variant="tall" className="w-[72%] max-w-[300px]" />
             </motion.div>
 
 
@@ -163,6 +138,10 @@ const ITHero = ({ copy }) => {
                 {c.lead}
             </motion.p>
 
+            <p className="order-6 md:order-5 mt-3 text-sm md:text-base text-white font-bold max-w-xl" data-eligibility>
+                {c.eligibility}
+            </p>
+
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -179,6 +158,17 @@ const ITHero = ({ copy }) => {
                         <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                         </svg>
+                    </button>}
+
+                    {/* Free online info night (Andy, 2 Dec 2026): the easy next step for anyone not ready to book. */}
+                    {!closed && upcomingSessions().length > 0 && <button
+                        type="button"
+                        onClick={() => document.getElementById('info-night')?.scrollIntoView({ behavior: 'smooth' })}
+                        data-cta="hero-info-night"
+                        className="inline-flex items-center justify-center gap-2 text-white border border-white/35 hover:border-rr-pink rounded-full px-6 py-4 font-bold uppercase tracking-widest text-sm transition-colors w-full sm:w-auto"
+                    >
+                        <span className="w-2 h-2 rounded-full bg-rr-pink" aria-hidden="true" />
+                        Free online info night
                     </button>}
 
                     {/* The official camp document. Size is stated up front — it is a big
@@ -223,28 +213,18 @@ const ITHero = ({ copy }) => {
             <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-rr-pink/8 rounded-full blur-[120px] pointer-events-none" />
             <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-rr-blue/8 rounded-full blur-[120px] pointer-events-none" />
 
-            <div className="relative z-20 container mx-auto px-6 pt-28 md:pt-32 pb-20 max-w-6xl lg:grid lg:grid-cols-[1.25fr_1fr] lg:gap-12 lg:items-center">
+            <div className="relative z-20 container mx-auto px-6 pt-28 md:pt-32 pb-20 max-w-6xl lg:grid lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:items-center">
                 {content}
 
-                {/* Desktop: two framed photos from the September 2026 tour. */}
                 <motion.div
                     initial={{ opacity: 0, x: 30 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.4, duration: 0.7 }}
-                    className="hidden lg:block relative h-[560px]"
+                    className="hidden lg:block"
                 >
-                    <TeamTalk
-                        sizes="560px"
-                        alt={HERO_FEATURE_ALT}
-                        className="absolute right-0 top-0 w-[86%] h-[400px] object-cover object-[35%_50%] rounded-3xl border-4 border-white/10"
-                    />
-                    <Cafe
-                        alt={HERO_INSET_ALT}
-                        className="absolute left-0 bottom-0 w-[62%] h-[250px] object-cover object-[60%_50%] rounded-3xl border-4 border-rr-dark"
-                    />
-                    <span className="absolute right-4 bottom-20 bg-rr-pink text-white text-xs font-black uppercase tracking-widest px-4 py-2 rounded-full">
-                        {c.photoTag}
-                    </span>
+                    {/* Desktop: the 16:9 film (Andy, 2 Dec 2026), replacing the two photos. */}
+                    <ITHeroFilm variant="wide" />
+                    <p className="mt-3 text-xs font-bold text-white/60 uppercase tracking-widest">The Rajasthan Royals High Performance Centre · 48 sec</p>
                 </motion.div>
             </div>
         </section>

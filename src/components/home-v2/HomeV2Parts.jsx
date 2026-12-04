@@ -160,15 +160,45 @@ export const Banner = ({ onRegister }) => {
         setOffset((vw - w) / 2 - pos * (w + gap));
     }, [pos]);
     useEffect(() => { measure(); }, [measure]);
-    useEffect(() => { const r = () => { setAnimate(false); measure(); }; window.addEventListener('resize', r); return () => window.removeEventListener('resize', r); }, [measure]);
 
-    const go = useCallback((d) => { setAnimate(true); setPos((p) => p + d); }, []);
+    // Slides going blank after scrolling (Andy, 27 Nov 2026). On phones the address bar showing and
+    // hiding while you scroll fires 'resize'. That used to cancel the slide animation, so the jump
+    // from the end clone back to the real slide (on transitionend) never happened, and autoplay then
+    // ran past the end of the track into empty space. Now: height-only resizes are ignored; the
+    // position is always brought back onto a real slide, by a timer as well as by transitionend;
+    // and autoplay pauses while the banner is off screen or the tab is hidden.
+    const real = useCallback((p) => (p > n ? p - n : p < 1 ? p + n : p), [n]);
+    const lastW = useRef(typeof window !== 'undefined' ? window.innerWidth : 0);
+    useEffect(() => {
+        const r = () => {
+            if (window.innerWidth === lastW.current) return; // address bar, not a real resize
+            lastW.current = window.innerWidth;
+            setAnimate(false); setPos(real); measure();
+        };
+        window.addEventListener('resize', r); return () => window.removeEventListener('resize', r);
+    }, [measure, real]);
+    useEffect(() => {
+        if (pos >= 1 && pos <= n) return undefined;
+        const t = setTimeout(() => { setAnimate(false); setPos(real); }, 700); // the slide takes 600ms
+        return () => clearTimeout(t);
+    }, [pos, n, real]);
+
+    const go = useCallback((d) => { setAnimate(true); setPos((p) => real(p) + d); }, [real]);
     const stop = () => { if (timer.current) clearInterval(timer.current); timer.current = null; };
-    const start = useCallback(() => { if (reduceMotion()) return; stop(); timer.current = setInterval(() => go(1), 5000); }, [go]);
+    const visible = useRef(true);
+    const start = useCallback(() => {
+        if (reduceMotion()) return; stop();
+        timer.current = setInterval(() => { if (visible.current && !document.hidden) go(1); }, 5000);
+    }, [go]);
     useEffect(() => { start(); return stop; }, [start]);
-    const onEnd = () => {
-        if (pos === 0) { setAnimate(false); setPos(n); }
-        else if (pos === n + 1) { setAnimate(false); setPos(1); }
+    useEffect(() => {
+        const el = viewRef.current; if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+        const io = new IntersectionObserver(([e]) => { visible.current = e.isIntersecting; }, { threshold: 0.25 });
+        io.observe(el); return () => io.disconnect();
+    }, []);
+    const onEnd = (e) => {
+        if (e && e.target !== trackRef.current) return; // a slide's own fade, not the track
+        if (pos < 1 || pos > n) { setAnimate(false); setPos(real); }
     };
     const sx = useRef(null);
 
@@ -276,16 +306,19 @@ export const WeekendWrap = () => {
         <section className="strip ww" id="weekend-wrap">
             <div className="wrap">
                 <div className="strip-head">
-                    <div><span className="eyebrow">{wrap.label} · Club cricket</span><h2>WEEKEND WRAP</h2></div>
-                    {wrap.storySlug && <Link className="more" to={storyPath(wrap.storySlug)} data-cta="home-weekend-wrap">Read the weekend wrap</Link>}
+                    <div><span className="eyebrow">{wrap.label} · Club cricket</span><h2>WEEKLY WRAP</h2></div>
+                    {wrap.storySlug && <Link className="more" to={storyPath(wrap.storySlug)} data-cta="home-weekend-wrap">Read the weekly wrap</Link>}
                 </div>
                 <p className="strip-sub">{wrap.headline}.</p>
-                <div className="wwg">
+                {/* A quiet (rain-hit) weekend may have only knocks: then they take the full width. */}
+                <div className={wrap.spells?.length || wrap.fielding?.length ? 'wwg' : 'wwg wwg--one'}>
                     <WrapList title="Top knocks" items={wrap.knocks.slice(0, 8)} />
-                    <div className="wws">
-                        <WrapList title="Top spells" items={wrap.spells} />
-                        <WrapList title="In the field" items={wrap.fielding} />
-                    </div>
+                    {(wrap.spells?.length > 0 || wrap.fielding?.length > 0) && (
+                        <div className="wws">
+                            <WrapList title="Top spells" items={wrap.spells} />
+                            <WrapList title="In the field" items={wrap.fielding} />
+                        </div>
+                    )}
                 </div>
             </div>
         </section>
@@ -294,8 +327,6 @@ export const WeekendWrap = () => {
 
 /* ── Leadership carousel + coaching team row ───────────────────────────── */
 export const Leadership = () => {
-    const [ci, setCi] = useState(0);
-    const show = (i) => setCi((i + LEADERS.length) % LEADERS.length);
     const rowRef = useRef(null);
     const step = () => { const tm = rowRef.current?.querySelector('.tm'); return tm ? (tm.getBoundingClientRect().width + 16) * 2 : 300; };
     // The arrows (Andy, 23 Nov 2026: they did nothing): shown only when the row is wider than the
@@ -321,34 +352,34 @@ export const Leadership = () => {
             <div className="wrap">
                 <div className="strip-head"><h2>LEADING THE ROYALS ACADEMY</h2></div>
                 <p className="strip-sub">Our leadership team brings a wealth of global cricket knowledge and IPL franchise experience as well as elite playing and coaching credentials directly to Melbourne cricketers.</p>
-                <div className="cslider" aria-roledescription="carousel" aria-label="Leadership">
-                    {LEADERS.map((c, k) => {
+                {/* The three leaders together in one block (Andy, 25 Nov 2026: "see our three key leaders in
+                    one block ... so that everyone's faces turn up"), replacing the one-at-a-time carousel. */}
+                <div className="leaders">
+                    {LEADERS.map((c) => {
                         const [first, ...rest] = c.name.split(' ');
                         return (
-                            <article key={c.name} className={`coach${k === ci ? ' on' : ''}`} aria-roledescription="slide" aria-label={`${k + 1} of ${LEADERS.length}`} aria-hidden={k !== ci}>
-                                <div className="cimg"><img src={c.img} alt={c.name} /></div>
-                                <div>
-                                    <h3 className="cname"><span className="first">{first.toUpperCase()}</span><span className="last">{rest.join(' ').toUpperCase()}</span></h3>
-                                    <p className="corg">{c.org}</p>
+                            <article key={c.name} className="leader">
+                                <div className="limg"><img src={c.img} alt={c.name} loading="lazy" decoding="async" /></div>
+                                <div className="ltext">
+                                    <h3 className="cname"><span className="first">{first.toUpperCase()}</span> <span className="last">{rest.join(' ').toUpperCase()}</span></h3>
                                     <p className="crole">{c.role}</p>
+                                    <p className="corg">{c.org}</p>
                                     <p className="cbio">{c.bio}</p>
                                 </div>
                             </article>
                         );
                     })}
-                    <button className="cnav prev" type="button" aria-label="Previous leader" data-cta="leader-prev" onClick={() => show(ci - 1)}><ChevronLeft /></button>
-                    <button className="cnav next" type="button" aria-label="Next leader" data-cta="leader-next" onClick={() => show(ci + 1)}><ChevronRight /></button>
-                    <div className="cdots" role="tablist" aria-label="Choose a leader">
-                        {LEADERS.map((c, k) => <button key={c.name} type="button" role="tab" aria-selected={k === ci} aria-label={c.name} onClick={() => show(k)} />)}
-                    </div>
                 </div>
                 <div className="team">
                     <div className="team-head">
                         <h3>OUR COACHING TEAM</h3>
-                        {canScroll && <div className="team-ctl">
+                        <div className="team-ctl">
+                            <Link className="more" to="/coaches" data-cta="home-all-coaches">Meet all our coaches →</Link>
+                            {canScroll && <>
                             <button type="button" aria-label="Scroll the coaching team left" data-cta="team-prev" onClick={() => scroll(-1)}><ChevronLeft /></button>
                             <button type="button" aria-label="Scroll the coaching team right" data-cta="team-next" onClick={() => scroll(1)}><ChevronRight /></button>
-                        </div>}
+                            </>}
+                        </div>
                     </div>
                     <div className="team-row" ref={rowRef}>
                         {TEAM.map((t) => (

@@ -27,7 +27,7 @@ export const DEFAULT_SEO = {
     "Melbourne's Rajasthan Royals cricket academy — junior programs, elite squads, private coaching and holiday camps.",
 };
 
-// /elite-royals and /PGP2026 render the SAME PowerGame page; /elite-royals is the canonical primary.
+// /PGP2026: the closed 2026 Power Game page. /elite-royals is now the Elite Program 2027 page.
 const ELITE = {
   title: 'Power Pre-Season: Elite Cricket Melbourne | Rajasthan Royals',
   description:
@@ -64,7 +64,7 @@ export const PAGE_SEO = {
   '/spin-club': {
     title: 'Spin Bowling Coaching Melbourne | Royals Spin Club',
     description:
-      'A Wednesday night club for spin bowlers aged 10 to 25, at Mickleham and Cranbourne North. Run by Rajasthan Royals Academy Melbourne. Sign up one night at a time.',
+      'A Wednesday night club for spin bowlers aged 10 to 25, at Mickleham and Cranbourne North. Run by Rajasthan Royals Academy Melbourne. $60 a week holds your spot.',
     // A shared link is how most people meet this page — off a poster QR, or
     // forwarded in WhatsApp. The logo told them nothing, so this card carries
     // the headline, the price and both coaches.
@@ -94,8 +94,8 @@ export const PAGE_SEO = {
         '@type': 'Offer',
         price: '60.00',
         priceCurrency: 'AUD',
-        category: 'Per session',
-        description: 'One 1.5-hour Wednesday session, GST included.',
+        category: 'Weekly subscription',
+        description: 'A weekly subscription: one 1.5-hour Wednesday session each week, $60 a week, GST included.',
         url: 'https://rramelbourne.com/spin-club',
         availability: 'https://schema.org/InStock',
       },
@@ -109,8 +109,7 @@ export const PAGE_SEO = {
             '@type': 'Schedule',
             repeatFrequency: 'P1W',
             byDay: 'https://schema.org/Wednesday',
-            startDate: '2026-10-07',
-            endDate: '2026-11-25',
+            startDate: '2026-12-02',
             startTime: '18:00',
             endTime: '19:30',
             scheduleTimezone: 'Australia/Melbourne',
@@ -135,8 +134,7 @@ export const PAGE_SEO = {
             '@type': 'Schedule',
             repeatFrequency: 'P1W',
             byDay: 'https://schema.org/Wednesday',
-            startDate: '2026-10-07',
-            endDate: '2026-11-25',
+            startDate: '2026-12-02',
             startTime: '18:00',
             endTime: '19:30',
             scheduleTimezone: 'Australia/Melbourne',
@@ -177,13 +175,25 @@ export const PAGE_SEO = {
   },
   // REVIEW 16 Dec 2026 — Term 4 facts in the description. Prerendered by
   // scripts/prerender-seo.mjs so shared links get a preview card.
+  // HPC Camp 2027 free info nights (Zoom). Meta ads land here; indexable.
+  '/tours/info-night': {
+    title: 'Free Info Night | HPC Camp 2027 | Rajasthan Royals Academy Melbourne',
+    description:
+      'For players aged 12 to 24 and their parents: a free 45-minute online info night with Andy Crook and Alex Lewis about the Rajasthan Royals High Performance Centre Camp in Nagpur, 27 March – 10 April 2027. Bring your questions.',
+  },
   '/junior-royals': {
     title: 'Junior Cricket Coaching Melbourne | Rajasthan Royals',
     description:
       'Junior Royals: weekly cricket coaching in Melbourne for ages 7–12, 5–7pm, Mondays at Mickleham and Wednesdays at Cranbourne North. Join any week, $44.95 a week incl. GST.',
   },
-  '/elite-royals': { ...ELITE },
-  '/PGP2026': { ...ELITE, canonical: '/elite-royals' },
+  // Elite Program 2027 (Andy, 4 Dec 2026). The closed 2026 Power Game page keeps /PGP2026.
+  '/elite-royals': {
+    title: 'Elite Program 2027 | Rajasthan Royals Academy Melbourne',
+    description:
+      'Designed to create modern all-format players. Rajasthan Royals Academy Melbourne Elite Program 2027: 360 power hitting, skills, fielding and match smarts. Starts April 2027.',
+  },
+  '/elite-royals/confirmed': { title: 'You\'re in | Elite Program 2027', noindex: true },
+  '/PGP2026': { ...ELITE },
   // Royals Private Coaching: public from 23 Nov 2026 (Andy: live, on the home page, in the nav).
   '/private-coaching': {
     title: 'Private Cricket Coaching | Rajasthan Royals Academy',

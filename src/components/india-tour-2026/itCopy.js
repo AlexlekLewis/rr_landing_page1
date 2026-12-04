@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
-// India Tour — page copy, in two reading levels. One upcoming tour, named by
-// its window only: exact dates are not set (Alex, 29 Sep 2026). The late
+// India Tour — page copy, in two reading levels. One upcoming tour:
+// arrive 27 March 2027, depart 10 April 2027 (Andy, 1 Dec 2026). The late
 // December 2026 – early January 2027 tour was dropped from the page (Nov 2026).
 //
 //   simple   : *** THE LIVE COPY — Alex picked this one, 5 Aug 2026. ***
@@ -28,12 +28,23 @@ import { useEffect, useState } from 'react';
 // so families who already registered against it still read correctly. `id` is what the form stores in
 // applications.tour_interest: keep the ids stable once families have registered
 // against them, because staff filter on them.
-export const TOURS = [
-    { id: '2027-04-april', window: 'April 2027' },
-];
+// The dates (Andy, 1 Dec 2026): arrive 27 March 2027, depart 10 April 2027.
+// 14 nights, 15 days, during the IPL season. The page calls it "two weeks".
+export const TOUR_ARRIVE = '27 March 2027';
+export const TOUR_DEPART = '10 April 2027';
+export const TOUR_DATES = '27 March \u2013 10 April 2027';
+export const TOUR_NIGHTS = 14;
 
-// The tour is about 10 days long (Alex, 29 Sep 2026). The page always says "about".
-export const TOUR_LENGTH_DAYS = 10;
+// Andy, 1 Dec 2026: players must be at least 12 when the tour starts, and parents
+// cannot travel. The form refuses a player under 12 on TOUR_START_ISO.
+export const MIN_AGE = 12;
+export const TOUR_START_ISO = '2027-03-27';
+export const TOUR_LENGTH_DAYS = 15;
+
+// id kept as '2027-04-april': families have registered against it.
+export const TOURS = [
+    { id: '2027-04-april', window: TOUR_DATES },
+];
 
 // Estimated price per player (Alex, 29 Sep 2026). It is an ESTIMATE and
 // the page always says so: the exact price, and what it includes, are confirmed in
@@ -113,77 +124,107 @@ const VIDEOS_COPY = {
     nextLabel: 'Next video',
 };
 
-const BENEFITS_COPY = {
-    eyebrow: 'Why Go',
-    heading: 'What Your Player',
-    headingAccent: 'Gets',
+// Andy, 2 Dec 2026: the 20-slide HPC carousel sits straight under the hero and
+// replaces "What You Take Home". The theme line is "Change your game, change your
+// life"; keep using the word "experience".
+const INSIDE_COPY = {
+    eyebrow: 'Change Your Game. Change Your Life.',
+    heading: 'The Royals',
+    headingAccent: 'Experience',
     lead:
-        'About ten days in a professional cricket environment changes how a player trains, ' +
-        'prepares and thinks about the game. This is what you take home.',
-    items: [
-        {
-            title: 'Train like the Royals',
-            body:
-                'Live and train at the Rajasthan Royals High Performance Centre, with the facilities, ' +
-                'routines and standards of a professional cricketer, every day.',
-        },
-        {
-            title: 'Learn from Royals coaches',
-            body:
-                'Your sessions are run by coaches who work with the Royals’ own players, so you get ' +
-                'the same drills and feedback they do: batting, bowling, fielding and mental skills.',
-        },
-        {
-            // Replaced 'Come home with a personal plan' (Andy, 10 Nov 2026).
-            title: 'Immerse yourself in the Royals environment',
-            body:
-                'Eat, rest and recover where the Royals do: the Royals Cafe, the players\u2019 lounge and ' +
-                'the grounds, surrounded by the club\u2019s history. For about ten days, the Royals ' +
-                'environment is your environment.',
-        },
-        {
-            title: 'Leave no stone unturned in pursuit of improving your game',
-            body:
-                'Strength and conditioning, physio, recovery, nutrition and mental skills, the way the ' +
-                'Royals prepare for the IPL. The things that keep a player on the field and improving.',
-        },
-        {
-            title: 'Test your game in Indian conditions',
-            body:
-                'Turf nets, centre-wicket sessions and a match on turf wickets, against the pace and spin ' +
-                'that India is famous for.',
-        },
-        {
-            title: 'Grow as a person',
-            body:
-                'About ten days away with team-mates, living like a professional cricketer, with time to ' +
-                'see India too: on our September 2026 tour, members of the group went on a tiger safari. ' +
-                'Players come back more independent, more confident and hungrier to improve.',
-        },
-    ],
-    note:
-        'Based on our September 2026 tour. The exact April 2027 programme is confirmed in writing ' +
-        'with the price, before anyone commits.',
+        'Swipe through two weeks at the Rajasthan Royals High Performance Centre: where you ' +
+        'stay, where you train and the coaches you learn from.',
+    carouselLabel: 'Inside the Rajasthan Royals High Performance Centre Camp',
+    prevLabel: 'Previous slide',
+    nextLabel: 'Next slide',
+};
+
+// Quote bands between sections (Andy, 2 Dec 2026: "use some of the inspiring quotes
+// in different places").
+const QUOTES = {
+    iplStars: {
+        line: 'Where IPL stars train.',
+        accent: 'For two weeks, so do you.',
+    },
+    changeYourGame: {
+        line: 'Change your game.',
+        accent: 'Change your life.',
+        sub: 'An experience of a lifetime, at the home of the Rajasthan Royals.',
+    },
 };
 
 // The home of the Royals (Andy's words, 10 Nov 2026), with the HPC promo video.
+// Andy, 1 Dec 2026: frame it as a truly immersive experience: the home of the
+// Royals' performance and cricket side, steeped in history, with everything on site.
+// "This is almost one of the great cricket experiences in the world."
 const HOME_COPY = {
-    eyebrow: 'Steeped In History',
-    heading: 'The Home Of The',
+    eyebrow: 'A Truly Immersive Experience',
+    heading: 'Step Into The Home Of The',
     headingAccent: 'Rajasthan Royals',
     paragraphs: [
-        'The Rajasthan Royals High Performance Centre is the home training and high performance ' +
-            'base of the Rajasthan Royals.',
-        'It is where aspiring Royals players trial for the franchise, and where Brijesh Sharma ' +
-            'and Vaibhav Sooryavanshi were discovered.',
-        'It is where the next generation of Royals aspirants will train and build their skillset. ' +
-            'On this tour, that includes you.',
+        'The Rajasthan Royals High Performance Centre is the home of the Royals\u2019 performance ' +
+            'and cricket side, and it is steeped in history. It is where aspiring Royals players ' +
+            'trial for the franchise, and where Brijesh Sharma and Vaibhav Sooryavanshi were discovered.',
+        'For two weeks, it is your home too. You live, eat, train and recover inside it. Everything ' +
+            'is on site, so nothing else is required.',
+        'It is one of the great cricket experiences in the world.',
+    ],
+    onSiteHeading: 'Everything Is On Site',
+    onSite: [
+        { title: 'The hotel', body: 'Stay right where you train.' },
+        { title: 'Restaurant and Royals Cafe', body: 'Eat under a wall of Royals legends.' },
+        { title: 'The IPL trials ground', body: 'Where future Royals are found.' },
+        { title: 'Pitches for every scenario', body: 'Superb turf for every match situation.' },
+        { title: 'Turf nets', body: 'Ball after ball, session after session.' },
+        { title: 'Gym and recovery', body: 'Train hard. Recover like a pro.' },
+        { title: 'The Royals change room', body: 'Sit where the Royals sit.' },
+        { title: 'The Royals museum', body: 'The club\u2019s history, up close.' },
     ],
     video: {
         src: '/tours/hpc-home-of-the-royals.mp4',
         poster: '/tours/hpc-home-of-the-royals.jpg',
         title: 'The Rajasthan Royals High Performance Centre',
     },
+};
+
+// Andy, 1 Dec 2026: kit is NOT in the tour price, but full Royals kit every day is
+// compulsory. Players also bring whites, spikes and their own insurance.
+const PACKING_COPY = {
+    eyebrow: 'Before You Go',
+    heading: 'What To',
+    headingAccent: 'Bring',
+    lead: 'Pack these and you are ready for two weeks at the Rajasthan Royals High Performance Centre.',
+    groups: [
+        {
+            title: 'Royals Academy kit',
+            note: 'Worn every day of the tour. Not included in the tour price: order what you need when you book (Academy members pay the player price).',
+            items: ['3 training shirts', '2 pairs of training shorts', '1 Royals Academy cap'],
+        },
+        {
+            title: 'Cricket gear',
+            note: 'For training and a possible match on turf.',
+            items: [
+                'A set of whites for a possible match',
+                'Spikes',
+                'Your own bat, pads, gloves, helmet and protective gear',
+            ],
+        },
+        {
+            title: 'Travel essentials',
+            note: 'Sort these out well before you fly.',
+            items: [
+                'Passport, valid for at least 6 months after you return',
+                'Indian visa',
+                'Any medication you take, with a doctor\u2019s letter',
+                'Sunscreen and a water bottle: it is hot in Nagpur',
+            ],
+        },
+    ],
+    insuranceTitle: 'Travel insurance is compulsory',
+    insuranceBody:
+        'Every player must have their own travel insurance that covers playing cricket, including ' +
+        'injury, medical treatment and getting home, as well as cancellation and lost luggage. ' +
+        'Injuries and other issues can happen, so check your policy covers sport before you book it.',
 };
 
 const SEPTEMBER_COPY = {
@@ -202,8 +243,8 @@ const SEPTEMBER_COPY = {
     dayByDayShow: 'See the day-by-day plan',
     dayByDayHide: 'Hide the day-by-day plan',
     dayByDayLead:
-        'The September 2026 plan. The April 2027 tour is longer, at about ' +
-        `${TOUR_LENGTH_DAYS} days, so its plan will be different.`,
+        `The September 2026 plan. The 2027 tour (${TOUR_DATES}) is longer, at two weeks, so its ` +
+        'plan will be different.',
     closeLabel: 'Close',
     prevLabel: 'Previous photo',
     nextLabel: 'Next photo',
@@ -213,9 +254,11 @@ const SEPTEMBER_COPY = {
 // --- standard -------------------------------------------------------------
 
 const STANDARD = {
+    packing: PACKING_COPY,
     home: HOME_COPY,
     videos: VIDEOS_COPY,
-    benefits: BENEFITS_COPY,
+    inside: INSIDE_COPY,
+    quotes: QUOTES,
     september: SEPTEMBER_COPY,
 
     hero: {
@@ -223,42 +266,42 @@ const STANDARD = {
         h1: 'Rajasthan Royals High Performance',
         h1Accent: 'Centre Camp',
         kicker: 'Rajasthan Royals Academy Melbourne',
-        comingSoon: 'Coming Soon',
-        comingSoonAction: 'Register Now',
-        comingSoonLabel: 'April 2027 Tour',
-        dateline: 'Nagpur, India · April\u00a02027',
+        comingSoon: 'Now Booking',
+        comingSoonAction: 'Book Now',
+        comingSoonLabel: TOUR_DATES,
+        dateline: 'Nagpur, India · Two\u00a0Weeks',
         toursLabel: 'The tour',
-        tourLength: `About ${TOUR_LENGTH_DAYS} days`,
+        tourLength: `Two weeks \u00b7 ${TOUR_NIGHTS} nights`,
+        eligibility: 'For players aged 12 and over. Parents do not travel: players travel with Academy coaches.',
         photoTag: 'Nagpur · September 2026',
         toursNote:
-            'Exact dates are not set yet. Register your interest now and we will write to you when ' +
-            'they are.',
+            `Arrive ${TOUR_ARRIVE}, depart ${TOUR_DEPART}. Early Bird prices until 31 December 2026.`,
         lead:
             'This is an incredible opportunity to build your skillset in the Rajasthan Royals ' +
             'environment during the IPL season. ' +
-            `For about ${TOUR_LENGTH_DAYS} days you live and train at the Rajasthan Royals High ` +
+            'From 27 March to 10 April 2027 you live and train at the Rajasthan Royals High ' +
             'Performance Centre in Nagpur, coached by Royals staff, and come home a more complete ' +
-            'cricketer with a clear plan for what to work on next.',
+            'cricketer.',
         priceLabel: 'Estimated price',
         priceUnit: 'per player',
         priceNote:
-            `For the tour of about ${TOUR_LENGTH_DAYS} days. This is an estimate, not a final price: ` +
+            `For the two-week tour, ${TOUR_DATES}. This is an estimate, not a final price: ` +
             'before anyone commits, we confirm in writing the exact price and exactly what it includes.',
         seePrice: 'How the price works',
         downloadLabel: 'Download the camp document',
         downloadSub: (size) => `PDF, ${size} — the full programme, coaches and itinerary`,
-        cta: 'Register Now',
+        cta: 'Book Now',
         countdownLabel: 'Registrations close in',
         countdownUnits: { days: 'Days', hours: 'Hrs', minutes: 'Mins', seconds: 'Secs' },
         countdownNote:
             'Once the clock runs out we close the list and write to everyone who registered.',
         ctaAfterCoaches: {
-            heading: 'Register for April 2027',
-            body: 'Register your interest in the April 2027 tour. It costs nothing, takes about two minutes and commits you to nothing.',
+            heading: 'Book Your Place',
+            body: `${TOUR_DATES}. Early Bird prices end 31 December 2026; from 1 January, prices go up by at least $500. Academy members save $500.`,
         },
         ctaAfterPricing: {
             heading: 'Ready to put your player forward?',
-            body: 'Register your interest and, when the tour has dates, we will write to you with the dates, the exact price, what it includes, and whether your player has a place.',
+            body: 'Register your interest and we will write to you with the exact price, what it includes, and whether your player has a place.',
         },
         closedBadge: 'Applications Closed',
         closedHeading: 'Applications for this tour have closed',
@@ -278,9 +321,8 @@ const STANDARD = {
         headingAccent: 'Per Player',
         intro:
             `Budget for approximately ${fmtAUD(PRICE_ESTIMATE_AUD.min)} to ${fmtAUD(PRICE_ESTIMATE_AUD.max)} ` +
-            `per player for the tour of about ${TOUR_LENGTH_DAYS} days, with the final price and dates to ` +
-            'be confirmed. Before anyone commits, we confirm in writing the exact price, the dates and ' +
-            'exactly what it includes.',
+            `per player for the two-week tour (${TOUR_DATES}), with the final price to be confirmed. ` +
+            'Before anyone commits, we confirm in writing the exact price and exactly what it includes.',
         includesEyebrow: 'What the price includes',
         includesHeading: 'Not Confirmed Yet',
         includesBody:
@@ -298,7 +340,7 @@ const STANDARD = {
             { title: 'Physical', body: 'Strength and conditioning, injury management, and physio-led rehabilitation fundamentals.' },
             { title: 'Mental', body: 'Focus, resilience, and handling match-day pressure under competitive stress.' },
             { title: 'Nutritional', body: 'Professional education on hydration, pre-game fuelling and recovery diets.' },
-            { title: 'Tactical', body: 'Video analysis, player evaluation and individual tactical feedback.' },
+            { title: 'Tactical', body: 'Match awareness and game plans, with feedback from the coaches.' },
         ],
 
         // The day-by-day below is the September 2026 camp's plan, shown as a guide to
@@ -310,16 +352,16 @@ const STANDARD = {
         itineraryLead:
             'This was the day-by-day plan for our first tour, in September 2026: six full coaching days ' +
             'between arrival and departure. Mornings built the skill, afternoons applied it, and evenings ' +
-            'covered the things that keep a player on the field. The new tours are longer, at about ' +
-            `${TOUR_LENGTH_DAYS} days each, so their plans will be different.`,
+            'covered the things that keep a player on the field. The 2027 tour is longer, at two ' +
+            'weeks, so its plan will be different.',
         itineraryDays: [
             { when: 'Arrival day', title: 'Arrival', body: 'Land in Nagpur, get picked up, and settle in at the centre. Welcome and orientation.' },
-            { when: 'Day 1', title: 'Foundation', body: 'Morning: performance testing (speed, agility, coordination) and a skill assessment across batting, bowling and fielding. Afternoon: player evaluation and video analysis, one-on-one with a coach. Evening: physio-led injury management.' },
+            { when: 'Day 1', title: 'Foundation', body: 'Morning: skill work across batting, bowling and fielding with the Royals coaches. Evening: physio-led injury management.' },
             { when: 'Day 2', title: 'Nets & Skill', body: 'Morning: technical batting and bowling drills, plus core fielding. Afternoon: extended net sessions against varied bowling. Evening: mental strength session one — focus, confidence and handling pressure.' },
             { when: 'Day 3', title: 'Centre Wicket', body: 'Morning: warm-up, skill reinforcement and match-situation fielding. Afternoon: structured centre-wicket practice in a game-like environment. Evening: nutrition and hydration.' },
             { when: 'Day 4', title: 'Centre Wicket', body: 'A second full day in the middle, building on day three under direct coach guidance.' },
             { when: 'Day 5', title: 'Match Day', body: 'Morning: a practice match on turf wickets. Afternoon: post-match feedback and skill work. Evening: mental strength session two — game pressure and decision-making.' },
-            { when: 'Day 6', title: 'Closing & Evaluation', body: 'Morning: a light optional net session. Afternoon: group reflection and each player\'s individual development plan. Evening: closing huddle.' },
+            { when: 'Day 6', title: 'Closing', body: 'Morning: a light optional net session. Afternoon: group reflection on the week. Evening: closing huddle.' },
             { when: 'Departure day', title: 'Departure', body: 'Farewell and transfer back to Nagpur airport for the flight home.' },
         ],
         includedHeading: 'What your fee covers',
@@ -356,10 +398,11 @@ const STANDARD = {
                     'performance with Dr Neeta Adhau.',
             },
             {
-                title: 'Individual video analysis and a written plan',
+                // Andy, 1 Dec 2026: players were NOT filmed or assessed, and no written plan
+                // was given. Never claim either.
+                title: 'Coaching in every session',
                 body:
-                    'Your player is filmed, assessed, and sat down one-on-one with a coach for feedback. ' +
-                    'They come home with their own written development plan setting out what to work on next.',
+                    'Royals coaches work with your player in the nets and in the middle throughout the camp.',
             },
             {
                 title: 'The full pro support team',
@@ -394,7 +437,7 @@ const STANDARD = {
         howHeading: 'What happens next',
         steps: [
             'Register your interest using the form below. There is nothing to pay today: at this stage we are only collecting enquiries, and registering does not commit you to anything.',
-            'When the tour has dates, we write to you with them, along with the exact price, exactly what it includes, and whether your player has a place in the touring squad.',
+            'We write to you with the exact price, exactly what it includes, and whether your player has a place in the touring squad.',
             'Nothing is booked and nothing is paid until you have all of that in writing and tell us you want the place.',
         ],
     },
@@ -404,10 +447,11 @@ const STANDARD = {
         heading: 'Register Your',
         headingAccent: 'Interest',
         lead:
-            'Add a few quick details. When the tour has dates, we will write to you with everything ' +
-            'you need to know.',
+            'Add a few quick details and we will write to you with the final price and everything ' +
+            'else you need to know.',
         toursHeading: 'The Tour',
-        toursLead: 'Exact dates are not set yet; we will write to you when they are.',
+        toursLead: `Arrive ${TOUR_ARRIVE}, depart ${TOUR_DEPART}. Players must be 12 or older by ${TOUR_ARRIVE}. Parents do not travel: players travel with Academy coaches.`,
+        minAgeError: `Players must be 12 or older by ${TOUR_ARRIVE}, when the tour starts.`,
         toursError: 'Please tick at least one tour.',
         playerTypeHeading: 'Does Your Player Train With Us Now?',
         playerTypeLead: 'Pick the one that describes your player.',
@@ -429,9 +473,11 @@ const STANDARD = {
 // Grade 4–5 reading level. Short lines. The value still lands.
 
 const SIMPLE = {
+    packing: PACKING_COPY,
     home: HOME_COPY,
     videos: VIDEOS_COPY,
-    benefits: BENEFITS_COPY,
+    inside: INSIDE_COPY,
+    quotes: QUOTES,
     september: SEPTEMBER_COPY,
 
     hero: {
@@ -439,42 +485,42 @@ const SIMPLE = {
         h1: 'Rajasthan Royals High Performance',
         h1Accent: 'Centre Camp',
         kicker: 'Rajasthan Royals Academy Melbourne',
-        comingSoon: 'Coming Soon',
-        comingSoonAction: 'Register Now',
-        comingSoonLabel: 'April 2027 Tour',
-        dateline: 'Nagpur, India · April\u00a02027',
+        comingSoon: 'Now Booking',
+        comingSoonAction: 'Book Now',
+        comingSoonLabel: TOUR_DATES,
+        dateline: 'Nagpur, India · Two\u00a0Weeks',
         toursLabel: 'The tour',
-        tourLength: `About ${TOUR_LENGTH_DAYS} days`,
+        tourLength: `Two weeks \u00b7 ${TOUR_NIGHTS} nights`,
+        eligibility: 'For players aged 12 and over. Parents do not travel: players travel with Academy coaches.',
         photoTag: 'Nagpur · September 2026',
         toursNote:
-            'The exact dates are not set yet. Put your name down now and we will tell you when the ' +
-            'dates are set.',
+            `Arrive ${TOUR_ARRIVE}, leave ${TOUR_DEPART}. Early Bird prices until 31 December 2026.`,
         lead:
             'This is an incredible opportunity to build your skillset in the Rajasthan Royals ' +
             'environment during the IPL season. ' +
-            `For about ${TOUR_LENGTH_DAYS} days you live and train at the Rajasthan Royals High ` +
+            'From 27 March to 10 April 2027 you live and train at the Rajasthan Royals High ' +
             'Performance Centre in Nagpur, coached by Royals staff. You come home a better ' +
-            'cricketer, with a clear plan for what to work on next.',
+            'cricketer.',
         priceLabel: 'Estimated price',
         priceUnit: 'per player',
         priceNote:
-            `For the tour of about ${TOUR_LENGTH_DAYS} days. It is an estimate, not the final price. ` +
+            `For the two-week tour, ${TOUR_DATES}. It is an estimate, not the final price. ` +
             'Before you say yes, we tell you the exact price and what it covers, in writing.',
         seePrice: 'More about the price',
         downloadLabel: 'Download the camp booklet',
         downloadSub: (size) => `PDF, ${size} — everything about the camp in one file`,
-        cta: 'Register Now',
+        cta: 'Book Now',
         countdownLabel: 'Sign-ups close in',
         countdownUnits: { days: 'Days', hours: 'Hrs', minutes: 'Mins', seconds: 'Secs' },
         countdownNote:
             'When the clock hits zero we shut the list and write to everyone who signed up.',
         ctaAfterCoaches: {
-            heading: 'April 2027',
-            body: 'Put your name down for the April 2027 tour. It is free and takes about two minutes. You are not paying or promising anything yet.',
+            heading: 'Book Your Place',
+            body: `${TOUR_DATES}. Early Bird prices end 31 December 2026; from 1 January, prices go up by at least $500. Academy members save $500.`,
         },
         ctaAfterPricing: {
             heading: 'Want a spot?',
-            body: 'Put your name down. When the tour has dates, we write back with the dates, the exact price, what it covers, and whether you have a spot.',
+            body: 'Put your name down. We write back with the exact price, what it covers, and whether you have a spot.',
         },
         closedBadge: 'Applications Closed',
         closedHeading: 'Sign-ups for this tour are closed',
@@ -492,9 +538,8 @@ const SIMPLE = {
         headingAccent: 'Per Player',
         intro:
             `Budget for approximately ${fmtAUD(PRICE_ESTIMATE_AUD.min)} to ${fmtAUD(PRICE_ESTIMATE_AUD.max)} ` +
-            `per player for the tour of about ${TOUR_LENGTH_DAYS} days. The final price and dates are ` +
-            'to be confirmed. Before you say yes, we tell you the exact price, the dates and what it ' +
-            'covers, in writing.',
+            `per player for the two-week tour (${TOUR_DATES}). The final price is to be confirmed. ` +
+            'Before you say yes, we tell you the exact price and what it covers, in writing.',
         includesEyebrow: 'What the price covers',
         includesHeading: 'Not Set Yet',
         includesBody:
@@ -510,7 +555,7 @@ const SIMPLE = {
             { title: 'Your body', body: 'Fitness training, and a physio to help prevent and fix niggles.' },
             { title: 'Your head', body: 'How to stay calm, focused and brave when the game gets tight.' },
             { title: 'Your food', body: 'What to eat and drink before you play, and after, so you recover.' },
-            { title: 'Your game plan', body: 'Video, an honest assessment, and a plan of what to fix.' },
+            { title: 'Your game plan', body: 'How to read the game and plan your innings or your spell.' },
         ],
 
         // September 2026's plan, shown as a guide (see the note in STANDARD).
@@ -519,16 +564,16 @@ const SIMPLE = {
         itineraryHeadingAccent: 'Day By Day',
         itineraryLead:
             'This was the plan for our first tour, in September 2026: six days of cricket between the ' +
-            'day the team landed and the day it flew home. The new tours are longer, about ' +
-            `${TOUR_LENGTH_DAYS} days each, so their plans will be different.`,
+            'day the team landed and the day it flew home. The 2027 tour is longer, two weeks, so ' +
+            'its plan will be different.',
         itineraryDays: [
             { when: 'Arrival day', title: 'Arrive', body: 'Land in Nagpur, get picked up, settle in and meet everyone.' },
-            { when: 'Day 1', title: 'Testing', body: 'Morning: speed and agility tests, and the coaches watch everyone bat, bowl and field. Afternoon: video review with a coach. Evening: a physio session on how to avoid injuries.' },
+            { when: 'Day 1', title: 'First day', body: 'Morning: the coaches watch everyone bat, bowl and field. Evening: a physio session on how to avoid injuries.' },
             { when: 'Day 2', title: 'Nets', body: 'Morning: batting and bowling drills, plus catching and throwing. Afternoon: long net sessions against different bowlers. Evening: how to stay focused under pressure.' },
             { when: 'Day 3', title: 'Middle practice', body: 'Morning: warm-up and fielding in match situations. Afternoon: batting in the middle, like a real game. Evening: what to eat and drink.' },
             { when: 'Day 4', title: 'Middle practice', body: 'Another full day batting and bowling in the middle, with coaches watching every ball.' },
             { when: 'Day 5', title: 'Match day', body: 'Morning: a real match on grass. Afternoon: the coaches say what they saw. Evening: handling pressure in a game.' },
-            { when: 'Day 6', title: 'Last day', body: 'Morning: an easy net for anyone who wants one. Afternoon: each player gets their own written plan. Evening: the closing huddle.' },
+            { when: 'Day 6', title: 'Last day', body: 'Morning: an easy net for anyone who wants one. Afternoon: a group chat about the week. Evening: the closing huddle.' },
             { when: 'Going home', title: 'Fly home', body: 'Back to Nagpur airport for the flight home.' },
         ],
         includedHeading: 'What you get',
@@ -559,10 +604,8 @@ const SIMPLE = {
                     'team. Somi Bhinder is a resident coach at the centre. Dr Neeta Adhau helps you with the mental side.',
             },
             {
-                title: 'A video of you and a plan',
-                body:
-                    'We film you. A coach sits down with you and goes through it. You take home a written ' +
-                    'plan of what to work on.',
+                title: 'Coaching every session',
+                body: 'Royals coaches work with you in the nets and in the middle all camp.',
             },
             {
                 title: 'A fitness and health team',
@@ -593,7 +636,7 @@ const SIMPLE = {
         howHeading: 'What happens next',
         steps: [
             'Fill in the form below. You pay nothing today. Right now we are just taking names.',
-            'When the tour has dates, we write to you. We tell you the dates, the exact price, what it covers, and if you have a spot.',
+            'We write to you with the exact price, what it covers, and if you have a spot.',
             'Nothing is booked and nothing is paid until you have all of that in writing and say yes.',
         ],
     },
@@ -603,11 +646,12 @@ const SIMPLE = {
         heading: 'Put Your Name',
         headingAccent: 'Down',
         lead:
-            'Fill this in. When the tour has dates, we will ' +
+            'Fill this in and we will ' +
             'get back to you with the price and everything else you need to know. You are not paying or ' +
             'promising anything yet.',
         toursHeading: 'The Tour',
-        toursLead: 'The dates are not set yet. We will tell you when they are.',
+        toursLead: `Arrive ${TOUR_ARRIVE}, leave ${TOUR_DEPART}. You must be 12 or older by ${TOUR_ARRIVE}. Parents do not come on the tour: players travel with Academy coaches.`,
+        minAgeError: `Players must be 12 or older by ${TOUR_ARRIVE}, when the tour starts.`,
         toursError: 'Please tick at least one tour.',
         playerTypeHeading: 'Does The Player Train With Us Now?',
         playerTypeLead: 'Pick the one that fits the player.',

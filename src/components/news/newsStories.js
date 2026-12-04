@@ -47,6 +47,102 @@ const IMG = '/assets/news';
 
 export const NEWS_STORIES = [
     {
+        // Andy approved for both sites, 4 Dec 2026. Figures: Alex Lewis's Spin Club PDF (Play Cricket,
+        // 7 Oct-29 Nov v 2025). Alex's quote written at Andy's request. Spin Club sign-ups tick the
+        // photo/social consent (GovernanceConsents in SCForm). Power Cricket has its own copy.
+        slug: 'spin-club-improvement-tracking-first-eight-weeks',
+        sites: ['rra-melbourne'],
+        brand: 'Spin Club',
+        type: 'article',
+        publishedAt: '2026-12-04',
+        title: 'Spin Club improvement tracking: 37% more wickets, and seven of eight now bowling in senior cricket',
+        excerpt:
+            'The Academy’s improvement tracking shows Spin Club bowlers have taken 37% more wickets in the first eight weeks of the season than at the same point last year, with seven of the eight now bowling in senior cricket.',
+        heroImage: `${IMG}/spin-club-improvement-header.jpg`,
+        heroAlt: 'Spin Club improvement tracking: 37% more wickets',
+        gallery: [
+            { src: `${IMG}/02-spin-club-team.jpg`, alt: 'Spin Club team numbers, first eight weeks v 2025' },
+            { src: `${IMG}/03-spin-club-gurshaan.jpg`, alt: 'Gurshaan Singh Rahal, 2025 v 2026' },
+            { src: `${IMG}/04-spin-club-upraj.jpg`, alt: 'Upraj Kaura, 2025 v 2026' },
+            { src: `${IMG}/05-spin-club-tanish.jpg`, alt: 'Tanish Billa, 2025 v 2026' },
+            { src: `${IMG}/06-spin-club-tanay.jpg`, alt: 'Tanay Sai Yalamanchili, 2025 v 2026' },
+            { src: `${IMG}/07-spin-club-harvey.jpg`, alt: 'Harvey Mehla, 2025 v 2026' },
+        ],
+        galleryAspect: '4/5',
+        cta: { label: 'About Spin Club', href: '/spin-club' },
+        body: paragraphs(
+            'Rajasthan Royals Academy Melbourne’s Spin Club bowlers have taken 37% more wickets in the first eight weeks of the season than over the same eight weeks last year, from almost exactly the same number of overs.',
+            'The figures come from the Academy’s improvement tracking, which compares each player’s Play Cricket record from 7 October to 29 November with the same weeks in 2025. The eight players who bowled spin in both seasons have gone from 52 wickets to 71, in 305 overs against 296 last year.',
+            'They are taking a wicket every 26 balls, down from every 34, and each wicket now costs 17.4 runs, down from 23.3. Their economy rate has held at just over four runs an over.',
+            'Seven of the eight now bowl in senior cricket, up from four. Their overs against adults are up 64%, from 115 to 189, and senior cricket now makes up 62% of their bowling, up from 39%. Their senior wickets have more than doubled, from 17 to 37.',
+            'Rain cut into the season, with washouts on the players’ records rising from 14 matches to 23, so the group bowled as many overs as last year in fewer completed games.',
+            '“The wickets are up, but what I’m proudest of is where they’re coming from,” Academy Head Coach Alex Lewis, who built the Spin Club, said. “Seven of the eight are now bowling in senior cricket, and they’re still taking wickets more often than they did last year.”',
+            '“That’s why we track every player’s numbers. It tells us whether what we work on at training is showing up on match day. Every player is a year older, so we don’t take all the credit, but Callum Stow and Harkirat Bajwa have done a terrific job at Mickleham and Cranbourne North, and the players have earned every one of those wickets.”',
+            'Gurshaan Singh Rahal has gone from three wickets to 11, and his runs per wicket have dropped from 33.7 to 8.1. Last season he played under-13s and under-14s only; this season he is also bowling for Wallan’s senior Club Grade side.',
+            'Upraj Kaura has lifted his tally from 12 wickets to 20 after moving from Donnybrook to Coburg’s 2nd and 3rd XIs in sub-district cricket. More than three-quarters of his overs now come against adults, and his runs per wicket have fallen from 23.2 to 16.2.',
+            'Tanish Billa is now bowling in Indigos’ A and B Grade sides, with 74% of his overs against adults, up from 31%. He has taken 13 wickets at 19.5, against 12 at 21.1 last year, and his economy rate is down from 4.46 to 4.09.',
+            'Tanay Sai Yalamanchili bowled only in junior cricket last season. This season two-thirds of his 37 overs have come in senior C Grade, and his economy rate has improved from 4.38 to 3.38.',
+            'Harvey Mehla has stepped up from under-12s to under-13s, under-14s and senior E Grade, where he took 2/14 from six overs, two of them maidens. Across the season he has conceded 2.53 runs an over, despite losing six of his 21 games to rain.',
+            'Jedda Hubball bowled pace last season and is in his first year as a spinner, with Plenty Valley’s 4th XI and in under-17s and under-18s. His figures are left out of the comparison and set his starting point for next year.',
+        ),
+    },
+    {
+        slug: 'weekly-wrap-23-29-november',
+        sites: ['rra-melbourne'],
+        brand: 'Weekly Wrap',
+        type: 'article',
+        publishedAt: '2026-11-30',
+        title: 'Ghotra’s 6/21 and Gandhi’s unbeaten 82 headline the Weekly Wrap',
+        excerpt:
+            'Jaskaran Ghotra took 6/21, Ranen Gandhi made 82 not out and Aadhya Patel hit 78 not out in a rain-hit week of club cricket for our program players.',
+        heroImage: `${IMG}/weekly-wrap-23-29-nov-header.jpg`,
+        heroAlt: 'Weekly Wrap, 23 to 29 November: our top performers in club cricket',
+        gallery: [
+            { src: `${IMG}/weekly-wrap-23-29-nov-top-knocks.jpg`, alt: 'Top knocks, 23 to 29 November' },
+            { src: `${IMG}/weekly-wrap-23-29-nov-top-spells.jpg`, alt: 'Top spells, 23 to 29 November' },
+        ],
+        galleryAspect: '4/5',
+        body: paragraphs(
+            'Jaskaran Ghotra’s 6/21 and Ranen Gandhi’s unbeaten 82 led the way as players from our T20 Elite Program, Power Game Pre-Season and Performance Squads made the most of a rain-hit week of club cricket from 23 to 29 November.',
+            'Ghotra ripped through Oakleigh with 6/21 from 7.3 overs as Moorabbin Saints’ Under-17s won by 60 runs. Shivang Kotnala backed him up with 3/2 from five overs in the same innings.',
+            'Kotnala had already starred for Moorabbin’s Under-18s, hitting 51 not out off 23 balls, taking 1/16 and holding two catches in a six-wicket win.',
+            'Gandhi steered Parkdale’s Under-17s to a 10-wicket win over Clayton District, finishing 82 not out off 59 balls.',
+            'Aadhya Patel made 78 not out off 58 balls, with 14 fours, for West Point Titans’ Under-16 girls, and took two catches before the game was abandoned.',
+            'Siddhant Goel followed last week’s unbeaten 86 with 68 off 84 balls in a First XI win by 47 runs, and Yamun Yadev hit 60 off 72 as Eastern Rebels’ Grade 4B side beat United Stars by 58 runs.',
+            'Gurjaap Goraya made 50 not out for Cranbourne Meadows’ Under-14s in a 45-run win, and Anuki Dassanayake smashed 49 not out off 25 balls, with four sixes, as Glen Waverley’s Under-18s won by 21 runs.',
+            'Sanveer Cheema batted through for 38 not out off 65 balls for Ivanhoe’s Under-13s, and Saisha Hans made 31 not out off 20 balls in Edinburgh’s 59-run win in girls’ Stage 2.',
+        ),
+    },
+    {
+        // RRA Melbourne only (Andy, 27 Nov 2026): Academy games outside the Power League are not on Power Cricket.
+        // Quotes approved by Andy. Hero: still from Drive "Every 6 from 28th September" (banner behind).
+        slug: 'rra-melbourne-xi-v-fitzroy-doncaster-showcase',
+        sites: ['rra-melbourne'],
+        brand: 'Match Preview',
+        type: 'article',
+        publishedAt: '2026-11-27',
+        title: 'RRA Melbourne XI to take on Fitzroy Doncaster’s Dowling Shield side in T20 showcase',
+        excerpt:
+            'A Rajasthan Royals Academy Melbourne XI meets Fitzroy Doncaster’s Under-16 Dowling Shield team in a T20 showcase on Sunday 6 December, with Andy Edwards called up after back-to-back club hundreds.',
+        heroImage: `${IMG}/rra-xi-v-fitzroy-hero.jpg`,
+        heroAlt: 'A batter swings hard in front of the Power League and rramelbourne.com boundary banner',
+        gallery: [
+            { src: `${IMG}/rra-xi-v-fitzroy-bowler.jpg`, alt: 'A bowler runs in with the rramelbourne.com banner behind' },
+            { src: `${IMG}/rra-xi-v-fitzroy-team.jpg`, alt: 'Academy players walk off in front of the rramelbourne.com and Whitewall banners' },
+            { src: `${IMG}/rra-xi-v-fitzroy-banner.jpg`, alt: 'An Academy player in front of the Rajasthan Royals Academy banner' },
+            { src: `${IMG}/rra-xi-v-fitzroy-tent.jpg`, alt: 'A fielder throws beside the Royals Academy tent' },
+        ],
+        body: paragraphs(
+            'A Rajasthan Royals Academy Melbourne XI will take on Fitzroy Doncaster’s Under-16 Dowling Shield team in a T20 showcase match on Sunday 6 December.',
+            'The game gives players from the Academy’s programs and Performance Squads the chance to test themselves against one of Victoria’s top under-16 sides, away from the Power League.',
+            '“These are the types of games we want our players to have the opportunity to play in,” Academy Director Andy Crook said. “Showcase games like this let players from our programs across the year, and from our Performance Squads, show what they can do in a different environment, outside the Power League.”',
+            '“Playing a Dowling Shield side over 20 overs is a real test, and exactly the kind of challenge we want for the group.”',
+            'Captain-coach Jinang Shah leads the side, and Andy Edwards comes in on the back of consecutive club hundreds for Mill Park.',
+            'Squad: Jinang Shah (c, captain-coach), Andy Edwards, Aston Burns, Ryan Setia, Leith Salwathura, Priyam Sharma, Harry Hume (wk), Veersumatt Singh Sidhu, Jake Frederiksen, Aarnav Porwal, Cooper Lewin, Jake Keena.',
+            'Play starts at 9:30am on Sunday 6 December at Schramms Reserve, Ground 2.',
+        ),
+    },
+    {
         // Also in Power Cricket's feed (tagged for both sites). Andy, 25 Nov 2026; image supplied by Andy.
         slug: 'sooryavanshi-204-off-53-record-night',
         sites: ['rra-melbourne'],
@@ -188,10 +284,10 @@ export const NEWS_STORIES = [
             'In September 2026, our first touring group spent a week training at the Rajasthan Royals High Performance Centre in Nagpur, the home training and high performance base of the Rajasthan Royals.',
             'Over seven nights at the centre, the group had six full coaching days and played a match on turf. Days were built around turf nets and centre-wicket sessions, against the pace and spin that India is famous for.',
             'The coaching came from inside the Royals. Faiz Fazal, Indian cricket legend and former Royals cricketer, worked one-on-one with batters on everything from the grip to a plan at the crease. Siddharth Trivedi, legendary Rajasthan Royals bowler, watched every ball in the bowling nets. Somi Bhinder, resident coach at the centre, ran sessions on the training ground, and Sid Lahiri, Head of International Player Development at the Rajasthan Royals, ran net sessions on turf.',
-            'A professional set-up coaches more than batting, so the plan went beyond the nets: strength and conditioning, focus under match-day pressure, hydration and recovery, and video analysis with individual feedback.',
+            'A professional set-up coaches more than batting, so the plan went beyond the nets: strength and conditioning, focus under match-day pressure, and hydration and recovery.',
             'Between sessions the players rested in the players’ lounge, the same room the Royals players use. There was time to see India too: members of the group went on a tiger safari.',
-            'Our next tour is planned for April 2027 and runs for about ten days. Exact dates are not set yet. Register your interest and we will write to you with the dates, the price and what it includes. It costs nothing and commits you to nothing.',
+            'Our next tour runs for two weeks, from 27 March to 10 April 2027, during the IPL season. Register your interest and we will write to you with the price and what it includes. It costs nothing and commits you to nothing.',
         ),
-        cta: { label: 'See the April 2027 tour', href: '/tours' },
+        cta: { label: 'See the 2027 tour', href: '/tours' },
     },
 ];

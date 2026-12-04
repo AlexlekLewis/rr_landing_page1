@@ -433,6 +433,7 @@
 .rrh .ww .eyebrow{color:var(--pink-soft)}
 .rrh .ww .strip-sub{color:rgba(255,255,255,.85);margin:0 0 18px}
 .rrh .wwg{display:grid;gap:16px;grid-template-columns:3fr 2fr}
+.rrh .wwg--one{grid-template-columns:1fr}
 .rrh .wws{display:flex;flex-direction:column;gap:16px}
 .rrh .wwp{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:14px 18px 6px}
 .rrh .wwp h3{margin:0 0 4px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pink-soft)}
@@ -497,3 +498,62 @@
 .rrh .prog-help .strip-sub{margin:0}
 @media (max-width:980px){.rrh .prog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.rrh .prog-grid{grid-template-columns:1fr}.rrh .pg-hero{padding-block:36px 32px}}
+
+/* ── Newsletter / "Register for more information" (Newsletter.jsx) ── */
+.rrh .nl-wrap{padding-top:8px}
+.rrh .nlbox{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px;align-items:center;padding:40px 44px;border-radius:10px;background:linear-gradient(115deg,#7A0350 0%,#4A0D6E 50%,#1D0C36 100%);color:var(--white)}
+.rrh .nlbox::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 2px,transparent 2px 110px)}
+.rrh .nlbox > *{position:relative}
+.rrh .nlbox .eyebrow{color:var(--pink-soft)}
+.rrh .nlbox h2{margin:0 0 10px;font-size:clamp(26px,3vw,38px);font-weight:800;line-height:1.02}
+.rrh .nl-copy p{margin:0;font-size:15px;line-height:1.55;color:rgba(255,255,255,.88);max-width:460px}
+.rrh .nl-form{display:flex;flex-direction:column;gap:12px;background:var(--card);color:var(--ink);border-radius:8px;padding:20px;box-shadow:0 18px 40px rgba(10,4,30,.35)}
+.rrh .nl-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rrh .nl-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.rrh .nl-field > span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rrh .nl-field input,.rrh .nl-field select{height:44px;width:100%;box-sizing:border-box;padding:0 12px;border:1px solid var(--line);border-radius:5px;background:#FAFAFD;font:500 15px var(--font);color:var(--ink)}
+.rrh .nl-field input:focus,.rrh .nl-field select:focus{outline:2px solid var(--pink);outline-offset:-1px;background:var(--white)}
+.rrh .nl-consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:var(--muted);cursor:pointer}
+.rrh .nl-consent input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--pink)}
+.rrh .nl-consent a{color:var(--pink);font-weight:700}
+.rrh .nl-err{margin:0;font-size:13px;font-weight:600;color:#C0262D}
+.rrh .nl-btn{height:46px;width:100%;font-size:15px}
+.rrh .nl-btn svg{width:18px;height:18px}
+.rrh .nl-btn[disabled]{opacity:.7;cursor:wait}
+.rrh .nl-done{display:flex;gap:14px;align-items:center;background:var(--card);color:var(--ink);border-radius:8px;padding:22px}
+.rrh .nl-done b{display:block;font-size:17px;margin-bottom:4px}
+.rrh .nl-done span{font-size:13.5px;color:var(--muted)}
+.rrh .nl-tick{flex:none;width:44px;height:44px;border-radius:50%;background:var(--pink);color:var(--white);display:grid;place-items:center}
+.rrh .nl-tick svg{width:22px;height:22px}
+@media (max-width:860px){.rrh .nlbox{grid-template-columns:1fr;gap:22px;padding:28px 20px}}
+@media (max-width:480px){.rrh .nl-row{grid-template-columns:1fr}.rrh .nl-form{padding:16px}}
+.rrh .nl-done .nl-tick{color:var(--white);font-size:0}
+/* /coaches (Andy, 25 Nov 2026): the /programs cards, with a centre filter that swipes on a phone. */
+.rrh .coach-filter{display:flex;gap:8px;overflow-x:auto;margin:0 0 22px;padding-bottom:4px;scrollbar-width:none}
+.rrh .coach-filter::-webkit-scrollbar{display:none}
+.rrh .coach-filter button{flex:0 0 auto;height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px/1 var(--font);cursor:pointer;white-space:nowrap}
+.rrh .coach-filter button.on{background:var(--pink);border-color:var(--pink);color:var(--white)}
+.rrh .coach-img{aspect-ratio:4/3.4}
+.rrh .coach-initials{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:56px;font-weight:800;color:rgba(255,255,255,.85);background:linear-gradient(135deg,#2a1150,#E50695)}
+.rrh .coach-role{margin:0;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--pink)}
+.rrh .coach-where{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:600}
+.rrh .coach-where svg{width:14px;height:14px;flex:0 0 auto;color:var(--pink)}
+.rrh .coach-card .prog-btn{margin-top:auto}
+
+/* ── Leading the Royals Academy: three leaders in one block (Andy, 25 Nov 2026) ──
+   Each leader: full portrait on the left, name, role and a short bio on the right. */
+.rrh .leaders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:6px}
+.rrh .leader{display:flex;align-items:stretch;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:8px;overflow:hidden}
+.rrh .leader .limg{position:relative;flex:none;width:132px;overflow:hidden;background:#2A1A44}
+.rrh .leader .limg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.rrh .leader .ltext{padding:14px 16px;min-width:0}
+.rrh .leader .cname{font-size:19px;line-height:1.05}
+.rrh .leader .cname .first,.rrh .leader .cname .last{display:inline}
+.rrh .leader .crole{margin:8px 0 3px;padding:0;border:0;font-size:11.5px;line-height:1.35}
+.rrh .leader .corg{margin:0 0 8px;font-size:10.5px}
+.rrh .leader .cbio{font-size:12.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rrh .team-ctl .more{color:var(--white);margin-right:6px}
+.rrh .team-ctl .more:hover{color:var(--pink-soft)}
+.rrh .leaders + .team{margin-top:28px;padding-top:22px}
+@media (max-width:1100px){.rrh .leaders{grid-template-columns:1fr;gap:12px;max-width:640px}}
+@media (max-width:860px){.rrh .leader .limg{width:104px}.rrh .leader .ltext{padding:12px 14px}.rrh .leader .cname{font-size:18px}.rrh .leader .cbio{-webkit-line-clamp:3}}
