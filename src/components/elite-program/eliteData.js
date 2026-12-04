@@ -1,10 +1,23 @@
 // ─────────────────────────────────────────────────────────────
-// T20 ELITE 2027 — /t20-elite
+// ELITE PROGRAM 2027 — /elite-royals
 //
 // Every fact and every line of copy on the page lives here, so Andy or Alex can
 // change one without touching the layout.
 //
-// DRAFT (30 Nov 2026): this page is NOT approved and NOT linked from anywhere.
+// LANGUAGE (Andy, 4 Dec 2026): use the same words as the Elite Program 2027 film from
+// the Video Studio agent. The program is built to create modern all-format players, not
+// "just T20". The film's approved lines and on-screen words are reused here as written:
+//   "One complete program, built to create modern all-format players. 2026 set the
+//    standard. 2027 will be our biggest program yet. Don't miss out."
+//   Skills: POWER · 360 · SPEED · SPIN · FIELDING
+//   Inside: INDIVIDUALISED SESSIONS · MEASURING IMPROVEMENT · MOVEMENT ANALYSIS ·
+//           MATCH CENTRE · MATCHUPS 1V1 · 1V2 · 2V2 · NEUROVISION EYE TRAINING · PACE
+//   End card: STARTS TUESDAY 13 APRIL 2027 · ELITE PROGRAM · 12 WEEKS · EARLY BIRD OFFER ·
+//             SECURE YOUR PLACE NOW
+// Quotes are captioned exactly as spoken in the film. Never "Finding a way to WIN from
+// anywhere". Nothing about Mitch Clark / Paarl Royals until that news is public.
+//
+// DRAFT: this page is NOT approved.
 // While DRAFT is true:
 //   · a "Draft, awaiting approval" strip shows at the top,
 //   · every fact marked `tbc: true` shows a small "to confirm" tag beside it,
@@ -20,17 +33,18 @@ export const DRAFT = true;
 export const BOOKINGS_OPEN = false;
 
 export const PROGRAM = {
-    name: 'T20 Elite', // tbc: Aug 2026 the team discussed "Rajasthan Royals Academy T20 Program"
-    nameTbc: true,
+    name: 'Elite Program', // the film's end card (Andy, 3 Dec 2026: "just put the elite program")
+    nameTbc: false,
     year: '2027',
     weeks: 12,
-    start: 'Starts mid-April 2027', // tbc: exact date, session days and times per venue
-    startShort: 'April 2027',
+    start: 'Starts Tuesday 13 April 2027', // from the film's end card; session times per venue tbc
+    startShort: 'Tue 13 April 2027',
     ages: 'Ages 8 and up', // tbc: range, and grouped by skill or age
+    agesTbc: true,
     city: 'Melbourne',
 };
 
-export const CTA = 'Secure your place';
+export const CTA = 'Secure your place now'; // the film's end card
 
 // Venues: only ones Andy has confirmed may be listed publicly.
 export const VENUES = [
@@ -48,10 +62,10 @@ export const PRICE = {
 
 export const OFFER = {
     live: true,
-    badge: '2027 at 2026 prices',
-    headline: 'Book before Christmas. Pay the 2026 price.',
-    body: 'Families who secure a 2027 place before the deadline pay this year’s price. After the deadline the 2027 price applies.',
-    deadline: '2026-12-24T23:59:00+11:00', // tbc: Andy sets the deadline
+    badge: 'Early bird offer', // the film's end card
+    headline: ['2026 set the standard.', '2027 will be our biggest program yet.'],
+    body: 'Secure your place with the early bird offer and pay the 2026 price for 2027. After the early bird deadline the 2027 price applies.',
+    deadline: '2026-12-24T23:59:00+11:00', // tbc: Andy sets the early bird deadline and terms
     deadlineLabel: 'midnight, Thursday 24 December 2026',
     deadlineShort: '24 Dec',
 };
@@ -61,53 +75,64 @@ export const money = (n) => `$${Number(n).toLocaleString('en-AU', { minimumFract
 
 export const HERO = {
     eyebrow: 'Rajasthan Royals Academy Melbourne',
-    title: ['Fearless', 'modern', 'cricket.'],
-    accentWord: 1, // "modern" in Royals Pink
-    sub: 'Young players are stepping into a different game. T20 Elite trains the skills it now demands.',
-    img: '/assets/elite-program/drill-low-five.webp', // from the T20 Elite shoot; swap for Andy's chosen hero
-    imgAlt: 'T20 Elite players in a fielding drill with their coach',
-    imgPos: '55% 40%',
+    // The film's approved line: "built to create modern all-format players".
+    title: ['Built to create', 'modern all\u2011format', 'players.'], // non-breaking hyphen keeps "all-format" together
+    accentWord: 1,
+    sub: 'One complete program: 360 power hitting, speed, spin and fielding. This isn\u2019t just a coaching session. This is the Royals environment.',
+    img: '/assets/elite-program/power-hit.webp',
+    imgAlt: 'Elite Program batter finishing a lofted hit in the nets',
+    imgPos: '40% 35%',
 };
 
-// The story, in Andy's words (30 Nov 2026): young players are coming into a completely
-// different world; T20 and short-format skills are a necessity to play in the local and
-// global game now.
+// The story, in the film's words. Quotes are exactly as spoken in the film.
 export const STORY = {
     eyebrow: 'The game has changed',
-    title: ['Young players are walking into', 'a different world.'],
+    title: ['The game is power.', 'The game is speed.'],
+    titleBy: 'Siddhartha Lahiri, Rajasthan Royals',
     body: [
-        'The game they are stepping into is not the one most people picture.',
-        'T20 and short-format skills are now a necessity to play, here in Melbourne and around the world.',
+        'Young players are walking into a different game. Players now need to play every format, in a modern way, here in Melbourne and around the world.',
+        'The Elite Program is one complete program, built to create modern all-format players.',
     ],
-    formats: ['T20', 'T10', '100-ball', 'Whatever comes next'],
+    quotes: [
+        { text: 'When I was young, growing up playing cricket, reverse sweeps were never heard of.', by: 'Kumar Sangakkara', role: 'Director of Cricket, Rajasthan Royals' },
+        { text: 'Now it is part of the game.', by: 'Alex Lewis', role: 'Director of Cricket, Royals Academy Melbourne' },
+        { text: 'You have to be curious, curious and creative.', by: 'Kumar Sangakkara', role: 'Director of Cricket, Rajasthan Royals' },
+    ],
+    formats: ['T20', 'One-day', 'Multi-day', 'All formats'],
 };
 
 export const PROOF = [
-    { big: '12', label: 'weeks of training' },
-    { big: '4', label: 'training pillars' },
-    { big: '8+', label: 'ages', tbc: true },
-    { big: '2027', label: 'starts in April', tbc: true },
+    { big: 'Star Sports', label: 'As seen on Star Sports India' },
+    { big: '12', label: 'weeks' },
+    { big: '4 hrs', label: 'contact time a week', tbc: true },
+    { big: '13 Apr', label: 'starts Tuesday 13 April 2027' },
 ];
 
-// Andy's five message pillars. Headings are his words.
+// The five skills, named as on the film's skill cards: POWER · 360 · SPEED · SPIN · FIELDING.
+// Heading: Andy, 30 Nov 2026 ("demands, not asks for").
 export const PILLARS_HEADING = ['Five things the', 'modern', 'game demands.'];
 export const PILLARS = [
-    { key: 'power', title: 'Learn power.', body: 'Hitting with power is a skill, and it can be taught. Players learn where power comes from and how to use it.', img: '/assets/elite-program/power-hit.webp', alt: 'T20 Elite batter finishing a lofted drive in lane one', pos: '40% 40%' },
-    { key: 'situations', title: 'Score in all situations.', body: 'Powerplay, middle overs, the last overs, a chase. Players train for the situations they will meet in a match.', img: '/assets/elite-program/batting-lane-3.webp', alt: 'T20 Elite batter facing up in lane three', pos: '45% 50%' },
-    { key: '360', title: 'Score 360.', body: 'Every part of the ground is a scoring area. Players learn the shots, and when to play them.', img: '/assets/elite-program/score-360-sweep.webp', alt: 'T20 Elite batter down on one knee sweeping, the ball at the bat', pos: '50% 55%' },
-    { key: 'skills', title: 'Develop the modern skill set.', body: 'T20, T10, 100-ball and whatever comes next ask for the same things: power, range, skill with the ball and fielding that changes games.', img: '/assets/elite-program/bowler-delivery.webp', alt: 'T20 Elite fast bowler at the point of delivery', pos: '55% 30%' },
-    { key: 'environment', title: 'Learn in the world\u2019s environment.', body: 'Coached the Rajasthan Royals way, at Rajasthan Royals Academy Melbourne.', img: '/assets/elite-program/coach-briefing.webp', alt: 'T20 Elite coach briefing players in the nets', pos: '40% 35%' },
+    { key: 'power', title: 'Power.', body: 'Power is a skill, and it can be taught. Players learn where power comes from and how to use it, in every format.', img: '/assets/elite-program/power-hit.webp', alt: 'Elite Program batter finishing a lofted hit in lane one', pos: '40% 40%' },
+    { key: '360', title: '360.', body: 'Every part of the ground is a scoring area. 360 power hitting: the reverse sweep, the sweep and the shots players need, and when to play them.', img: '/assets/elite-program/score-360-sweep.webp', alt: 'Elite Program batter down on one knee sweeping, the ball at the bat', pos: '50% 55%' },
+    { key: 'speed', title: 'Speed.', body: 'Pace, with the speed gun on it. Fast-bowling workloads follow Cricket Victoria and Cricket Australia guidance.', img: '/assets/elite-program/bowler-delivery.webp', alt: 'Elite Program fast bowler at the point of delivery', pos: '55% 30%' },
+    { key: 'spin', title: 'Spin.', body: 'Bowling spin, and playing it. The skills that take wickets and score runs in every format.', img: '/assets/elite-program/spin-delivery.webp', alt: 'Elite Program spin bowler at the top of his delivery', pos: '60% 30%' },
+    { key: 'fielding', title: 'Fielding.', quote: 'The number one thing is you\u2019ve got to be an outstanding fielder.', quoteBy: 'Siddhartha Lahiri, Rajasthan Royals', body: 'Diving, catching and throwing, trained in every session.', img: '/assets/elite-program/fielding-dive.webp', alt: 'Elite Program fielder diving full length to take a catch', pos: '50% 60%' },
 ];
 
-// The four training pillars. The mental performance pillar's exact name is tbc.
+// Inside the program: the film's own labels (Andy, 3 Dec 2026: "Individualised Sessions
+// should be the headline here", "Measuring Improvement should be the caption here",
+// matchups are "1v1, 1v2, 2v2").
 export const INSIDE = {
-    title: 'Inside the program',
-    intro: 'Four training pillars across twelve weeks.',
+    title: 'This isn\u2019t just a coaching session.',
+    titleAccent: 'This is the Royals environment.',
+    intro: 'One complete program across 12 weeks.',
     pillars: [
-        { name: 'Bowl Strong' },
-        { name: '360 Power Game' },
-        { name: 'Mental performance', tbc: true },
-        { name: 'Neuro Vision' },
+        { name: 'Individualised sessions', body: 'Each player trains to their own plan.' },
+        { name: 'Measuring improvement', body: 'Video and data show where each player is getting better.' },
+        { name: 'Movement analysis', body: 'How each player moves, batting, bowling and fielding.' },
+        { name: 'Match Centre', body: 'Wagon wheels and match data from every session.' },
+        { name: 'Matchups 1v1 · 1v2 · 2v2', body: 'Batter against bowler, in match situations.' },
+        { name: 'Neurovision eye training', body: 'Priming the eyes to pick up the ball better.' },
     ],
     takeaways: {
         title: 'What every player takes away',
@@ -117,34 +142,35 @@ export const INSIDE = {
     },
     structure: [
         { label: 'Length', value: '12 weeks' },
-        { label: 'Starts', value: 'Mid-April 2027', tbc: true },
+        { label: 'Starts', value: 'Tuesday 13 April 2027' },
+        { label: 'Contact time', value: '4 hours a week', tbc: true },
         { label: 'Sessions', value: 'Days and times per venue', tbc: true },
-        { label: 'Format', value: 'Match-play based training' },
     ],
 };
 
-// Videos: all from the T20 Elite shoot (Drive: Content / General 2026 Content /
-// 23/04/26 RR Filming / Raw videos, walkaround). `ready: false` = the clip still has to be
-// cut from the raw file; the card shows its still until it is.
-// Clips cut 30 Nov 2026 from working copies in Drive: T20 Elite Program /
-// Website working copies (Claude, safe to delete).
 // THE FILM: the Elite Program 2027 film from the Video Studio agent (approved voice line
-// and end card, 3-4 Dec 2026). Shown straight after the hero. `ready: false` until the
-// final render is approved and saved here; until then the slot shows its poster.
+// and end card, 3-4 Dec 2026; 9:16, about 1:42). Shown straight after the hero.
+// `ready: false` until the final render is approved and copied here as FILM.src.
 export const FILM = {
     title: 'Elite Program 2027',
     src: '/assets/elite-program/elite-program-2027-film.mp4',
-    poster: '/assets/elite-program/power-hit.webp',
+    poster: '/assets/elite-program/film-poster.webp', // portrait, like the film
     ready: false,
+    // The film's on-screen cards for its closing line, shown beside it.
+    cards: ['Built to create modern all\u2011format players', '2026 set the standard', '2027 · our biggest program yet', 'Don\u2019t miss out'],
 };
 
+// Clips: all from the program's own footage (Drive: General 2026 Content / 23/04/26 RR
+// Filming, and T20 Elite Program (Andy phone download)), cut 30 Nov and 4 Dec 2026.
 export const VIDEOS = [
-    { key: 'andy-qa', title: 'Andy Crook on T20 Elite', note: 'Interview', poster: '/assets/elite-program/video-andy-qa.webp', src: '/assets/elite-program/video-andy-qa.mp4', ready: true, sound: true },
-    { key: 'power', title: 'Power hitting', poster: '/assets/elite-program/power-hit.webp', src: '/assets/elite-program/clip-power.mp4', ready: true },
-    { key: 'sweep', title: 'Sweeping to score 360', poster: '/assets/elite-program/score-360-sweep.webp', src: '/assets/elite-program/clip-sweep.mp4', ready: true },
-    { key: 'bowler', title: 'Fast bowling', poster: '/assets/elite-program/bowler-delivery.webp', src: '/assets/elite-program/clip-bowler.mp4', ready: true },
-    { key: 'drill', title: 'Fielding drill', poster: '/assets/elite-program/drill-low-five.webp', src: '/assets/elite-program/clip-drill.mp4', ready: true },
+    { key: 'andy-qa', title: 'Andy Crook on the program', note: 'Interview', poster: '/assets/elite-program/video-andy-qa.webp', src: '/assets/elite-program/video-andy-qa.mp4', ready: true, sound: true },
+    { key: 'power', title: 'Power', poster: '/assets/elite-program/power-hit.webp', src: '/assets/elite-program/clip-power.mp4', ready: true },
+    { key: 'sweep', title: '360', poster: '/assets/elite-program/score-360-sweep.webp', src: '/assets/elite-program/clip-sweep.mp4', ready: true },
+    { key: 'speed', title: 'Speed', poster: '/assets/elite-program/bowler-delivery.webp', src: '/assets/elite-program/clip-bowler.mp4', ready: true },
+    { key: 'spin', title: 'Spin', poster: '/assets/elite-program/spin-delivery.webp', src: '/assets/elite-program/clip-spin.mp4', ready: true },
+    { key: 'fielding', title: 'Fielding', poster: '/assets/elite-program/fielding-dive.webp', src: '/assets/elite-program/clip-fielding.mp4', ready: true },
     { key: 'catching', title: 'Catching in the nets', poster: '/assets/elite-program/catching-drill.webp', src: '/assets/elite-program/clip-catching.mp4', ready: true },
+    { key: 'drill', title: 'Fielding drill', poster: '/assets/elite-program/drill-low-five.webp', src: '/assets/elite-program/clip-drill.mp4', ready: true },
     { key: 'andy-alex', title: 'Andy Crook and Alex Lewis', note: 'Interview', poster: '/assets/elite-program/video-andy-alex.webp', src: '/assets/elite-program/video-andy-alex.mp4', ready: true, sound: true },
 ];
 
@@ -167,12 +193,14 @@ export const COACHES = {
     ],
 };
 
-// Photos: all stills from the T20 Elite shoot. Consent for each player to be checked
+// Photos: all stills from the program's own footage. Consent for each player to be checked
 // before the page goes live.
 export const GALLERY = [
     { img: '/assets/elite-program/power-hit.webp', alt: 'Batter finishing a lofted drive' },
     { img: '/assets/elite-program/score-360-sweep.webp', alt: 'Batter sweeping from one knee' },
     { img: '/assets/elite-program/bowler-delivery.webp', alt: 'Fast bowler at the point of delivery' },
+    { img: '/assets/elite-program/spin-delivery.webp', alt: 'Spin bowler at the top of his delivery' },
+    { img: '/assets/elite-program/fielding-dive.webp', alt: 'Fielder diving full length to take a catch' },
     { img: '/assets/elite-program/drill-low-five.webp', alt: 'Players in a fielding drill, coach crouching with them' },
     { img: '/assets/elite-program/coach-briefing.webp', alt: 'Coach in a pink cap briefing players' },
     { img: '/assets/elite-program/batting-lane-3.webp', alt: 'Batter facing up in lane three' },
@@ -186,10 +214,10 @@ export const GALLERY = [
 ];
 
 export const INCLUDED = [
-    '12 weeks of coached T20 Elite sessions',
-    'All four training pillars, every week',
-    'A written development plan and coach review',
-    'Your player’s data and video from the program',
+    '12 weeks of the Elite Program, starting Tuesday 13 April 2027',
+    'Power, 360, speed, spin and fielding',
+    'Individualised sessions, with improvement measured',
+    'Match Centre data and video of your player',
 ];
 
 export const PAY_OPTIONS = [
@@ -201,15 +229,19 @@ export const PAY_OPTIONS = [
 export const HEARD = ['Instagram or Facebook', 'Google', 'Email from the Academy', 'A coach', 'A friend or teammate', 'My club or school', 'Other'];
 
 export const FAQS = [
-    { q: 'Who is T20 Elite for?', a: 'Players aged 8 and up who play club cricket and want to train for the modern game.' },
+    { q: 'Is it just T20?', a: 'No. The Elite Program is built to create modern all-format players. Players build the power, range and skills of the short formats, and learn to use them in every format of the game.' },
+    { q: 'Who is the Elite Program for?', a: 'Players aged 8 and up who play club cricket and want to become modern all-format players.' },
     { q: 'What level does my player need to be?', a: 'They should be playing regular club cricket. If you are unsure, text us and a coach will talk it through with you before you book.' },
-    { q: 'Where and when are sessions?', a: 'At our Melbourne centres, starting mid-April 2027 and running for 12 weeks. Session days and times for each venue are shown before you pay.' },
+    { q: 'When does it start?', a: 'Tuesday 13 April 2027, for 12 weeks, at our Melbourne centres. Session days and times for each venue are shown before you pay.' },
     { q: 'What if we miss a week?', a: 'Tell your coach as early as you can. Make-up options for each venue will be listed here before bookings open.' },
     { q: 'What is the refund policy?', a: 'Our Terms & Conditions set out refunds and changes. Nothing in them limits your rights under the Australian Consumer Law.' },
     { q: 'What does my player need?', a: 'Their own cricket gear and the Royals Academy training shirt. If they do not have the shirt, it is added to your booking ($29.95 incl. GST).' },
 ];
 
+// The film's closing line and Sid's sign-off, as spoken.
 export const FINAL = {
-    title: ['The modern game', 'is here.'],
-    body: 'Secure a 2027 place.',
+    title: ['2026 set the standard.', '2027 will be our biggest program yet.'],
+    body: 'Don\u2019t miss out.',
+    signoff: 'Let\u2019s play the Royals way. Halla Bol!',
+    signoffBy: 'Siddhartha Lahiri, Rajasthan Royals',
 };

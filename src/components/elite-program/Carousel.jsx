@@ -2,9 +2,9 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 // A swipeable row of slides: native scroll-snap (thumb swipe on phones, trackpad on
-// desktop), arrow buttons, and a "3 / 12" counter. Used for the T20 Elite photos and
+// desktop), arrow buttons, and a "3 / 12" counter. Used for the Elite Program photos and
 // videos. Each slide is whatever the page renders; `slideClass` sets its width.
-//   <Carousel label="T20 Elite photos" slideClass="w-[86%] sm:w-[46%]">{slides}</Carousel>
+//   <Carousel label="Elite Program photos" slideClass="w-[86%] sm:w-[46%]">{slides}</Carousel>
 const Carousel = ({ label, slideClass = 'w-[86%] sm:w-[46%] lg:w-[38%]', children }) => {
     const track = useRef(null);
     const slides = React.Children.toArray(children);

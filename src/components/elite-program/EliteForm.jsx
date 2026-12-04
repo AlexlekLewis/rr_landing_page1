@@ -8,7 +8,7 @@ import Tbc from './ui';
 import { DRAFT, BOOKINGS_OPEN, PROGRAM, PRICE, OFFER, offerLive, money, PAY_OPTIONS, HEARD, CTA } from './eliteData';
 
 // ─────────────────────────────────────────────────────────────
-// T20 ELITE sign-up: details → options → training shirt → consents → summary.
+// ELITE PROGRAM sign-up: details → options → training shirt → consents → summary.
 //
 // The family sees the price, the shirt and the total before
 // the last step. The four governance boxes and the mandatory training shirt
@@ -57,7 +57,7 @@ const EliteForm = ({ venues }) => {
         if (!f.player_first_name.trim()) e.player_first_name = 'Please enter the player’s first name.';
         if (!f.player_last_name.trim()) e.player_last_name = 'Please enter the player’s last name.';
         const age = parseInt(f.player_age, 10);
-        if (!(age >= 8 && age <= 25)) e.player_age = 'T20 Elite is for players aged 8 and up.';
+        if (!(age >= 8 && age <= 25)) e.player_age = 'The Elite Program is for players aged 8 and up.';
         if (!f.venue) e.venue = 'Please choose a venue.';
         const s = shirtError(shirt);
         if (s) e.shirt = s;
@@ -170,7 +170,7 @@ const EliteForm = ({ venues }) => {
                             </div>
 
                             <div className="mt-6">
-                                <Label htmlFor="t20_heard">How did you hear about T20 Elite?</Label>
+                                <Label htmlFor="t20_heard">How did you hear about the Elite Program?</Label>
                                 <select id="t20_heard" value={f.heard} onChange={set('heard')} className={input()}>
                                     <option value="">Select one</option>
                                     {HEARD.map((h) => <option key={h}>{h}</option>)}

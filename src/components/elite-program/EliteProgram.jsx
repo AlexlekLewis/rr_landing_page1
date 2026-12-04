@@ -14,13 +14,13 @@ import {
 } from './eliteData';
 
 // ─────────────────────────────────────────────────────────────
-// T20 ELITE 2027 — /t20-elite (DRAFT, not linked from anywhere)
+// ELITE PROGRAM 2027 — /elite-royals (DRAFT until Andy approves)
 //
 // Order (mobile first), told as one story: hero → the game has changed →
 // five things the modern game demands → inside the program → video carousel →
 // coaches → photo carousel → price and offer → sign-up → FAQs → final call.
-// Every photo and video is from the T20 Elite shoot. All copy and facts are in
-// ./t20EliteData.js.
+// Every photo and video is from the program's own footage. All copy and facts are in
+// ./eliteData.js, written in the words of the Elite Program 2027 film.
 //
 // Look: dark navy with the navy → blue → pink gradient, solid white type with
 // Royals Pink words, the trumpeting lion used large, and one diagonal line that
@@ -71,14 +71,14 @@ const Hero = () => (
             <p className="mt-4 text-sm font-black uppercase tracking-[0.2em] text-white">
                 {PROGRAM.name} {PROGRAM.year}<Tbc when={PROGRAM.nameTbc} />
             </p>
-            <h1 className="mt-3 text-[17vw] font-black uppercase leading-[0.86] tracking-tight text-white sm:text-[112px]">
+            <h1 className="mt-3 text-[13vw] font-black uppercase leading-[0.9] tracking-tight text-white sm:text-[84px]">
                 {HERO.title.map((w, i) => <span key={w} className={`block ${i === HERO.accentWord ? 'text-rr-pink' : ''}`}>{w}</span>)}
             </h1>
             <p className="mt-6 max-w-md text-base font-semibold leading-relaxed text-white/90 sm:text-lg">{HERO.sub}</p>
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-xs font-black uppercase tracking-widest text-white">
                 <li>{PROGRAM.startShort}</li><li className="text-rr-pink">/</li>
                 <li>{PROGRAM.weeks} weeks</li><li className="text-rr-pink">/</li>
-                <li>{PROGRAM.ages}</li><li className="text-rr-pink">/</li>
+                <li>{PROGRAM.ages}<Tbc when={PROGRAM.agesTbc} /></li><li className="text-rr-pink">/</li>
                 <li>{PROGRAM.city}</li>
             </ul>
             <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
@@ -110,8 +110,17 @@ const Story = () => (
             <h2 className="mt-5 max-w-4xl text-4xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-7xl">
                 {STORY.title[0]} <span className="text-rr-pink">{STORY.title[1]}</span>
             </h2>
+            <p className="mt-4 text-xs font-black uppercase tracking-widest text-white/60">{STORY.titleBy}</p>
             <div className="mt-8 max-w-2xl space-y-4">
                 {STORY.body.map((t) => <p key={t} className="text-lg font-semibold leading-relaxed text-white/85 sm:text-xl">{t}</p>)}
+            </div>
+            <div className="mt-12 grid gap-4 sm:grid-cols-3">
+                {STORY.quotes.map((q) => (
+                    <figure key={q.text} className="border-l-4 border-rr-pink bg-white/[0.04] p-6">
+                        <blockquote className="text-lg font-bold leading-snug text-white">&ldquo;{q.text}&rdquo;</blockquote>
+                        <figcaption className="mt-4 text-xs font-black uppercase tracking-widest text-rr-light-pink">{q.by}<span className="mt-1 block font-semibold normal-case tracking-normal text-white/60">{q.role}</span></figcaption>
+                    </figure>
+                ))}
             </div>
             <ul className="mt-12 flex flex-wrap gap-3">
                 {STORY.formats.map((f, i) => (
@@ -126,7 +135,7 @@ const Pillars = () => (
     <section className="relative bg-rr-navy py-20 sm:py-28">
         <Line flip />
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-            <Eyebrow>What T20 Elite trains</Eyebrow>
+            <Eyebrow>One complete program</Eyebrow>
             <H2 className="mt-4 max-w-3xl">{PILLARS_HEADING[0]} <span className="text-rr-pink">{PILLARS_HEADING[1]}</span> {PILLARS_HEADING[2]}</H2>
             <div className="mt-14 space-y-16 sm:space-y-24">
                 {PILLARS.map((p, i) => (
@@ -137,6 +146,7 @@ const Pillars = () => (
                         <div className="sm:col-span-5">
                             <p className="text-6xl font-black leading-none text-rr-pink sm:text-7xl">0{i + 1}</p>
                             <h3 className="mt-3 text-3xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-4xl">{p.title}</h3>
+                            {p.quote && <blockquote className="mt-4 text-lg font-bold leading-snug text-white">&ldquo;{p.quote}&rdquo;<span className="mt-2 block text-xs font-black uppercase tracking-widest text-rr-light-pink">{p.quoteBy}</span></blockquote>}
                             <p className="mt-4 text-base font-medium leading-relaxed text-white/80">{p.body}</p>
                         </div>
                     </article>
@@ -150,13 +160,14 @@ const Inside = () => (
     <section className="relative bg-rr-navy py-20 sm:py-28">
         <Line />
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-            <Eyebrow>The twelve weeks</Eyebrow>
-            <H2 className="mt-4">{INSIDE.title}</H2>
+            <Eyebrow>Inside the program</Eyebrow>
+            <H2 className="mt-4 max-w-4xl">{INSIDE.title} <span className="text-rr-pink">{INSIDE.titleAccent}</span></H2>
             <p className="mt-4 max-w-lg text-lg font-semibold text-white/85">{INSIDE.intro}</p>
-            <div className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            <div className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
                 {INSIDE.pillars.map((p) => (
                     <div key={p.name} className="border-t-2 border-rr-pink pt-5">
                         <h3 className="text-2xl font-black uppercase text-white">{p.name}<Tbc when={p.tbc} /></h3>
+                        {p.body && <p className="mt-2 text-base font-medium leading-relaxed text-white/80">{p.body}</p>}
                     </div>
                 ))}
             </div>
@@ -185,12 +196,12 @@ const Inside = () => (
 
 // One video plays at a time; starting one pauses the rest.
 const VideoCard = ({ v }) => {
-    const play = (e) => document.querySelectorAll('[data-t20-video]').forEach((el) => { if (el !== e.currentTarget) el.pause(); });
+    const play = (e) => document.querySelectorAll('[data-elite-video]').forEach((el) => { if (el !== e.currentTarget) el.pause(); });
     return (
         <figure>
             <div className="relative aspect-video overflow-hidden rounded-2xl bg-black">
                 {v.ready ? (
-                    <video data-t20-video className="h-full w-full object-cover" controls playsInline preload="none" poster={v.poster} muted={!v.sound} onPlay={play}>
+                    <video data-elite-video className="h-full w-full object-cover" controls playsInline preload="none" poster={v.poster} muted={!v.sound} onPlay={play}>
                         <source src={v.src} type="video/mp4" />
                     </video>
                 ) : (
@@ -215,8 +226,8 @@ const VideoCard = ({ v }) => {
 // heard in the ad, then the page carries them on.
 const Film = () => (
     <section className="bg-rr-dark py-16 sm:py-24">
-        <div className="mx-auto max-w-5xl px-5 sm:px-8">
-            <div className="relative aspect-video overflow-hidden rounded-2xl bg-black">
+        <div className="mx-auto grid max-w-5xl items-center gap-10 px-5 sm:grid-cols-[minmax(0,360px)_1fr] sm:px-8">
+            <div className="relative mx-auto aspect-[9/16] w-full max-w-[360px] overflow-hidden rounded-3xl bg-black">
                 {FILM.ready ? (
                     <video className="h-full w-full object-cover" controls playsInline preload="metadata" poster={FILM.poster}>
                         <source src={FILM.src} type="video/mp4" />
@@ -227,9 +238,17 @@ const Film = () => (
                         <span className="absolute inset-0 flex items-center justify-center bg-rr-navy/40">
                             <span className="flex h-20 w-20 items-center justify-center rounded-full bg-rr-pink"><Play className="ml-1 h-9 w-9 fill-white text-white" /></span>
                         </span>
-                        {DRAFT && <span className="absolute left-4 top-4 rounded bg-amber-300 px-2 py-1 text-[11px] font-black uppercase tracking-wider text-rr-dark">The Elite Program 2027 film goes here</span>}
+                        {DRAFT && <span className="absolute left-3 top-3 right-3 rounded bg-amber-300 px-2 py-1 text-center text-[11px] font-black uppercase tracking-wider text-rr-dark">Elite Program 2027 film goes here</span>}
                     </>
                 )}
+            </div>
+            <div>
+                <Eyebrow>The film</Eyebrow>
+                <ol className="mt-5 space-y-3">
+                    {FILM.cards.map((c, i) => (
+                        <li key={c} className={`text-3xl font-black uppercase leading-[0.95] tracking-tight sm:text-5xl ${i === 0 || i === 3 ? 'text-rr-pink' : 'text-white'}`}>{c}</li>
+                    ))}
+                </ol>
             </div>
         </div>
     </section>
@@ -239,8 +258,8 @@ const Videos = () => (
     <section className="bg-rr-dark py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <Eyebrow>Film</Eyebrow>
-            <H2 className="mt-4 mb-10">Inside T20 Elite</H2>
-            <Carousel label="T20 Elite videos" slideClass="w-[88%] sm:w-[62%] lg:w-[48%]">
+            <H2 className="mt-4 mb-10">Power. 360. Speed. Spin. Fielding.</H2>
+            <Carousel label="Elite Program videos" slideClass="w-[88%] sm:w-[62%] lg:w-[48%]">
                 {VIDEOS.map((v) => <VideoCard key={v.key} v={v} />)}
             </Carousel>
         </div>
@@ -277,8 +296,8 @@ const Photos = () => (
         <Line />
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
             <Eyebrow>On the ground</Eyebrow>
-            <H2 className="mt-4 mb-10">T20 Elite sessions</H2>
-            <Carousel label="T20 Elite photos" slideClass="w-[88%] sm:w-[62%] lg:w-[48%]">
+            <H2 className="mt-4 mb-10">Elite Program sessions</H2>
+            <Carousel label="Elite Program photos" slideClass="w-[88%] sm:w-[62%] lg:w-[48%]">
                 {GALLERY.map((g) => (
                     <img key={g.img} src={g.img} alt={g.alt} loading="lazy" className="aspect-video w-full rounded-2xl object-cover" />
                 ))}
@@ -295,7 +314,7 @@ const Price = () => (
                 <Eyebrow><span className="text-white">Price</span></Eyebrow>
                 {offerLive() ? (
                     <>
-                        <H2 className="mt-4">{OFFER.headline}</H2>
+                        <H2 className="mt-4">{OFFER.headline[0]} <span className="text-rr-pink">{OFFER.headline[1]}</span></H2>
                         <p className="mt-5 max-w-md text-base font-semibold leading-relaxed text-white/90">{OFFER.body}</p>
                         <p className="mt-4 text-sm font-black uppercase tracking-widest text-white">Offer ends {OFFER.deadlineLabel}<Tbc /></p>
                     </>
@@ -348,11 +367,14 @@ const Final = () => (
         <Line />
         <div className="relative mx-auto max-w-3xl px-5">
             <H2>{FINAL.title[0]} <span className="text-rr-pink">{FINAL.title[1]}</span></H2>
-            <p className="mt-5 text-base font-semibold text-white/85">
-                {PROGRAM.start}. {FINAL.body}
-                {offerLive() && <> The 2026 price ends {OFFER.deadlineLabel}.</>}
+            <p className="mt-6 text-2xl font-black uppercase tracking-tight text-white">{FINAL.body}</p>
+            <p className="mt-3 text-base font-semibold text-white/85">
+                {PROGRAM.start}. {PROGRAM.weeks} weeks.
+                {offerLive() && <> {OFFER.badge} until {OFFER.deadlineLabel}.<Tbc /></>}
             </p>
             <Btn className="mt-9">{CTA}</Btn>
+            <p className="mt-12 text-lg font-bold text-white">&ldquo;{FINAL.signoff}&rdquo;</p>
+            <p className="mt-2 text-xs font-black uppercase tracking-widest text-rr-light-pink">{FINAL.signoffBy}</p>
         </div>
     </section>
 );
