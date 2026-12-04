@@ -115,7 +115,7 @@ describe('sendMetaPurchase', () => {
     const r = await sendMetaPurchase(SESSION, { env: { META_CAPI_ACCESS_TOKEN: 'tok', META_TEST_EVENT_CODE: 'TEST9' }, fetchImpl: f, contentName: 'X' });
     expect(r).toEqual({ ok: true });
     const [url, init] = f.mock.calls[0];
-    expect(url).toBe('https://graph.facebook.com/v21.0/3125499870991789/events');
+    expect(url).toBe('https://graph.facebook.com/v21.0/1537230401638983/events');
     expect(url).toBe(META_CAPI_URL);
     const body = JSON.parse(init.body);
     expect(body.access_token).toBe('tok');

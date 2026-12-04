@@ -85,10 +85,10 @@ export const HERO = {
 export const PROMO_SLIDES = [
     {
         key: 'program', tab: 'Elite Program', h1: true, wide: true, kicker: 'Rajasthan Royals Academy Melbourne',
-        title: ['Welcome to the', 'Elite Program', '2027.'], accent: 1,
+        title: ['Welcome to the', 'Elite Program 2027.'], accent: 1,
         line: 'Designed to build cricketers for the modern game: all\u2011format players who score 360, hit with power, bowl with speed and spin, and field at the highest level. This isn\u2019t just a coaching session. This is the Royals environment.',
         facts: 'Starts Tuesday 13 April 2027 · 12 weeks · Ravenhall · Mickleham · Hallam',
-        img: '/assets/elite-program/power-hit.webp', alt: 'Elite Program batter finishing a lofted hit in the nets', pos: '40% 35%',
+        img: '/assets/elite-program/squad-together.webp', alt: 'The Elite Program squad together in the nets, padded up', pos: '50% 40%', layout: 'bottom',
     },
     {
         key: '360', tab: '360 power hitting', kicker: 'Inside the 12-week program · Power · 360',
@@ -166,11 +166,13 @@ export const STORY = {
 };
 
 export const PROOF = [
-    { big: 'Star Sports', label: 'As seen on Star Sports India' },
     { big: '12', label: 'weeks' },
-    { big: '4 hrs', label: 'contact time a week', tbc: true },
-    { big: '13 Apr', label: 'starts Tuesday 13 April 2027' },
+    { big: '4 hrs', label: 'coaching a week', tbc: true },
+    { big: '3', label: 'venues' },
+    { big: '10–25', label: 'ages' },
+    { big: '13 Apr', label: '2027 start' },
 ];
+export const PROOF_NOTE = 'As seen on Star Sports India';
 
 // The five skills, named as on the film's skill cards: POWER · 360 · SPEED · SPIN · FIELDING.
 // Heading: Andy, 30 Nov 2026 ("demands, not asks for").
@@ -256,6 +258,33 @@ export const COACHES = {
 
 // Photos: all stills from the program's own footage. Consent for each player to be checked
 // before the page goes live.
+// The one highlights carousel (Andy, 4 Dec 2026: "one nice carousel like you have on the Junior
+// Royals ... shows all the good bits about the program, and images ... little videos"). Photos and
+// clips mixed; short clips play muted on a loop when they're on screen, interviews have sound.
+const A = '/assets/elite-program/';
+export const HIGHLIGHTS = [
+    { type: 'photo', src: A + 'squad-together.webp', caption: 'The squad, together' },
+    { type: 'clip', src: A + 'clip-power.mp4', poster: A + 'power-hit.webp', caption: 'Power' },
+    { type: 'interview', src: A + 'video-andy-qa.mp4', poster: A + 'video-andy-qa.webp', caption: 'Andy Crook on the program' },
+    { type: 'clip', src: A + 'clip-sweep.mp4', poster: A + 'score-360-sweep.webp', caption: '360' },
+    { type: 'photo', src: A + 'coach-briefing.webp', caption: 'Coached the Royals way' },
+    { type: 'clip', src: A + 'clip-bowler.mp4', poster: A + 'bowler-delivery.webp', caption: 'Speed' },
+    { type: 'photo', src: A + 'match-centre.webp', caption: 'Match Centre: data from every session' },
+    { type: 'clip', src: A + 'clip-spin.mp4', poster: A + 'spin-delivery.webp', caption: 'Spin' },
+    { type: 'clip', src: A + 'clip-fielding.mp4', poster: A + 'fielding-dive.webp', caption: 'Fielding' },
+    { type: 'photo', src: A + 'drill-low-five.webp', caption: 'Fielding drills, coach in with the players' },
+    { type: 'clip', src: A + 'clip-catching.mp4', poster: A + 'catching-drill.webp', caption: 'Catching in the nets' },
+    { type: 'interview', src: A + 'video-andy-alex.mp4', poster: A + 'video-andy-alex.webp', caption: 'Andy Crook and Alex Lewis' },
+    { type: 'clip', src: A + 'clip-drill.mp4', poster: A + 'low-five-2.webp', caption: 'Every session, flat out' },
+    { type: 'photo', src: A + 'nets-wide.webp', caption: 'Six lanes, one program' },
+];
+
+// Statements: the five things, words only, and Sid's line.
+export const DEMANDS = {
+    quotes: ['The game is power. The game is speed.', 'The number one thing is you\u2019ve got to be an outstanding fielder.'],
+    quoteBy: 'Siddhartha Lahiri, Rajasthan Royals',
+};
+
 export const GALLERY = [
     { img: '/assets/elite-program/power-hit.webp', alt: 'Batter finishing a lofted drive' },
     { img: '/assets/elite-program/score-360-sweep.webp', alt: 'Batter sweeping from one knee' },
@@ -291,7 +320,7 @@ export const FAQS = [
     { q: 'Can I pay in instalments?', a: 'Yes. Pay a $1,000 deposit today, then the rest in equal monthly payments on the 1st of each month, with the last one on 1 June 2027. Paying by instalments costs $150 more ($3,145 incl. GST in total). The payments come off the card you book with, automatically, and stop after the last one.' },
     { q: 'Who is the Elite Program for?', a: 'Participants aged 10 to 25 who meet the program’s playing standard and want to become modern all-format players. Participants 18 and over book for themselves; under 18, a parent or guardian books.' },
     { q: 'What is the playing standard?', a: 'The minimum playing standard is VMCU / Country representative cricket or higher, or senior club cricket at Premier, Sub-District or association 2nd XI level and up. At sign-up each participant nominates where they have played, and our coaching team reviews every participant against this benchmark. If a participant isn’t yet at this standard, we reserve the right to recommend a more suitable Royals program, or, if they’d prefer not to continue, to refund the program fee less a $50 administration fee.' },
-    { q: 'Where and when is it?', a: 'Choose any of three venues: M9 Sports Centre in Ravenhall, Mickleham Indoor Sports Centre in Mickleham, or Elite Cricket Centre in Hallam, with more venues to come. The program runs for 12 weeks from Tuesday 13 April 2027, Session days and times are to be confirmed, and we will let every participant know them for their venue before it starts.' },
+    { q: 'Where and when is it?', a: 'Choose any of three venues: M9 Sports Centre in Ravenhall, Mickleham Indoor Sports Centre in Mickleham, or Elite Cricket Centre in Hallam, with more venues to come. The program runs for 12 weeks from Tuesday 13 April 2027. Session days and times are to be confirmed, and we will let every participant know them for their venue before it starts.' },
     { q: 'What if a participant misses a week?', a: 'Tell your coach as early as you can and we will help the participant catch up.' },
     { q: 'What is the refund policy?', a: 'Our Terms & Conditions set out refunds and changes. Nothing in them limits your rights under the Australian Consumer Law.' },
     { q: 'What does a participant need?', a: 'Their own cricket gear and the Royals Academy training shirt. Pay in full and the shirt, shorts and cap are free; on instalments the shirt is $29.95 incl. GST if they need one.' },

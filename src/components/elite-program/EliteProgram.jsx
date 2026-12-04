@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Check, Play } from 'lucide-react';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
@@ -13,17 +13,17 @@ import PromoCarousel from './PromoCarousel';
 import HomeNews from '../news/HomeNews';
 import { LEADERS, TEAM } from '../home-v2/homeV2Data';
 import {
-    ROUTE, DRAFT, PROGRAM, CTA, OFFER, offerLive, STORY, PROOF, PILLARS,
-    PILLARS_HEADING, INSIDE, VIDEOS, FILM, COACHES, GALLERY, INCLUDED, FAQS, FINAL, PROMO_SLIDES, NEWS, ENTRY,
+    ROUTE, DRAFT, PROGRAM, CTA, OFFER, offerLive, PROOF, PROOF_NOTE, PILLARS, PILLARS_HEADING,
+    COACHES, INCLUDED, FAQS, FINAL, PROMO_SLIDES, NEWS, ENTRY, HIGHLIGHTS, DEMANDS,
 } from './eliteData';
 
 // ─────────────────────────────────────────────────────────────
 // ELITE PROGRAM 2027 — /elite-royals (live, taking bookings: Andy, 4 Dec 2026)
 //
 // Order (mobile first), told as one story: early bird bar → promo carousel hero (one slide
-// per part of the 12 weeks) → proof → film → the game has changed →
-// five things the modern game demands → inside the program → video carousel →
-// coaches → photo carousel → news & features → price and offer → sign-up → FAQs → final.
+// per part of the 12 weeks) → key facts → news & features → one highlights carousel (photos and
+// clips) → five things the modern game demands (words only) → coaches → entry → price → sign-up
+// → FAQs → final. Andy, 4 Dec 2026: news near the top, one carousel, no repeated video sections.
 // Every section ends with "Secure your place now" and the early bird offer (Andy, 4 Dec 2026).
 // Every photo and video is from the program's own footage. All copy and facts are in
 // ./eliteData.js, written in the words of the Elite Program 2027 film.
@@ -33,7 +33,7 @@ import {
 // runs behind every section.
 // ─────────────────────────────────────────────────────────────
 
-const SECTIONS = ['hero', 'proof', 'film', 'story', 'pillars', 'inside', 'videos', 'coaches', 'photos', 'news', 'entry', 'price', 'register-pay', 'faq', 'final'];
+const SECTIONS = ['hero', 'proof', 'news', 'highlights', 'demands', 'coaches', 'entry', 'price', 'register-pay', 'faq', 'final'];
 const GRADIENT = { backgroundImage: 'var(--image-gradient-rr)' };
 const LION = '/assets/rr-rampant-lion-white.png';
 
@@ -94,186 +94,94 @@ const Hero = () => (
 
 const Proof = () => (
     <section className="relative" style={GRADIENT}>
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-y-8 px-5 py-10 sm:grid-cols-4 sm:px-8">
-            {PROOF.map((p) => (
-                <div key={p.label}>
-                    <p className="text-4xl font-black leading-none text-white sm:text-5xl">{p.big}<Tbc when={p.tbc} /></p>
-                    <p className="mt-2 max-w-[11rem] text-xs font-bold uppercase tracking-wider text-white/85">{p.label}</p>
-                </div>
-            ))}
-        </div>
-    </section>
-);
-
-const Story = () => (
-    <section className="relative overflow-hidden bg-rr-dark py-24 sm:py-32">
-        <img src={LION} alt="" aria-hidden="true" className="pointer-events-none absolute -right-20 top-1/2 h-[125%] w-auto -translate-y-1/2 opacity-[0.07]" />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-            <Eyebrow>{STORY.eyebrow}</Eyebrow>
-            <h2 className="mt-5 max-w-4xl text-4xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-7xl">
-                {STORY.title[0]} <span className="text-rr-pink">{STORY.title[1]}</span>
-            </h2>
-            <p className="mt-4 text-xs font-black uppercase tracking-widest text-white/60">{STORY.titleBy}</p>
-            <div className="mt-8 max-w-2xl space-y-4">
-                {STORY.body.map((t) => <p key={t} className="text-lg font-semibold leading-relaxed text-white/85 sm:text-xl">{t}</p>)}
-            </div>
-            <div className="mt-12 grid gap-4 sm:grid-cols-3">
-                {STORY.quotes.map((q) => (
-                    <figure key={q.text} className="border-l-4 border-rr-pink bg-white/[0.04] p-6">
-                        <blockquote className="text-lg font-bold leading-snug text-white">&ldquo;{q.text}&rdquo;</blockquote>
-                        <figcaption className="mt-4 text-xs font-black uppercase tracking-widest text-rr-light-pink">{q.by}<span className="mt-1 block font-semibold normal-case tracking-normal text-white/60">{q.role}</span></figcaption>
-                    </figure>
-                ))}
-            </div>
-            <ul className="mt-12 flex flex-wrap gap-3">
-                {STORY.formats.map((f, i) => (
-                    <li key={f} className={`rounded-full border-2 px-5 py-2.5 text-sm font-black uppercase tracking-widest ${i === STORY.formats.length - 1 ? 'border-rr-pink text-rr-pink' : 'border-white/25 text-white'}`}>{f}</li>
-                ))}
-            </ul>
-            <SectionCta />
-        </div>
-    </section>
-);
-
-const Pillars = () => (
-    <section className="relative bg-rr-navy py-20 sm:py-28">
-        <Line flip />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-            <Eyebrow>One complete program</Eyebrow>
-            <H2 className="mt-4 max-w-3xl">{PILLARS_HEADING[0]} <span className="text-rr-pink">{PILLARS_HEADING[1]}</span> {PILLARS_HEADING[2]}</H2>
-            <div className="mt-14 space-y-16 sm:space-y-24">
-                {PILLARS.map((p, i) => (
-                    <article key={p.key} className={`grid items-center gap-6 sm:grid-cols-12 sm:gap-10 ${i % 2 ? 'sm:[&>*:first-child]:order-2' : ''}`}>
-                        <div className="sm:col-span-7">
-                            <img src={p.img} alt={p.alt} loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover sm:aspect-[16/10]" style={{ objectPosition: p.pos }} />
-                        </div>
-                        <div className="sm:col-span-5">
-                            <p className="text-6xl font-black leading-none text-rr-pink sm:text-7xl">0{i + 1}</p>
-                            <h3 className="mt-3 text-3xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-4xl">{p.title}</h3>
-                            {p.quote && <blockquote className="mt-4 text-lg font-bold leading-snug text-white">&ldquo;{p.quote}&rdquo;<span className="mt-2 block text-xs font-black uppercase tracking-widest text-rr-light-pink">{p.quoteBy}</span></blockquote>}
-                            <p className="mt-4 text-base font-medium leading-relaxed text-white/80">{p.body}</p>
-                        </div>
-                    </article>
-                ))}
-            </div>
-            <SectionCta />
-        </div>
-    </section>
-);
-
-const Inside = () => (
-    <section className="relative bg-rr-navy py-20 sm:py-28">
-        <Line />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-            <Eyebrow>Inside the program</Eyebrow>
-            <H2 className="mt-4 max-w-4xl">{INSIDE.title} <span className="text-rr-pink">{INSIDE.titleAccent}</span></H2>
-            <p className="mt-4 max-w-lg text-lg font-semibold text-white/85">{INSIDE.intro}</p>
-            <div className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-                {INSIDE.pillars.map((p) => (
-                    <div key={p.name} className="border-t-2 border-rr-pink pt-5">
-                        <h3 className="text-2xl font-black uppercase text-white">{p.name}<Tbc when={p.tbc} /></h3>
-                        {p.body && <p className="mt-2 text-base font-medium leading-relaxed text-white/80">{p.body}</p>}
+        <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
+            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/20 sm:grid-cols-5">
+                {PROOF.map((p, i) => (
+                    <div key={p.label} className={`bg-rr-navy/40 px-5 py-6 text-center backdrop-blur-sm ${i === PROOF.length - 1 ? 'col-span-2 sm:col-span-1' : ''}`}>
+                        <dd className="text-4xl font-black leading-none tracking-tight text-white sm:text-5xl">{p.big}</dd>
+                        <dt className="mt-2 text-[11px] font-black uppercase tracking-[0.2em] text-white/85">{p.label}</dt>
                     </div>
                 ))}
-            </div>
-            <div className="mt-14 grid gap-5 sm:grid-cols-2">
-                <dl className="rounded-2xl border border-white/15 bg-white/[0.04] p-7">
-                    {INSIDE.structure.map((s) => (
-                        <div key={s.label} className="flex justify-between gap-6 border-b border-white/10 py-3 last:border-0">
-                            <dt className="text-xs font-black uppercase tracking-widest text-rr-light-pink">{s.label}</dt>
-                            <dd className="text-right text-sm font-bold text-white">{s.value}<Tbc when={s.tbc} /></dd>
-                        </div>
-                    ))}
-                </dl>
-                <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-7">
-                    <h3 className="text-lg font-black uppercase text-white">{INSIDE.takeaways.title}</h3>
-                    <ul className="mt-4 space-y-3">
-                        {INSIDE.takeaways.items.map((t) => (
-                            <li key={t} className="flex gap-3 text-sm font-semibold text-white/90"><Check className="mt-0.5 h-4 w-4 shrink-0 text-rr-pink" strokeWidth={3} />{t}</li>
-                        ))}
-                    </ul>
-                    <p className="mt-4 text-xs font-medium text-white/60">{INSIDE.takeaways.note}<Tbc when={INSIDE.takeaways.noteTbc} /></p>
-                </div>
-            </div>
-            <SectionCta />
+            </dl>
+            <p className="mt-4 text-center text-[11px] font-black uppercase tracking-[0.25em] text-white/80">{PROOF_NOTE}</p>
         </div>
     </section>
 );
 
-// One video plays at a time; starting one pauses the rest.
-const VideoCard = ({ v }) => {
-    const play = (e) => document.querySelectorAll('[data-elite-video]').forEach((el) => { if (el !== e.currentTarget) el.pause(); });
-    return (
-        <figure>
-            <div className="relative aspect-video overflow-hidden rounded-2xl bg-black">
-                {v.ready ? (
-                    <video data-elite-video className="h-full w-full object-cover" controls playsInline preload="none" poster={v.poster} muted={!v.sound} onPlay={play}>
-                        <source src={v.src} type="video/mp4" />
-                    </video>
-                ) : (
-                    <>
-                        <img src={v.poster} alt="" loading="lazy" className="h-full w-full object-cover" />
-                        <span className="absolute inset-0 flex items-center justify-center bg-rr-navy/30">
-                            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-rr-pink/90"><Play className="ml-1 h-7 w-7 fill-white text-white" /></span>
-                        </span>
-                        {DRAFT && <span className="absolute left-3 top-3 rounded bg-amber-300 px-2 py-1 text-[10px] font-black uppercase tracking-wider text-rr-dark">Clip being cut</span>}
-                    </>
-                )}
-            </div>
-            <figcaption className="mt-3 flex items-baseline justify-between gap-3">
-                <span className="text-base font-black uppercase text-white">{v.title}</span>
-                {v.note && <span className="text-xs font-bold uppercase tracking-widest text-rr-light-pink">{v.note}</span>}
-            </figcaption>
-        </figure>
-    );
+// One carousel of the best of the program: photos, short clips (muted, looping while on
+// screen) and the interviews (with sound, tap to play).
+const Clip = ({ h }) => {
+    const ref = useRef(null);
+    useEffect(() => {
+        const el = ref.current;
+        if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+        const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) el.play().catch(() => {}); else el.pause(); }, { threshold: 0.6 });
+        io.observe(el);
+        return () => io.disconnect();
+    }, []);
+    return <video ref={ref} className="h-full w-full object-cover" muted loop playsInline preload="none" poster={h.poster} aria-label={h.caption}><source src={h.src} type="video/mp4" /></video>;
 };
-
-// The Elite Program 2027 film, right under the hero: the same words the family has just
-// heard in the ad, then the page carries them on.
-const Film = () => (
-    <section className="bg-rr-dark py-16 sm:py-24">
-        <div className="mx-auto grid max-w-5xl items-center gap-10 px-5 sm:grid-cols-[minmax(0,360px)_1fr] sm:px-8">
-            <div className="relative mx-auto aspect-[9/16] w-full max-w-[360px] overflow-hidden rounded-3xl bg-black">
-                {FILM.ready ? (
-                    <video className="h-full w-full object-cover" controls playsInline preload="metadata" poster={FILM.poster}>
-                        <source src={FILM.src} type="video/mp4" />
-                    </video>
-                ) : (
-                    <>
-                        <img src={FILM.poster} alt="" className="h-full w-full object-cover" />
-                        <span className="absolute inset-0 flex items-center justify-center bg-rr-navy/40">
-                            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-rr-pink"><Play className="ml-1 h-9 w-9 fill-white text-white" /></span>
-                        </span>
-                        {DRAFT && <span className="absolute left-3 top-3 right-3 rounded bg-amber-300 px-2 py-1 text-center text-[11px] font-black uppercase tracking-wider text-rr-dark">Elite Program 2027 film goes here</span>}
-                    </>
-                )}
-            </div>
-            <div>
-                <Eyebrow>The film</Eyebrow>
-                <ol className="mt-5 space-y-3">
-                    {FILM.cards.map((c, i) => (
-                        <li key={c} className={`text-3xl font-black uppercase leading-[0.95] tracking-tight sm:text-5xl ${i === 0 || i === 3 ? 'text-rr-pink' : 'text-white'}`}>{c}</li>
-                    ))}
-                </ol>
-                <SectionCta />
-            </div>
+const HighlightSlide = ({ h }) => (
+    <figure>
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-black sm:aspect-[4/3]">
+            {h.type === 'photo' && <img src={h.src} alt={h.caption} loading="lazy" className="h-full w-full object-cover" />}
+            {h.type === 'clip' && <Clip h={h} />}
+            {h.type === 'interview' && (
+                <video data-elite-video className="h-full w-full object-cover" controls playsInline preload="none" poster={h.poster}
+                    onPlay={(e) => document.querySelectorAll('[data-elite-video]').forEach((el) => { if (el !== e.currentTarget) el.pause(); })}>
+                    <source src={h.src} type="video/mp4" />
+                </video>
+            )}
+            {h.type !== 'photo' && (
+                <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-rr-dark/70 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-white">
+                    <Play className="h-3 w-3 fill-white" />{h.type === 'interview' ? 'Interview' : 'Clip'}
+                </span>
+            )}
         </div>
-    </section>
+        <figcaption className="mt-3 text-sm font-black uppercase tracking-wide text-white">{h.caption}</figcaption>
+    </figure>
 );
-
-const Videos = () => (
+const Highlights = () => (
     <section className="bg-rr-dark py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <Eyebrow>Film</Eyebrow>
-            <H2 className="mt-4 mb-10">Power. 360. Speed. Spin. Fielding.</H2>
-            <Carousel label="Elite Program videos" slideClass="w-[88%] sm:w-[62%] lg:w-[48%]">
-                {VIDEOS.map((v) => <VideoCard key={v.key} v={v} />)}
+            <Eyebrow>Inside the 12-week program</Eyebrow>
+            <H2 className="mt-4 mb-10">See the <span className="text-rr-pink">Elite Program</span></H2>
+            <Carousel label="Elite Program highlights" slideClass="w-[82%] sm:w-[46%] lg:w-[36%]">
+                {HIGHLIGHTS.map((h) => <HighlightSlide key={h.src} h={h} />)}
             </Carousel>
             <SectionCta />
         </div>
     </section>
 );
 
+// The five things, as statements: words only, no photos (Andy, 4 Dec 2026).
+const Demands = () => (
+    <section className="relative overflow-hidden bg-rr-navy py-20 sm:py-28">
+        <img src={LION} alt="" aria-hidden="true" className="pointer-events-none absolute -right-20 top-1/2 h-[125%] w-auto -translate-y-1/2 opacity-[0.06]" />
+        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+            <Eyebrow>Designed to create modern all-format players</Eyebrow>
+            <H2 className="mt-4 max-w-3xl">{PILLARS_HEADING[0]} <span className="text-rr-pink">{PILLARS_HEADING[1]}</span> {PILLARS_HEADING[2]}</H2>
+            <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-5">
+                {PILLARS.map((p, i) => (
+                    <li key={p.key} className="bg-rr-navy p-6">
+                        <p className="text-sm font-black text-rr-pink">0{i + 1}</p>
+                        <h3 className="mt-2 text-3xl font-black uppercase leading-none tracking-tight text-white">{p.title}</h3>
+                        <p className="mt-3 text-sm font-medium leading-relaxed text-white/75">{p.body}</p>
+                    </li>
+                ))}
+            </ol>
+            <figure className="mt-14 max-w-4xl">
+                {DEMANDS.quotes.map((q) => <blockquote key={q} className="text-2xl font-black uppercase leading-tight tracking-tight text-white sm:text-4xl">&ldquo;{q}&rdquo;</blockquote>)}
+                <figcaption className="mt-4 text-xs font-black uppercase tracking-widest text-rr-light-pink">{DEMANDS.quoteBy}</figcaption>
+            </figure>
+            <SectionCta />
+        </div>
+    </section>
+);
+
+// One video plays at a time; starting one pauses the rest.
+// The Elite Program 2027 film, right under the hero: the same words the family has just
+// heard in the ad, then the page carries them on.
 // Coaches, as on the home page (Leadership in home-v2/HomeV2Parts.jsx): the three leaders with
 // their approved bios, the coaching team row, then the guest coach framing.
 const Coaches = () => (
@@ -355,22 +263,6 @@ const Entry = () => (
                 ))}
             </dl>
             <p className="mt-8 max-w-3xl text-sm font-medium leading-relaxed text-white/70">{ENTRY.note}</p>
-            <SectionCta />
-        </div>
-    </section>
-);
-
-const Photos = () => (
-    <section className="relative bg-rr-navy py-20 sm:py-28">
-        <Line />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-            <Eyebrow>On the ground</Eyebrow>
-            <H2 className="mt-4 mb-10">Elite Program sessions</H2>
-            <Carousel label="Elite Program photos" slideClass="w-[88%] sm:w-[62%] lg:w-[48%]">
-                {GALLERY.map((g) => (
-                    <img key={g.img} src={g.img} alt={g.alt} loading="lazy" className="aspect-video w-full rounded-2xl object-cover" />
-                ))}
-            </Carousel>
             <SectionCta />
         </div>
     </section>
@@ -484,14 +376,10 @@ const EliteProgram = () => {
             <main className="w-full flex-1 overflow-hidden">
                 <div id="hero"><Hero /></div>
                 <div id="proof"><Proof /></div>
-                <div id="film"><Film /></div>
-                <div id="story"><Story /></div>
-                <div id="pillars"><Pillars /></div>
-                <div id="inside"><Inside /></div>
-                <div id="videos"><Videos /></div>
-                <div id="coaches"><Coaches /></div>
-                <div id="photos"><Photos /></div>
                 <div id="news"><News /></div>
+                <div id="highlights"><Highlights /></div>
+                <div id="demands"><Demands /></div>
+                <div id="coaches"><Coaches /></div>
                 <div id="entry"><Entry /></div>
                 <div id="price"><Price /></div>
                 <div id="register-pay" className="scroll-mt-24"><EliteForm /></div>

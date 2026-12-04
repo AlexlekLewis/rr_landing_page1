@@ -14,6 +14,7 @@
 //
 // Env (Vercel):
 //   META_CAPI_ACCESS_TOKEN = Conversions API token from Events Manager. Unset → skipped.
+//                            Generate it on pixel 1537230401638983 (RRA Melbourne).
 //   META_TEST_EVENT_CODE   = optional, e.g. TEST12345, while checking in Test Events.
 //
 // Nothing here may break the webhook: sendMetaPurchase never throws, and times out fast.
@@ -21,7 +22,10 @@
 
 import crypto from 'node:crypto';
 
-export const META_PIXEL_ID = '3125499870991789';
+// Our own pixel "RRA Melbourne" (owned by our business, used by the live ads since 2 Dec 2026).
+// The old agency pixel 3125499870991789 belongs to Amplify Business: we can't make a Conversions
+// API token for it, so server events go to ours. The token must be generated on THIS pixel.
+export const META_PIXEL_ID = '1537230401638983';
 export const META_CAPI_URL = `https://graph.facebook.com/v21.0/${META_PIXEL_ID}/events`;
 const SITE_URL = 'https://rramelbourne.com/';
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
