@@ -11,9 +11,10 @@ import Tbc from './ui';
 import Carousel from './Carousel';
 import PromoCarousel from './PromoCarousel';
 import HomeNews from '../news/HomeNews';
+import { LEADERS, TEAM } from '../home-v2/homeV2Data';
 import {
     ROUTE, DRAFT, PROGRAM, CTA, OFFER, offerLive, STORY, PROOF, PILLARS,
-    PILLARS_HEADING, INSIDE, VIDEOS, FILM, COACHES, GALLERY, INCLUDED, FAQS, FINAL, PROMO_SLIDES, NEWS,
+    PILLARS_HEADING, INSIDE, VIDEOS, FILM, COACHES, GALLERY, INCLUDED, FAQS, FINAL, PROMO_SLIDES, NEWS, ENTRY,
 } from './eliteData';
 
 // ─────────────────────────────────────────────────────────────
@@ -32,7 +33,7 @@ import {
 // runs behind every section.
 // ─────────────────────────────────────────────────────────────
 
-const SECTIONS = ['hero', 'proof', 'film', 'story', 'pillars', 'inside', 'videos', 'coaches', 'photos', 'news', 'price', 'register-pay', 'faq', 'final'];
+const SECTIONS = ['hero', 'proof', 'film', 'story', 'pillars', 'inside', 'videos', 'coaches', 'photos', 'news', 'entry', 'price', 'register-pay', 'faq', 'final'];
 const GRADIENT = { backgroundImage: 'var(--image-gradient-rr)' };
 const LION = '/assets/rr-rampant-lion-white.png';
 
@@ -273,27 +274,87 @@ const Videos = () => (
     </section>
 );
 
+// Coaches, as on the home page (Leadership in home-v2/HomeV2Parts.jsx): the three leaders with
+// their approved bios, the coaching team row, then the guest coach framing.
 const Coaches = () => (
     <section className="relative bg-rr-navy py-20 sm:py-28">
         <Line flip />
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-            <Eyebrow>Coaches</Eyebrow>
-            <H2 className="mt-4">{COACHES.title}</H2>
-            <div className="mt-12 grid gap-6 sm:grid-cols-2">
-                {COACHES.people.map((c) => (
-                    <div key={c.name} className="flex gap-5 rounded-2xl border border-white/15 bg-white/[0.04] p-5">
-                        <img src={c.img} alt={c.name} loading="lazy" className="h-28 w-24 shrink-0 rounded-xl object-cover object-top sm:h-36 sm:w-28" />
-                        <div>
-                            <h3 className="text-xl font-black uppercase text-white">{c.name}</h3>
-                            <p className="mt-1 text-xs font-black uppercase tracking-widest text-rr-light-pink">{c.role}<Tbc when={c.roleTbc} /></p>
-                            <ul className="mt-3 space-y-1">
-                                {c.facts.map((f) => <li key={f} className="text-sm font-medium text-white/80">{f}</li>)}
-                            </ul>
-                        </div>
-                    </div>
+            <Eyebrow>{COACHES.eyebrow}</Eyebrow>
+            <H2 className="mt-4 max-w-4xl">{COACHES.title[0]} <span className="text-rr-pink">{COACHES.title[1]}</span></H2>
+            <p className="mt-5 max-w-2xl text-lg font-semibold text-white/85">{COACHES.sub}</p>
+
+            <div className="mt-12 grid gap-5 lg:grid-cols-3">
+                {LEADERS.map((c) => {
+                    const [first, ...rest] = c.name.split(' ');
+                    return (
+                        <article key={c.name} className="overflow-hidden rounded-2xl border border-white/15 bg-white/[0.04]">
+                            <img src={c.img} alt={c.name} loading="lazy" className="aspect-[4/3] w-full object-cover" style={{ objectPosition: "50% 30%" }} />
+                            <div className="p-6">
+                                <h3 className="text-2xl font-black uppercase leading-none text-white">{first} <span className="text-rr-pink">{rest.join(' ')}</span></h3>
+                                <p className="mt-2 text-xs font-black uppercase tracking-widest text-rr-light-pink">{c.role}</p>
+                                <p className="mt-1 text-xs font-bold uppercase tracking-wider text-white/60">{c.org}</p>
+                                <p className="mt-4 text-sm font-medium leading-relaxed text-white/80">{c.bio}</p>
+                            </div>
+                        </article>
+                    );
+                })}
+            </div>
+
+            <div className="mt-14 flex flex-wrap items-end justify-between gap-4">
+                <h3 className="text-2xl font-black uppercase text-white">Our coaching team</h3>
+                <a href="/coaches" className="text-sm font-bold text-rr-light-pink underline">Meet all our coaches</a>
+            </div>
+            <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
+                {TEAM.map((t) => (
+                    <a key={t.name} href="/coaches" className="group text-center">
+                        {t.img
+                            ? <img src={t.img} alt="" loading="lazy" className="mx-auto aspect-square w-full max-w-[140px] rounded-full object-cover ring-2 ring-white/15 transition group-hover:ring-rr-pink" style={t.pos ? { objectPosition: t.pos } : undefined} />
+                            : <span aria-hidden="true" className="mx-auto flex aspect-square w-full max-w-[140px] items-center justify-center rounded-full bg-white/10 text-2xl font-black text-white ring-2 ring-white/15">{t.name.split(' ').map((w) => w[0]).join('')}</span>}
+                        <b className="mt-3 block text-sm font-black uppercase text-white">{t.name}</b>
+                        <span className="mt-1 block text-xs font-medium text-white/60">{t.line}</span>
+                    </a>
                 ))}
             </div>
-            <a href="/coaches" className="mt-5 inline-block text-sm font-bold text-rr-light-pink underline">Meet the full coaching team</a>
+
+            <div className="mt-14 overflow-hidden rounded-3xl border border-rr-pink/40 p-7 sm:p-10" style={GRADIENT}>
+                <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr]">
+                    <div>
+                        <p className="text-xs font-black uppercase tracking-[0.28em] text-white">{COACHES.guest.eyebrow}</p>
+                        <h3 className="mt-3 text-4xl font-black uppercase leading-none text-white sm:text-5xl">{COACHES.guest.title}</h3>
+                        <p className="mt-4 max-w-md text-base font-semibold leading-relaxed text-white/90">{COACHES.guest.body}</p>
+                    </div>
+                    <div className="grid grid-cols-3 gap-3">
+                        {Array.from({ length: COACHES.guest.slots }).map((_, i) => (
+                            <div key={i} className="flex aspect-[3/4] flex-col items-center justify-end rounded-2xl border border-white/25 bg-rr-navy/60 p-3 text-center">
+                                <img src={LION} alt="" aria-hidden="true" className="mb-auto mt-3 h-1/2 w-auto opacity-90" />
+                                <p className="text-[10px] font-black uppercase tracking-widest text-rr-light-pink">Guest coach</p>
+                                <p className="mt-1 text-xs font-black uppercase text-white">Announcing soon</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+            <SectionCta />
+        </div>
+    </section>
+);
+
+// The entry standard: who the program is for, and the benchmark to get in.
+const Entry = () => (
+    <section className="relative bg-rr-dark py-20 sm:py-28">
+        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+            <Eyebrow>{ENTRY.eyebrow}</Eyebrow>
+            <H2 className="mt-4">{ENTRY.title[0]} <span className="text-rr-pink">{ENTRY.title[1]}</span></H2>
+            <dl className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+                {ENTRY.points.map((p) => (
+                    <div key={p.k} className="border-t-2 border-rr-pink pt-4">
+                        <dt className="text-xs font-black uppercase tracking-widest text-rr-light-pink">{p.k}</dt>
+                        <dd className="mt-2 text-lg font-bold leading-snug text-white">{p.v}</dd>
+                    </div>
+                ))}
+            </dl>
+            <p className="mt-8 max-w-3xl text-sm font-medium leading-relaxed text-white/70">{ENTRY.note}</p>
             <SectionCta />
         </div>
     </section>
@@ -358,7 +419,7 @@ const Price = () => (
                     ))}
                 </ul>
                 <p className="mt-3 text-xs font-medium text-white/70">
-                    Players train in the Royals Academy training shirt. It's free when you pay in full; on instalments it's $29.95 incl. GST if your player needs one. No other fees.
+                    Players train in the Royals Academy training shirt. It's free when you pay in full; on instalments it's $29.95 incl. GST if the participant needs one. No other fees.
                 </p>
                 <Btn className="mt-7 w-full">{CTA}</Btn>
             </div>
@@ -431,6 +492,7 @@ const EliteProgram = () => {
                 <div id="coaches"><Coaches /></div>
                 <div id="photos"><Photos /></div>
                 <div id="news"><News /></div>
+                <div id="entry"><Entry /></div>
                 <div id="price"><Price /></div>
                 <div id="register-pay" className="scroll-mt-24"><EliteForm /></div>
                 <div id="faq"><Faq /></div>

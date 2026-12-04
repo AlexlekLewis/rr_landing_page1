@@ -76,7 +76,7 @@ const EliteSuccess = () => {
                         <p className="text-white/85 font-medium leading-relaxed mb-10">
                             {failed && !info
                                 ? 'We couldn’t load your booking on this page. If you completed payment, your confirmation email is on its way. Any questions, text or email us below.'
-                                : <>{player ? `${player} is` : 'Your player is'} in the <b className="text-white">{FULL_NAME}</b>, {PROGRAM_DATES_LABEL}. {paid === false ? 'We’re just confirming your payment with Stripe.' : 'A confirmation email is on its way.'}</>}
+                                : <>{player ? `${player} is` : 'You’re'} in the <b className="text-white">{FULL_NAME}</b>, {PROGRAM_DATES_LABEL}. {paid === false ? 'We’re just confirming your payment with Stripe.' : 'A confirmation email is on its way.'}</>}
                         </p>
                     </div>
 

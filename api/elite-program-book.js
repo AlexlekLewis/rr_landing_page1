@@ -16,7 +16,7 @@
 import Stripe from 'stripe';
 import { consentErrors, consentColumns } from '../src/lib/governance.js';
 import {
-    planFor, isOpen, VENUES, MIN_AGE, MAX_AGE, SHIRT_SIZE_LABELS, SHORTS_SIZE_LABELS, TRAINING_SHIRT_CENTS,
+    planFor, isOpen, VENUES, MIN_AGE, MAX_AGE, isAdult, SHIRT_SIZE_LABELS, SHORTS_SIZE_LABELS, TRAINING_SHIRT_CENTS,
 } from '../src/lib/eliteProgram2027.js';
 import { TABLE, getSupabase, buildStripeSession, baseFor } from './_lib/eliteProgram.js';
 import { attributionMetadata } from './_lib/metaCapi.js';
@@ -24,7 +24,7 @@ import { attributionMetadata } from './_lib/metaCapi.js';
 // Training shirt answer, checked here with the same sizes and tag as src/lib/kit/trainingShirt.js
 // (that file imports without a .js extension, so plain Node on the server can't load it).
 const shirtError = (v) => {
-    if (v?.has !== 'yes' && v?.has !== 'no') return 'Please tell us whether your player already has a training shirt.';
+    if (v?.has !== 'yes' && v?.has !== 'no') return 'Please tell us whether the participant already has a training shirt.';
     if (v.has === 'no' && !SHIRT_SIZE_LABELS.includes(v.size)) return 'Please choose a shirt size.';
     return null;
 };
@@ -45,14 +45,28 @@ export function validateBooking(b) {
         venue: str(b.venue, 40),
         heard: str(b.heard, 80) || null,
         source: str(b.source, 300) || null,
+        // Where they have played (the entry standard). Labels as shown on the form; codes from
+        // src/components/power-game/apply/levels.ts. meets_standard is the form's automatic
+        // check against the 2026 floor; the coaching team reviews every booking regardless.
+        rep_level_code: str(b.rep_level_code, 20) || null,
+        rep_level: str(b.rep_level, 80) || null,
+        club_grade_code: str(b.club_grade_code, 20) || null,
+        club_grade: str(b.club_grade, 80) || null,
+        rep_history: str(b.rep_history, 1000) || null,
+        profile_link: str(b.profile_link, 300) || null,
+        meets_standard: typeof b.meets_standard === 'boolean' ? b.meets_standard : null,
     };
-    if (!clean.parent_name) errors.parent_name = 'Please enter your name.';
+    clean.booked_by = isAdult(clean.player_age) ? 'participant' : 'parent';
+    if (!clean.parent_name) errors.parent_name = clean.booked_by === 'parent' ? 'Please enter the parent or guardian’s name.' : 'Please enter your name.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean.email)) errors.email = 'Please enter a valid email.';
     if (clean.phone.replace(/\D/g, '').length < 9) errors.phone = 'Please enter a mobile number.';
-    if (!clean.player_first_name) errors.player_first_name = 'Please enter the player’s first name.';
-    if (!clean.player_last_name) errors.player_last_name = 'Please enter the player’s last name.';
-    if (!(clean.player_age >= MIN_AGE && clean.player_age <= MAX_AGE)) errors.player_age = `The Elite Program is for players aged ${MIN_AGE} and up.`;
+    if (!clean.player_first_name) errors.player_first_name = 'Please enter the participant’s first name.';
+    if (!clean.player_last_name) errors.player_last_name = 'Please enter the participant’s last name.';
+    if (!(clean.player_age >= MIN_AGE && clean.player_age <= MAX_AGE)) errors.player_age = `The Elite Program is for participants aged ${MIN_AGE} to ${MAX_AGE}.`;
     if (!VENUES.some((v) => v.slug === clean.venue)) errors.venue = 'Please choose a venue.';
+    if (!clean.player_club) errors.club = 'Please enter the participant’s current club.';
+    if (!clean.club_grade) errors.club_grade = 'Please choose the highest club grade played.';
+    if (b.accept_playing_standard !== true) errors.accept_playing_standard = 'Please confirm you understand the playing standard.';
     if (!['full', 'instalments'].includes(b.plan)) errors.plan = 'Please choose how you’d like to pay.';
     const s = shirtError(b.shirt);
     if (s) errors.shirt = s;
@@ -60,7 +74,7 @@ export function validateBooking(b) {
         if (!SHIRT_SIZE_LABELS.includes(b.free_shirt_size)) errors.free_shirt_size = 'Please choose a shirt size for the free kit.';
         if (!SHORTS_SIZE_LABELS.includes(b.shorts_size)) errors.shorts_size = 'Please choose a shorts size for the free kit.';
     }
-    Object.assign(errors, consentErrors(b.consents || {}));
+    Object.assign(errors, consentErrors(b.consents || {}, { adult: isAdult(clean.player_age) }));
     return { errors, clean };
 }
 
@@ -108,6 +122,7 @@ export default async function handler(req, res) {
         shirt_cents: shirtCents,
         free_kit_summary: freeKit,
         ...consentColumns(body.consents),
+        accept_playing_standard: true,
     }).select('*').single();
     if (error) {
         console.error('elite booking insert failed:', error.message);
