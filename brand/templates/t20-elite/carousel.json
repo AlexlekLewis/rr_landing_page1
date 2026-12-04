@@ -30,8 +30,8 @@
  },
  {
   "kind": "content",
-  "photo": "matchups.jpg",
-  "pos": "50% 35%",
+  "photo": "matchup.jpg",
+  "pos": "50% 30%",
   "lab": "1v1 · 1v2 · 1v3",
   "t": "Win the<br>match-up",
   "b": "Head-to-head battles between bat and ball, one against one, two and three."
@@ -46,11 +46,11 @@
  },
  {
   "kind": "content",
-  "photo": "velocity.jpg",
-  "pos": "50% 40%",
-  "lab": "Velocity bat",
-  "t": "A fuller<br>swing",
-  "b": "Velocity bat training to build a bigger, fuller swing."
+  "photo": "fastbowl.jpg",
+  "pos": "40% 50%",
+  "lab": "Fast bowling",
+  "t": "Bowl with<br>pace",
+  "b": "Run in, bowl fast and see your pace on the speed gun."
  },
  {
   "kind": "content",
