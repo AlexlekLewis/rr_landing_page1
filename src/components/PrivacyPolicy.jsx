@@ -22,7 +22,7 @@ const PrivacyPolicy = () => {
                         Back to Home
                     </Link>
                     <h1 className="text-4xl md:text-5xl font-black uppercase tracking-wide">Privacy Policy</h1>
-                    <p className="text-white/70 mt-4 text-sm">Last updated: February 2026</p>
+                    <p className="text-white/70 mt-4 text-sm">Last updated: December 2026</p>
                 </div>
             </div>
 
@@ -83,6 +83,7 @@ const PrivacyPolicy = () => {
                             <li>To administer the Academy program, including scheduling, logistics, and participant management.</li>
                             <li>To comply with legal and regulatory requirements.</li>
                             <li>To improve our services, website functionality, and user experience.</li>
+                            <li>To tell you about Academy programs, events and offers, and to show you relevant advertising (see section 6).</li>
                         </ul>
                     </section>
 
@@ -95,6 +96,7 @@ const PrivacyPolicy = () => {
                         <ul className="list-disc pl-6 space-y-2 text-rr-dark/80">
                             <li><strong>Rajasthan Royals Academy Melbourne:</strong> Your data may be shared with affiliated entities within the Rajasthan Royals Academy Melbourne (including franchise teams and partner academies) solely for talent identification and development purposes.</li>
                             <li><strong>Service Providers:</strong> We may engage trusted third-party service providers (e.g., hosting providers, email platforms) who process data on our behalf under strict confidentiality agreements.</li>
+                            <li><strong>Marketing &amp; Advertising Platforms:</strong> We may share your email address and phone number in a secure, scrambled (hashed) form with advertising platforms such as Meta (Facebook and Instagram) and Google. We do this so we can show you relevant ads about Academy programs, find other people with similar interests, or stop showing you ads you don't need. The platforms use this only to match and measure ads for us, and we never share the details of players under 18. You can opt out at any time by emailing <a href="mailto:info@rramelbourne.com" className="text-rr-pink underline">info@rramelbourne.com</a> or using the unsubscribe link in any of our emails.</li>
                             <li><strong>Legal Obligations:</strong> We may disclose your information if required by law, court order, or governmental regulation.</li>
                         </ul>
                     </section>
@@ -141,7 +143,9 @@ const PrivacyPolicy = () => {
                         <h2 className="text-2xl font-bold uppercase tracking-wide text-rr-navy mb-4">10. Cookies</h2>
                         <p className="text-rr-dark/80 leading-relaxed">
                             Our website uses cookies and similar technologies to enhance your browsing experience,
-                            analyse site traffic, and understand user behaviour. You can manage your cookie
+                            analyse site traffic, and understand user behaviour. We also use advertising tools such as
+                            the Meta Pixel and Google tags to measure how our ads perform and to show our ads to people
+                            who have visited our website. You can manage your cookie
                             preferences through your browser settings. Disabling cookies may affect certain
                             features of the website.
                         </p>
