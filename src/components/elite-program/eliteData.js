@@ -5,9 +5,9 @@
 // change one without touching the layout.
 //
 // LANGUAGE (Andy, 4 Dec 2026): use the same words as the Elite Program 2027 film from
-// the Video Studio agent. The program is built to create modern all-format players, not
+// the Video Studio agent. The program is designed to create modern all-format players, not
 // "just T20". The film's approved lines and on-screen words are reused here as written:
-//   "One complete program, built to create modern all-format players. 2026 set the
+//   "One complete program, designed to create modern all-format players. 2026 set the
 //    standard. 2027 will be our biggest program yet. Don't miss out."
 //   Skills: POWER · 360 · SPEED · SPIN · FIELDING
 //   Inside: INDIVIDUALISED SESSIONS · MEASURING IMPROVEMENT · MOVEMENT ANALYSIS ·
@@ -44,7 +44,7 @@ export const PROGRAM = {
     city: 'Melbourne',
 };
 
-export const CTA = 'Secure your place now'; // the film's end card
+export const CTA = 'Secure your place now'; // the film's end card (the early bird stays on this page, not in the film: Andy, 4 Dec 2026)
 
 // Venues: only ones Andy has confirmed may be listed publicly.
 export const VENUES = [
@@ -62,7 +62,7 @@ export const PRICE = {
 
 export const OFFER = {
     live: true,
-    badge: 'Early bird offer', // the film's end card
+    badge: 'Early bird offer', // on the page only; Andy took it off the film's end card on 4 Dec 2026
     headline: ['2026 set the standard.', '2027 will be our biggest program yet.'],
     body: 'Secure your place with the early bird offer and pay the 2026 price for 2027. After the early bird deadline the 2027 price applies.',
     deadline: '2026-12-24T23:59:00+11:00', // tbc: Andy sets the early bird deadline and terms
@@ -75,8 +75,8 @@ export const money = (n) => `$${Number(n).toLocaleString('en-AU', { minimumFract
 
 export const HERO = {
     eyebrow: 'Rajasthan Royals Academy Melbourne',
-    // The film's approved line: "built to create modern all-format players".
-    title: ['Built to create', 'modern all\u2011format', 'players.'], // non-breaking hyphen keeps "all-format" together
+    // The film's approved line: "designed to create modern all-format players".
+    title: ['Designed to create', 'modern all\u2011format', 'players.'], // non-breaking hyphen keeps "all-format" together
     accentWord: 1,
     sub: 'One complete program: 360 power hitting, speed, spin and fielding. This isn\u2019t just a coaching session. This is the Royals environment.',
     img: '/assets/elite-program/power-hit.webp',
@@ -90,7 +90,7 @@ export const HERO = {
 export const PROMO_SLIDES = [
     {
         key: 'program', tab: 'Elite Program', h1: true, kicker: 'Rajasthan Royals Academy Melbourne · Elite Program 2027',
-        title: ['Built to create', 'modern all\u2011format', 'players.'], accent: 1,
+        title: ['Designed to create', 'modern all\u2011format', 'players.'], accent: 1,
         line: 'One complete program: 360 power hitting, speed, spin and fielding. This isn\u2019t just a coaching session. This is the Royals environment.',
         facts: 'Starts Tuesday 13 April 2027 · 12 weeks · Melbourne',
         img: '/assets/elite-program/power-hit.webp', alt: 'Elite Program batter finishing a lofted hit in the nets', pos: '40% 35%',
@@ -146,7 +146,7 @@ export const STORY = {
     titleBy: 'Siddhartha Lahiri, Rajasthan Royals',
     body: [
         'Young players are walking into a different game. Players now need to play every format, in a modern way, here in Melbourne and around the world.',
-        'The Elite Program is one complete program, built to create modern all-format players.',
+        'The Elite Program is one complete program, designed to create modern all-format players.',
     ],
     quotes: [
         { text: 'When I was young, growing up playing cricket, reverse sweeps were never heard of.', by: 'Kumar Sangakkara', role: 'Director of Cricket, Rajasthan Royals' },
@@ -212,7 +212,7 @@ export const FILM = {
     poster: '/assets/elite-program/film-poster.webp', // portrait, like the film
     ready: false,
     // The film's on-screen cards for its closing line, shown beside it.
-    cards: ['Built to create modern all\u2011format players', '2026 set the standard', '2027 · our biggest program yet', 'Don\u2019t miss out'],
+    cards: ['Designed to create modern all\u2011format players', '2026 set the standard', '2027 · our biggest program yet', 'Don\u2019t miss out'],
 };
 
 // Clips: all from the program's own footage (Drive: General 2026 Content / 23/04/26 RR
@@ -284,7 +284,7 @@ export const PAY_OPTIONS = [
 export const HEARD = ['Instagram or Facebook', 'Google', 'Email from the Academy', 'A coach', 'A friend or teammate', 'My club or school', 'Other'];
 
 export const FAQS = [
-    { q: 'Is it just T20?', a: 'No. The Elite Program is built to create modern all-format players. Players build the power, range and skills of the short formats, and learn to use them in every format of the game.' },
+    { q: 'Is it just T20?', a: 'No. The Elite Program is designed to create modern all-format players. Players build the power, range and skills of the short formats, and learn to use them in every format of the game.' },
     { q: 'Who is the Elite Program for?', a: 'Players aged 8 and up who play club cricket and want to become modern all-format players.' },
     { q: 'What level does my player need to be?', a: 'They should be playing regular club cricket. If you are unsure, text us and a coach will talk it through with you before you book.' },
     { q: 'When does it start?', a: 'Tuesday 13 April 2027, for 12 weeks, at our Melbourne centres. Session days and times for each venue are shown before you pay.' },
