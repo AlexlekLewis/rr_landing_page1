@@ -234,10 +234,12 @@ const EliteForm = () => {
                         <Err msg={!standardOk ? errors.accept_playing_standard : null} />
 
                         <div className="mt-10"><Legend>4. Venue</Legend></div>
-                        <div className="grid gap-3 sm:grid-cols-2">
+                        <p className="-mt-3 mb-4 text-sm font-medium text-rr-charcoal">Choose any of our three venues. More venues to come.</p>
+                        <div className="grid gap-3 sm:grid-cols-3">
                             {VENUES.map((v) => (
                                 <Choice key={v.slug} name="venue" on={f.venue === v.slug} error={errors.venue} onChange={() => setF((s) => ({ ...s, venue: v.slug }))}>
                                     <span className="block text-sm font-black text-rr-dark">{v.name}</span>
+                                    <span className="mt-1 block text-xs font-bold text-rr-dark">{v.venue}</span>
                                     <span className="mt-1 block text-xs font-medium text-rr-charcoal">{v.detail}</span>
                                 </Choice>
                             ))}

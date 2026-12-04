@@ -50,6 +50,11 @@ describe('Elite Program 2027 server checks', () => {
         expect(Object.keys(e).sort()).toEqual(['accept_parent_code', 'accept_player_code', 'accept_social_media', 'accept_terms', 'shirt', 'shorts_size'].sort());
     });
 
+    it('participants can choose any of the three venues (Andy, 4 Dec 2026)', () => {
+        for (const venue of ['ravenhall', 'mickleham', 'hallam']) expect(validateBooking({ ...ok, venue }).errors).toEqual({});
+        expect(validateBooking({ ...ok, venue: 'perth' }).errors.venue).toBeTruthy();
+    });
+
     it('ages 10 to 25; 18+ book for themselves and skip the Parent/Guardian Code; the playing standard is required', () => {
         expect(validateBooking({ ...ok, player_age: '9' }).errors.player_age).toBeTruthy();
         expect(validateBooking({ ...ok, player_age: '26' }).errors.player_age).toBeTruthy();

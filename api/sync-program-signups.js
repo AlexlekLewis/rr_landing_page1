@@ -650,7 +650,7 @@ const ELITE_STATUS = {
   paid: 'PAID — place secured',
   cancelled: 'Cancelled',
 };
-const ELITE_VENUES = { mickleham: 'Mickleham', ravenhall: 'Ravenhall' };
+const ELITE_VENUES = { ravenhall: 'Ravenhall (M9 Sports Centre)', mickleham: 'Mickleham (Mickleham Indoor Sports Centre)', hallam: 'Hallam (Elite Cricket Centre)' };
 
 export const eliteRow = (r) => ([
   r.id || '',
