@@ -28,6 +28,7 @@ const PAID_SIGNUP_FORMS = [
     'src/components/premium-coaching/PayPage.jsx',
     'src/components/premium-coaching/PremiumCoachingPartner.jsx',
     'src/components/india-tour-2026/ITBookingForm.jsx',
+    'src/components/elite-program/EliteForm.jsx',
 ];
 
 describe('governance boxes', () => {
