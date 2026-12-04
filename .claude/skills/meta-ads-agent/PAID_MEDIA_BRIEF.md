@@ -43,6 +43,7 @@ If you see a Meta problem before Stage 3, tell Andy. Don't fix it.
   - Amplify is being removed today. Account #2 stays observe-only.
   - The nightly report moves to **9pm**: plain English for a layperson, with recommendations. It's scheduled task trig_01J9BBHYdS79ZCi8S2q9ZZLu and runs at 8:52pm.
   - Google goes **direct through Google's own API** (no connector). Guide Andy through it step by step.
+- **Decided by Andy, 4 Dec:** the HPC Info Night test targets **Melbourne + ~60km only**, for both groups ($40 new people, $10 people who know us). Wider Australia comes later, after the Melbourne test. Reels is off until there is a Reels-safe cut of the films (their captions sit in the bottom third).
 
 ## Guardrails (both channels)
 - **Without asking:** read, audit, research and report. On Google, and on Meta after handover, you may also pause wasteful or broken things and add negatives; tell Andy the same day.
