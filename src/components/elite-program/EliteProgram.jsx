@@ -8,17 +8,21 @@ import usePageAnalytics from '../../hooks/usePageAnalytics';
 import EliteForm from './EliteForm';
 import Tbc from './ui';
 import Carousel from './Carousel';
+import PromoCarousel from './PromoCarousel';
+import HomeNews from '../news/HomeNews';
 import {
-    ROUTE, DRAFT, PROGRAM, CTA, VENUES, PRICE, OFFER, offerLive, money, HERO, STORY, PROOF, PILLARS,
-    PILLARS_HEADING, INSIDE, VIDEOS, FILM, COACHES, GALLERY, INCLUDED, FAQS, FINAL,
+    ROUTE, DRAFT, PROGRAM, CTA, VENUES, PRICE, OFFER, offerLive, money, STORY, PROOF, PILLARS,
+    PILLARS_HEADING, INSIDE, VIDEOS, FILM, COACHES, GALLERY, INCLUDED, FAQS, FINAL, PROMO_SLIDES, NEWS,
 } from './eliteData';
 
 // ─────────────────────────────────────────────────────────────
 // ELITE PROGRAM 2027 — /elite-royals (DRAFT until Andy approves)
 //
-// Order (mobile first), told as one story: hero → the game has changed →
+// Order (mobile first), told as one story: early bird bar → promo carousel hero (one slide
+// per part of the 12 weeks) → proof → film → the game has changed →
 // five things the modern game demands → inside the program → video carousel →
-// coaches → photo carousel → price and offer → sign-up → FAQs → final call.
+// coaches → photo carousel → news & features → price and offer → sign-up → FAQs → final.
+// Every section ends with "Secure your place now" and the early bird offer (Andy, 4 Dec 2026).
 // Every photo and video is from the program's own footage. All copy and facts are in
 // ./eliteData.js, written in the words of the Elite Program 2027 film.
 //
@@ -27,7 +31,7 @@ import {
 // runs behind every section.
 // ─────────────────────────────────────────────────────────────
 
-const SECTIONS = ['hero', 'proof', 'film', 'story', 'pillars', 'inside', 'videos', 'coaches', 'photos', 'price', 'register-pay', 'faq', 'final'];
+const SECTIONS = ['hero', 'proof', 'film', 'story', 'pillars', 'inside', 'videos', 'coaches', 'photos', 'news', 'price', 'register-pay', 'faq', 'final'];
 const GRADIENT = { backgroundImage: 'var(--image-gradient-rr)' };
 const LION = '/assets/rr-rampant-lion-white.png';
 
@@ -51,42 +55,39 @@ const Line = ({ flip = false }) => (
 const Eyebrow = ({ children }) => <p className="text-xs font-black uppercase tracking-[0.28em] text-rr-pink">{children}</p>;
 const H2 = ({ children, className = '' }) => <h2 className={`text-4xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-6xl ${className}`}>{children}</h2>;
 
-const OfferBadge = () => (offerLive() ? (
-    <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full border border-white/25 bg-rr-navy/70 px-4 py-2 backdrop-blur-sm">
-        <span className="text-xs font-black uppercase tracking-widest text-white">{OFFER.badge}</span>
-        <span className="text-xs font-bold text-rr-light-pink">ends {OFFER.deadlineShort}<Tbc /></span>
+// The early bird offer, made obvious (Andy, 4 Dec 2026: "very clear that there's an early bird offer").
+const OfferBadge = ({ dark = false }) => (offerLive() ? (
+    <span className={`inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full px-4 py-2 ${dark ? 'bg-rr-navy text-white' : 'bg-amber-300 text-rr-dark'}`}>
+        <span className="text-xs font-black uppercase tracking-widest">{OFFER.badge}</span>
+        <span className="text-xs font-bold">· 2027 at 2026 prices · ends {OFFER.deadlineShort}</span><Tbc />
+    </span>
+) : null);
+
+// Thin bar under the navigation: the early bird offer and the button, always first.
+const EarlyBirdBar = () => (offerLive() ? (
+    <div className="relative z-10 border-b-2 border-rr-pink bg-rr-navy">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 py-3 text-center">
+            <span className="rounded bg-amber-300 px-2 py-0.5 text-[11px] font-black uppercase tracking-widest text-rr-dark">{OFFER.badge}</span>
+            <span className="text-sm font-bold text-white">2027 at 2026 prices until {OFFER.deadlineLabel}.<Tbc /></span>
+            <button type="button" data-cta onClick={toForm} className="text-sm font-black uppercase tracking-widest text-rr-light-pink underline underline-offset-4 hover:text-white">{CTA}</button>
+        </div>
     </div>
 ) : null);
 
+// The call to action that closes every section.
+const SectionCta = ({ className = '', center = false }) => (
+    <div className={`mt-12 flex flex-wrap items-center gap-4 ${center ? 'justify-center' : ''} ${className}`}>
+        <Btn>{CTA}</Btn>
+        <OfferBadge />
+    </div>
+);
+
+// Padding clears the fixed navigation bar (80px below 768px wide, 112px from 768px).
 const Hero = () => (
-    <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-rr-navy">
-        <img src={HERO.img} alt={HERO.imgAlt} fetchPriority="high" className="absolute right-0 top-0 h-[62%] w-full object-cover sm:h-full sm:w-[66%]" style={{ objectPosition: HERO.imgPos }} />
-        {/* Phone: photo on top, fading down into navy. Desktop: photo on the right, fading left. */}
-        <div className="absolute inset-0 sm:hidden" style={{ backgroundImage: 'linear-gradient(180deg, rgba(0,29,72,.35) 0%, rgba(0,29,72,.15) 22%, rgba(0,29,72,.9) 52%, #001D48 62%)' }} />
-        <div className="absolute inset-0 hidden sm:block" style={{ backgroundImage: 'linear-gradient(90deg, #001D48 0%, #001D48 34%, rgba(0,29,72,.72) 50%, rgba(18,38,170,.18) 74%, rgba(225,31,143,.28) 100%)' }} />
-        <img src={LION} alt="" aria-hidden="true" className="pointer-events-none absolute -left-16 bottom-0 h-[58%] w-auto opacity-[0.08] sm:-left-24 sm:h-[88%]" />
-        <Line />
-        <div className="relative mx-auto w-full max-w-6xl px-5 pb-12 pt-36 sm:px-8 sm:pb-20">
-            <Eyebrow>{HERO.eyebrow}</Eyebrow>
-            <p className="mt-4 text-sm font-black uppercase tracking-[0.2em] text-white">
-                {PROGRAM.name} {PROGRAM.year}<Tbc when={PROGRAM.nameTbc} />
-            </p>
-            <h1 className="mt-3 text-[13vw] font-black uppercase leading-[0.9] tracking-tight text-white sm:text-[84px]">
-                {HERO.title.map((w, i) => <span key={w} className={`block ${i === HERO.accentWord ? 'text-rr-pink' : ''}`}>{w}</span>)}
-            </h1>
-            <p className="mt-6 max-w-md text-base font-semibold leading-relaxed text-white/90 sm:text-lg">{HERO.sub}</p>
-            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-xs font-black uppercase tracking-widest text-white">
-                <li>{PROGRAM.startShort}</li><li className="text-rr-pink">/</li>
-                <li>{PROGRAM.weeks} weeks</li><li className="text-rr-pink">/</li>
-                <li>{PROGRAM.ages}<Tbc when={PROGRAM.agesTbc} /></li><li className="text-rr-pink">/</li>
-                <li>{PROGRAM.city}</li>
-            </ul>
-            <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-                <Btn>{CTA}</Btn>
-                <OfferBadge />
-            </div>
-        </div>
-    </section>
+    <div className="pt-20 md:pt-28">
+        <EarlyBirdBar />
+        <PromoCarousel slides={PROMO_SLIDES} renderCta={() => <Btn>{CTA}</Btn>} renderBadge={() => <OfferBadge />} />
+    </div>
 );
 
 const Proof = () => (
@@ -127,6 +128,7 @@ const Story = () => (
                     <li key={f} className={`rounded-full border-2 px-5 py-2.5 text-sm font-black uppercase tracking-widest ${i === STORY.formats.length - 1 ? 'border-rr-pink text-rr-pink' : 'border-white/25 text-white'}`}>{f}</li>
                 ))}
             </ul>
+            <SectionCta />
         </div>
     </section>
 );
@@ -152,6 +154,7 @@ const Pillars = () => (
                     </article>
                 ))}
             </div>
+            <SectionCta />
         </div>
     </section>
 );
@@ -190,6 +193,7 @@ const Inside = () => (
                     <p className="mt-4 text-xs font-medium text-white/60">{INSIDE.takeaways.note}<Tbc when={INSIDE.takeaways.noteTbc} /></p>
                 </div>
             </div>
+            <SectionCta />
         </div>
     </section>
 );
@@ -249,6 +253,7 @@ const Film = () => (
                         <li key={c} className={`text-3xl font-black uppercase leading-[0.95] tracking-tight sm:text-5xl ${i === 0 || i === 3 ? 'text-rr-pink' : 'text-white'}`}>{c}</li>
                     ))}
                 </ol>
+                <SectionCta />
             </div>
         </div>
     </section>
@@ -262,6 +267,7 @@ const Videos = () => (
             <Carousel label="Elite Program videos" slideClass="w-[88%] sm:w-[62%] lg:w-[48%]">
                 {VIDEOS.map((v) => <VideoCard key={v.key} v={v} />)}
             </Carousel>
+            <SectionCta />
         </div>
     </section>
 );
@@ -287,6 +293,7 @@ const Coaches = () => (
                 ))}
             </div>
             <a href="/coaches" className="mt-5 inline-block text-sm font-bold text-rr-light-pink underline">Meet the full coaching team</a>
+            <SectionCta />
         </div>
     </section>
 );
@@ -302,8 +309,16 @@ const Photos = () => (
                     <img key={g.img} src={g.img} alt={g.alt} loading="lazy" className="aspect-video w-full rounded-2xl object-cover" />
                 ))}
             </Carousel>
+            <SectionCta />
         </div>
     </section>
+);
+
+const News = () => (
+    <div className="[&_[data-home-news]]:bg-white">
+        <HomeNews eyebrow={NEWS.eyebrow} title={<>{NEWS.title[0]} <span className="text-rr-pink">{NEWS.title[1]}</span></>} />
+        <div className="bg-white pb-16"><div className="mx-auto max-w-6xl px-6"><SectionCta className="!mt-0" /></div></div>
+    </div>
 );
 
 const Price = () => (
@@ -356,6 +371,7 @@ const Faq = () => {
                         </div>
                     ))}
                 </div>
+                <SectionCta />
             </div>
         </section>
     );
@@ -401,6 +417,7 @@ const EliteProgram = () => {
                 <div id="videos"><Videos /></div>
                 <div id="coaches"><Coaches /></div>
                 <div id="photos"><Photos /></div>
+                <div id="news"><News /></div>
                 <div id="price"><Price /></div>
                 <div id="register-pay" className="scroll-mt-24"><EliteForm venues={VENUES} /></div>
                 <div id="faq"><Faq /></div>

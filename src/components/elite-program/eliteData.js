@@ -84,6 +84,61 @@ export const HERO = {
     imgPos: '40% 35%',
 };
 
+// PROMO CAROUSEL (the hero): one slide per part of the 12 weeks, like the home page banner
+// (Andy, 4 Dec 2026: "so people can see the different bits that we actually do very
+// clearly ... the good bits of this program"). Words are the film's. First slide = the <h1>.
+export const PROMO_SLIDES = [
+    {
+        key: 'program', tab: 'Elite Program', h1: true, kicker: 'Rajasthan Royals Academy Melbourne · Elite Program 2027',
+        title: ['Built to create', 'modern all\u2011format', 'players.'], accent: 1,
+        line: 'One complete program: 360 power hitting, speed, spin and fielding. This isn\u2019t just a coaching session. This is the Royals environment.',
+        facts: 'Starts Tuesday 13 April 2027 · 12 weeks · Melbourne',
+        img: '/assets/elite-program/power-hit.webp', alt: 'Elite Program batter finishing a lofted hit in the nets', pos: '40% 35%',
+    },
+    {
+        key: '360', tab: '360 power hitting', kicker: 'Inside the 12 weeks · Power · 360',
+        title: ['360', 'power hitting.'], accent: 1,
+        line: 'Every part of the ground is a scoring area. Power is taught, and so is the reverse sweep. Now it is part of the game.',
+        img: '/assets/elite-program/score-360-sweep.webp', alt: 'Batter down on one knee sweeping, the ball at the bat', pos: '55% 55%',
+    },
+    {
+        key: 'speed', tab: 'Speed', kicker: 'Inside the 12 weeks · Speed',
+        title: ['The game is', 'speed.'], accent: 1,
+        line: 'Pace, with the speed gun on it. Fast-bowling workloads follow Cricket Victoria and Cricket Australia guidance.',
+        img: '/assets/elite-program/bowler-delivery.webp', alt: 'Fast bowler at the point of delivery', pos: '55% 30%',
+    },
+    {
+        key: 'spin', tab: 'Spin', kicker: 'Inside the 12 weeks · Spin',
+        title: ['Bowl spin.', 'Play spin.'], accent: 1,
+        line: 'The skills that take wickets and score runs in every format.',
+        img: '/assets/elite-program/spin-delivery.webp', alt: 'Spin bowler at the top of his delivery', pos: '60% 30%',
+    },
+    {
+        key: 'fielding', tab: 'Fielding', kicker: 'Inside the 12 weeks · Fielding',
+        title: ['An outstanding', 'fielder.'], accent: 1,
+        line: '\u201cThe number one thing is you\u2019ve got to be an outstanding fielder.\u201d Siddhartha Lahiri, Rajasthan Royals.',
+        img: '/assets/elite-program/fielding-dive.webp', alt: 'Fielder diving full length to take a catch', pos: '50% 60%',
+    },
+    {
+        key: 'match-centre', tab: 'Match Centre', kicker: 'Inside the 12 weeks · Match Centre · Matchups',
+        title: ['Match Centre.', 'Matchups 1v1 · 1v2 · 2v2.'], accent: 1,
+        line: 'Wagon wheels and match data from every session, and batter against bowler in match situations.',
+        img: '/assets/elite-program/match-centre.webp', alt: 'Coach holding a tablet showing a player\u2019s wagon wheel in Match Centre', pos: '50% 60%',
+    },
+    {
+        key: 'environment', tab: 'Royals environment', kicker: 'Inside the 12 weeks · Individualised sessions',
+        title: ['This is the', 'Royals environment.'], accent: 1,
+        line: 'Individualised sessions, measuring improvement and movement analysis, coached the Royals way.',
+        img: '/assets/elite-program/coach-briefing.webp', alt: 'Coach briefing Elite Program players in the nets', pos: '40% 35%',
+    },
+];
+
+// News & features strip (Andy, 4 Dec 2026: "so people can see ... what's happening").
+export const NEWS = {
+    eyebrow: 'News & features',
+    title: ['What\u2019s happening at', 'the Academy'],
+};
+
 // The story, in the film's words. Quotes are exactly as spoken in the film.
 export const STORY = {
     eyebrow: 'The game has changed',
