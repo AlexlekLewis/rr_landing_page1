@@ -27,7 +27,7 @@ export const DEFAULT_SEO = {
     "Melbourne's Rajasthan Royals cricket academy — junior programs, elite squads, private coaching and holiday camps.",
 };
 
-// /elite-royals and /PGP2026 render the SAME PowerGame page; /elite-royals is the canonical primary.
+// /PGP2026: the closed 2026 Power Game page. /elite-royals is now the Elite Program 2027 page.
 const ELITE = {
   title: 'Power Pre-Season: Elite Cricket Melbourne | Rajasthan Royals',
   description:
@@ -186,16 +186,19 @@ export const PAGE_SEO = {
     description:
       'Junior Royals: weekly cricket coaching in Melbourne for ages 7–12, 5–7pm, Mondays at Mickleham and Wednesdays at Cranbourne North. Join any week, $44.95 a week incl. GST.',
   },
-  '/elite-royals': { ...ELITE },
-  '/PGP2026': { ...ELITE, canonical: '/elite-royals' },
+  // Elite Program 2027 (Andy, 4 Dec 2026). The closed 2026 Power Game page keeps /PGP2026.
+  '/elite-royals': {
+    title: 'Elite Program 2027 | Rajasthan Royals Academy Melbourne',
+    description:
+      'Built to create modern all-format players. Rajasthan Royals Academy Melbourne Elite Program 2027: 360 power hitting, skills, fielding and match smarts. Starts April 2027.',
+  },
+  '/PGP2026': { ...ELITE },
   // Royals Private Coaching: public from 23 Nov 2026 (Andy: live, on the home page, in the nav).
   '/private-coaching': {
     title: 'Private Cricket Coaching | Rajasthan Royals Academy',
     description:
       '1-to-1 and training partner cricket coaching with Royals Academy coaches and tech: Match Centre, bowling maps, heat maps. Cranbourne North, Hallam, Mickleham, Ravenhall.',
   },
-  // DRAFT (30 Nov 2026): awaiting Andy's approval. noindex and out of the sitemap until it is.
-  '/t20-elite': { title: 'T20 Elite 2027 | Rajasthan Royals Academy Melbourne', description: 'T20 Elite 2027: twelve weeks of T20 training in Melbourne on the Rajasthan Royals method. Term 2, from April 2027.', noindex: true },
   '/private-coaching/success': { title: 'Booking Confirmed | Royals Private Coaching', noindex: true },
   '/private-coaching/partner': { title: 'Training Partner Form | Royals Private Coaching', noindex: true },
   '/private-coaching/pay': { title: 'Confirm and Pay | Royals Private Coaching', noindex: true },

@@ -83,7 +83,7 @@ const OpenAgeTrial = React.lazy(() => import('./components/open-age-trial/OpenAg
 // Every fact and unconfirmed default lives in components/sid-juniors/sidJuniorsData.js.
 // /success only exists for pay-to-book; until a payment link is set it
 // redirects back to the booking page.
-const T20Elite = React.lazy(() => import('./components/t20-elite/T20Elite'));
+const EliteProgram = React.lazy(() => import('./components/elite-program/EliteProgram'));
 const SidJuniors = React.lazy(() => import('./components/sid-juniors/SidJuniors'));
 const SidJuniorsSuccess = React.lazy(() => import('./components/sid-juniors/SidJuniorsSuccess'));
 // Junior Royals are coming to Lower Plenty — $10 (Stripe Payment Link), Sun 25 Oct 2026, 9–11am, ages 7–12.
@@ -303,8 +303,6 @@ function App() {
 
         {/* Junior sessions with Siddhartha Lahiri at Cranbourne North (Sun 4 Oct)
             and Mickleham (Mon 5 Oct). Public, linked from the all-families email. */}
-        {/* T20 Elite 2027: DRAFT, awaiting Andy's approval. Not linked from any page, noindex. */}
-        <Route path="/t20-elite" element={<React.Suspense fallback={<div className="min-h-screen bg-rr-navy" />}><T20Elite /></React.Suspense>} />
         <Route path="/sid-juniors" element={<React.Suspense fallback={<div className="min-h-screen bg-rr-dark" />}><SidJuniors /></React.Suspense>} />
         <Route path="/sid-juniors/success" element={<React.Suspense fallback={<div className="min-h-screen bg-rr-dark" />}><SidJuniorsSuccess /></React.Suspense>} />
 
@@ -338,7 +336,11 @@ function App() {
         <Route path="/match-registration-special/success" element={<React.Suspense fallback={<div className="min-h-screen bg-rr-dark" />}><MatchRegistrationSuccess match={SQUAD_MATCH} /></React.Suspense>} />
 
         {/* Power Game Program — hidden from nav, accessible via direct URL only */}
-        <Route path="/elite-royals" element={<PowerGame />} />
+        {/* Elite Program 2027 (Andy, 4 Dec 2026: "transferred to the elite-royals extension").
+            DRAFT until Andy approves. The closed 2026 Power Game page stays at /PGP2026, and
+            /elite-royals/success still serves 2026 Power Game payments. */}
+        <Route path="/elite-royals" element={<React.Suspense fallback={<div className="min-h-screen bg-rr-navy" />}><EliteProgram /></React.Suspense>} />
+        <Route path="/t20-elite" element={<Navigate to="/elite-royals" replace />} />
         <Route path="/PGP2026" element={<PowerGame />} />
         {/* Mickleham Open Day — turn-up-and-play + Elite Program trial registration */}
         <Route path="/PGP2026/mickleham" element={<MicklehamOpenDay />} />
