@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Loader2, CalendarPlus, ArrowLeft } from 'lucide-react';
 import { getAttribution } from '../../lib/attribution';
+import ITBookNowCard from './ITBookNowCard';
 import { track as pixel } from '../../lib/metaPixel';
 import {
     openSessions, sessionById, fmtSessionLabel, validateRegistration, buildIcs, ROLES, AGE_BANDS, MEMBER_OPTIONS, MAX,
@@ -122,6 +123,7 @@ const ITInfoNightForm = ({ onTrack, now, scrollTargetId = 'register' }) => {
                         <ArrowLeft className="w-4 h-4" /> Back to the camp
                     </Link>
                 </div>
+                <div className="mt-7"><ITBookNowCard cta="info-night-success-book-now" /></div>
             </div>
         );
     }

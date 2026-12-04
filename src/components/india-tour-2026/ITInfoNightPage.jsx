@@ -5,6 +5,7 @@ import usePageAnalytics from '../../hooks/usePageAnalytics';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
 import ITInfoNightForm from './ITInfoNightForm';
+import ITBookNowCard from './ITBookNowCard';
 import { COVER, openSessions, fmtSessionLabel } from '../../lib/hpcInfoNight';
 import heroTeamTalk from '../../assets/india-tour-2026/hero-team-talk.webp';
 import heroTeamTalkSm from '../../assets/india-tour-2026/hero-team-talk-sm.webp';
@@ -90,6 +91,10 @@ const ITInfoNightPage = () => {
                                 </span>
                             </motion.div>
                         )}
+                        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.25 }}
+                            className="mt-4 text-sm text-white/75 font-semibold">
+                            Don’t want to wait? <a href="/tours#register" data-cta="hero-book-now" className="text-white font-black underline decoration-rr-pink decoration-2 underline-offset-4 hover:text-rr-pink">Secure your place now</a>
+                        </motion.p>
                     </div>
                 </section>
 
@@ -107,9 +112,7 @@ const ITInfoNightPage = () => {
                                     </li>
                                 ))}
                             </ul>
-                            <p className="mt-6 text-sm text-rr-charcoal/80 font-medium leading-relaxed">
-                                Ready to book already? <a href="/tours#register" data-cta="info-night-secure-place" className="text-rr-pink font-bold hover:underline">Secure your place now</a>.
-                            </p>
+                            <div className="mt-7"><ITBookNowCard cta="info-night-secure-place" /></div>
                         </div>
                         <div id="register" className="scroll-mt-24">
                             <h2 className="sr-only">Save your place</h2>
