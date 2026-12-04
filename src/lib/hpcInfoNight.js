@@ -86,7 +86,7 @@ export const MEMBER_OPTIONS = [
 ];
 
 // Field length caps (the API trims to these; the database checks them too).
-export const MAX = { parent_name: 120, email: 200, mobile: 30, player_name: 120, question: 1000 };
+export const MAX = { parent_name: 120, email: 200, mobile: 30, player_name: 120, suburb: 80, question: 1000 };
 
 const ms = (iso) => new Date(iso).getTime();
 const toDate = (now) => (now instanceof Date ? now : new Date(now ?? Date.now()));
@@ -171,6 +171,8 @@ export function validateRegistration(body = {}, { now = new Date(), checkSession
     const player_age_band = str(body.player_age_band, 10);
     const academy_member = str(body.academy_member, 10);
     const question = str(body.question, MAX.question);
+    // Optional (Andy, 5 Dec 2026): so we can see which parts of Melbourne the ads reach.
+    const suburb = str(body.suburb, MAX.suburb);
 
     if (!session_id) errors.session_id = 'Please choose a night.';
     else if (!sessionById(session_id)) errors.session_id = 'Please choose one of the nights shown.';
@@ -196,6 +198,7 @@ export function validateRegistration(body = {}, { now = new Date(), checkSession
             attendee_role,
             player_age_band,
             academy_member,
+            suburb: suburb || null,
             question: question || null,
             consent_emails: body.consent_emails === true,
         },
