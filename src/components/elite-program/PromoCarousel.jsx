@@ -77,7 +77,7 @@ const PromoCarousel = ({ slides, renderCta, renderBadge }) => {
                 <img src={s.img} alt={clone ? '' : s.alt} loading={i <= 2 ? 'eager' : 'lazy'} fetchPriority={i === 1 ? 'high' : undefined}
                     className="aspect-[16/10] w-full object-cover sm:absolute sm:inset-0 sm:aspect-auto sm:h-full" style={{ objectPosition: s.pos }} />
                 <div className="absolute inset-0 hidden sm:block" style={{ backgroundImage: 'linear-gradient(90deg, rgba(0,18,51,.94) 0%, rgba(0,18,51,.72) 40%, rgba(0,18,51,0) 72%)' }} />
-                <div className="relative flex flex-col gap-3 p-5 sm:absolute sm:bottom-0 sm:left-0 sm:max-w-[56%] sm:p-12">
+                <div className={`relative flex flex-col gap-3 p-5 sm:absolute sm:bottom-0 sm:left-0 ${s.wide ? 'sm:max-w-[66%]' : 'sm:max-w-[56%]'} sm:p-12`}>
                     <span className="text-[11px] font-black uppercase tracking-[0.25em] text-rr-light-pink">{s.kicker}</span>
                     <Heading className="text-[30px] font-black uppercase leading-[0.92] tracking-tight sm:text-[clamp(34px,4.2vw,64px)]">
                         {s.title.map((t, k) => <span key={t} className={`block ${k === s.accent ? 'text-rr-pink' : ''}`}>{t}</span>)}
