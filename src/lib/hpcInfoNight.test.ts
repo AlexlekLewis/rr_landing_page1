@@ -51,7 +51,7 @@ describe('validateRegistration', () => {
     it('accepts a good sign-up and tidies it', () => {
         const { errors, clean } = validateRegistration(good, { now });
         expect(errors).toEqual({});
-        expect(clean).toMatchObject({ email: 'priya@example.com', mobile: '0412345678', player_name: null, suburb: null, question: null });
+        expect(clean).toMatchObject({ email: 'priya@example.com', mobile: '0412345678', player_name: null, suburb: null, cricket_level: null, question: null });
     });
     it('explains each missing field in plain English', () => {
         const { errors } = validateRegistration({}, { now });
@@ -67,6 +67,11 @@ describe('validateRegistration', () => {
         expect(validateRegistration({ ...good, suburb: '  Point Cook ' }, { now }).clean.suburb).toBe('Point Cook');
         expect(validateRegistration({ ...good, suburb: 'x'.repeat(500) }, { now }).clean.suburb).toHaveLength(80);
         expect(validateRegistration({ ...good, suburb: '' }, { now }).errors).toEqual({});
+    });
+    it('keeps an optional cricket level from the list only', () => {
+        expect(validateRegistration({ ...good, cricket_level: 'premier' }, { now }).clean.cricket_level).toBe('premier');
+        expect(validateRegistration({ ...good, cricket_level: 'test-cricket' }, { now }).clean.cricket_level).toBeNull();
+        expect(validateRegistration({ ...good, cricket_level: '' }, { now }).errors).toEqual({});
     });
     it('caps field lengths', () => {
         const { clean } = validateRegistration({ ...good, question: 'x'.repeat(5000) }, { now });
