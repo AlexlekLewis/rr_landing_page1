@@ -27,6 +27,7 @@ import { isJrT3Session, classifyJrT3, completeJrT3Registration } from './_lib/jr
 import { sendMetaPurchase } from './_lib/metaCapi.js';
 import { handlePrivateCoachingPaid } from './_lib/privateCoachingPayment.js';
 import { isHpcSession, handleHpcCampPaid, isHpcInvoice, recordHpcInvoice } from './_lib/hpcCamp.js';
+import { isEliteSession, handleElitePaid, isEliteInvoice, recordEliteInvoice } from './_lib/eliteProgram.js';
 import {
   SPIN_CLUB_SUBSCRIPTION_PLINK, SPIN_CLUB_PROGRAM, isSpinClubSession, recordSpinClubCheckout,
   isSpinClubInvoice, recordSpinClubInvoice, recordSpinClubSubscriptionChange,
@@ -330,6 +331,11 @@ export default async function handler(req, res) {
         const out = await recordHpcInvoice(supabase, invoice, event.type);
         return res.status(200).json({ received: true, kind: 'hpc_camp_invoice', ...out });
       }
+      // Elite Program 2027: monthly instalments after the deposit.
+      if (isEliteInvoice(invoice)) {
+        const out = await recordEliteInvoice(supabase, invoice, event.type);
+        return res.status(200).json({ received: true, kind: 'elite_program_invoice', ...out });
+      }
       if (!(await isSpinClubInvoice(supabase, invoice))) {
         return res.status(200).json({ received: true, ignored: `${event.type}_not_spin_club` });
       }
@@ -402,6 +408,18 @@ async function fileSession(res, session, stripe) {
     } catch (err) {
       console.error('HPC camp webhook failed:', err.message);
       return res.status(500).json({ error: 'hpc camp update failed' });
+    }
+  }
+
+  // ── Elite Program 2027 (server checkout, api/elite-program-book.js) ──
+  // Booking paid; an instalment subscription is set to end after its last payment.
+  if (isEliteSession(session)) {
+    try {
+      const out = await handleElitePaid(getSupabase(), stripe, session);
+      return res.status(200).json({ received: true, eliteProgram: out });
+    } catch (err) {
+      console.error('Elite Program webhook failed:', err.message);
+      return res.status(500).json({ error: 'elite program update failed' });
     }
   }
 

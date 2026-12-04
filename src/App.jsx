@@ -84,6 +84,7 @@ const OpenAgeTrial = React.lazy(() => import('./components/open-age-trial/OpenAg
 // /success only exists for pay-to-book; until a payment link is set it
 // redirects back to the booking page.
 const EliteProgram = React.lazy(() => import('./components/elite-program/EliteProgram'));
+const EliteSuccess = React.lazy(() => import('./components/elite-program/EliteSuccess'));
 const SidJuniors = React.lazy(() => import('./components/sid-juniors/SidJuniors'));
 const SidJuniorsSuccess = React.lazy(() => import('./components/sid-juniors/SidJuniorsSuccess'));
 // Junior Royals are coming to Lower Plenty — $10 (Stripe Payment Link), Sun 25 Oct 2026, 9–11am, ages 7–12.
@@ -340,6 +341,7 @@ function App() {
             DRAFT until Andy approves. The closed 2026 Power Game page stays at /PGP2026, and
             /elite-royals/success still serves 2026 Power Game payments. */}
         <Route path="/elite-royals" element={<React.Suspense fallback={<div className="min-h-screen bg-rr-navy" />}><EliteProgram /></React.Suspense>} />
+        <Route path="/elite-royals/confirmed" element={<React.Suspense fallback={<div className="min-h-screen bg-rr-dark" />}><EliteSuccess /></React.Suspense>} />
         <Route path="/t20-elite" element={<Navigate to="/elite-royals" replace />} />
         <Route path="/PGP2026" element={<PowerGame />} />
         {/* Mickleham Open Day — turn-up-and-play + Elite Program trial registration */}

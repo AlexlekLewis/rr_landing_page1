@@ -1,28 +1,30 @@
 import React, { useMemo, useState } from 'react';
+import { Check } from 'lucide-react';
 import GovernanceConsents from '../shared/GovernanceConsents';
 import TrainingShirtStep from '../shared/TrainingShirtStep';
-import { EMPTY_CONSENTS, consentErrors } from '../../lib/governance';
-import { EMPTY_SHIRT, shirtError, needsShirt, TRAINING_SHIRT } from '../../lib/kit/trainingShirt';
+import { EMPTY_CONSENTS, consentErrors, consentColumns } from '../../lib/governance';
+import { EMPTY_SHIRT, shirtError, needsShirt, suggestedSize, TRAINING_SHIRT } from '../../lib/kit/trainingShirt';
 import { SMS_NUMBER, SMS_DISPLAY, INFO_EMAIL } from '../../lib/academyContact';
-import Tbc from './ui';
-import { DRAFT, BOOKINGS_OPEN, PROGRAM, PRICE, OFFER, offerLive, money, PAY_OPTIONS, HEARD, CTA } from './eliteData';
+import { getAttribution } from '../../lib/attribution';
+import {
+    plansFor, isOpen, earlyBirdLive, money, dueLabel, instalmentLine, VENUES, venueName, PROGRAM_NAME,
+    SHIRT_SIZE_LABELS, SHORTS_SIZE_LABELS, INSTALMENT_EXTRA, MIN_AGE, MAX_AGE,
+} from '../../lib/eliteProgram2027';
+import { HEARD, CTA } from './eliteData';
 
 // ─────────────────────────────────────────────────────────────
-// ELITE PROGRAM sign-up: details → options → training shirt → consents → summary.
+// ELITE PROGRAM 2027 sign-up: parent → player → venue → how you pay → kit → agreements.
 //
-// The family sees the price, the shirt and the total before
-// the last step. The four governance boxes and the mandatory training shirt
-// step block the form exactly as on every other paid program (CLAUDE.md).
-//
-// DRAFT: while BOOKINGS_OPEN is false nothing is saved and nothing is charged.
-// A valid form ends on the summary with the payment button switched off. The
-// bookings table, server checkout (shirt line added for "No"), confirmation
-// page and Purchase pixel are wired in once Andy confirms price, dates and venues.
+// The browser only SHOWS prices; api/elite-program-book.js decides and charges them (same
+// rules, src/lib/eliteProgram2027.js). Pay in full: $2,995 plus a free cap, training shirt
+// and training shorts. Instalments: $1,000 deposit, then monthly payments to 1 June 2027.
+// The four governance boxes and the training shirt step block the form (CLAUDE.md); the
+// answers are saved with the booking by the server (consentColumns, shirt tag).
 // ─────────────────────────────────────────────────────────────
 
 const EMPTY = {
     parent_name: '', email: '', phone: '', player_first_name: '', player_last_name: '',
-    player_age: '', club: '', venue: '', pay: 'full', heard: '',
+    player_age: '', club: '', venue: '', plan: '', heard: '', free_shirt_size: '', shorts_size: '',
 };
 
 const input = (err) => `w-full bg-slate-50 border ${err ? 'border-red-400' : 'border-slate-200'} rounded-xl px-4 py-3 text-rr-dark font-medium focus:outline-none focus:border-rr-pink text-sm`;
@@ -37,17 +39,28 @@ const Choice = ({ on, error, children, ...p }) => (
     </label>
 );
 
-const EliteForm = ({ venues }) => {
+const EliteForm = () => {
+    const plans = useMemo(() => plansFor(), []);
     const [f, setF] = useState(EMPTY);
     const [shirt, setShirt] = useState(EMPTY_SHIRT);
     const [consents, setConsents] = useState(EMPTY_CONSENTS);
     const [errors, setErrors] = useState({});
-    const [done, setDone] = useState(false);
+    const [formError, setFormError] = useState('');
+    const [busy, setBusy] = useState(false);
     const set = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.value }));
 
-    const place = PRICE.offer;
-    const total = useMemo(() => place + (needsShirt(shirt) ? TRAINING_SHIRT.price : 0), [place, shirt]);
-    const venue = venues.find((v) => v.slug === f.venue);
+    const plan = plans.find((p) => p.id === f.plan) || null;
+    const full = plan?.id === 'full';
+    const shirtCents = plan && !full && needsShirt(shirt) ? Math.round(TRAINING_SHIRT.price * 100) : 0;
+    const dueToday = plan ? plan.schedule[0].cents + shirtCents : 0;
+    const later = plan ? plan.schedule.slice(1) : [];
+
+    const choosePlan = (id) => setF((s) => ({
+        ...s,
+        plan: id,
+        // Pre-fill the free kit sizes from the shirt answer or the player's age.
+        free_shirt_size: s.free_shirt_size || (needsShirt(shirt) ? shirt.size : '') || suggestedSize(s.player_age) || '',
+    }));
 
     const validate = () => {
         const e = {};
@@ -57,139 +70,204 @@ const EliteForm = ({ venues }) => {
         if (!f.player_first_name.trim()) e.player_first_name = 'Please enter the player’s first name.';
         if (!f.player_last_name.trim()) e.player_last_name = 'Please enter the player’s last name.';
         const age = parseInt(f.player_age, 10);
-        if (!(age >= 8 && age <= 25)) e.player_age = 'The Elite Program is for players aged 8 and up.';
+        if (!(age >= MIN_AGE && age <= MAX_AGE)) e.player_age = `The Elite Program is for players aged ${MIN_AGE} and up.`;
         if (!f.venue) e.venue = 'Please choose a venue.';
+        if (!plan) e.plan = 'Please choose how you’d like to pay.';
         const s = shirtError(shirt);
         if (s) e.shirt = s;
+        if (full && !SHIRT_SIZE_LABELS.includes(f.free_shirt_size)) e.free_shirt_size = 'Please choose a shirt size for the free kit.';
+        if (full && !SHORTS_SIZE_LABELS.includes(f.shorts_size)) e.shorts_size = 'Please choose a shorts size for the free kit.';
         return { ...e, ...consentErrors(consents) };
     };
 
-    const submit = (ev) => {
+    const submit = async (ev) => {
         ev.preventDefault();
+        setFormError('');
         const e = validate();
         setErrors(e);
         if (Object.keys(e).length) {
-            const first = document.querySelector('[data-t20-form] .text-red-500');
-            first?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => document.querySelector('[data-elite-form] .text-red-500')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
             return;
         }
-        // BOOKINGS_OPEN false: stop at the summary. No row saved, no payment taken.
-        setDone(true);
+        setBusy(true);
+        try {
+            try { window.fbq?.('track', 'InitiateCheckout', { content_name: PROGRAM_NAME, value: dueToday / 100, currency: 'AUD' }); } catch { /* never blocks */ }
+            const a = getAttribution();
+            const r = await fetch('/api/elite-program-book', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    ...f,
+                    shirt,
+                    consents: consentColumns(consents),
+                    source: window.location.search.slice(0, 300),
+                    attribution: { utm_source: a.utm_source, utm_medium: a.utm_medium, utm_campaign: a.utm_campaign, utm_content: a.utm_content, utm_term: a.utm_term, fbclid: a.fbclid, fbc: a.fbc, fbp: a.fbp },
+                }),
+            });
+            const j = await r.json().catch(() => ({}));
+            if (!r.ok || !j.url) {
+                if (j.errors) setErrors(j.errors);
+                setFormError(j.error || 'Something went wrong. Please try again.');
+                setBusy(false);
+                return;
+            }
+            try { sessionStorage.setItem('elite_program_booking', JSON.stringify({ id: j.id, player: f.player_first_name, dueToday })); } catch { /* ignore */ }
+            window.location.href = j.url;
+        } catch {
+            setFormError('We couldn’t reach the payment page. Please check your connection and try again.');
+            setBusy(false);
+        }
     };
 
     const summary = (
         <aside className="rounded-3xl border border-white/20 bg-rr-navy/80 p-6 text-white sm:p-7" data-summary>
             <p className="text-xs font-black uppercase tracking-widest text-rr-light-pink">Your booking</p>
-            <dl className="mt-4 space-y-3 text-sm">
-                <div className="flex justify-between gap-4">
-                    <dt className="font-semibold">{PROGRAM.name} {PROGRAM.year}{offerLive() ? ', 2026 price' : ''}</dt>
-                    <dd className="font-black">{money(place)}</dd>
-                </div>
-                {venue && <div className="flex justify-between gap-4 text-white/75"><dt>Venue</dt><dd className="font-semibold">{venue.name}</dd></div>}
-                {shirt.has === 'no' && (
+            {!plan ? (
+                <p className="mt-4 text-sm font-semibold text-white/80">Choose how you’d like to pay to see your total.</p>
+            ) : (
+                <dl className="mt-4 space-y-3 text-sm">
                     <div className="flex justify-between gap-4">
-                        <dt className="font-semibold">Training shirt{shirt.size ? `, size ${String(shirt.size).split(' ')[0]}` : ''}</dt>
-                        <dd className="font-black">{money(TRAINING_SHIRT.price)}</dd>
+                        <dt className="font-semibold">{PROGRAM_NAME}{full ? ', paid in full' : ''}</dt>
+                        <dd className="font-black tabular-nums">{money(plan.totalCents)}</dd>
                     </div>
-                )}
-                {shirt.has === 'yes' && <div className="flex justify-between gap-4 text-white/75"><dt>Training shirt</dt><dd className="font-semibold">Already has one</dd></div>}
-                <div className="flex justify-between gap-4 border-t border-white/20 pt-4 text-base">
-                    <dt className="font-black uppercase tracking-wider">Total</dt>
-                    <dd className="font-black">{money(total)} <span className="text-xs font-bold text-white/70">incl. GST</span></dd>
-                </div>
-            </dl>
-            {offerLive() && <p className="mt-4 text-xs font-semibold text-white/75">2026 price held until {OFFER.deadlineLabel}.<Tbc /></p>}
+                    {f.venue && <div className="flex justify-between gap-4 text-white/75"><dt>Venue</dt><dd className="font-semibold">{venueName(f.venue)}</dd></div>}
+                    {full && <div className="flex justify-between gap-4 text-white/75"><dt>Cap, training shirt and shorts</dt><dd className="font-semibold text-rr-light-pink">Free</dd></div>}
+                    {!full && shirt.has === 'no' && (
+                        <div className="flex justify-between gap-4">
+                            <dt className="font-semibold">Training shirt{shirt.size ? `, size ${String(shirt.size).split(' ')[0]}` : ''}</dt>
+                            <dd className="font-black tabular-nums">{money(shirtCents)}</dd>
+                        </div>
+                    )}
+                    {!full && shirt.has === 'yes' && <div className="flex justify-between gap-4 text-white/75"><dt>Training shirt</dt><dd className="font-semibold">Already has one</dd></div>}
+                    <div className="flex justify-between gap-4 border-t border-white/20 pt-4 text-base">
+                        <dt className="font-black uppercase tracking-wider">Pay today</dt>
+                        <dd className="font-black tabular-nums">{money(dueToday)} <span className="text-xs font-bold text-white/70">incl. GST</span></dd>
+                    </div>
+                    {later.map((s) => (
+                        <div key={s.due} className="flex justify-between gap-4 text-white/75"><dt>{dueLabel(s.due)}</dt><dd className="font-semibold tabular-nums">{money(s.cents)}</dd></div>
+                    ))}
+                </dl>
+            )}
             <p className="mt-4 text-xs font-medium text-white/60">Questions before you book? Text us on <a className="underline" href={`sms:${SMS_NUMBER}`}>{SMS_DISPLAY}</a> or email <a className="underline" href={`mailto:${INFO_EMAIL}`}>{INFO_EMAIL}</a>.</p>
         </aside>
     );
 
+    if (!isOpen()) {
+        return (
+            <section className="bg-rr-dark py-20 sm:py-28" data-elite-form>
+                <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
+                    <h2 className="text-4xl font-black uppercase text-white">Bookings have closed</h2>
+                    <p className="mt-4 text-base font-semibold text-white/80">Email <a className="underline" href={`mailto:${INFO_EMAIL}`}>{INFO_EMAIL}</a> and we’ll let you know about the next intake.</p>
+                </div>
+            </section>
+        );
+    }
+
     return (
-        <section className="bg-rr-dark py-20 sm:py-28" data-t20-form>
+        <section className="bg-rr-dark py-20 sm:py-28" data-elite-form>
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
                 <p className="text-xs font-black uppercase tracking-[0.28em] text-rr-pink">Sign up</p>
                 <h2 className="mt-4 text-4xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-6xl">{CTA}</h2>
-                <p className="mt-4 max-w-lg text-base font-semibold text-white/80">Five minutes. You see the full total before you pay.</p>
+                <p className="mt-4 max-w-xl text-base font-semibold text-white/80">
+                    {earlyBirdLive() ? 'Early bird offer: the 2026 price of $2,995 for 2027. ' : ''}Pay in full and get a free cap, training shirt and shorts, or pay a $1,000 deposit and the rest monthly to June.
+                </p>
 
                 <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1fr_360px]">
-                    {done ? (
-                        <div className="rounded-3xl bg-white p-7 sm:p-10">
-                            <h3 className="text-2xl font-black uppercase text-rr-dark">Everything checks out</h3>
-                            <p className="mt-3 text-base font-medium leading-relaxed text-rr-charcoal">
-                                {f.player_first_name}&apos;s details, venue, training shirt and agreements are complete. The next screen is secure card payment for {money(total)} incl. GST.
-                            </p>
-                            <button type="button" disabled={!BOOKINGS_OPEN} className="mt-6 w-full rounded-full bg-rr-pink px-8 py-4 text-sm font-black uppercase tracking-widest text-white disabled:cursor-not-allowed disabled:opacity-40">
-                                Pay {money(total)}
-                            </button>
-                            {!BOOKINGS_OPEN && (
-                                <p className="mt-4 rounded-xl bg-amber-100 px-4 py-3 text-sm font-semibold text-rr-dark">
-                                    Draft: payment is switched off. Nothing was saved and nothing was charged. Bookings open once the price, dates and venues are confirmed.
-                                </p>
-                            )}
-                            <button type="button" onClick={() => setDone(false)} className="mt-5 text-sm font-bold text-rr-pink underline">Back to edit details</button>
+                    <form onSubmit={submit} noValidate className="rounded-3xl bg-white p-6 sm:p-10">
+                        <Legend>1. Parent or guardian</Legend>
+                        <div className="grid gap-4 sm:grid-cols-2">
+                            <div className="sm:col-span-2"><Label htmlFor="ep_parent">Your name *</Label><input id="ep_parent" autoComplete="name" value={f.parent_name} onChange={set('parent_name')} className={input(errors.parent_name)} /><Err msg={errors.parent_name} /></div>
+                            <div><Label htmlFor="ep_email">Email *</Label><input id="ep_email" type="email" autoComplete="email" value={f.email} onChange={set('email')} className={input(errors.email)} /><Err msg={errors.email} /></div>
+                            <div><Label htmlFor="ep_phone">Mobile *</Label><input id="ep_phone" type="tel" autoComplete="tel" value={f.phone} onChange={set('phone')} className={input(errors.phone)} /><Err msg={errors.phone} /></div>
                         </div>
-                    ) : (
-                        <form onSubmit={submit} noValidate className="rounded-3xl bg-white p-6 sm:p-10">
-                            <Legend>1. Parent or guardian</Legend>
-                            <div className="grid gap-4 sm:grid-cols-2">
-                                <div className="sm:col-span-2"><Label htmlFor="t20_parent">Your name *</Label><input id="t20_parent" autoComplete="name" value={f.parent_name} onChange={set('parent_name')} className={input(errors.parent_name)} /><Err msg={errors.parent_name} /></div>
-                                <div><Label htmlFor="t20_email">Email *</Label><input id="t20_email" type="email" autoComplete="email" value={f.email} onChange={set('email')} className={input(errors.email)} /><Err msg={errors.email} /></div>
-                                <div><Label htmlFor="t20_phone">Mobile *</Label><input id="t20_phone" type="tel" autoComplete="tel" value={f.phone} onChange={set('phone')} className={input(errors.phone)} /><Err msg={errors.phone} /></div>
+
+                        <div className="mt-10"><Legend>2. Player</Legend></div>
+                        <div className="grid gap-4 sm:grid-cols-2">
+                            <div><Label htmlFor="ep_first">First name *</Label><input id="ep_first" value={f.player_first_name} onChange={set('player_first_name')} className={input(errors.player_first_name)} /><Err msg={errors.player_first_name} /></div>
+                            <div><Label htmlFor="ep_last">Last name *</Label><input id="ep_last" value={f.player_last_name} onChange={set('player_last_name')} className={input(errors.player_last_name)} /><Err msg={errors.player_last_name} /></div>
+                            <div><Label htmlFor="ep_age">Age at April 2027 *</Label><input id="ep_age" inputMode="numeric" value={f.player_age} onChange={set('player_age')} className={input(errors.player_age)} /><Err msg={errors.player_age} /></div>
+                            <div><Label htmlFor="ep_club">Cricket club</Label><input id="ep_club" value={f.club} onChange={set('club')} className={input()} /></div>
+                        </div>
+
+                        <div className="mt-10"><Legend>3. Venue</Legend></div>
+                        <div className="grid gap-3 sm:grid-cols-2">
+                            {VENUES.map((v) => (
+                                <Choice key={v.slug} name="venue" on={f.venue === v.slug} error={errors.venue} onChange={() => setF((s) => ({ ...s, venue: v.slug }))}>
+                                    <span className="block text-sm font-black text-rr-dark">{v.name}</span>
+                                    <span className="mt-1 block text-xs font-medium text-rr-charcoal">{v.detail}</span>
+                                </Choice>
+                            ))}
+                        </div>
+                        <Err msg={errors.venue} />
+                        <p className="mt-2 text-xs font-medium text-slate-500">We’ll confirm session days and times for your venue before the program starts on Tuesday 13 April 2027.</p>
+
+                        <div className="mt-10"><Legend>4. How you pay</Legend></div>
+                        <div className="grid gap-3 sm:grid-cols-2">
+                            {plans.map((p) => (
+                                <Choice key={p.id} name="plan" on={f.plan === p.id} error={errors.plan} onChange={() => choosePlan(p.id)}>
+                                    <span className="flex items-baseline justify-between gap-3">
+                                        <span className="block text-sm font-black text-rr-dark">{p.label}</span>
+                                        <span className="text-sm font-black text-rr-dark tabular-nums">{money(p.totalCents)}</span>
+                                    </span>
+                                    {p.id === 'full' ? (
+                                        <span className="mt-1 block text-xs font-medium text-rr-charcoal">{money(p.schedule[0].cents)} today. <b className="text-rr-pink">Free cap, training shirt and shorts.</b></span>
+                                    ) : (
+                                        <span className="mt-1 block text-xs font-medium text-rr-charcoal">{money(p.schedule[0].cents)} deposit today, {instalmentLine(p)}. Includes ${INSTALMENT_EXTRA} for paying by instalments.</span>
+                                    )}
+                                </Choice>
+                            ))}
+                        </div>
+                        <Err msg={errors.plan} />
+                        {plan && !full && (
+                            <p className="mt-2 text-xs font-medium text-slate-500">Instalments are taken automatically from the card you pay with, at 9am on {later.map((s) => dueLabel(s.due)).join(', ')}. Nothing after that.</p>
+                        )}
+
+                        <div className="mt-6">
+                            <Label htmlFor="ep_heard">How did you hear about the Elite Program?</Label>
+                            <select id="ep_heard" value={f.heard} onChange={set('heard')} className={input()}>
+                                <option value="">Select one</option>
+                                {HEARD.map((h) => <option key={h}>{h}</option>)}
+                            </select>
+                        </div>
+
+                        <div className="mt-10"><Legend>5. Training kit</Legend></div>
+                        <TrainingShirtStep value={shirt} onChange={setShirt} playerName={f.player_first_name} playerAge={f.player_age} error={errors.shirt} />
+                        {full && (
+                            <div className="mt-6 rounded-2xl border-2 border-rr-pink/40 bg-rr-pink/5 p-5">
+                                <p className="flex items-center gap-2 text-sm font-black uppercase tracking-wider text-rr-dark"><Check className="h-4 w-4 text-rr-pink" strokeWidth={3} />Free with pay in full: cap, training shirt and shorts</p>
+                                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                                    <div>
+                                        <Label htmlFor="ep_free_shirt">Free shirt size *</Label>
+                                        <select id="ep_free_shirt" value={f.free_shirt_size} onChange={set('free_shirt_size')} className={input(errors.free_shirt_size)}>
+                                            <option value="">Select size</option>
+                                            {SHIRT_SIZE_LABELS.map((s) => <option key={s} value={s}>{s}</option>)}
+                                        </select>
+                                        <Err msg={errors.free_shirt_size} />
+                                    </div>
+                                    <div>
+                                        <Label htmlFor="ep_shorts">Free shorts size *</Label>
+                                        <select id="ep_shorts" value={f.shorts_size} onChange={set('shorts_size')} className={input(errors.shorts_size)}>
+                                            <option value="">Select size</option>
+                                            {SHORTS_SIZE_LABELS.map((s) => <option key={s} value={s}>{s}</option>)}
+                                        </select>
+                                        <Err msg={errors.shorts_size} />
+                                    </div>
+                                </div>
+                                <p className="mt-3 text-xs font-medium text-rr-charcoal">The cap is one size. Kit is handed out at the first session.</p>
                             </div>
+                        )}
 
-                            <div className="mt-10"><Legend>2. Player</Legend></div>
-                            <div className="grid gap-4 sm:grid-cols-2">
-                                <div><Label htmlFor="t20_first">First name *</Label><input id="t20_first" value={f.player_first_name} onChange={set('player_first_name')} className={input(errors.player_first_name)} /><Err msg={errors.player_first_name} /></div>
-                                <div><Label htmlFor="t20_last">Last name *</Label><input id="t20_last" value={f.player_last_name} onChange={set('player_last_name')} className={input(errors.player_last_name)} /><Err msg={errors.player_last_name} /></div>
-                                <div><Label htmlFor="t20_age">Age at April 2027 *</Label><input id="t20_age" inputMode="numeric" value={f.player_age} onChange={set('player_age')} className={input(errors.player_age)} /><Err msg={errors.player_age} /></div>
-                                <div><Label htmlFor="t20_club">Cricket club</Label><input id="t20_club" value={f.club} onChange={set('club')} className={input()} /></div>
-                            </div>
+                        <div className="mt-10">
+                            <GovernanceConsents value={consents} onChange={setConsents} errors={errors} />
+                        </div>
 
-                            <div className="mt-10"><Legend>3. Your options</Legend></div>
-                            <p className="mb-2 text-xs font-black uppercase tracking-widest text-rr-dark">Venue *</p>
-                            <div className="grid gap-3 sm:grid-cols-2">
-                                {venues.map((v) => (
-                                    <Choice key={v.slug} name="venue" on={f.venue === v.slug} error={errors.venue} onChange={() => setF((s) => ({ ...s, venue: v.slug }))}>
-                                        <span className="block text-sm font-black text-rr-dark">{v.name}<Tbc when={v.tbc} /></span>
-                                        <span className="mt-1 block text-xs font-medium text-rr-charcoal">{v.detail}</span>
-                                    </Choice>
-                                ))}
-                            </div>
-                            <Err msg={errors.venue} />
-                            <p className="mt-2 text-xs font-medium text-slate-500">Session days and times for each venue are shown here before bookings open.<Tbc /></p>
-
-
-                            <p className="mb-2 mt-6 text-xs font-black uppercase tracking-widest text-rr-dark">How you pay</p>
-                            <div className="grid gap-3 sm:grid-cols-3">
-                                {PAY_OPTIONS.map((o) => (
-                                    <Choice key={o.key} name="pay" on={f.pay === o.key} disabled={DRAFT && o.tbc} onChange={() => setF((s) => ({ ...s, pay: o.key }))}>
-                                        <span className={`block text-sm font-black text-rr-dark ${o.tbc ? 'opacity-50' : ''}`}>{o.label}</span>
-                                        <span className={`mt-1 block text-xs font-medium text-rr-charcoal ${o.tbc ? 'opacity-50' : ''}`}>{o.note}</span>
-                                        <Tbc when={o.tbc} />
-                                    </Choice>
-                                ))}
-                            </div>
-
-                            <div className="mt-6">
-                                <Label htmlFor="t20_heard">How did you hear about the Elite Program?</Label>
-                                <select id="t20_heard" value={f.heard} onChange={set('heard')} className={input()}>
-                                    <option value="">Select one</option>
-                                    {HEARD.map((h) => <option key={h}>{h}</option>)}
-                                </select>
-                            </div>
-
-                            <div className="mt-10"><Legend>4. Training shirt</Legend></div>
-                            <TrainingShirtStep value={shirt} onChange={setShirt} playerName={f.player_first_name} playerAge={f.player_age} error={errors.shirt} />
-
-                            <div className="mt-10">
-                                <GovernanceConsents value={consents} onChange={setConsents} errors={errors} />
-                            </div>
-
-                            <div className="lg:hidden">{summary}</div>
-                            <button type="submit" className="mt-6 w-full rounded-full bg-rr-pink px-8 py-4 text-sm font-black uppercase tracking-widest text-white transition-colors hover:bg-rr-dark">
-                                Continue to payment
-                            </button>
-                        </form>
-                    )}
+                        <div className="lg:hidden">{summary}</div>
+                        {formError && <p className="mt-6 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">{formError}</p>}
+                        <button type="submit" disabled={busy} className="mt-6 w-full rounded-full bg-rr-pink px-8 py-4 text-sm font-black uppercase tracking-widest text-white transition-colors hover:bg-rr-dark disabled:opacity-60">
+                            {busy ? 'Opening secure payment…' : plan ? `Continue to payment · ${money(dueToday)}` : 'Continue to payment'}
+                        </button>
+                        <p className="mt-3 text-center text-xs font-medium text-slate-500">Secure card payment by Stripe. Prices include GST.</p>
+                    </form>
                     <div className="hidden lg:sticky lg:top-28 lg:block">{summary}</div>
                 </div>
             </div>

@@ -1,0 +1,129 @@
+/* global process */
+// ============================================================
+// Elite Program 2027 booking (rramelbourne.com/elite-royals). Andy, 4 Dec 2026.
+//
+// POST /api/elite-program-book  { player…, parent…, venue, plan, shirt, shorts_size, consents }
+//   Everything that decides the price happens HERE, never in the browser:
+//   1. validate (age 8+, four governance boxes, training shirt answer, sizes);
+//   2. plan + schedule from src/lib/eliteProgram2027.js for today's date;
+//   3. kit: pay in full = free cap, shirt and shorts ($0 lines); instalments = training shirt
+//      at $29.95 if they don't have one (CLAUDE.md shirt rule);
+//   4. save the booking, open a Stripe Checkout Session, answer { url }.
+// api/stripe-webhook.js marks it paid and runs the later payments.
+//
+// Env: STRIPE_SECRET_KEY, SUPABASE_SERVICE_ROLE_KEY, VITE_APP_URL (optional).
+// ============================================================
+import Stripe from 'stripe';
+import { consentErrors, consentColumns } from '../src/lib/governance.js';
+import {
+    planFor, isOpen, VENUES, MIN_AGE, MAX_AGE, SHIRT_SIZE_LABELS, SHORTS_SIZE_LABELS, TRAINING_SHIRT_CENTS,
+} from '../src/lib/eliteProgram2027.js';
+import { TABLE, getSupabase, buildStripeSession, baseFor } from './_lib/eliteProgram.js';
+import { attributionMetadata } from './_lib/metaCapi.js';
+
+// Training shirt answer, checked here with the same sizes and tag as src/lib/kit/trainingShirt.js
+// (that file imports without a .js extension, so plain Node on the server can't load it).
+const shirtError = (v) => {
+    if (v?.has !== 'yes' && v?.has !== 'no') return 'Please tell us whether your player already has a training shirt.';
+    if (v.has === 'no' && !SHIRT_SIZE_LABELS.includes(v.size)) return 'Please choose a shirt size.';
+    return null;
+};
+const shirtTag = (v) => (v?.has === 'no' ? `|shirt=order-${String(v.size).split(' ')[0]}` : '|shirt=has');
+
+const str = (v, max = 200) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+
+export function validateBooking(b) {
+    const errors = {};
+    const clean = {
+        parent_name: str(b.parent_name, 120),
+        email: str(b.email, 200).toLowerCase(),
+        phone: str(b.phone, 40),
+        player_first_name: str(b.player_first_name, 80),
+        player_last_name: str(b.player_last_name, 80),
+        player_age: parseInt(b.player_age, 10),
+        player_club: str(b.club, 120) || null,
+        venue: str(b.venue, 40),
+        heard: str(b.heard, 80) || null,
+        source: str(b.source, 300) || null,
+    };
+    if (!clean.parent_name) errors.parent_name = 'Please enter your name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean.email)) errors.email = 'Please enter a valid email.';
+    if (clean.phone.replace(/\D/g, '').length < 9) errors.phone = 'Please enter a mobile number.';
+    if (!clean.player_first_name) errors.player_first_name = 'Please enter the player’s first name.';
+    if (!clean.player_last_name) errors.player_last_name = 'Please enter the player’s last name.';
+    if (!(clean.player_age >= MIN_AGE && clean.player_age <= MAX_AGE)) errors.player_age = `The Elite Program is for players aged ${MIN_AGE} and up.`;
+    if (!VENUES.some((v) => v.slug === clean.venue)) errors.venue = 'Please choose a venue.';
+    if (!['full', 'instalments'].includes(b.plan)) errors.plan = 'Please choose how you’d like to pay.';
+    const s = shirtError(b.shirt);
+    if (s) errors.shirt = s;
+    if (b.plan === 'full') {
+        if (!SHIRT_SIZE_LABELS.includes(b.free_shirt_size)) errors.free_shirt_size = 'Please choose a shirt size for the free kit.';
+        if (!SHORTS_SIZE_LABELS.includes(b.shorts_size)) errors.shorts_size = 'Please choose a shorts size for the free kit.';
+    }
+    Object.assign(errors, consentErrors(b.consents || {}));
+    return { errors, clean };
+}
+
+export default async function handler(req, res) {
+    if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+    if (!process.env.SUPABASE_SERVICE_ROLE_KEY || !process.env.STRIPE_SECRET_KEY) return res.status(503).json({ error: 'Bookings are not set up yet.' });
+    if (!isOpen()) return res.status(410).json({ error: 'Bookings for the Elite Program 2027 have closed.' });
+    const body = req.body || {};
+
+    const { errors, clean } = validateBooking(body);
+    if (Object.keys(errors).length) return res.status(400).json({ error: 'Please check the form.', errors });
+
+    const plan = planFor(body.plan);
+    if (!plan) return res.status(400).json({ error: 'That payment option is no longer available. Please choose again.', errors: { plan: 'Please choose again.' } });
+
+    const shirtHas = body.shirt.has === 'yes';
+    let kitLines = [];
+    let shirtCents = 0;
+    let freeKit = null;
+    let shirtSize = shirtHas ? null : body.shirt.size;
+    if (plan.id === 'full') {
+        shirtSize = body.free_shirt_size;
+        kitLines = [
+            { name: 'Royals Academy cap · free with pay in full', size: 'One size', cents: 0 },
+            { name: 'Royals Academy training shirt · free with pay in full', size: shirtSize, cents: 0 },
+            { name: 'Royals Academy training shorts · free with pay in full', size: body.shorts_size, cents: 0 },
+        ];
+        freeKit = `cap, training shirt (size ${shirtSize}), training shorts (size ${body.shorts_size})`;
+    } else if (!shirtHas) {
+        shirtCents = TRAINING_SHIRT_CENTS;
+        kitLines = [{ name: 'Royals Academy training shirt', size: shirtSize, cents: shirtCents }];
+    }
+
+    const sb = getSupabase();
+    const { data: booking, error } = await sb.from(TABLE).insert({
+        ...clean,
+        source: `${clean.source || ''}${shirtTag(body.shirt)}`.slice(0, 400),
+        plan: plan.id,
+        program_total_cents: plan.totalCents,
+        due_today_cents: plan.schedule[0].cents + shirtCents,
+        schedule: plan.schedule,
+        shirt_has: shirtHas,
+        shirt_size: shirtSize,
+        shorts_size: plan.id === 'full' ? body.shorts_size : null,
+        shirt_cents: shirtCents,
+        free_kit_summary: freeKit,
+        ...consentColumns(body.consents),
+    }).select('*').single();
+    if (error) {
+        console.error('elite booking insert failed:', error.message);
+        return res.status(500).json({ error: 'We couldn’t save your booking. Please try again.' });
+    }
+
+    try {
+        const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+        const attribution = attributionMetadata(req, body.attribution);
+        const fbclid = typeof body.attribution?.fbclid === 'string' ? body.attribution.fbclid.trim().slice(0, 255) : '';
+        if (fbclid) attribution.fbclid = fbclid;
+        const session = await stripe.checkout.sessions.create(buildStripeSession({ booking, plan, kitLines, base: baseFor(req), attribution }));
+        await sb.from(TABLE).update({ status: 'sent_to_stripe', stripe_session_id: session.id }).eq('id', booking.id);
+        return res.status(200).json({ url: session.url, id: booking.id });
+    } catch (e) {
+        console.error('elite checkout failed:', e.message);
+        return res.status(502).json({ error: 'Payment could not start. Please try again.' });
+    }
+}

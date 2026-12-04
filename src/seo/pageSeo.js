@@ -192,6 +192,7 @@ export const PAGE_SEO = {
     description:
       'Designed to create modern all-format players. Rajasthan Royals Academy Melbourne Elite Program 2027: 360 power hitting, skills, fielding and match smarts. Starts April 2027.',
   },
+  '/elite-royals/confirmed': { title: 'You\'re in | Elite Program 2027', noindex: true },
   '/PGP2026': { ...ELITE },
   // Royals Private Coaching: public from 23 Nov 2026 (Andy: live, on the home page, in the nav).
   '/private-coaching': {

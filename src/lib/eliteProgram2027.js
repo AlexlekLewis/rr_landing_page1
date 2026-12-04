@@ -1,0 +1,124 @@
+// ============================================================
+// ELITE PROGRAM 2027 (rramelbourne.com/elite-royals): price, payment plans and free kit.
+// One source of truth for the booking form (what families see) AND the server
+// (api/elite-program-book.js, what Stripe charges). Andy, 4 Dec 2026:
+//
+//   "an early bird offer, which is secure at 2026 price of $2,995. They can pay in
+//    installments between now and the end of the program, which will cost an additional
+//    amount, but they'll need to put a deposit down of $1,000 and pay the remainder ...
+//    the last payment can be in June. ... If they pay it all up front, they'll get a free
+//    hat, a free shirt, and free shorts."
+//
+//   Pay in full:  $2,995 today, plus a free cap, training shirt and training shorts.
+//   Instalments:  $1,000 deposit today, then the rest of $2,995 + INSTALMENT_EXTRA in equal
+//                 monthly payments on the 1st of each month, last one 1 June 2027.
+//                 Training shirt rule (CLAUDE.md) applies: $29.95 if they don't have one.
+//
+// INSTALMENT_EXTRA is Andy's "additional amount". He didn't give a figure on 4 Dec 2026;
+// $150 is our default until he does. Change it here and the page, the checkout and the
+// emails all follow.
+// ============================================================
+// .js extensions so the server (and the Stripe webhook) can load this file in plain Node.
+import { TOPS_SIZES, SHORTS_SIZES } from '../components/academy-shop/sizeData.js';
+
+export const PROGRAM = 'elite-program-2027'; // Stripe metadata.source
+export const PROGRAM_NAME = 'Elite Program 2027';
+export const FULL_NAME = 'Rajasthan Royals Academy Melbourne Elite Program 2027';
+export const PROGRAM_DATES_LABEL = '12 weeks from Tuesday 13 April 2027';
+export const ROUTE = '/elite-royals';
+export const SUCCESS_ROUTE = '/elite-royals/confirmed';
+
+export const PRICE = 2995; // dollars, incl. GST: the 2026 price, held for 2027
+export const DEPOSIT = 1000;
+export const INSTALMENT_EXTRA = 150; // default until Andy sets it (see above)
+export const TRAINING_SHIRT_CENTS = 2995; // UNIFORM_CATALOG.shirt, api/_lib/uniformPricing.js
+
+// Early bird: the badge and bar on the page. Melbourne is on daylight time (UTC+11).
+export const EARLY_BIRD_ENDS = '2026-12-24T12:59:59Z'; // 11:59:59pm Thu 24 Dec 2026, Melbourne
+export const BOOKINGS_CLOSE = '2027-04-12T13:59:59Z'; // 11:59:59pm Mon 12 Apr 2027 (AEST, UTC+10)
+
+// Instalments are taken at 9am Melbourne on the 1st of each month, January to June 2027.
+// Daylight time (UTC+11) ends on Sunday 4 April 2027, so May and June are UTC+10.
+export const INSTALMENT_DATES = [
+    '2027-01-01T09:00:00+11:00',
+    '2027-02-01T09:00:00+11:00',
+    '2027-03-01T09:00:00+11:00',
+    '2027-04-01T09:00:00+11:00',
+    '2027-05-01T09:00:00+10:00',
+    '2027-06-01T09:00:00+10:00',
+];
+
+export const PLAN_LABELS = {
+    full: 'Pay in full',
+    instalments: 'Deposit + monthly instalments',
+};
+
+// Free with pay in full.
+export const FREE_KIT = [
+    { key: 'cap', name: 'Royals Academy cap', short: 'Cap', oneSize: true },
+    { key: 'shirt', name: 'Royals Academy training shirt', short: 'Training shirt' },
+    { key: 'shorts', name: 'Royals Academy training shorts', short: 'Training shorts' },
+];
+const labels = (sizes) => [...(sizes?.junior || []), ...(sizes?.senior || [])].map((s) => s.label);
+export const SHIRT_SIZE_LABELS = labels(TOPS_SIZES);
+export const SHORTS_SIZE_LABELS = labels(SHORTS_SIZES);
+
+const t = (iso) => new Date(iso).getTime();
+const cents = (dollars) => Math.round(dollars * 100);
+
+export const isOpen = (now = new Date()) => new Date(now).getTime() <= t(BOOKINGS_CLOSE);
+export const earlyBirdLive = (now = new Date()) => new Date(now).getTime() <= t(EARLY_BIRD_ENDS);
+
+// Stripe needs a later payment to be at least 48 hours away; we allow three days.
+const laterDates = (now) => INSTALMENT_DATES.filter((d) => t(d) - new Date(now).getTime() > 3 * 24 * 60 * 60 * 1000);
+
+// The plans a family can choose right now, each with its full schedule (cents).
+// schedule[0] is "today"; later entries carry the ISO time Stripe charges them. The equal
+// monthly amount is rounded down to the cent and any leftover cents go on the deposit, so the
+// total is exact.
+export const plansFor = (now = new Date()) => {
+    if (!isOpen(now)) return [];
+    const plans = [{ id: 'full', label: PLAN_LABELS.full, totalCents: cents(PRICE), schedule: [{ due: null, cents: cents(PRICE) }], freeKit: true }];
+    const dates = laterDates(now);
+    if (dates.length) {
+        const totalCents = cents(PRICE + INSTALMENT_EXTRA);
+        const rest = totalCents - cents(DEPOSIT);
+        const each = Math.floor(rest / dates.length);
+        const deposit = cents(DEPOSIT) + (rest - each * dates.length);
+        plans.push({
+            id: 'instalments', label: PLAN_LABELS.instalments, totalCents,
+            schedule: [{ due: null, cents: deposit }, ...dates.map((due) => ({ due, cents: each }))],
+            freeKit: false,
+        });
+    }
+    return plans;
+};
+export const planFor = (id, now) => plansFor(now).find((p) => p.id === id) || null;
+
+// ---- Display ---------------------------------------------------------------------
+export const money = (c) => {
+    const v = c / 100;
+    return `$${v.toLocaleString('en-AU', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
+};
+export const dueLabel = (iso) =>
+    iso ? new Date(iso).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Australia/Melbourne' }) : 'Today';
+export const shortDue = (iso) =>
+    new Date(iso).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', timeZone: 'Australia/Melbourne' });
+
+// "6 monthly payments of $357.50, 1 Jan to 1 Jun"
+export const instalmentLine = (plan) => {
+    const later = plan.schedule.slice(1);
+    if (!later.length) return '';
+    return later.length === 1
+        ? `then ${money(later[0].cents)} on ${dueLabel(later[0].due)}`
+        : `then ${later.length} monthly payments of ${money(later[0].cents)}, ${shortDue(later[0].due)} to ${shortDue(later[later.length - 1].due)}`;
+};
+
+export const VENUES = [
+    { slug: 'mickleham', name: 'Mickleham', detail: 'Mickleham Indoor Sports Centre, Mickleham VIC 3064' },
+    { slug: 'ravenhall', name: 'Ravenhall', detail: 'M9 Cricket Centre, Ravenhall VIC' },
+];
+export const venueName = (slug) => VENUES.find((v) => v.slug === slug)?.name || slug;
+
+export const MIN_AGE = 8;
+export const MAX_AGE = 25;

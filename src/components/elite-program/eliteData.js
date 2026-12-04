@@ -17,7 +17,8 @@
 // Quotes are captioned exactly as spoken in the film. Never "Finding a way to WIN from
 // anywhere". Nothing about Mitch Clark / Paarl Royals until that news is public.
 //
-// DRAFT: this page is NOT approved.
+// LIVE (Andy, 4 Dec 2026: "start pushing this live to elite-royals"). Price, plans and free
+// kit: src/lib/eliteProgram2027.js. DRAFT shows amber 'to confirm' tags while editing.
 // While DRAFT is true:
 //   · a "Draft, awaiting approval" strip shows at the top,
 //   · every fact marked `tbc: true` shows a small "to confirm" tag beside it,
@@ -27,10 +28,10 @@
 // ─────────────────────────────────────────────────────────────
 
 export const ROUTE = '/elite-royals';
-export const DRAFT = true;
+export const DRAFT = false;
 // Flip only once the price, dates and venues are confirmed AND the bookings
 // table, server checkout, confirmation page and Purchase pixel are in (CLAUDE.md).
-export const BOOKINGS_OPEN = false;
+export const BOOKINGS_OPEN = true;
 
 export const PROGRAM = {
     name: 'Elite Program', // the film's end card (Andy, 3 Dec 2026: "just put the elite program")
@@ -47,25 +48,19 @@ export const PROGRAM = {
 export const CTA = 'Secure your place now'; // the film's end card (the early bird stays on this page, not in the film: Andy, 4 Dec 2026)
 
 // Venues: only ones Andy has confirmed may be listed publicly.
-export const VENUES = [
-    { slug: 'mickleham', name: 'Mickleham', detail: 'Mickleham Indoor Sports Centre, Mickleham VIC 3064', tbc: true },
-    { slug: 'ravenhall', name: 'Ravenhall', detail: 'M9 Cricket Centre, Ravenhall', tbc: true },
-];
+
 
 // PRICES, incl. GST. 2026 prices are confirmed; the 2027 standard price is not,
 // so the page never says "save $X" until Andy sets it (Australian Consumer Law:
 // a saving is only advertised against the price families will really pay later).
-export const PRICE = {
-    offer: 2995, // 2026 standard price, held for 2027 until the deadline
-    standard2027: null, // tbc
-};
+
 
 export const OFFER = {
     live: true,
-    badge: 'Early bird offer', // on the page only; Andy took it off the film's end card on 4 Dec 2026
+    badge: 'Early bird offer',
     headline: ['2026 set the standard.', '2027 will be our biggest program yet.'],
-    body: 'Secure your place with the early bird offer and pay the 2026 price for 2027. After the early bird deadline the 2027 price applies.',
-    deadline: '2026-12-24T23:59:00+11:00', // tbc: Andy sets the early bird deadline and terms
+    body: 'Early bird offer: secure your place at the 2026 price of $2,995. Pay in full and get a free cap, training shirt and shorts, or pay a $1,000 deposit and the rest monthly up to June.',
+    deadline: '2026-12-24T23:59:00+11:00', // EARLY_BIRD_ENDS in src/lib/eliteProgram2027.js
     deadlineLabel: 'midnight, Thursday 24 December 2026',
     deadlineShort: '24 Dec',
 };
@@ -192,7 +187,7 @@ export const INSIDE = {
     takeaways: {
         title: 'What every player takes away',
         items: ['A development plan', 'Their own data from the program', 'Video of their batting and bowling'],
-        note: 'Bat data recorded with Str8bat.',
+        note: '',
         noteTbc: true,
     },
     structure: [
@@ -234,8 +229,8 @@ export const COACHES = {
     people: [
         {
             name: 'Andy Crook',
-            role: 'Program lead',
-            roleTbc: true,
+            role: 'Rajasthan Royals Academy Melbourne',
+            roleTbc: false,
             img: '/assets/coaches/andy-crook-leader-v3.jpg',
             facts: ['Australian Institute of Sport', 'South Australia Redbacks', 'Lancashire and Northamptonshire', 'T20 Masters World Cup winner'],
         },
@@ -275,22 +270,19 @@ export const INCLUDED = [
     'Match Centre data and video of your player',
 ];
 
-export const PAY_OPTIONS = [
-    { key: 'full', label: 'Pay in full', note: 'One payment today.' },
-    { key: 'deposit', label: 'Deposit now, balance later', note: 'Locks in the 2026 price.', tbc: true },
-    { key: 'plan', label: 'Payment plan', note: 'Spread across the program.', tbc: true },
-];
+
 
 export const HEARD = ['Instagram or Facebook', 'Google', 'Email from the Academy', 'A coach', 'A friend or teammate', 'My club or school', 'Other'];
 
 export const FAQS = [
     { q: 'Is it just T20?', a: 'No. The Elite Program is designed to create modern all-format players. Players build the power, range and skills of the short formats, and learn to use them in every format of the game.' },
+    { q: 'How much is it, and what is the early bird offer?', a: 'The early bird offer holds the 2026 price of $2,995 incl. GST for the 2027 program. Pay in full and your player also gets a free Royals Academy cap, training shirt and training shorts.' },
+    { q: 'Can I pay in instalments?', a: 'Yes. Pay a $1,000 deposit today, then the rest in equal monthly payments on the 1st of each month, with the last one on 1 June 2027. Paying by instalments costs $150 more ($3,145 incl. GST in total). The payments come off the card you book with, automatically, and stop after the last one.' },
     { q: 'Who is the Elite Program for?', a: 'Players aged 8 and up who play club cricket and want to become modern all-format players.' },
-    { q: 'What level does my player need to be?', a: 'They should be playing regular club cricket. If you are unsure, text us and a coach will talk it through with you before you book.' },
-    { q: 'When does it start?', a: 'Tuesday 13 April 2027, for 12 weeks, at our Melbourne centres. Session days and times for each venue are shown before you pay.' },
-    { q: 'What if we miss a week?', a: 'Tell your coach as early as you can. Make-up options for each venue will be listed here before bookings open.' },
+    { q: 'Where and when is it?', a: 'Mickleham or Ravenhall, for 12 weeks from Tuesday 13 April 2027. We confirm session days and times for each venue before the program starts.' },
+    { q: 'What if we miss a week?', a: 'Tell your coach as early as you can and we will help your player catch up.' },
     { q: 'What is the refund policy?', a: 'Our Terms & Conditions set out refunds and changes. Nothing in them limits your rights under the Australian Consumer Law.' },
-    { q: 'What does my player need?', a: 'Their own cricket gear and the Royals Academy training shirt. If they do not have the shirt, it is added to your booking ($29.95 incl. GST).' },
+    { q: 'What does my player need?', a: 'Their own cricket gear and the Royals Academy training shirt. Pay in full and the shirt, shorts and cap are free; on instalments the shirt is $29.95 incl. GST if your player needs one.' },
 ];
 
 // The film's closing line and Sid's sign-off, as spoken.

@@ -6,17 +6,18 @@ import PartnerStack from '../power-game/PartnerStack';
 import StickyCTA from '../performance-squads/StickyCTA';
 import usePageAnalytics from '../../hooks/usePageAnalytics';
 import EliteForm from './EliteForm';
+import { plansFor, instalmentLine, INSTALMENT_EXTRA, money as centsMoney } from '../../lib/eliteProgram2027';
 import Tbc from './ui';
 import Carousel from './Carousel';
 import PromoCarousel from './PromoCarousel';
 import HomeNews from '../news/HomeNews';
 import {
-    ROUTE, DRAFT, PROGRAM, CTA, VENUES, PRICE, OFFER, offerLive, money, STORY, PROOF, PILLARS,
+    ROUTE, DRAFT, PROGRAM, CTA, OFFER, offerLive, STORY, PROOF, PILLARS,
     PILLARS_HEADING, INSIDE, VIDEOS, FILM, COACHES, GALLERY, INCLUDED, FAQS, FINAL, PROMO_SLIDES, NEWS,
 } from './eliteData';
 
 // ─────────────────────────────────────────────────────────────
-// ELITE PROGRAM 2027 — /elite-royals (DRAFT until Andy approves)
+// ELITE PROGRAM 2027 — /elite-royals (live, taking bookings: Andy, 4 Dec 2026)
 //
 // Order (mobile first), told as one story: early bird bar → promo carousel hero (one slide
 // per part of the 12 weeks) → proof → film → the game has changed →
@@ -331,21 +332,33 @@ const Price = () => (
                     <>
                         <H2 className="mt-4">{OFFER.headline[0]} <span className="text-rr-pink">{OFFER.headline[1]}</span></H2>
                         <p className="mt-5 max-w-md text-base font-semibold leading-relaxed text-white/90">{OFFER.body}</p>
-                        <p className="mt-4 text-sm font-black uppercase tracking-widest text-white">Offer ends {OFFER.deadlineLabel}<Tbc /></p>
+                        <p className="mt-4 text-sm font-black uppercase tracking-widest text-white">Early bird offer ends {OFFER.deadlineLabel}</p>
                     </>
                 ) : <H2 className="mt-4">One price. Everything in it.</H2>}
             </div>
             <div className="rounded-3xl border border-white/20 bg-rr-navy/75 p-7 backdrop-blur-sm sm:p-9">
                 <p className="text-xs font-black uppercase tracking-widest text-rr-light-pink">{PROGRAM.name} {PROGRAM.year}, per player</p>
-                <p className="mt-2 text-6xl font-black leading-none text-white sm:text-7xl">{money(PRICE.offer)}</p>
-                <p className="mt-2 text-sm font-bold text-white/80">incl. GST. The 2026 price, held for 2027.<Tbc /></p>
-                <ul className="mt-6 space-y-3 border-t border-white/15 pt-6">
+                <p className="mt-2 text-6xl font-black leading-none text-white sm:text-7xl">$2,995</p>
+                <p className="mt-2 text-sm font-bold text-white/80">incl. GST. The 2026 price, held for 2027.</p>
+                <div className="mt-6 space-y-3 border-t border-white/15 pt-6">
+                    {plansFor().map((p) => (
+                        <div key={p.id} className={`rounded-2xl px-4 py-3 ${p.id === 'full' ? 'bg-rr-pink/20 ring-1 ring-rr-pink' : 'bg-white/10'}`}>
+                            <p className="flex items-baseline justify-between gap-3 text-sm font-black uppercase tracking-wider text-white">{p.label}<span className="tabular-nums">{centsMoney(p.totalCents)}</span></p>
+                            <p className="mt-1 text-xs font-semibold text-white/85">
+                                {p.id === 'full'
+                                    ? <>One payment. <b className="text-rr-light-pink">Free cap, training shirt and shorts.</b></>
+                                    : <>{centsMoney(p.schedule[0].cents)} deposit today, {instalmentLine(p)}. Includes ${INSTALMENT_EXTRA} for paying by instalments.</>}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+                <ul className="mt-6 space-y-3">
                     {INCLUDED.map((t) => (
                         <li key={t} className="flex gap-3 text-sm font-semibold text-white"><Check className="mt-0.5 h-4 w-4 shrink-0 text-rr-pink" strokeWidth={3} />{t}</li>
                     ))}
                 </ul>
                 <p className="mt-3 text-xs font-medium text-white/70">
-                    Players train in the Royals Academy training shirt. If your player needs one it is $29.95 incl. GST, added at booking. No other fees.
+                    Players train in the Royals Academy training shirt. It's free when you pay in full; on instalments it's $29.95 incl. GST if your player needs one. No other fees.
                 </p>
                 <Btn className="mt-7 w-full">{CTA}</Btn>
             </div>
@@ -419,7 +432,7 @@ const EliteProgram = () => {
                 <div id="photos"><Photos /></div>
                 <div id="news"><News /></div>
                 <div id="price"><Price /></div>
-                <div id="register-pay" className="scroll-mt-24"><EliteForm venues={VENUES} /></div>
+                <div id="register-pay" className="scroll-mt-24"><EliteForm /></div>
                 <div id="faq"><Faq /></div>
                 <div id="final"><Final /></div>
                 <div id="partners"><PartnerStack theme="dark" /></div>
