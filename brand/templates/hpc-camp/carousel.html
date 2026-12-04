@@ -43,6 +43,7 @@ else if(P.kind==='cta') tx=`<div class="lab">Rajasthan Royals Academy Melbourne<
  <div class="meta" style="color:#E11F8F;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:30px;margin-top:14px">Transform your game and your life</div>
  <div class="cta"><b>REGISTER NOW</b><i>RRAMELBOURNE.COM/TOURS</i></div>`;
 else tx=`<div class="lab">${P.lab}</div><div class="rule"></div><div class="t">${P.t}</div><div class="b">${P.b}</div>`;
+if(P.story){const st=document.createElement("style");st.textContent=".f{height:1920px!important}.logo{top:290px!important}.num{top:300px!important}.cap{top:336px!important}.tx{bottom:420px!important}"+(P.kind==="cta"?"":".sh{background:linear-gradient(0deg,rgba(0,20,52,.97) 0%,rgba(0,20,52,.9) 34%,rgba(0,20,52,.3) 50%,rgba(0,20,52,0) 60%),linear-gradient(180deg,rgba(0,20,52,.85) 0%,rgba(0,20,52,.6) 20%,rgba(0,20,52,0) 30%)!important}");document.head.appendChild(st)}
 document.body.innerHTML=`<div class="f">
 ${P.photo?`<img class="ph" src="${P.base||"photos/"}${P.photo}" style="object-position:${P.pos||'50% 50%'}">`:''}
 <div class="sh" style="${shade?'background:'+shade:''}${P.kind==='cta'&&P.photo?';opacity:.88':''}"></div>
