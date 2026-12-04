@@ -5,7 +5,7 @@ import { getAttribution } from '../../lib/attribution';
 import ITBookNowCard from './ITBookNowCard';
 import { track as pixel } from '../../lib/metaPixel';
 import {
-    openSessions, sessionById, fmtSessionLabel, validateRegistration, buildIcs, ROLES, AGE_BANDS, MEMBER_OPTIONS, MAX,
+    openSessions, sessionById, fmtSessionLabel, validateRegistration, buildIcs, ROLES, AGE_BANDS, MEMBER_OPTIONS, CRICKET_LEVELS, MAX,
 } from '../../lib/hpcInfoNight';
 
 // Sign-up for a free HPC Camp 2027 info night (/tours/info-night).
@@ -33,16 +33,17 @@ const Field = ({ id, title, value, onChange, error, type = 'text', placeholder, 
 );
 
 // Pill radios for short choices (age band, member).
-const Pills = ({ id, title, options, value, onChange, error }) => (
+// optional: tapping the chosen option again clears it. cols: 2 for longer labels.
+const Pills = ({ id, title, options, value, onChange, error, optional = false, cols = 3 }) => (
     <div data-error={!!error}>
-        <p id={id} className={label}>{title} <Req /></p>
-        <div role="radiogroup" aria-labelledby={id} className="grid grid-cols-3 gap-2">
+        <p id={id} className={label}>{title} {optional ? <Optional /> : <Req />}</p>
+        <div role="radiogroup" aria-labelledby={id} className={`grid ${cols === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-2`}>
             {options.map((o) => {
                 const on = value === o.value;
                 return (
                     <button
-                        key={o.value} type="button" role="radio" aria-checked={on} onClick={() => onChange(o.value)} data-value={o.value}
-                        className={`h-12 rounded-xl border-2 text-sm font-black transition-colors ${on ? 'border-rr-pink bg-rr-pink text-white' : `${error ? 'border-red-300' : 'border-slate-200'} bg-slate-50 text-rr-dark hover:border-rr-pink/60`}`}
+                        key={o.value} type="button" role="radio" aria-checked={on} onClick={() => onChange(optional && on ? '' : o.value)} data-value={o.value}
+                        className={`min-h-12 px-2 py-2 rounded-xl border-2 text-sm font-black transition-colors ${on ? 'border-rr-pink bg-rr-pink text-white' : `${error ? 'border-red-300' : 'border-slate-200'} bg-slate-50 text-rr-dark hover:border-rr-pink/60`}`}
                     >
                         {o.label}
                     </button>
@@ -53,7 +54,7 @@ const Pills = ({ id, title, options, value, onChange, error }) => (
     </div>
 );
 
-const EMPTY = { session_id: '', parent_name: '', email: '', mobile: '', attendee_role: '', player_age_band: '', player_name: '', academy_member: '', suburb: '', question: '', consent_emails: false, website: '' };
+const EMPTY = { session_id: '', parent_name: '', email: '', mobile: '', attendee_role: '', player_age_band: '', player_name: '', academy_member: '', cricket_level: '', suburb: '', question: '', consent_emails: false, website: '' };
 
 const downloadIcs = (session, id) => {
     try {
@@ -219,6 +220,7 @@ const ITInfoNightForm = ({ onTrack, now, scrollTargetId = 'register' }) => {
                 <Pills id="in-role" title="Who’s coming?" options={ROLES} value={f.attendee_role} onChange={set('attendee_role')} error={errors.attendee_role} />
                 <Pills id="in-age" title="Player’s age" options={AGE_BANDS} value={f.player_age_band} onChange={set('player_age_band')} error={errors.player_age_band} />
                 <Field id="in-player" title="Player’s name (if it’s not you)" optional value={f.player_name} onChange={set('player_name')} placeholder="First name is fine" autoComplete="off" maxLength={MAX.player_name} />
+                <Pills id="in-level" title="Highest level the player plays now" optional cols={2} options={CRICKET_LEVELS} value={f.cricket_level} onChange={set('cricket_level')} />
                 <Pills id="in-member" title="Is the player an Academy member?" options={MEMBER_OPTIONS} value={f.academy_member} onChange={set('academy_member')} error={errors.academy_member} />
                 <div>
                     <label htmlFor="in-question" className={label}>Anything you’d like us to cover? <Optional /></label>

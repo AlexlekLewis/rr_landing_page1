@@ -85,6 +85,15 @@ export const MEMBER_OPTIONS = [
     { value: 'not-sure', label: 'Not sure' },
 ];
 
+// Optional (Andy, 5 Dec 2026): the highest level the player plays now.
+export const CRICKET_LEVELS = [
+    { value: 'starting', label: 'Just starting out' },
+    { value: 'club-junior', label: 'Club juniors' },
+    { value: 'club-senior', label: 'Club seniors' },
+    { value: 'premier', label: 'Premier Cricket' },
+    { value: 'rep', label: 'Representative' },
+];
+
 // Field length caps (the API trims to these; the database checks them too).
 export const MAX = { parent_name: 120, email: 200, mobile: 30, player_name: 120, suburb: 80, question: 1000 };
 
@@ -173,6 +182,8 @@ export function validateRegistration(body = {}, { now = new Date(), checkSession
     const question = str(body.question, MAX.question);
     // Optional (Andy, 5 Dec 2026): so we can see which parts of Melbourne the ads reach.
     const suburb = str(body.suburb, MAX.suburb);
+    const levelRaw = str(body.cricket_level, 20);
+    const cricket_level = CRICKET_LEVELS.some((l) => l.value === levelRaw) ? levelRaw : null;
 
     if (!session_id) errors.session_id = 'Please choose a night.';
     else if (!sessionById(session_id)) errors.session_id = 'Please choose one of the nights shown.';
@@ -199,6 +210,7 @@ export function validateRegistration(body = {}, { now = new Date(), checkSession
             player_age_band,
             academy_member,
             suburb: suburb || null,
+            cricket_level,
             question: question || null,
             consent_emails: body.consent_emails === true,
         },
