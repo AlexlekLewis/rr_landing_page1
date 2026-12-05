@@ -127,6 +127,7 @@ export const NEWS_STORIES = [
         heroImage: `${IMG}/rra-xi-v-fitzroy-hero.jpg`,
         heroAlt: 'A batter swings hard in front of the Power League and rramelbourne.com boundary banner',
         gallery: [
+            { src: `${IMG}/rra-xi-v-fitzroy-final-xi.jpg`, alt: 'RRA Melbourne XI v Fitzroy Doncaster U16: the final XI' },
             { src: `${IMG}/rra-xi-v-fitzroy-bowler.jpg`, alt: 'A bowler runs in with the rramelbourne.com banner behind' },
             { src: `${IMG}/rra-xi-v-fitzroy-team.jpg`, alt: 'Academy players walk off in front of the rramelbourne.com and Whitewall banners' },
             { src: `${IMG}/rra-xi-v-fitzroy-banner.jpg`, alt: 'An Academy player in front of the Rajasthan Royals Academy banner' },
@@ -138,7 +139,7 @@ export const NEWS_STORIES = [
             '“These are the types of games we want our players to have the opportunity to play in,” Academy Director Andy Crook said. “Showcase games like this let players from our programs across the year, and from our Performance Squads, show what they can do in a different environment, outside the Power League.”',
             '“Playing a Dowling Shield side over 20 overs is a real test, and exactly the kind of challenge we want for the group.”',
             'Captain-coach Jinang Shah leads the side, and Andy Edwards comes in on the back of consecutive club hundreds for Mill Park.',
-            'Squad: Jinang Shah (c, captain-coach), Andy Edwards, Aston Burns, Ryan Setia, Leith Salwathura, Priyam Sharma, Harry Hume (wk), Veersumatt Singh Sidhu, Jake Frederiksen, Aarnav Porwal, Cooper Lewin, Jake Keena.',
+            'Final XI: Andy Edwards, Aston Burns (wk), Ryan Setia, Leith Salwathura, Priyam Sharma, Veersumatt Singh Sidhu, Jake Frederiksen, Aarnav Porwal, Jake Keena, Cooper Lewin, Jinang Shah (c, captain-coach).',
             'Play starts at 9:30am on Sunday 6 December at Schramms Reserve, Ground 2.',
         ),
     },
