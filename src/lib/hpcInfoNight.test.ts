@@ -1,7 +1,7 @@
 // HPC Camp 2027 info nights: sessions, Melbourne labels, validation, .ics and
 // the reminder timing the cron runs on.
 import { describe, it, expect } from 'vitest';
-import {
+import { validateDetails,
     SESSIONS, openSessions, isOpen, fmtSessionLabel, fmtSessionLong, validateRegistration, normMobile,
     buildIcs, dueEmail, nextOpenSession, isEarlyBird, parseLinks, sessionById,
 } from './hpcInfoNight.js';
@@ -147,5 +147,22 @@ describe('helpers', () => {
         expect(parseLinks('{"2026-12-16":"https://zoom.us/j/1","x":"http://bad","y":3}')).toEqual({ '2026-12-16': 'https://zoom.us/j/1' });
         expect(parseLinks('not json')).toEqual({});
         expect(parseLinks(undefined)).toEqual({});
+    });
+});
+
+describe('validateDetails (thank-you screen extras)', () => {
+    const id = '53bda75c-1234-4abc-8def-0123456789ab';
+    it('keeps only the filled optional fields', () => {
+        const d = validateDetails({ id, suburb: ' Truganina ', cricket_level: 'premier', question: '' });
+        expect(d).toEqual({ ok: true, id, set: { suburb: 'Truganina', cricket_level: 'premier' } });
+    });
+    it('rejects a bad id, an empty send, and unknown levels', () => {
+        expect(validateDetails({ id: 'abc', suburb: 'x' }).ok).toBe(false);
+        expect(validateDetails({ id }).ok).toBe(false);
+        expect(validateDetails({ id, cricket_level: 'tests' }).ok).toBe(false);
+    });
+    it('cannot touch other columns', () => {
+        const d = validateDetails({ id, suburb: 'x', email: 'a@b.com', academy_member: 'yes' });
+        expect(Object.keys(d.set)).toEqual(['suburb']);
     });
 });
