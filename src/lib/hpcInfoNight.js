@@ -217,6 +217,23 @@ export function validateRegistration(body = {}, { now = new Date(), checkSession
     };
 }
 
+// Optional extras asked on the thank-you screen, after the place is saved (Andy, 6 Dec 2026:
+// shorter form before sign-up). Only these four columns can be changed this way.
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export function validateDetails(body = {}) {
+    const id = str(body.id, 40);
+    if (!UUID_RE.test(id)) return { ok: false };
+    const levelRaw = str(body.cricket_level, 20);
+    const clean = {
+        player_name: str(body.player_name, MAX.player_name) || null,
+        suburb: str(body.suburb, MAX.suburb) || null,
+        cricket_level: CRICKET_LEVELS.some((l) => l.value === levelRaw) ? levelRaw : null,
+        question: str(body.question, MAX.question) || null,
+    };
+    const set = Object.fromEntries(Object.entries(clean).filter(([, v]) => v !== null));
+    return { ok: Object.keys(set).length > 0, id, set };
+}
+
 // ---- Calendar file ------------------------------------------------------------------------
 const icsDate = (d) => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 const icsText = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');

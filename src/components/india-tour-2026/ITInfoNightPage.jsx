@@ -61,6 +61,20 @@ const ITInfoNightPage = () => {
                             <span className="mt-2.5 h-px w-8 bg-gradient-to-r from-rr-pink to-rr-blue shrink-0" />
                             <span>Rajasthan Royals High Performance Centre Camp · Nagpur · 27 March – 10 April 2027</span>
                         </motion.p>
+                        {/* Date and button straight after the headline, so they show on the first phone screen (Andy, 6 Dec 2026). */}
+                        {next && (
+                            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
+                                className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
+                                <button type="button" onClick={scrollToForm} data-cta="hero-save-place"
+                                    className="group bg-rr-pink hover:bg-rr-light-pink text-white font-black uppercase tracking-widest px-8 py-4 rounded-full transition-all duration-300 hover:shadow-[0_0_28px_rgba(229,6,149,0.45)] inline-flex items-center justify-center gap-3 w-full sm:w-auto">
+                                    Save my free place
+                                    <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                                </button>
+                                <span className="flex items-center justify-center sm:justify-start gap-2 text-sm text-white/75 font-bold">
+                                    <CalendarDays className="w-4 h-4 text-rr-pink" /> Next: {fmtSessionLabel(next)} Melbourne time
+                                </span>
+                            </motion.div>
+                        )}
                         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }}
                             className="mt-5 text-base md:text-xl text-white/80 font-medium leading-relaxed max-w-2xl">
                             For players aged 12 to 24 and their parents. 45 minutes online with your hosts, Andy Crook and Alex Lewis: the daily program, the coaches, safety and supervision, prices and payment plans. Bring your questions.
@@ -78,19 +92,6 @@ const ITInfoNightPage = () => {
                                 </div>
                             ))}
                         </motion.div>
-                        {next && (
-                            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
-                                className="mt-7 flex flex-col sm:flex-row sm:items-center gap-4">
-                                <button type="button" onClick={scrollToForm} data-cta="hero-save-place"
-                                    className="group bg-rr-pink hover:bg-rr-light-pink text-white font-black uppercase tracking-widest px-8 py-4 rounded-full transition-all duration-300 hover:shadow-[0_0_28px_rgba(229,6,149,0.45)] inline-flex items-center justify-center gap-3 w-full sm:w-auto">
-                                    Save my place
-                                    <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                                </button>
-                                <span className="flex items-center justify-center sm:justify-start gap-2 text-sm text-white/75 font-bold">
-                                    <CalendarDays className="w-4 h-4 text-rr-pink" /> Next: {fmtSessionLabel(next)} Melbourne time
-                                </span>
-                            </motion.div>
-                        )}
                         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.25 }}
                             className="mt-4 text-sm text-white/75 font-semibold">
                             Don’t want to wait? <a href="/tours#register" data-cta="hero-book-now" className="text-white font-black underline decoration-rr-pink decoration-2 underline-offset-4 hover:text-rr-pink">Secure your place now</a>
