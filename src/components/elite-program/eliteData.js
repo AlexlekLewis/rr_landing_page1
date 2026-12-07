@@ -85,10 +85,10 @@ export const HERO = {
 export const PROMO_SLIDES = [
     {
         key: 'program', tab: 'Elite Program', h1: true, wide: true, kicker: 'Rajasthan Royals Academy Melbourne',
-        title: ['Welcome to the', 'Elite Program 2027.'], accent: 1,
+        title: ['Welcome to the', 'Elite Program', '2027.'], accent: 1,
         line: 'Designed to build cricketers for the modern game: all\u2011format players who score 360, hit with power, bowl with speed and spin, and field at the highest level. This isn\u2019t just a coaching session. This is the Royals environment.',
         facts: 'Starts Tuesday 13 April 2027 · 12 weeks · Ravenhall · Mickleham · Hallam',
-        img: '/assets/elite-program/squad-together.webp', alt: 'The Elite Program squad together in the nets, padded up', pos: '50% 40%', layout: 'bottom',
+        img: '/assets/elite-program/squad-huddle.webp', alt: 'Elite Program players and their coach in a huddle, arms around each other, smiling', pos: '50% 30%', layout: 'split',
     },
     {
         key: '360', tab: '360 power hitting', kicker: 'Inside the 12-week program · Power · 360',
@@ -219,11 +219,32 @@ export const INSIDE = {
 // `ready: false` until the final render is approved and copied here as FILM.src.
 export const FILM = {
     title: 'Elite Program 2027',
+    // Draft 15 from the Video Studio agent, approved by Andy 4 Dec 2026 (9:16, 1:46).
+    // Web encode 1080x1920 H.264, ~22 MB, faststart.
     src: '/assets/elite-program/elite-program-2027-film.mp4',
-    poster: '/assets/elite-program/film-poster.webp', // portrait, like the film
-    ready: false,
-    // The film's on-screen cards for its closing line, shown beside it.
-    cards: ['Designed to create modern all\u2011format players', '2026 set the standard', '2027 · our biggest program yet', 'Don\u2019t miss out'],
+    poster: '/assets/elite-program/film-poster-2027.webp',
+    length: '1:46',
+    ready: true,
+};
+
+// WHO IT'S FOR. Andy, 7 Dec 2026: "pose questions ... what problem are we solving ... that'll be
+// a thing that we use in our adverts as well." The same questions run in the Meta ads, so
+// keep them word for word in step with the ad copy.
+export const QUESTIONS = {
+    eyebrow: 'Who it\u2019s for',
+    title: ['Is this', 'you?'],
+    items: [
+        'Did your T20 season not go the way you wanted?',
+        'Is your strike rate holding you back?',
+        'Do you get tied down in the powerplay, or go too hard and get out?',
+        'Can you clear the infield, and the rope, when the game needs it?',
+        'Do you leak runs bowling in the powerplay or at the death?',
+        'Can you score all around the ground, or do bowlers know exactly where to set the field?',
+        'When the game changes, do you change with it?',
+        'Are you a one-format player in an all-format game?',
+    ],
+    answer: 'If you said yes to any of these, the Elite Program is built for you.',
+    answerLine: '12 weeks to build the power, range, skills and game sense the modern game demands, coached the Royals way.',
 };
 
 // Clips: all from the program's own footage (Drive: General 2026 Content / 23/04/26 RR

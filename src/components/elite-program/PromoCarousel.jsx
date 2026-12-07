@@ -75,13 +75,15 @@ const PromoCarousel = ({ slides, renderCta, renderBadge }) => {
             <article key={`${s.key}-${i}`} aria-roledescription="slide" aria-label={`${((i - 1 + n) % n) + 1} of ${n}`} aria-hidden={clone || !isActive || undefined}
                 className={`relative w-[88vw] max-w-[1180px] shrink-0 overflow-hidden rounded-md bg-rr-navy text-white transition-[filter] duration-500 sm:aspect-[16/9] sm:w-[84vw] ${isActive ? '' : 'brightness-[.7]'}`}>
                 <img src={s.img} alt={clone ? '' : s.alt} loading={i <= 2 ? 'eager' : 'lazy'} fetchPriority={i === 1 ? 'high' : undefined}
-                    className="aspect-[16/10] w-full object-cover sm:absolute sm:inset-0 sm:aspect-auto sm:h-full" style={{ objectPosition: s.pos }} />
-                <div className="absolute inset-0 hidden sm:block" style={{ backgroundImage: s.layout === 'bottom'
+                    className={`aspect-[16/10] w-full object-cover sm:absolute sm:aspect-auto sm:h-full ${s.layout === 'split' ? 'sm:inset-y-0 sm:right-0 sm:left-auto sm:w-[58%]' : 'sm:inset-0'}`} style={{ objectPosition: s.pos }} />
+                <div className="absolute inset-0 hidden sm:block" style={{ backgroundImage: s.layout === 'split'
+                    ? 'linear-gradient(90deg, rgba(0,18,51,1) 0%, rgba(0,18,51,1) 42%, rgba(0,18,51,.55) 50%, rgba(0,18,51,0) 60%)'
+                    : s.layout === 'bottom'
                     ? 'linear-gradient(0deg, rgba(0,18,51,.97) 0%, rgba(0,18,51,.88) 45%, rgba(0,18,51,.35) 66%, rgba(0,18,51,0) 82%)'
                     : 'linear-gradient(90deg, rgba(0,18,51,.94) 0%, rgba(0,18,51,.72) 40%, rgba(0,18,51,0) 72%)' }} />
-                <div className={`relative flex flex-col gap-3 p-5 sm:absolute sm:bottom-0 sm:left-0 ${s.layout === 'bottom' ? 'sm:max-w-[78%]' : s.wide ? 'sm:max-w-[66%]' : 'sm:max-w-[56%]'} sm:p-12`}>
+                <div className={`relative flex flex-col gap-3 p-5 sm:absolute sm:bottom-0 sm:left-0 ${s.layout === 'bottom' ? 'sm:max-w-[78%]' : s.layout === 'split' ? 'sm:max-w-[46%]' : s.wide ? 'sm:max-w-[66%]' : 'sm:max-w-[56%]'} sm:p-12`}>
                     <span className={`text-[11px] font-black uppercase tracking-[0.25em] ${s.layout === 'bottom' ? 'text-white' : 'text-rr-light-pink'}`}>{s.kicker}</span>
-                    <Heading className="text-[30px] font-black uppercase leading-[0.92] tracking-tight sm:text-[clamp(34px,4.2vw,64px)]">
+                    <Heading className={`text-[30px] font-black uppercase leading-[0.92] tracking-tight ${s.layout === 'split' ? 'sm:text-[clamp(28px,3vw,44px)]' : 'sm:text-[clamp(34px,4.2vw,64px)]'}`}>
                         {s.title.map((t, k) => <span key={t} className={`block ${k === s.accent ? 'text-rr-pink' : ''}`}>{t}</span>)}
                     </Heading>
                     <p className="max-w-[520px] text-sm font-semibold leading-relaxed text-white/90 sm:text-base">{s.line}</p>
