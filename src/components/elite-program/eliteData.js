@@ -221,8 +221,16 @@ export const FILM = {
     title: 'Elite Program 2027',
     // Draft 15 from the Video Studio agent, approved by Andy 4 Dec 2026 (9:16, 1:46).
     // Web encode 1080x1920 H.264, ~22 MB, faststart.
+    // Portrait (9:16): phones and small screens. Andy, 8 Dec 2026: never change this version.
     src: '/assets/elite-program/elite-program-2027-film.mp4',
     poster: '/assets/elite-program/film-poster-2027.webp',
+    // Landscape (16:9): desktop and wide screens, rebuilt from the same edit by the Video Studio.
+    // Until it lands (wide.ready false), every screen gets the portrait film.
+    wide: {
+        src: '/assets/elite-program/elite-program-2027-film-16x9.mp4',
+        poster: '/assets/elite-program/film-poster-2027-16x9.webp',
+        ready: false,
+    },
     length: '1:46',
     ready: true,
 };

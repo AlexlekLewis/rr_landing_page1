@@ -270,48 +270,71 @@ const Entry = () => (
 
 // The film and who it's for (Andy, 7 Dec 2026): the Video Studio's Elite Program 2027 film
 // beside the questions the program answers. The same questions run in the ads.
-const FilmPlayer = () => {
+// Wide screens (1024px and up) get the 16:9 film once it exists; everything else gets the
+// portrait film. Chosen once on load so a playing video never swaps under the viewer.
+const WIDE_QUERY = '(min-width: 1024px)';
+const useWideFilm = () => {
+    const [wide] = useState(() => FILM.wide.ready && typeof window !== 'undefined' && window.matchMedia?.(WIDE_QUERY).matches);
+    return wide;
+};
+
+const FilmPlayer = ({ wide }) => {
     const ref = useRef(null);
     const [playing, setPlaying] = useState(false);
+    const v = wide ? FILM.wide : FILM;
     const start = () => { setPlaying(true); requestAnimationFrame(() => ref.current?.play().catch(() => {})); };
     return (
-        <div className="relative mx-auto aspect-[9/16] w-full max-w-[380px] overflow-hidden rounded-3xl bg-black shadow-2xl shadow-black/50 ring-1 ring-white/10">
-            <video ref={ref} data-elite-video className="h-full w-full object-cover" controls={playing} playsInline preload="metadata" poster={FILM.poster}
+        <div className={`relative mx-auto w-full overflow-hidden bg-black shadow-2xl shadow-black/50 ring-1 ring-white/10 ${wide ? 'aspect-video rounded-2xl' : 'aspect-[9/16] max-w-[380px] rounded-3xl'}`}>
+            <video ref={ref} data-elite-video className="h-full w-full object-cover" controls={playing} playsInline preload="metadata" poster={v.poster}
                 onPlay={(e) => document.querySelectorAll('[data-elite-video]').forEach((el) => { if (el !== e.currentTarget) el.pause(); })}>
-                <source src={FILM.src} type="video/mp4" />
+                <source src={v.src} type="video/mp4" />
             </video>
             {!playing && (
                 <button type="button" onClick={start} className="group absolute inset-0 flex flex-col items-center justify-center bg-rr-dark/15 transition-colors hover:bg-rr-dark/5" aria-label={`Play the ${FILM.title} film, ${FILM.length}`}>
                     <span className="absolute left-4 top-4 rounded-full bg-rr-dark/80 px-3 py-1 text-[11px] font-black uppercase tracking-[0.2em] text-white">The film · {FILM.length}</span>
-                    <span className="-mt-16 flex h-20 w-20 items-center justify-center rounded-full bg-rr-pink shadow-lg ring-4 ring-white/20 transition-transform group-hover:scale-105"><Play className="ml-1 h-9 w-9 fill-white text-white" /></span>
+                    <span className={`flex h-20 w-20 items-center justify-center rounded-full bg-rr-pink shadow-lg ring-4 ring-white/20 transition-transform group-hover:scale-105 ${wide ? 'sm:h-24 sm:w-24' : '-mt-16'}`}><Play className="ml-1 h-9 w-9 fill-white text-white" /></span>
                 </button>
             )}
         </div>
     );
 };
 
-const FilmAndQuestions = () => (
-    <section className="relative overflow-hidden bg-rr-dark py-20 sm:py-28">
-        <img src={LION} alt="" aria-hidden="true" className="pointer-events-none absolute -left-24 top-1/2 h-[120%] w-auto -translate-y-1/2 opacity-[0.05]" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[380px_1fr] lg:gap-16">
-            <FilmPlayer />
-            <div>
-                <Eyebrow>{QUESTIONS.eyebrow}</Eyebrow>
-                <H2 className="mt-4">{QUESTIONS.title[0]} <span className="text-rr-pink">{QUESTIONS.title[1]}</span></H2>
-                <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
-                    {QUESTIONS.items.map((q) => (
-                        <li key={q} className="flex gap-4 py-3.5 text-base font-bold leading-snug text-white sm:text-lg">
-                            <span aria-hidden="true" className="mt-0.5 font-black text-rr-pink">?</span>{q}
-                        </li>
-                    ))}
-                </ul>
-                <p className="mt-8 text-xl font-black uppercase leading-tight tracking-tight text-white sm:text-2xl">{QUESTIONS.answer}</p>
-                <p className="mt-3 max-w-xl text-base font-medium leading-relaxed text-white/75">{QUESTIONS.answerLine}</p>
-                <SectionCta />
-            </div>
-        </div>
-    </section>
+const Questions = ({ wide }) => (
+    <div>
+        <Eyebrow>{QUESTIONS.eyebrow}</Eyebrow>
+        <H2 className="mt-4">{QUESTIONS.title[0]} <span className="text-rr-pink">{QUESTIONS.title[1]}</span></H2>
+        <ul className={`mt-8 border-y border-white/10 ${wide ? 'grid grid-cols-2 gap-x-10 [&>li]:border-b [&>li]:border-white/10 [&>li:nth-last-child(-n+2)]:border-b-0' : 'divide-y divide-white/10'}`}>
+            {QUESTIONS.items.map((q) => (
+                <li key={q} className="flex gap-4 py-3.5 text-base font-bold leading-snug text-white sm:text-lg">
+                    <span aria-hidden="true" className="mt-0.5 font-black text-rr-pink">?</span>{q}
+                </li>
+            ))}
+        </ul>
+        <p className="mt-8 text-xl font-black uppercase leading-tight tracking-tight text-white sm:text-2xl">{QUESTIONS.answer}</p>
+        <p className="mt-3 max-w-xl text-base font-medium leading-relaxed text-white/75">{QUESTIONS.answerLine}</p>
+        <SectionCta />
+    </div>
 );
+
+const FilmAndQuestions = () => {
+    const wide = useWideFilm();
+    return (
+        <section className="relative overflow-hidden bg-rr-dark py-20 sm:py-28">
+            <img src={LION} alt="" aria-hidden="true" className="pointer-events-none absolute -left-24 top-1/2 h-[120%] w-auto -translate-y-1/2 opacity-[0.05]" />
+            {wide ? (
+                <div className="relative mx-auto max-w-6xl px-8">
+                    <FilmPlayer wide />
+                    <div className="mt-16"><Questions wide /></div>
+                </div>
+            ) : (
+                <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[380px_1fr] lg:gap-16">
+                    <FilmPlayer />
+                    <Questions />
+                </div>
+            )}
+        </section>
+    );
+};
 
 const News = () => (
     <div className="[&_[data-home-news]]:bg-white">
