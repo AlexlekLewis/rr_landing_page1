@@ -88,7 +88,7 @@ export const PROMO_SLIDES = [
         title: ['Welcome to the', 'Elite Program', '2027.'], accent: 1,
         line: 'Designed to build cricketers for the modern game: all\u2011format players who score 360, hit with power, bowl with speed and spin, and field at the highest level. This isn\u2019t just a coaching session. This is the Royals environment.',
         facts: 'Starts Tuesday 13 April 2027 · 12 weeks · Ravenhall · Mickleham · Hallam',
-        img: '/assets/elite-program/squad-huddle.webp', alt: 'Elite Program players and their coach in a huddle, arms around each other, smiling', pos: '50% 30%', layout: 'split',
+        img: '/assets/elite-program/squad-huddle.webp', alt: 'The Elite Program squad and coaches in a huddle, arms around each other', pos: '50% 25%', layout: 'split',
     },
     {
         key: '360', tab: '360 power hitting', kicker: 'Inside the 12-week program · Power · 360',
@@ -284,7 +284,7 @@ export const COACHES = {
 // clips mixed; short clips play muted on a loop when they're on screen, interviews have sound.
 const A = '/assets/elite-program/';
 export const HIGHLIGHTS = [
-    { type: 'photo', src: A + 'squad-together.webp', caption: 'The squad, together' },
+    { type: 'photo', src: A + 'squad-together.webp', caption: 'One squad' },
     { type: 'clip', src: A + 'clip-power.mp4', poster: A + 'power-hit.webp', caption: 'Power' },
     { type: 'interview', src: A + 'video-andy-qa.mp4', poster: A + 'video-andy-qa.webp', caption: 'Andy Crook on the program' },
     { type: 'clip', src: A + 'clip-sweep.mp4', poster: A + 'score-360-sweep.webp', caption: '360' },
