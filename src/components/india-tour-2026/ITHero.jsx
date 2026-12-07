@@ -113,8 +113,12 @@ const ITHero = ({ copy }) => {
                 transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
                 className="order-4 lg:hidden mt-7 mb-2"
             >
-                {/* Phones: the 9:16 film (Andy, 2 Dec 2026), replacing the photo pair. */}
-                <ITHeroFilm variant="tall" className="w-[72%] max-w-[300px]" />
+                {/* Below the desktop layout the film follows the screen's shape (Andy, 7 Dec 2026): portrait
+                    screens (phones) get the 9:16 film, landscape screens (a phone turned sideways, a tablet
+                    on its side, a narrow laptop window) get the 16:9 film. Only the one showing ever loads:
+                    both are preload="none". Desktop (lg and up) always has the 16:9 film on the right. */}
+                <ITHeroFilm variant="tall" className="landscape:hidden w-[72%] max-w-[300px]" />
+                <ITHeroFilm variant="wide" className="hidden landscape:block w-full max-w-2xl" />
             </motion.div>
 
 
