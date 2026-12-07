@@ -37,13 +37,16 @@ export const mixMedia = (photos, videos) => {
 
 export const sameMomentSideBySide = (items) => items.some((m, i) => i > 0 && m.group && m.group === items[i - 1].group);
 
-// From the Drive library (People / Alex Thornhill, and Bundoora April Holidays). All taken at
-// our April 2026 holiday program at Bundoora. `group` = the same moment: 'lane6' is one session
+// From the Drive library (03_LIBRARY/People/Alex Thornhill (P0001); index RRA_Master_Index tab
+// Alex_Thornhill). April 2026 holiday program at Bundoora, and the Elite Cricket Centre (Oct 2026).
+// Photo consent is PENDING in the library (no records yet): no children named, and shots where
+// players are side-on, from behind or in helmets are preferred. `group` = the same moment: 'lane6' is one session
 // with the same batters in lane 6; 'demo' is one demonstration to the same group.
-export const COACH_MEDIA_INTRO = { 'alex-thornhill': 'Alex at work during our April holiday program at Bundoora.' };
+export const COACH_MEDIA_INTRO = { 'alex-thornhill': 'Alex at work at the Elite Cricket Centre and our April holiday program at Bundoora.' };
 const ALEX_PHOTOS = [
     { type: 'image', src: `${ALEX}/bat-talk-group.jpg`, alt: 'Alex Thornhill holding up a bat and talking a group of padded-up young batters through a point in the nets', caption: `Talking the group through it, bat in hand.`, group: 'talk' },
     { type: 'image', src: `${ALEX}/batting-demo.jpg`, alt: 'Alex Thornhill in a batting stance in lane 6, showing a shot to young batters', caption: `Showing the shot, not just describing it.`, group: 'lane6' },
+    { type: 'image', src: `${ALEX}/with-sid-lahiri-ecc.jpg`, alt: 'Alex Thornhill with the Match Centre iPad, alongside Siddhartha Lahiri of the Rajasthan Royals, with two batters in a lane at the Elite Cricket Centre', caption: `With the Royals’ Siddhartha Lahiri at the Elite Cricket Centre, Match Centre iPad in hand.`, group: 'ecc' },
     { type: 'image', src: `${ALEX}/hall-briefing.jpg`, alt: 'Alex Thornhill briefing a large group of young cricketers, some with hands up, in the indoor centre', caption: `Questions first: briefing the whole group.`, group: 'hall' },
     { type: 'image', src: `${ALEX}/drive-demo.jpg`, alt: 'Alex Thornhill demonstrating the follow-through of a drive to a group of young batters in helmets', caption: `The follow-through of a drive, step by step.`, group: 'demo' },
     { type: 'image', src: `${ALEX}/lane-briefing.jpg`, alt: 'Alex Thornhill with a bat, briefing a line of batters in a lane, with an assistant coach beside him', caption: `Setting up the next drill.`, group: 'lane-line' },
