@@ -270,11 +270,22 @@ const Entry = () => (
 
 // The film and who it's for (Andy, 7 Dec 2026): the Video Studio's Elite Program 2027 film
 // beside the questions the program answers. The same questions run in the ads.
-// Wide screens (1024px and up) get the 16:9 film once it exists; everything else gets the
-// portrait film. Chosen once on load so a playing video never swaps under the viewer.
-const WIDE_QUERY = '(min-width: 1024px)';
+// Two versions of the film (Andy, 8 Dec 2026): landscape (16:9) on wide screens, portrait (9:16)
+// as the screen narrows. Wide = at least 768px wide AND wider than it is tall, so laptops, desktops,
+// landscape tablets and phones turned sideways get 16:9; phones and upright tablets get 9:16. It
+// switches live as the window is resized or the device turned, keeping the viewer's place in the
+// film (the two versions share one timeline). Until the 16:9 render exists everyone gets 9:16.
+const WIDE_QUERY = '(min-width: 768px) and (min-aspect-ratio: 1/1)';
 const useWideFilm = () => {
-    const [wide] = useState(() => FILM.wide.ready && typeof window !== 'undefined' && window.matchMedia?.(WIDE_QUERY).matches);
+    const get = () => Boolean(FILM.wide.ready && typeof window !== 'undefined' && window.matchMedia?.(WIDE_QUERY).matches);
+    const [wide, setWide] = useState(get);
+    useEffect(() => {
+        if (!FILM.wide.ready || !window.matchMedia) return undefined;
+        const mq = window.matchMedia(WIDE_QUERY);
+        const on = () => setWide(mq.matches);
+        mq.addEventListener?.('change', on);
+        return () => mq.removeEventListener?.('change', on);
+    }, []);
     return wide;
 };
 
@@ -283,6 +294,21 @@ const FilmPlayer = ({ wide }) => {
     const [playing, setPlaying] = useState(false);
     const v = wide ? FILM.wide : FILM;
     const start = () => { setPlaying(true); requestAnimationFrame(() => ref.current?.play().catch(() => {})); };
+
+    // Format change: changing <source> doesn't reload the video until load(), so the element still
+    // holds the old version's position here. Note it, load the other version, carry on from there.
+    const loaded = useRef(false);
+    useEffect(() => {
+        const el = ref.current;
+        if (!el) return undefined;
+        if (!loaded.current) { loaded.current = true; return undefined; }
+        const r = { t: el.currentTime, play: !el.paused };
+        el.load();
+        const go = () => { el.currentTime = r.t; if (r.play) el.play().catch(() => {}); };
+        el.addEventListener('loadedmetadata', go, { once: true });
+        return () => el.removeEventListener('loadedmetadata', go);
+    }, [v.src]);
+
     return (
         <div className={`relative mx-auto w-full overflow-hidden bg-black shadow-2xl shadow-black/50 ring-1 ring-white/10 ${wide ? 'aspect-video rounded-2xl' : 'aspect-[9/16] max-w-[380px] rounded-3xl'}`}>
             <video ref={ref} data-elite-video className="h-full w-full object-cover" controls={playing} playsInline preload="metadata" poster={v.poster}
