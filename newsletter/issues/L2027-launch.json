@@ -7,7 +7,7 @@
   "monthLabel": "2027 Launch Edition",
   "campaign": "royals-report-2027-launch",
   "subjects": [
-    "The T20 Elite Program is back in April 🏏",
+    "The Elite Program is back in April 🏏",
     "Mitch Clark: from our Elite Program to the scouts"
   ],
   "preheader": "Plus how Mitch Clark went from our Elite Program to the scouts, inside our Nagpur tour, and the Academy opening in Melbourne's West.",
@@ -19,13 +19,13 @@
       "2027"
     ],
     "kicker": "Launch edition",
-    "title": "The T20 Elite Program is back",
+    "title": "The Elite Program is back",
     "href": "/elite-royals",
     "quote": "2027 is shaping up as our biggest year yet.",
     "lines": [
       {
         "hi": "April",
-        "text": "The T20 Elite Program launches",
+        "text": "The Elite Program launches",
         "href": "/elite-royals",
         "slot": "contents-elite-t20"
       },
@@ -45,11 +45,11 @@
   },
   "greeting": "Hello Royals family,",
   "intro": [
-    "2027 is shaping up as our biggest year yet, and it starts in April with the return of our T20 Elite Program.",
+    "2027 is shaping up as our biggest year yet, and it starts in April with the return of our Elite Program.",
     "In this edition: how Mitch Clark went from our Elite Program to the scouts' radar, the story of our tour to the Rajasthan Royals High Performance Centre in Nagpur, and what's next for Performance Squads and our new home in Melbourne's West."
   ],
   "letterCta": {
-    "kicker": "T20 Elite Program · April 2027",
+    "kicker": "Elite Program · April 2027",
     "text": "Register your interest now and be first to hear the dates and price.",
     "cta": {
       "label": "Register interest",
@@ -105,7 +105,7 @@
     "slot": "story-mitch-clark"
   },
   "ps": {
-    "text": "P.S. Registering interest for the T20 Elite Program is free and commits you to nothing.",
+    "text": "P.S. Registering interest for the Elite Program is free and commits you to nothing.",
     "cta": {
       "label": "Register interest",
       "href": "/elite-royals"
@@ -120,8 +120,8 @@
   ],
   "feature": {
     "kicker": "Launching April 2027",
-    "title": "The T20 Elite Program is back",
-    "body": "Our Elite Program returns in April as a T20 program, coached the Royals Way. [TBC: ages, centres, nights, length and price]",
+    "title": "The Elite Program is back",
+    "body": "Our Elite Program returns in April, coached the Royals Way. [TBC: ages, centres, nights, length and price]",
     "image": "/assets/home/sid-lahiri-ecc-team-talk.jpg",
     "alt": "Sid Lahiri giving a team talk to Academy players at the Elite Cricket Centre",
     "cta": {
