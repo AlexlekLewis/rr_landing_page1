@@ -181,7 +181,7 @@ ${i.layout === 'cover' && i.ps ? `<p class="t-muted" style="margin:16px 0 0;font
     &nbsp;·&nbsp;<a href="https://www.facebook.com/share/1HsxoaRXWP/?mibextid=wwXIfr" style="color:#FFFFFF;font-weight:700;text-decoration:none;display:inline-block;padding:10px 2px;">Facebook</a>
     &nbsp;·&nbsp;<a href="${link('/news', 'footer-news')}" style="color:#FFFFFF;font-weight:700;text-decoration:none;display:inline-block;padding:10px 2px;">News</a>
   </p>
-  <p style="margin:0 0 10px;font-family:${FONT};font-size:12px;line-height:18px;color:#A9ADBD;">You’re receiving this because you registered for, enquired about or bought from a Rajasthan Royals Academy Melbourne program. We send it every second Tuesday.</p>
+  <p style="margin:0 0 10px;font-family:${FONT};font-size:12px;line-height:18px;color:#A9ADBD;">You’re receiving this because you registered for, enquired about or bought from a Rajasthan Royals Academy Melbourne program.</p>
   <p style="margin:0 0 10px;font-family:${FONT};font-size:12px;line-height:18px;color:#A9ADBD;"><a href="${UNSUBSCRIBE}" style="color:#FFFFFF;text-decoration:underline;display:inline-block;padding:10px 2px;">Unsubscribe</a> &nbsp;·&nbsp; <a href="${link('/privacy-policy', 'footer-privacy')}" style="color:#FFFFFF;text-decoration:underline;display:inline-block;padding:10px 2px;">Privacy policy</a></p>
   <p style="margin:0;font-family:${FONT};font-size:12px;line-height:18px;color:#7F8496;">${esc(POSTAL)}</p>
 </td></tr>`;
