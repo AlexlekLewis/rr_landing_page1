@@ -42,7 +42,7 @@ export const sameMomentSideBySide = (items) => items.some((m, i) => i > 0 && m.g
 // Photo consent is PENDING in the library (no records yet): no children named, and shots where
 // players are side-on, from behind or in helmets are preferred. `group` = the same moment: 'lane6' is one session
 // with the same batters in lane 6; 'demo' is one demonstration to the same group.
-export const COACH_MEDIA_INTRO = { 'alex-thornhill': 'Alex at work at the Elite Cricket Centre and our April holiday program at Bundoora.' };
+export const COACH_MEDIA_INTRO = { 'alex-thornhill': 'Alex at work: in the lanes at the Elite Cricket Centre, our April holiday program and the Power League.' };
 const ALEX_PHOTOS = [
     { type: 'image', src: `${ALEX}/bat-talk-group.jpg`, alt: 'Alex Thornhill holding up a bat and talking a group of padded-up young batters through a point in the nets', caption: `Talking the group through it, bat in hand.`, group: 'talk' },
     { type: 'image', src: `${ALEX}/batting-demo.jpg`, alt: 'Alex Thornhill in a batting stance in lane 6, showing a shot to young batters', caption: `Showing the shot, not just describing it.`, group: 'lane6' },
@@ -50,10 +50,14 @@ const ALEX_PHOTOS = [
     { type: 'image', src: `${ALEX}/hall-briefing.jpg`, alt: 'Alex Thornhill briefing a large group of young cricketers, some with hands up, in the indoor centre', caption: `Questions first: briefing the whole group.`, group: 'hall' },
     { type: 'image', src: `${ALEX}/drive-demo.jpg`, alt: 'Alex Thornhill demonstrating the follow-through of a drive to a group of young batters in helmets', caption: `The follow-through of a drive, step by step.`, group: 'demo' },
     { type: 'image', src: `${ALEX}/lane-briefing.jpg`, alt: 'Alex Thornhill with a bat, briefing a line of batters in a lane, with an assistant coach beside him', caption: `Setting up the next drill.`, group: 'lane-line' },
+    { type: 'image', src: `${ALEX}/power-league.jpg`, alt: 'Alex Thornhill smiling courtside at a Power League match, in a Royals Academy hoodie and pink cap', caption: `Game day at the Power League.`, group: 'pl' },
     { type: 'image', src: `${ALEX}/lane-pointing.jpg`, alt: 'Alex Thornhill pointing with his bat while explaining to two helmeted batters in lane 6', caption: `One point at a time.`, group: 'lane6' },
 ];
-// Slow-zoom clips made from photos not shown above (until the Hallam videos are cut for the web).
+// Real clips first (Sid Lahiri's visit, Oct 2026), then slow-zoom clips made from photos not shown
+// above (until the Hallam videos are cut for the web).
 const ALEX_VIDEOS = [
+    { src: `${ALEX}/bat-tracking.mp4`, poster: `${ALEX}/bat-tracking-poster.jpg`, title: 'Bat tracking', alt: 'Alex Thornhill reading bat-tracking data on a tablet, then talking it through with padded-up batters', caption: `Bat-tracking on the tablet, then straight to the batters.`, group: 'ecc-tablet' },
+    { src: `${ALEX}/with-sid-lahiri.mp4`, poster: `${ALEX}/with-sid-lahiri-poster.jpg`, title: 'With Sid Lahiri', alt: 'Alex Thornhill with a tablet beside Siddhartha Lahiri of the Rajasthan Royals while batters face up in the lanes at the Elite Cricket Centre', caption: `In the lanes with the Royals’ Siddhartha Lahiri.`, group: 'ecc' },
     { src: `${ALEX}/stroke-demo.mp4`, poster: `${ALEX}/stroke-demo-poster.jpg`, title: 'Showing the stroke', alt: 'Alex Thornhill showing a batting stroke to a group of young batters', caption: `Showing the stroke to the group.`, group: 'demo' },
     { src: `${ALEX}/lane-smiling.mp4`, poster: `${ALEX}/lane-smiling-poster.jpg`, title: 'In the lane', alt: 'Alex Thornhill smiling and talking with young batters in lane 6, bat in hand', caption: `Keeping it fun in lane 6.`, group: 'lane6' },
 ];
