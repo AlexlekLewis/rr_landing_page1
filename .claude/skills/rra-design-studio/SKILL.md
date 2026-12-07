@@ -303,6 +303,15 @@ the best; never a bat in a bowler's hand. Cricket balls white with a black seam.
 - Templates: `brand/templates/hpc-camp/` (`piece.html` + `suite.json` six formats; `carousel.html`
   + `carousel.json` the 16-slide launch carousel). `rra-melbourne-white.png` has a grey box: use the SVG.
 
+## 5k. Model and token use (Andy, 7 Dec 2026)
+
+Andy wants the right Claude model for each job: quality where it shows, low token use everywhere else.
+- Creative judgement (picking frames, copy, layout, final checks) stays on the main session's model.
+- Bulk mechanical work (scanning Drive folders, logging clips, frame extraction scripts) goes to a
+  subagent on a smaller model (Sonnet or Haiku via the Agent tool's `model`), returning only a short list.
+- Images cost the most tokens: review contact sheets at small thumbnail sizes, view full-size only
+  for the final check, and never re-view a sheet already seen.
+
 ## 6. Build and render
 
 Build each frame as static HTML at exact pixel size, local images and embedded Montserrat,
