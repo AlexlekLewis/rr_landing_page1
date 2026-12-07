@@ -123,6 +123,8 @@ const JR_TERM4_TABLE = 'jr_term4_waitlist';
 // src/components/lower-plenty-junior-royals-day/lpJrDayData.js → DB_TABLE.
 // One row = one player registered for the free morning at Lower Plenty.
 const LP_JR_DAY_TABLE = 'lower_plenty_junior_royals_day_registrations';
+// api/_lib/eliteProgram.js → TABLE. One row = one player's Elite Program 2027 place.
+const ELITE_TABLE = 'elite_program_2027_bookings';
 
 // Tour Interest shows entries from 1 SEPTEMBER 2026 ONWARDS (Alex, 30 Sep 2026).
 // Anything older is a lead from a campaign that has been and gone, and it made
@@ -170,6 +172,8 @@ export const PROGRAM_PAYMENT_LINKS = {
     'https://buy.stripe.com/5kQdR99zHd4N0uUdI79Zm0W': { label: 'Entry fee', sessions: 1, feeCents: 1000 },
   },
   'power-league': {},
+  // Elite Program 2027: server checkout (api/elite-program-book.js); paid status is on the row.
+  'elite-program-2027': {},
   // Invitation list: nothing is paid.
   'ravenhall-invitation': {},
 };
@@ -451,6 +455,7 @@ export const PROGRAM_LABELS = {
   'jr-term4': 'Junior Royals Term 4',
   'lp-jr-day': 'Lower Plenty Junior Royals Day',
   'power-league': 'Power League',
+  'elite-program-2027': 'Elite Program 2027',
   'ravenhall-invitation': 'Ravenhall Invitation List',
 };
 const tabName = (key) => `${PROGRAM_LABELS[key]}${DNE}`;
@@ -608,6 +613,71 @@ export const powerLeagueRow = (r) => ([
   bioLine(r.bio, 'Also wants to hear about Performance Squad trials') ? 'Yes' : '',
   bioLine(r.bio, 'Notes'),
   NO_PAYMENT_LINE['power-league'],
+]);
+
+// ── Elite Program 2027 ─────────────────────────────────────
+export const ELITE_HEADERS = [
+  'Booking ID',
+  'Booked (Melbourne)',
+  'Status',
+  'Player Name',
+  'Age at April 2027',
+  'Club',
+  'Highest Representative Level',
+  'Highest Club Grade',
+  'Meets Playing Standard (auto check)',
+  'Representative History',
+  'PlayHQ / MyCricket Link',
+  'Venue',
+  'Booked By',
+  'Contact Name',
+  'Email',
+  'Phone',
+  'Payment Option',
+  'Program Price',
+  'Paid So Far',
+  'Instalments Paid',
+  'Last Instalment Failed',
+  'Training Shirt',
+  'Free Kit (pay in full)',
+  'Photo/Video Consent',
+  'How They Heard',
+];
+
+const ELITE_STATUS = {
+  pending: 'Started — not paid',
+  sent_to_stripe: 'At payment — not paid yet',
+  paid: 'PAID — place secured',
+  cancelled: 'Cancelled',
+};
+const ELITE_VENUES = { ravenhall: 'Ravenhall (M9 Sports Centre)', mickleham: 'Mickleham (Mickleham Indoor Sports Centre)', hallam: 'Hallam (Elite Cricket Centre)' };
+
+export const eliteRow = (r) => ([
+  r.id || '',
+  asText(fmtMelb(r.created_at)),
+  ELITE_STATUS[r.status] || r.status || '',
+  [r.player_first_name, r.player_last_name].filter(Boolean).join(' '),
+  asText(r.player_age ?? ''),
+  r.player_club || '',
+  r.rep_level || 'None yet',
+  r.club_grade || '',
+  r.meets_standard === true ? 'Yes' : r.meets_standard === false ? 'NO — coach review' : '',
+  r.rep_history || '',
+  r.profile_link || '',
+  ELITE_VENUES[r.venue] || r.venue || '',
+  r.booked_by === 'participant' ? 'Participant (18+)' : r.booked_by === 'parent' ? 'Parent / guardian' : '',
+  r.parent_name || '',
+  r.email || '',
+  asText(r.phone || ''),
+  r.plan === 'full' ? 'Paid in full' : `Deposit + ${Math.max((r.schedule || []).length - 1, 0)} monthly instalments`,
+  money(r.program_total_cents || 0),
+  money(r.amount_paid_cents || 0),
+  r.plan === 'full' ? 'n/a' : `${r.later_payments_made || 0} of ${Math.max((r.schedule || []).length - 1, 0)}`,
+  r.last_payment_failed_at ? asText(fmtMelb(r.last_payment_failed_at)) : '',
+  r.shirt_has ? 'Has one' : `ORDER size ${r.shirt_size || '?'}`,
+  r.free_kit_summary || '',
+  r.accept_social_media ? 'Yes' : 'No',
+  r.heard || '',
 ]);
 
 // ── Juniors with Sid ────────────────────────────────────────
@@ -1343,7 +1413,7 @@ export async function reconcileProgramSignups(sheets, spreadsheetId, sb = null, 
   // would quietly stop putting people on a coach's tab with nothing to show it
   // had happened. ROW_CAP is well above any of these (240 in
   // performance_squad_leads at 30 Sep 2026) and hitting it is logged loudly.
-  const [squadLeads, spinClub, sidBookings, tourApps, tourEois, jrTerm4, lpJrDayRaw, powerLeague, invitationsRaw, spinSubsRaw] = await Promise.all([
+  const [squadLeads, spinClub, sidBookings, tourApps, tourEois, jrTerm4, lpJrDayRaw, powerLeague, invitationsRaw, spinSubsRaw, eliteRaw] = await Promise.all([
     // ALL performance_squad_leads, not just the open-trial ones: payments are
     // allocated across the whole table so this workbook and the Performance
     // Squads workbook can never disagree about who has paid. Filtered down to
@@ -1358,6 +1428,7 @@ export async function reconcileProgramSignups(sheets, spreadsheetId, sb = null, 
     sb.from('applications').select('*').eq('program_type', POWER_LEAGUE_PROGRAM).eq('is_test', false).order('created_at', { ascending: true }).limit(ROW_CAP),
     sb.from(INVITATION_TABLE).select('*').order('created_at', { ascending: true }).limit(ROW_CAP),
     sb.from('v_spin_club_members').select('*').limit(ROW_CAP),
+    sb.from(ELITE_TABLE).select('*').order('created_at', { ascending: true }).limit(ROW_CAP),
   ]);
   // Spin Club subscriptions (27 Nov 2026). Missing view → payment column falls
   // back to words; the rest of the sync is untouched.
@@ -1375,6 +1446,10 @@ export async function reconcileProgramSignups(sheets, spreadsheetId, sb = null, 
   const invitations = invitationsRaw.error && ['42P01', 'PGRST205'].includes(invitationsRaw.error.code)
     ? (console.warn(`sync-program-signups: ${INVITATION_TABLE} not found — tabs skipped this run`), { data: [], error: null, missing: true })
     : invitationsRaw;
+  // Elite Program 2027: a missing table skips its tab, nothing else.
+  const elite = eliteRaw.error && ['42P01', 'PGRST205'].includes(eliteRaw.error.code)
+    ? (console.warn(`sync-program-signups: ${ELITE_TABLE} not found — tab skipped this run`), { data: [], error: null, missing: true })
+    : eliteRaw;
   const sources = {
     performance_squad_leads: squadLeads,
     'applications (Spin Club)': spinClub,
@@ -1385,6 +1460,7 @@ export async function reconcileProgramSignups(sheets, spreadsheetId, sb = null, 
     [LP_JR_DAY_TABLE]: lpJrDay,
     'applications (Power League)': powerLeague,
     [INVITATION_TABLE]: invitations,
+    [ELITE_TABLE]: elite,
   };
   for (const [name, r] of Object.entries(sources)) {
     if (r.error) throw r.error;
@@ -1455,6 +1531,12 @@ export async function reconcileProgramSignups(sheets, spreadsheetId, sb = null, 
       headers: POWER_LEAGUE_HEADERS,
       rows: (powerLeague.data || []).map(powerLeagueRow),
     },
+    ...(elite.missing ? [] : [{
+      key: 'elite-program-2027',
+      headers: ELITE_HEADERS,
+      // Every started booking, so the team can follow up anyone who stopped at payment.
+      rows: (elite.data || []).map(eliteRow),
+    }]),
     ...(invitations.missing ? [] : INVITATION_TABS.map((t) => ({
       key: t.key,
       headers: INVITATION_HEADERS,

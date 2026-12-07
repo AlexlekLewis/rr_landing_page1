@@ -28,7 +28,7 @@ export const DEFAULT_SEO = {
     "Melbourne's Rajasthan Royals cricket academy — junior programs, elite squads, private coaching and holiday camps.",
 };
 
-// /elite-royals and /PGP2026 render the SAME PowerGame page; /elite-royals is the canonical primary.
+// /PGP2026: the closed 2026 Power Game page. /elite-royals is now the Elite Program 2027 page.
 const ELITE = {
   title: 'Power Pre-Season: Elite Cricket Melbourne | Rajasthan Royals',
   description:
@@ -187,8 +187,14 @@ export const PAGE_SEO = {
     description:
       'Junior Royals: weekly cricket coaching in Melbourne for ages 7–12, 5–7pm, Mondays at Mickleham and Wednesdays at Cranbourne North. Join any week, $44.95 a week incl. GST.',
   },
-  '/elite-royals': { ...ELITE },
-  '/PGP2026': { ...ELITE, canonical: '/elite-royals' },
+  // Elite Program 2027 (Andy, 4 Dec 2026). The closed 2026 Power Game page keeps /PGP2026.
+  '/elite-royals': {
+    title: 'Elite Program 2027 | Rajasthan Royals Academy Melbourne',
+    description:
+      'Designed to create modern all-format players. Rajasthan Royals Academy Melbourne Elite Program 2027: 360 power hitting, skills, fielding and match smarts. Starts April 2027.',
+  },
+  '/elite-royals/confirmed': { title: 'You\'re in | Elite Program 2027', noindex: true },
+  '/PGP2026': { ...ELITE },
   // Royals Private Coaching: public from 23 Nov 2026 (Andy: live, on the home page, in the nav).
   '/private-coaching': {
     title: 'Private Cricket Coaching | Rajasthan Royals Academy',

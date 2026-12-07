@@ -63,7 +63,7 @@ describe('withSource', () => {
     it('adds the on-site utm tags before the hash', () => {
         expect(withSource('/hpc#info-night', 'homepage')).toBe('/hpc?utm_source=homepage&utm_medium=onsite#info-night');
         expect(withSource('/tours#register', 'news')).toBe('/tours?utm_source=news&utm_medium=onsite#register');
-        expect(withSource('/hpc?session=2026-12-17#info-night', 'home')).toBe('/hpc?session=2026-12-17&utm_source=home&utm_medium=onsite#info-night');
+        expect(withSource('/hpc?session=2026-12-16#info-night', 'home')).toBe('/hpc?session=2026-12-16&utm_source=home&utm_medium=onsite#info-night');
     });
     it('leaves the link alone with no source', () => {
         expect(withSource('/hpc#info-night')).toBe('/hpc#info-night');

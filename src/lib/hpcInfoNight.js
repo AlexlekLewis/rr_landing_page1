@@ -12,12 +12,12 @@
 // The API writes to hpc_info_night_registrations and fails without it.
 //
 // ZOOM LINKS (Vercel env, server-side only; the page never shows a link, it is emailed):
-//   HPC_INFO_NIGHT_ZOOM_LINKS = {"2026-12-17":"https://us06web.zoom.us/j/...","2026-12-29":"https://..."}
+//   HPC_INFO_NIGHT_ZOOM_LINKS = {"2026-12-16":"https://us06web.zoom.us/j/...","2026-12-29":"https://..."}
 //   Keys are the session ids below. A session with no link still takes registrations; its
 //   confirmation says "We'll email you the Zoom link before the session" and the 24h and 1h
 //   reminders carry the link once it is set (a warning is logged meanwhile).
 // RECORDINGS (Vercel env, optional), used in the "Sorry we missed you" follow-up:
-//   HPC_INFO_NIGHT_RECORDINGS = {"2026-12-17":"https://zoom.us/rec/share/..."}
+//   HPC_INFO_NIGHT_RECORDINGS = {"2026-12-16":"https://zoom.us/rec/share/..."}
 // Changing either env var needs a redeploy (or "Redeploy" in Vercel) to take effect.
 //
 // TO ADD A SESSION: add its date to SESSIONS in src/lib/hpcInfoNights.js (the single list,
@@ -85,8 +85,17 @@ export const MEMBER_OPTIONS = [
     { value: 'not-sure', label: 'Not sure' },
 ];
 
+// Optional (Andy, 5 Dec 2026): the highest level the player plays now.
+export const CRICKET_LEVELS = [
+    { value: 'starting', label: 'Just starting out' },
+    { value: 'club-junior', label: 'Club juniors' },
+    { value: 'club-senior', label: 'Club seniors' },
+    { value: 'premier', label: 'Premier Cricket' },
+    { value: 'rep', label: 'Representative' },
+];
+
 // Field length caps (the API trims to these; the database checks them too).
-export const MAX = { parent_name: 120, email: 200, mobile: 30, player_name: 120, question: 1000 };
+export const MAX = { parent_name: 120, email: 200, mobile: 30, player_name: 120, suburb: 80, question: 1000 };
 
 const ms = (iso) => new Date(iso).getTime();
 const toDate = (now) => (now instanceof Date ? now : new Date(now ?? Date.now()));
@@ -111,7 +120,7 @@ const parts = (iso, opts) => {
     return out;
 };
 
-// "8:00pm"
+// "8:15pm"
 export const fmtTime = (iso) => {
     const p = parts(iso, { hour: 'numeric', minute: '2-digit', hour12: true });
     return `${p.hour}:${p.minute}${String(p.dayPeriod || '').toLowerCase().replace(/\./g, '')}`;
@@ -131,13 +140,13 @@ export const fmtDayLong = (iso) => {
 
 const isoOf = (sessionOrIso) => (typeof sessionOrIso === 'string' ? sessionOrIso : sessionOrIso.startIso);
 
-// "Thu 17 Dec · 8:00pm" (Melbourne time). sep: ' · ' on the page, ', ' in email subjects.
+// "Wed 16 Dec · 8:15pm" (Melbourne time). sep: ' · ' on the page, ', ' in email subjects.
 export const fmtSessionLabel = (sessionOrIso, sep = ' · ') => {
     const iso = isoOf(sessionOrIso);
     return `${fmtDayShort(iso)}${sep}${fmtTime(iso)}`;
 };
 
-// "Thursday 17 December 2026, 8:00pm Melbourne time"
+// "Wednesday 16 December 2026, 8:15pm Melbourne time"
 export const fmtSessionLong = (sessionOrIso) => {
     const iso = isoOf(sessionOrIso);
     return `${fmtDayLong(iso)}, ${fmtTime(iso)} Melbourne time`;
@@ -171,6 +180,10 @@ export function validateRegistration(body = {}, { now = new Date(), checkSession
     const player_age_band = str(body.player_age_band, 10);
     const academy_member = str(body.academy_member, 10);
     const question = str(body.question, MAX.question);
+    // Optional (Andy, 5 Dec 2026): so we can see which parts of Melbourne the ads reach.
+    const suburb = str(body.suburb, MAX.suburb);
+    const levelRaw = str(body.cricket_level, 20);
+    const cricket_level = CRICKET_LEVELS.some((l) => l.value === levelRaw) ? levelRaw : null;
 
     if (!session_id) errors.session_id = 'Please choose a night.';
     else if (!sessionById(session_id)) errors.session_id = 'Please choose one of the nights shown.';
@@ -196,10 +209,29 @@ export function validateRegistration(body = {}, { now = new Date(), checkSession
             attendee_role,
             player_age_band,
             academy_member,
+            suburb: suburb || null,
+            cricket_level,
             question: question || null,
             consent_emails: body.consent_emails === true,
         },
     };
+}
+
+// Optional extras asked on the thank-you screen, after the place is saved (Andy, 6 Dec 2026:
+// shorter form before sign-up). Only these four columns can be changed this way.
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export function validateDetails(body = {}) {
+    const id = str(body.id, 40);
+    if (!UUID_RE.test(id)) return { ok: false };
+    const levelRaw = str(body.cricket_level, 20);
+    const clean = {
+        player_name: str(body.player_name, MAX.player_name) || null,
+        suburb: str(body.suburb, MAX.suburb) || null,
+        cricket_level: CRICKET_LEVELS.some((l) => l.value === levelRaw) ? levelRaw : null,
+        question: str(body.question, MAX.question) || null,
+    };
+    const set = Object.fromEntries(Object.entries(clean).filter(([, v]) => v !== null));
+    return { ok: Object.keys(set).length > 0, id, set };
 }
 
 // ---- Calendar file ------------------------------------------------------------------------

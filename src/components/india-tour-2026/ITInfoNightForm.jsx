@@ -2,9 +2,10 @@ import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Loader2, CalendarPlus, ArrowLeft } from 'lucide-react';
 import { getAttribution } from '../../lib/attribution';
+import ITBookNowCard from './ITBookNowCard';
 import { track as pixel } from '../../lib/metaPixel';
 import {
-    openSessions, sessionById, fmtSessionLabel, validateRegistration, buildIcs, ROLES, AGE_BANDS, MEMBER_OPTIONS, MAX,
+    openSessions, sessionById, fmtSessionLabel, validateRegistration, buildIcs, ROLES, AGE_BANDS, MEMBER_OPTIONS, CRICKET_LEVELS, MAX,
 } from '../../lib/hpcInfoNight';
 
 // Sign-up for a free HPC Camp 2027 info night (/tours/info-night).
@@ -32,16 +33,17 @@ const Field = ({ id, title, value, onChange, error, type = 'text', placeholder, 
 );
 
 // Pill radios for short choices (age band, member).
-const Pills = ({ id, title, options, value, onChange, error }) => (
+// optional: tapping the chosen option again clears it. cols: 2 for longer labels.
+const Pills = ({ id, title, options, value, onChange, error, optional = false, cols = 3 }) => (
     <div data-error={!!error}>
-        <p id={id} className={label}>{title} <Req /></p>
-        <div role="radiogroup" aria-labelledby={id} className="grid grid-cols-3 gap-2">
+        <p id={id} className={label}>{title} {optional ? <Optional /> : <Req />}</p>
+        <div role="radiogroup" aria-labelledby={id} className={`grid ${cols === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-2`}>
             {options.map((o) => {
                 const on = value === o.value;
                 return (
                     <button
-                        key={o.value} type="button" role="radio" aria-checked={on} onClick={() => onChange(o.value)} data-value={o.value}
-                        className={`h-12 rounded-xl border-2 text-sm font-black transition-colors ${on ? 'border-rr-pink bg-rr-pink text-white' : `${error ? 'border-red-300' : 'border-slate-200'} bg-slate-50 text-rr-dark hover:border-rr-pink/60`}`}
+                        key={o.value} type="button" role="radio" aria-checked={on} onClick={() => onChange(optional && on ? '' : o.value)} data-value={o.value}
+                        className={`min-h-12 px-2 py-2 rounded-xl border-2 text-sm font-black transition-colors ${on ? 'border-rr-pink bg-rr-pink text-white' : `${error ? 'border-red-300' : 'border-slate-200'} bg-slate-50 text-rr-dark hover:border-rr-pink/60`}`}
                     >
                         {o.label}
                     </button>
@@ -52,7 +54,50 @@ const Pills = ({ id, title, options, value, onChange, error }) => (
     </div>
 );
 
-const EMPTY = { session_id: '', parent_name: '', email: '', mobile: '', attendee_role: '', player_age_band: '', player_name: '', academy_member: '', question: '', consent_emails: false, website: '' };
+// Thank-you screen: the optional questions, asked after the place is saved so the sign-up form
+// stays short (Andy, 6 Dec 2026). Saves through the same API with action 'details'.
+const TailorNight = ({ id, track }) => {
+    const [d, setD] = useState({ player_name: '', suburb: '', cricket_level: '', question: '' });
+    const [state, setState] = useState('idle'); // idle | busy | saved | error
+    const setK = (k) => (v) => setD((x) => ({ ...x, [k]: v }));
+    const any = Object.values(d).some((v) => String(v).trim());
+    const save = async (e) => {
+        e.preventDefault();
+        if (!any || state === 'busy') return;
+        setState('busy');
+        try {
+            const r = await fetch('/api/hpc-info-night-register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'details', id, ...d }) });
+            const j = await r.json().catch(() => ({}));
+            setState(r.ok && j.ok ? 'saved' : 'error');
+            if (r.ok && j.ok) track('form_details', { fields: Object.keys(d).filter((k) => String(d[k]).trim()).join(',') });
+        } catch { setState('error'); }
+    };
+    if (state === 'saved') {
+        return <p className="mt-7 rounded-xl bg-slate-50 border border-slate-200 text-rr-dark text-sm font-bold px-4 py-3" data-details-saved>Thanks, that helps us plan the night.</p>;
+    }
+    return (
+        <form onSubmit={save} className="mt-7 text-left rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-6 space-y-5" data-details-form>
+            <div>
+                <p className="text-lg font-black text-rr-dark tracking-tight">Help us tailor the night</p>
+                <p className={helper}>A few quick questions. Skip any you like.</p>
+            </div>
+            <Field id="in-player" title="Player’s name (if it’s not you)" optional value={d.player_name} onChange={setK('player_name')} placeholder="First name is fine" autoComplete="off" maxLength={MAX.player_name} />
+            <Field id="in-suburb" title="Your suburb" optional value={d.suburb} onChange={setK('suburb')} placeholder="e.g. Point Cook" autoComplete="address-level2" maxLength={MAX.suburb} />
+            <Pills id="in-level" title="Highest level the player plays now" optional cols={2} options={CRICKET_LEVELS} value={d.cricket_level} onChange={setK('cricket_level')} />
+            <div>
+                <label htmlFor="in-question" className={label}>Anything you’d like us to cover? <Optional /></label>
+                <textarea id="in-question" rows={3} value={d.question} onChange={(e) => setK('question')(e.target.value)} maxLength={MAX.question} placeholder="e.g. what a typical day looks like, food, phones" className={`${inputCls(false)} resize-y`} />
+            </div>
+            {state === 'error' && <p role="alert" className="rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium px-4 py-3">That didn’t save. Please try again.</p>}
+            <button type="submit" disabled={!any || state === 'busy'} data-cta="info-night-details"
+                className="w-full inline-flex items-center justify-center gap-2 bg-rr-dark hover:bg-rr-pink disabled:opacity-40 text-white font-black uppercase tracking-widest text-sm px-7 py-4 rounded-full transition-colors">
+                {state === 'busy' && <Loader2 className="w-4 h-4 animate-spin" />} Send
+            </button>
+        </form>
+    );
+};
+
+const EMPTY = { session_id: '', parent_name: '', email: '', mobile: '', attendee_role: '', player_age_band: '', player_name: '', academy_member: '', cricket_level: '', suburb: '', question: '', consent_emails: false, website: '' };
 
 const downloadIcs = (session, id) => {
     try {
@@ -122,6 +167,8 @@ const ITInfoNightForm = ({ onTrack, now, scrollTargetId = 'register' }) => {
                         <ArrowLeft className="w-4 h-4" /> Back to the camp
                     </Link>
                 </div>
+                <TailorNight id={done.id} track={track} />
+                <div className="mt-7"><ITBookNowCard cta="info-night-success-book-now" /></div>
             </div>
         );
     }
@@ -174,7 +221,7 @@ const ITInfoNightForm = ({ onTrack, now, scrollTargetId = 'register' }) => {
             {/* 1. The night */}
             <div data-error={!!errors.session_id}>
                 <p id="in-session" className={label}>Choose a night <Req /></p>
-                <p className="text-xs text-rr-charcoal/70 font-medium -mt-1 mb-3">All 8:00pm Melbourne time, 45 minutes, on Zoom.</p>
+                <p className="text-xs text-rr-charcoal/70 font-medium -mt-1 mb-3">All 8:15pm Melbourne time, 45 minutes, on Zoom.</p>
                 <div role="radiogroup" aria-labelledby="in-session" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {sessions.map((s) => {
                         const on = f.session_id === s.id;
@@ -215,12 +262,7 @@ const ITInfoNightForm = ({ onTrack, now, scrollTargetId = 'register' }) => {
             <div className="space-y-5">
                 <Pills id="in-role" title="Who’s coming?" options={ROLES} value={f.attendee_role} onChange={set('attendee_role')} error={errors.attendee_role} />
                 <Pills id="in-age" title="Player’s age" options={AGE_BANDS} value={f.player_age_band} onChange={set('player_age_band')} error={errors.player_age_band} />
-                <Field id="in-player" title="Player’s name (if it’s not you)" optional value={f.player_name} onChange={set('player_name')} placeholder="First name is fine" autoComplete="off" maxLength={MAX.player_name} />
                 <Pills id="in-member" title="Is the player an Academy member?" options={MEMBER_OPTIONS} value={f.academy_member} onChange={set('academy_member')} error={errors.academy_member} />
-                <div>
-                    <label htmlFor="in-question" className={label}>Anything you’d like us to cover? <Optional /></label>
-                    <textarea id="in-question" rows={3} value={f.question} onChange={(e) => set('question')(e.target.value)} maxLength={MAX.question} placeholder="e.g. what a typical day looks like, food, phones" className={`${inputCls(false)} resize-y`} />
-                </div>
             </div>
 
             {/* Honeypot: hidden from people, bots fill it in. */}

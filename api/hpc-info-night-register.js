@@ -12,8 +12,8 @@
 // Env: SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, RESEND_FROM_EMAIL, HPC_INFO_NIGHT_ZOOM_LINKS,
 //      META_CAPI_ACCESS_TOKEN (optional). The migration must be applied first.
 // ============================================================
-import { validateRegistration, sessionById, fmtSessionLabel, PAGE_URL } from '../src/lib/hpcInfoNight.js';
-import { TABLE, getSupabase, clientIp, buildEmailFor, sendEmail } from './_lib/hpcInfoNight.js';
+import { validateRegistration, validateDetails, sessionById, fmtSessionLabel, PAGE_URL } from '../src/lib/hpcInfoNight.js';
+import { TABLE, getSupabase, clientIp, buildEmailFor, sendEmail, envWithLinks } from './_lib/hpcInfoNight.js';
 import { sendMetaLead } from './_lib/metaCapi.js';
 
 const ATTR = { utm_source: 200, utm_medium: 200, utm_campaign: 200, utm_content: 200, utm_term: 200, fbclid: 255, fbc: 255, fbp: 255 };
@@ -52,6 +52,19 @@ export default async function handler(req, res) {
     if (typeof body.website === 'string' && body.website.trim()) return res.status(400).json({ error: 'Please try again.' });
     if (JSON.stringify(body).length > 10000) return res.status(413).json({ error: 'That’s too much text. Please shorten your question.' });
 
+    // Thank-you screen extras: { action: 'details', id, player_name, suburb, cricket_level, question }.
+    // Only fills the optional columns of the row whose id the sign-up just returned.
+    if (body.action === 'details') {
+        const d = validateDetails(body);
+        if (!d.ok) return res.status(400).json({ error: 'Nothing to save.' });
+        if (!process.env.SUPABASE_SERVICE_ROLE_KEY) return res.status(503).json({ error: 'Not set up yet.' });
+        const { data, error } = await getSupabase().from(TABLE)
+            .update({ ...d.set, updated_at: new Date().toISOString() }).eq('id', d.id).select('id');
+        if (error) { console.error('hpc info night details failed:', error.message); return res.status(500).json({ error: 'We couldn’t save that. Please try again.' }); }
+        if (!data?.length) return res.status(404).json({ error: 'We couldn’t find your sign-up.' });
+        return res.status(200).json({ ok: true });
+    }
+
     const now = new Date();
     const { errors, clean } = validateRegistration(body, { now });
     if (Object.keys(errors).length) return res.status(400).json({ error: 'Please check the form.', errors });
@@ -77,7 +90,7 @@ export default async function handler(req, res) {
 
     // Confirmation. If it fails, the place is still saved and the cron retries in ~15 minutes.
     try {
-        const email = buildEmailFor('confirmation', reg, { now });
+        const email = buildEmailFor('confirmation', reg, { now, env: await envWithLinks(sb) });
         await sendEmail({ to: reg.email, ...email });
         await sb.from(TABLE).update({ confirmation_sent_at: new Date().toISOString() }).eq('id', reg.id);
     } catch (e) {
