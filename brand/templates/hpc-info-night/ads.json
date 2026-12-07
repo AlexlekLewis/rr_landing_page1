@@ -1,0 +1,22 @@
+[
+ {
+  "name": "AD1-DO-TO",
+  "photo": "file:///tmp/claude-0/-home-user-rr-landing-page1/5b234db0-e23b-5e98-91ee-c6365ea2617d/scratchpad/hpc/hq/batter-through-net.jpg",
+  "pos": "50% 55%",
+  "h": "What does <b style=\"white-space:nowrap\">2 weeks</b> at the Rajasthan Royals High Performance Centre do <b>to your game?</b>"
+ },
+ {
+  "name": "AD1-DO-FOR",
+  "photo": "file:///tmp/claude-0/-home-user-rr-landing-page1/5b234db0-e23b-5e98-91ee-c6365ea2617d/scratchpad/hpc/hq/batter-through-net.jpg",
+  "pos": "50% 55%",
+  "h": "What does <b style=\"white-space:nowrap\">2 weeks</b> at the Rajasthan Royals High Performance Centre do <b>for your game?</b>"
+ },
+ {
+  "name": "AD2-INDIA",
+  "photo": "file:///tmp/claude-0/-home-user-rr-landing-page1/5b234db0-e23b-5e98-91ee-c6365ea2617d/scratchpad/hpc/hq/hpc-night.jpg",
+  "pos": "50% 20%",
+  "h": "Looking to head to <b>India</b> this April?",
+  "fs": 110,
+  "posS": "50% 0%"
+ }
+]
