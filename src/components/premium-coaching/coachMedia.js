@@ -1,0 +1,61 @@
+// Each coach's own photo and video carousel on their page (/private-coaching-<coach>).
+// Andy, 7 Dec 2026: "a very specific Alex Thornhill only video and photo carousel that shows
+// him coaching ... make sure you don't see two of exactly the same thing right next to each
+// other ... mix them up so it looks like there's a good mix of photos and videos."
+//
+// Same carousel as every other page (home-page/HomeMedia). Items:
+//   { type: 'image', src, alt, caption, group }
+//   { type: 'video', src, poster, alt, caption, group }
+// `group` names a moment: two shots of the same moment share a group, and mixMedia() keeps
+// them apart. Files live in public/assets/coaches/<coach>/.
+
+const ALEX = '/assets/coaches/alex-thornhill';
+
+// Videos spread evenly among the photos; then wherever two shots of the same moment sit side
+// by side, swap one with another item OF THE SAME KIND (photo for photo, video for video) that
+// fits there, so the photo/video mix stays even.
+const clashes = (arr) => arr.reduce((n, m, i) => n + (i > 0 && m.group && m.group === arr[i - 1].group ? 1 : 0), 0);
+export const mixMedia = (photos, videos) => {
+    const out = [...photos];
+    videos.forEach((v, k) => {
+        const at = Math.round(((k + 1) * photos.length) / (videos.length + 1)) + k;
+        out.splice(at, 0, v);
+    });
+    for (let pass = 0; pass < out.length * out.length && clashes(out) > 0; pass += 1) {
+        const i = out.findIndex((m, k) => k > 0 && m.group && m.group === out[k - 1].group);
+        let best = null;
+        for (let j = 0; j < out.length; j += 1) {
+            if (j === i || out[j].type !== out[i].type) continue;
+            const t = [...out]; [t[i], t[j]] = [t[j], t[i]];
+            if (clashes(t) < clashes(out) && (!best || clashes(t) < clashes(best))) best = t;
+        }
+        if (!best) break;
+        out.splice(0, out.length, ...best);
+    }
+    return out;
+};
+
+export const sameMomentSideBySide = (items) => items.some((m, i) => i > 0 && m.group && m.group === items[i - 1].group);
+
+// From the Drive library (People / Alex Thornhill, and Bundoora April Holidays). All taken at
+// our April 2026 holiday program at Bundoora. `group` = the same moment: 'lane6' is one session
+// with the same batters in lane 6; 'demo' is one demonstration to the same group.
+export const COACH_MEDIA_INTRO = { 'alex-thornhill': 'Alex at work during our April holiday program at Bundoora.' };
+const ALEX_PHOTOS = [
+    { type: 'image', src: `${ALEX}/bat-talk-group.jpg`, alt: 'Alex Thornhill holding up a bat and talking a group of padded-up young batters through a point in the nets', caption: `Talking the group through it, bat in hand.`, group: 'talk' },
+    { type: 'image', src: `${ALEX}/batting-demo.jpg`, alt: 'Alex Thornhill in a batting stance in lane 6, showing a shot to young batters', caption: `Showing the shot, not just describing it.`, group: 'lane6' },
+    { type: 'image', src: `${ALEX}/hall-briefing.jpg`, alt: 'Alex Thornhill briefing a large group of young cricketers, some with hands up, in the indoor centre', caption: `Questions first: briefing the whole group.`, group: 'hall' },
+    { type: 'image', src: `${ALEX}/drive-demo.jpg`, alt: 'Alex Thornhill demonstrating the follow-through of a drive to a group of young batters in helmets', caption: `The follow-through of a drive, step by step.`, group: 'demo' },
+    { type: 'image', src: `${ALEX}/lane-briefing.jpg`, alt: 'Alex Thornhill with a bat, briefing a line of batters in a lane, with an assistant coach beside him', caption: `Setting up the next drill.`, group: 'lane-line' },
+    { type: 'image', src: `${ALEX}/lane-pointing.jpg`, alt: 'Alex Thornhill pointing with his bat while explaining to two helmeted batters in lane 6', caption: `One point at a time.`, group: 'lane6' },
+];
+// Slow-zoom clips made from photos not shown above (until the Hallam videos are cut for the web).
+const ALEX_VIDEOS = [
+    { src: `${ALEX}/stroke-demo.mp4`, poster: `${ALEX}/stroke-demo-poster.jpg`, title: 'Showing the stroke', alt: 'Alex Thornhill showing a batting stroke to a group of young batters', caption: `Showing the stroke to the group.`, group: 'demo' },
+    { src: `${ALEX}/lane-smiling.mp4`, poster: `${ALEX}/lane-smiling-poster.jpg`, title: 'In the lane', alt: 'Alex Thornhill smiling and talking with young batters in lane 6, bat in hand', caption: `Keeping it fun in lane 6.`, group: 'lane6' },
+];
+
+export const COACH_MEDIA = {
+    'alex-thornhill': mixMedia(ALEX_PHOTOS, ALEX_VIDEOS.map((v) => ({ ...v, type: 'video' }))),
+};
+export const coachMediaFor = (slug) => COACH_MEDIA[slug] || [];

@@ -8,6 +8,8 @@ import { ROUTE, FORMAT_LABELS, FORMAT_BLURBS, coachOf, centreOf, TECH } from './
 import { Field, Photo } from './pcUi';
 import { input, labelCls, utm, waDigits, telHref } from './pcHelpers';
 import { SMS_NUMBER, SMS_DISPLAY, INFO_EMAIL } from '../../lib/academyContact';
+import HomeMedia from '../home-page/HomeMedia';
+import { coachMediaFor, COACH_MEDIA_INTRO } from './coachMedia';
 
 // A coach's own page (Andy, 22 Nov 2026, coach-led like the "cash coach" economy):
 // /private-coaching-<coach>. Their bio, usual times, terms and specialities. No prices on
@@ -130,6 +132,7 @@ const CoachPage = ({ slug }) => {
     useEffect(() => { window.scrollTo(0, 0); }, []);
     if (!coach) return null;
     const first = coach.name.split(' ')[0];
+    const media = coachMediaFor(coach.slug);
     const book = () => { setOpen(true); setTimeout(() => document.getElementById('book')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); };
 
     return (
@@ -205,6 +208,13 @@ const CoachPage = ({ slug }) => {
                         </div>
                     </div>
                 </section>
+
+                {/* The coach's own photos and videos (Andy, 7 Dec 2026): same carousel as every page */}
+                {media.length > 0 && (
+                    <HomeMedia items={media} idPrefix={`coach-media-${coach.slug}`} eyebrow="Photos & videos"
+                        title={<>{first} <span className="text-rr-pink">in the lane</span></>}
+                        label={`Photos and videos of ${coach.name} coaching`} intro={COACH_MEDIA_INTRO[coach.slug]} sectionClass="py-14 md:py-20 bg-white" />
+                )}
 
                 {/* Book now */}
                 <section id="book" className="py-14 md:py-20 scroll-mt-24">
