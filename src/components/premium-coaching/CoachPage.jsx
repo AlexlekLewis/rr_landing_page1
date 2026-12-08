@@ -9,6 +9,7 @@ import { Field, Photo } from './pcUi';
 import { input, labelCls, utm, waDigits, telHref } from './pcHelpers';
 import { SMS_NUMBER, SMS_DISPLAY, INFO_EMAIL } from '../../lib/academyContact';
 import HomeMedia from '../home-page/HomeMedia';
+import { BowlingMap, HeatMap } from './TechVisuals';
 import { coachMediaFor, COACH_MEDIA_INTRO, COACH_FILM } from './coachMedia';
 
 // A coach's own page (Andy, 22 Nov 2026, coach-led like the "cash coach" economy):
@@ -224,6 +225,34 @@ const CoachPage = ({ slug }) => {
                     </div>
                 </section>
 
+                {/* THE TECH (Andy, 8 Dec 2026): everything the Elite program uses is in this coach's lane */}
+                <section className="py-14 md:py-20 bg-rr-navy text-white" data-coach-tech>
+                    <div className="max-w-6xl mx-auto px-4 sm:px-6">
+                        <div className="max-w-3xl mb-8 md:mb-10">
+                            <p className={`${eyebrow} text-rr-light-pink`}>The tools in {first}’s lane</p>
+                            <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight leading-[0.95] mb-4">Elite program technology, every session</h2>
+                            <p className="text-white/80 font-medium md:text-lg leading-relaxed">Everything our Elite program players train with, {first} uses with your player: the Match Centre, Full Track AI, Str8bat, bowling maps and heat maps. Your player sees the numbers in the lane, and compares them session to session.</p>
+                        </div>
+                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
+                            {TECH.items.map((t) => (
+                                <div key={t.key} className="bg-rr-dark border border-white/10 rounded-2xl overflow-hidden flex flex-col">
+                                    <div className="aspect-[4/5] bg-[#0b1b4d] flex items-center justify-center overflow-hidden">
+                                        {t.visual.startsWith('photo:')
+                                            ? <img src={t.visual.slice(6)} alt={t.caption} loading="lazy" className="w-full h-full object-cover" />
+                                            : <div className={`h-full py-3 ${t.visual === 'bowling-map' ? 'w-[58%]' : 'w-[92%]'} flex items-center`}>{t.visual === 'bowling-map' ? <BowlingMap /> : <HeatMap />}</div>}
+                                    </div>
+                                    <div className="p-3 md:p-4 flex-1">
+                                        <h3 className="text-sm md:text-base font-black uppercase tracking-tight mb-1">{t.title}</h3>
+                                        <p className="text-xs md:text-[13px] text-white/75 font-medium leading-snug">{t.body}</p>
+                                        {t.logos && <div className="flex flex-wrap items-center gap-2 mt-3">{t.logos.map((l) => <span key={l.name} className="bg-white rounded-lg h-7 px-2 flex items-center"><img src={l.src} alt={l.name} className="max-h-4 w-auto" /></span>)}</div>}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="mt-10"><EnquireButton onClick={book} first={first} /></div>
+                    </div>
+                </section>
+
                 {/* IN HIS WORDS: quotes from his coaching footage */}
                 {profile?.quotes && (
                     <section className="py-14 md:py-20 bg-rr-dark text-white" data-coach-quotes>
@@ -266,7 +295,7 @@ const CoachPage = ({ slug }) => {
                                     </div>
                                 ))}
                             </div>
-                            <p className="text-sm text-rr-charcoal font-semibold mt-4">One-hour sessions in a secured indoor lane, with {first}’s full coaching tools: {TECH.items.slice(0, 3).map((t) => t.title).join(', ')}. <button type="button" onClick={book} className="text-rr-pink underline underline-offset-2">Enquire about pricing</button>.</p>
+                            <p className="text-sm text-rr-charcoal font-semibold mt-4">One-hour sessions in a secured indoor lane, with the full Elite program technology. <button type="button" onClick={book} className="text-rr-pink underline underline-offset-2">Enquire about pricing</button>.</p>
                         </div>
 
                         <div className="grid md:grid-cols-2 gap-8">

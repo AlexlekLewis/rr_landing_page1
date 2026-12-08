@@ -282,7 +282,7 @@ export const COACHES = [
         // quotes are his own words from his coaching footage (Video Studio soundbites).
         profile: {
             tagline: 'Batting specialist. From UK county academies to the Dowling Shield.',
-            specialties: ['Technical development', 'Video analysis', 'Mental preparation', 'Power-hitting mechanics'],
+            specialties: ['Technical development', 'Video analysis', 'Mental preparation', 'Power-hitting mechanics', 'Full Elite program technology'],
             credentials: [
                 { top: 'UK county academies', sub: 'Batting coach' },
                 { top: 'Sussex Premier League', sub: 'Champion, 2023' },
