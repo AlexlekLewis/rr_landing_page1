@@ -1,41 +1,37 @@
 [
 {
 "kind": "cover",
-"photo": "cover2.jpg",
-"pos": "57% 50%",
-"zoom": 1.5
+"photo": "cover.jpg",
+"pos": "50% 40%"
 },
 {
 "kind": "hook",
 "photo": "strike.jpg",
-"pos": "50% 35%",
-"t": "Is your strike rate <em>holding you back?</em>",
-"zoom": 1.6
+"pos": "50% 40%",
+"t": "Is your strike rate <em>holding you back?</em>"
 },
 {
 "kind": "hook",
 "photo": "powerplay.jpg",
-"pos": "55% 35%",
+"pos": "50% 40%",
 "t": "Do you get tied down in the powerplay, or <em>go too hard and get out?</em>",
 "fs": 80
 },
 {
 "kind": "hook",
 "photo": "bowl.jpg",
-"pos": "25% 45%",
+"pos": "50% 40%",
 "t": "Do you leak runs bowling in the powerplay or <em>at the death?</em>",
-"fs": 80,
-"zoom": 1.6
+"fs": 80
 },
 {
 "kind": "photo",
 "photo": "welcome.jpg",
-"pos": "70% 45%",
+"pos": "50% 40%",
 "lab": "Welcome",
 "t": "Welcome to the <em>Elite Program 2027.</em>",
 "fs": 84,
-"b": "Built for the modern game: all-format players who score 360, hit with power, bowl with speed and spin, and field at the highest level.",
-"zoom": 1.5
+"b": "Built for the modern game: all-format players who score 360, hit with power, bowl with speed and spin, and field at the highest level."
 },
 {
 "kind": "quote",
@@ -48,16 +44,15 @@
 },
 {
 "kind": "photo",
-"photo": "power2.jpg",
-"pos": "62% 30%",
+"photo": "power.jpg",
+"pos": "50% 40%",
 "lab": "Power",
-"t": "Power is a skill. <em>It can be taught.</em>",
-"zoom": 1.35
+"t": "Power is a skill. <em>It can be taught.</em>"
 },
 {
 "kind": "photo",
 "photo": "sweep.jpg",
-"pos": "50% 45%",
+"pos": "50% 40%",
 "lab": "360",
 "t": "Every part of the ground is a <em>scoring area.</em>",
 "fs": 88
@@ -65,7 +60,7 @@
 {
 "kind": "photo",
 "photo": "speedgun.jpg",
-"pos": "30% 30%",
+"pos": "50% 40%",
 "lab": "Speed",
 "t": "Pace, with the <em>speed gun</em> on it."
 },
@@ -89,7 +84,7 @@
 {
 "kind": "photo",
 "photo": "dive.jpg",
-"pos": "60% 50%",
+"pos": "50% 40%",
 "lab": "Fielding",
 "t": "Diving, catching and throwing. <em>Every session.</em>",
 "fs": 84
@@ -105,21 +100,21 @@
 {
 "kind": "photo",
 "photo": "matchcentre.jpg",
-"pos": "50% 30%",
+"pos": "50% 40%",
 "lab": "Match Centre",
 "t": "Study <em>the game.</em>"
 },
 {
 "kind": "photo",
 "photo": "coached.jpg",
-"pos": "40% 35%",
+"pos": "50% 40%",
 "lab": "Royals coaches",
 "t": "Coached the <em>Royals way.</em>"
 },
 {
 "kind": "photo",
 "photo": "env.jpg",
-"pos": "50% 35%",
+"pos": "50% 40%",
 "lab": "The Royals environment",
 "t": "This isn’t just a coaching session. <em>This is the Royals environment.</em>",
 "fs": 70
@@ -127,7 +122,7 @@
 {
 "kind": "photo",
 "photo": "serious.jpg",
-"pos": "55% 35%",
+"pos": "50% 40%",
 "lab": "Entry standard",
 "t": "Built for <em>serious cricketers.</em>",
 "b": "VMCU or Country rep and above, or senior club cricket: Premier, Sub-District or association 2nd XI and up."
@@ -159,6 +154,6 @@
 {
 "kind": "cta",
 "photo": "huddle.jpg",
-"pos": "50% 45%"
+"pos": "50% 40%"
 }
 ]
