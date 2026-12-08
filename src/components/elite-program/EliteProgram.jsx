@@ -275,7 +275,7 @@ const Entry = () => (
 // and landscape tablets get 16:9. Phones always get the original 9:16, even turned sideways (Andy,
 // 8 Dec 2026: "I don't want to see that landscape version on a phone"), as do upright tablets. It
 // switches live as the window is resized or the device turned, keeping the viewer's place in the
-// film (the two versions share one timeline). Until the 16:9 render exists everyone gets 9:16.
+// film (the two versions share one timeline).
 const WIDE_QUERY = '(min-width: 1024px) and (min-aspect-ratio: 1/1)';
 const useWideFilm = () => {
     const get = () => Boolean(FILM.wide.ready && typeof window !== 'undefined' && window.matchMedia?.(WIDE_QUERY).matches);
