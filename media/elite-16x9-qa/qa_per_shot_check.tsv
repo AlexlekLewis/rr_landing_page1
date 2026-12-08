@@ -1,0 +1,44 @@
+shot	d15_in_s	d15_out_s	source_file	treatment	heads_whole_players_ball	text_in_title_safe	check
+01	0.000	2.000	aired.mp4	full	OK	OK	PASS. Broadcast source 848x478 upscaled 2.26x (only native copy); softer than the rest
+02a	2.000	4.200	aired.mp4	full	OK	OK	PASS. Same broadcast source, 2.26x upscale; split-screen is in the source
+02b	3.900	6.167	HeadCoach_Soory.MOV	pad	OK	OK	PASS. Pad (portrait fg over blurred bg)
+04	6.167	7.800	mitch_power.MOV	pad	OK	OK	PASS. Whole batter, bat and tee in frame
+05	7.800	10.033	kumar-interview-small.mp4	full	OK	OK	PASS. Full frame; lower third clear of face
+KC	10.033	11.800	IMG_2676.mov	pad	OK	OK	PASS. Pad
+05b	11.800	14.233	kumar-interview-small.mp4	full	OK	OK	PASS
+06	14.233	16.133	PANA2316.mp4	full	OK	OK	PASS. Full frame; caption lower-left, clear of faces
+07	16.133	19.933	every6.mp4	full	OK	OK	PASS. Full frame (crop would have needed 1.2x upscale); caption sits above burnt-in scoreboard
+09	19.933	21.933	IMG_2662.mov	pad	OK	OK	PASS. Pad; whole batter in frame
+10	21.933	26.800	IMG_2922.MOV	full	OK	OK	PASS. Full 4K frame; all heads in
+11	26.800	29.600	IMG_2677.mov	pad	OK	OK	PASS. Pad
+12	29.600	30.800	IMG_2951.mov	pad	OK	OK	PASS. Pad
+13	30.800	32.000	velocity1.MOV	pad	OK	OK	PASS. Pad; chevron graphic reaches the right edge (graphic, not text)
+14	32.000	33.200	IMG_3429.mov	pad	OK	OK	PASS with caveat: 678x988 source, slight upscale even as pad
+15	33.200	34.400	IMG_3626.MOV	pad	OK	OK	PASS. Pad; feet and ladder in
+16	34.400	35.600	spin_bowling1.mov	pad	OK	OK	PASS. Pad
+17	35.600	36.800	IMG_2968.mov	pad	OK	OK	PASS. Pad; ball in shot
+18	36.800	38.700	SooryAnalysis_power.mov	pad	OK	OK	PASS. Pad
+19	38.700	40.600	velocity2.MOV	pad	OK	OK	PASS. Pad
+20	40.600	42.800	elite-part2.mp4	pad	OK	OK	PASS. Pad; face clear of caption
+F1	42.800	43.900	elite-part2.mp4	padz 1.2	OK	OK	PASS. Padz 1.2 (fg enlarged to drop the burnt-in subtitle); top of head kept
+F2	43.900	45.300	diving_catch.mov	pad	OK	OK	PASS. Pad; caption moved to top so the fielder is clear
+F3d	45.300	46.700	diving_catch.mov	pad	OK	OK	PASS. Pad; whole dive on the mat
+F4	46.700	52.200	IMG_2946.mov	full	OK	OK	PASS. Full 4K frame
+T1	52.200	53.600	IMG_3363.MOV	pad	OK	OK	PASS. Pad
+T2	53.600	55.000	coaches_power_patterns.MP4	pad	OK	OK	PASS with caveat: 480x854 source, slight upscale as pad
+T3	55.000	56.400	IMG_3838.MOV	pad	OK	OK	PASS. Pad
+T4a	56.400	57.300	speedgun.mov	pad	OK	OK	PASS. Pad; bowler partly out of frame exactly as in the 9:16 framing
+T4b	57.300	57.800	speedgun.mov	pad	OK	OK	PASS. Pad
+M1	57.800	59.800	match_centre.mov	pad	OK	OK	PASS. Pad
+MC	59.800	61.300	match_centre.mov	pad	OK	OK	PASS. Pad; MATCH CENTRE tape at top
+M2	61.300	63.133	match_centre.mov	pad	OK	OK	PASS. Pad; chevron to right edge
+21	63.133	65.133	elite-part2.mp4	pad	OK	OK	PASS. Pad
+22	65.133	68.133	IMG_3397.MOV	pad	OK	OK	PASS. Pad
+23a	68.133	71.333	MVI_1596.mp4	full	OK	OK	PASS with note: for the last few frames the outgoing Mitch tape and the incoming lower third cross-fade over each other (lower-left)
+23s1	71.333	76.933	IMG_5605.MOV	pad	OK	OK	PASS. Pad
+23c	76.933	79.933	MVI_1629.mp4	full	OK	OK	PASS. Full frame; lower third at top clear of bowler
+23e	79.933	83.933	wickets15.mp4	pad	OK	OK	PASS. Pad; in-point +1 frame (TIN_FIX) to match 9:16
+24	83.933	85.833	PANA2316.mp4	full	OK	OK	PASS. Full frame
+25	85.833	97.833	IMG_2666.mov	pad	OK	OK	PASS. Pad
+SH	97.833	100.233	sid-rr-intro-v2.mov	full	OK	OK	PASS. Full frame
+26	100.233	106.233	IMG_2683.mov	pad	OK	OK	PASS. Pad; end card logo and text inside title-safe

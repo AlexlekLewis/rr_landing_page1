@@ -1,0 +1,13 @@
+page_still	status	source_file	drive_id	timecode_s	native_res	meets_1350px_tall	notes
+bowler-delivery	MATCHED (same bowler, same take)	PANA2314_00720180.mp4	1XV1CVG4tFbLh-0cFfRtU9jA3__cU0Vo0	12.0-12.5 (arm-up frame just before 12.33)	1920x1080 landscape	NO (1080)	Panasonic shoot camera; max 1080 tall
+power-hit	LIKELY (same lane 1, same batter/kit, wider angle; exact frame not found)	PANA2277_00703308.mp4	1eaNVGojxzysY1Ucb8YlAbgbmnYpUqj1_	~30.3	1920x1080 landscape	NO (1080)	Page still is a tighter crop of lane 1; alt PANA2283 @10.3 (1KElH3MUfYRgVgO9UoHQTE4yr0UrzYlHA)
+fielding-dive	MATCHED (lane 4, blue mat dive; same take as film shot F3d)	diving_catch.mov	1Fi9IubxBUnOCqonvx0qS6NBL52ALgEcO	~11.2	2160x3840 portrait	YES (3840)	Best source for a re-export
+score-360-sweep	PROBABLE (lane 2 banner, low sweep; same take as film shot 14)	IMG_3429.mov	1Q38OH7ue6in1lwUsq1H4aTTQ7MpNdJmE	~16.6-17.7	678x988 portrait (Drive copy)	NO (988)	Drive copy is a low-res export; ask Alex for the camera original. No PANA match (best PANA2301 score was a different lane)
+match-centre	APPROX	match_centre.mov	104394qvY9A0Z3N5UDysrLY2cNkGFvXHc	~14-16	1080x1920 portrait	YES (1920)	Tablet with Match Centre app
+coach-briefing	NOT FOUND	-	-	-	-	-	Coach in short-sleeve polo; PANA2316/2317 show him in a jacket (different day). Nearest scene: PANA2316 @102.7 (1vJlJ8sjrLQNfQgmIeVgyuJekzukxwPpB)
+coach-talk	NOT FOUND	-	-	-	-	-	Same as above (polo, bowling machine behind). Nearest: PANA2317 @52.3 (1Bt3ipsvlw6CMbYXyfIFG_jxA4IeQSzcP), jacket
+spin-delivery	NOT FOUND	-	-	-	-	-	Not in the PANA set. Alternative in the film: spin_bowling1.mov (1rGHkZqdretVcOWsDFKE22N3VAVF0uBBR) @8.9, 2160x3840
+catching-drill	NOT FOUND	-	-	-	-	-	Lane 3 catch with keeper; not in PANA set or film sources searched
+DETAIL: hands on bat + speed reader	SUGGESTION	IMG_3363.MOV	1IKkuyARp3rGYUp2f-b8HjYyEfGMqFGV2	~1.0-1.5	2160x3840 portrait	YES	Grip and reader in hand (film shot T1). Check frame for sharpness
+DETAIL: ball leaving the hand	SUGGESTION	spin_bowling1.mov	1rGHkZqdretVcOWsDFKE22N3VAVF0uBBR	~8.8-9.0	2160x3840 portrait	YES	Release point (film shot 16); step frame-by-frame for the release
+DETAIL: eyes (Neurovision)	SUGGESTION	IMG_2946.MOV	16fFxkWNo7tF85T4KlVrujbbNIFhIN4wP	~8.9	3840x2160 landscape	YES (2160)	Coach close-up, eyes to camera (film shot F4)
