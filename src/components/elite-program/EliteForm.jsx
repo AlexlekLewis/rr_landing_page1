@@ -8,7 +8,7 @@ import { SMS_NUMBER, SMS_DISPLAY, INFO_EMAIL } from '../../lib/academyContact';
 import { getAttribution } from '../../lib/attribution';
 import { REP_GROUPS, CLUB_GROUPS, clearsFloor } from '../power-game/apply/levels';
 import {
-    plansFor, isOpen, earlyBirdLive, money, dueLabel, instalmentLine, VENUES, venueName, PROGRAM_NAME,
+    plansFor, isOpen, earlyBirdLive, money, dueLabel, instalmentLine, VENUES, venueName, sessionsFor, sessionLabel, PREFERENCE_PROMISE, PROGRAM_NAME,
     SHIRT_SIZE_LABELS, SHORTS_SIZE_LABELS, INSTALMENT_EXTRA, MIN_AGE, MAX_AGE, isAdult, STANDARD,
 } from '../../lib/eliteProgram2027';
 import { HEARD, CTA } from './eliteData';
@@ -27,7 +27,7 @@ import { HEARD, CTA } from './eliteData';
 
 const EMPTY = {
     parent_name: '', email: '', phone: '', player_first_name: '', player_last_name: '',
-    player_age: '', club: '', venue: '', plan: '', heard: '', free_shirt_size: '', shorts_size: '',
+    player_age: '', club: '', venue: '', preferred_session: '', plan: '', heard: '', free_shirt_size: '', shorts_size: '',
     rep_level_code: '', club_grade_code: '', rep_history: '', profile_link: '',
 };
 
@@ -84,6 +84,7 @@ const EliteForm = () => {
         if (!f.club_grade_code) e.club_grade = 'Please choose the highest club grade played.';
         if (!standardOk) e.accept_playing_standard = 'Please confirm you understand the playing standard.';
         if (!f.venue) e.venue = 'Please choose a venue.';
+        else if (sessionsFor(f.venue).length && !f.preferred_session) e.preferred_session = 'Please choose your preferred session day.';
         if (!plan) e.plan = 'Please choose how you’d like to pay.';
         const s = shirtError(shirt);
         if (s) e.shirt = s;
@@ -146,7 +147,8 @@ const EliteForm = () => {
                         <dt className="font-semibold">{PROGRAM_NAME}{full ? ', paid in full' : ''}</dt>
                         <dd className="font-black tabular-nums">{money(plan.totalCents)}</dd>
                     </div>
-                    {f.venue && <div className="flex justify-between gap-4 text-white/75"><dt>Venue</dt><dd className="font-semibold">{venueName(f.venue)}</dd></div>}
+                    {f.venue && <div className="flex justify-between gap-4 text-white/75"><dt>Preferred venue</dt><dd className="text-right font-semibold">{venueName(f.venue)}</dd></div>}
+                    {f.preferred_session && <div className="flex justify-between gap-4 text-white/75"><dt>Preferred day</dt><dd className="font-semibold">{sessionLabel(f.venue, f.preferred_session)}</dd></div>}
                     {full && <div className="flex justify-between gap-4 text-white/75"><dt>Cap, training shirt and shorts</dt><dd className="font-semibold text-rr-light-pink">Free</dd></div>}
                     {!full && shirt.has === 'no' && (
                         <div className="flex justify-between gap-4">
@@ -233,19 +235,34 @@ const EliteForm = () => {
                         </label>
                         <Err msg={!standardOk ? errors.accept_playing_standard : null} />
 
-                        <div className="mt-10"><Legend>4. Venue</Legend></div>
-                        <p className="-mt-3 mb-4 text-sm font-medium text-rr-charcoal">Choose any of our three venues. More venues to come.</p>
+                        <div className="mt-10"><Legend>4. Preferred venue and session</Legend></div>
+                        <p className="-mt-3 mb-4 text-sm font-medium text-rr-charcoal">Choose the venue and day that suit you best. {PREFERENCE_PROMISE}</p>
                         <div className="grid gap-3 sm:grid-cols-3">
                             {VENUES.map((v) => (
-                                <Choice key={v.slug} name="venue" on={f.venue === v.slug} error={errors.venue} onChange={() => setF((s) => ({ ...s, venue: v.slug }))}>
-                                    <span className="block text-sm font-black text-rr-dark">{v.name}</span>
+                                <Choice key={v.slug} name="venue" on={f.venue === v.slug} error={errors.venue} onChange={() => setF((s) => ({ ...s, venue: v.slug, preferred_session: s.venue === v.slug ? s.preferred_session : '' }))}>
+                                    <span className="block text-sm font-black text-rr-dark">{v.name}{v.region ? <span className="font-bold text-rr-charcoal"> · {v.region}</span> : null}</span>
                                     <span className="mt-1 block text-xs font-bold text-rr-dark">{v.venue}</span>
                                     <span className="mt-1 block text-xs font-medium text-rr-charcoal">{v.detail}</span>
+                                    <span className="mt-2 block text-xs font-bold text-rr-pink">{v.sessions.length ? v.sessions.map((x) => x.label.replace(' night', '')).join(' · ') : 'Days to be confirmed'}</span>
                                 </Choice>
                             ))}
                         </div>
                         <Err msg={errors.venue} />
-                        <p className="mt-2 text-xs font-medium text-slate-500">Session days and times are to be confirmed. We’ll send them for your venue before the program starts on Tuesday 13 April 2027.</p>
+                        {f.venue && sessionsFor(f.venue).length > 0 && (
+                            <div className="mt-5" data-preferred-session>
+                                <p className="mb-3 text-sm font-black text-rr-dark">Preferred day at {VENUES.find((v) => v.slug === f.venue).name} *</p>
+                                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                                    {sessionsFor(f.venue).map((d) => (
+                                        <Choice key={d.slug} name="preferred_session" on={f.preferred_session === d.slug} error={errors.preferred_session} onChange={() => setF((s) => ({ ...s, preferred_session: d.slug }))}>
+                                            <span className="block text-sm font-black text-rr-dark">{d.label}</span>
+                                        </Choice>
+                                    ))}
+                                </div>
+                                <Err msg={!f.preferred_session ? errors.preferred_session : null} />
+                            </div>
+                        )}
+                        {f.venue && !sessionsFor(f.venue).length && <p className="mt-3 text-sm font-medium text-rr-charcoal">Session days at Hallam are still being set. We’ll be in touch before the program starts.</p>}
+                        <p className="mt-3 text-xs font-medium text-slate-500">Session times are to be confirmed. We’ll confirm your day and time before the program starts on Tuesday 13 April 2027.</p>
 
                         <div className="mt-10"><Legend>5. How you pay</Legend></div>
                         <div className="grid gap-3 sm:grid-cols-2">

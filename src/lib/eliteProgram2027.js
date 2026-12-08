@@ -117,11 +117,31 @@ export const instalmentLine = (plan) => {
 // Participants choose any of the three venues (Andy, 4 Dec 2026: "a person can select any venue
 // out of 3 ... look out for more venues"). Add a venue here and the form, checkout, email and
 // sheet all follow.
+//
+// Session days (Andy, 8 Dec 2026): the West (Ravenhall) runs Monday and Wednesday nights plus
+// Saturday and Sunday; Mickleham runs Tuesday and Thursday nights. Families choose their PREFERRED
+// venue and day; "The RRA Melbourne team will endeavour to give you your preferred time." Hallam's
+// days aren't set yet (sessions: []), so there's no day to pick there. Times are to be confirmed.
 export const VENUES = [
-    { slug: 'ravenhall', name: 'Ravenhall', venue: 'M9 Sports Centre', detail: 'Ravenhall VIC' },
-    { slug: 'mickleham', name: 'Mickleham', venue: 'Mickleham Indoor Sports Centre', detail: 'Mickleham VIC 3064' },
-    { slug: 'hallam', name: 'Hallam', venue: 'Elite Cricket Centre', detail: '8-9 Becon Ct, Hallam VIC 3803' },
+    { slug: 'ravenhall', name: 'Ravenhall', region: 'West', venue: 'M9 Sports Centre', detail: 'Ravenhall VIC',
+        sessions: [
+            { slug: 'mon', label: 'Monday night' },
+            { slug: 'wed', label: 'Wednesday night' },
+            { slug: 'sat', label: 'Saturday' },
+            { slug: 'sun', label: 'Sunday' },
+        ] },
+    { slug: 'mickleham', name: 'Mickleham', region: 'North', venue: 'Mickleham Indoor Sports Centre', detail: 'Mickleham VIC 3064',
+        sessions: [
+            { slug: 'tue', label: 'Tuesday night' },
+            { slug: 'thu', label: 'Thursday night' },
+        ] },
+    { slug: 'hallam', name: 'Hallam', region: 'South-East', venue: 'Elite Cricket Centre', detail: '8-9 Becon Ct, Hallam VIC 3803', sessions: [] },
 ];
+export const PREFERENCE_PROMISE = 'The RRA Melbourne team will endeavour to give you your preferred time.';
+export const sessionsFor = (venueSlug) => VENUES.find((v) => v.slug === venueSlug)?.sessions || [];
+export const sessionLabel = (venueSlug, sessionSlug) => sessionsFor(venueSlug).find((x) => x.slug === sessionSlug)?.label || '';
+// "Monday night, M9 Sports Centre, Ravenhall" (or just the venue when no day was chosen).
+export const preferenceLabel = (venueSlug, sessionSlug) => [sessionLabel(venueSlug, sessionSlug), venueName(venueSlug)].filter(Boolean).join(', ');
 export const VENUES_LINE = 'M9 Sports Centre, Ravenhall · Mickleham Indoor Sports Centre, Mickleham · Elite Cricket Centre, Hallam';
 export const venueName = (slug) => { const v = VENUES.find((x) => x.slug === slug); return v ? `${v.venue}, ${v.name}` : slug; };
 

@@ -39,7 +39,7 @@ describe('Elite Program 2027 plans (Andy, 4 Dec 2026)', () => {
 describe('Elite Program 2027 server checks', () => {
     const ok = {
         parent_name: 'Pat Parent', email: 'pat@example.com', phone: '0400 000 000',
-        player_first_name: 'Sam', player_last_name: 'Player', player_age: '13', venue: 'mickleham',
+        player_first_name: 'Sam', player_last_name: 'Player', player_age: '13', venue: 'mickleham', preferred_session: 'tue',
         club: 'Greenvale Kangaroos', club_grade_code: 'SD1', club_grade: 'Sub-District 1st XI', accept_playing_standard: true,
         plan: 'full', shirt: { has: 'yes', size: '' }, free_shirt_size: '28', shorts_size: '12–14',
         consents: { accept_terms: true, accept_player_code: true, accept_parent_code: true, accept_social_media: true },
@@ -51,8 +51,20 @@ describe('Elite Program 2027 server checks', () => {
     });
 
     it('participants can choose any of the three venues (Andy, 4 Dec 2026)', () => {
-        for (const venue of ['ravenhall', 'mickleham', 'hallam']) expect(validateBooking({ ...ok, venue }).errors).toEqual({});
+        const day = { ravenhall: 'mon', mickleham: 'tue', hallam: '' };
+        for (const venue of ['ravenhall', 'mickleham', 'hallam']) expect(validateBooking({ ...ok, venue, preferred_session: day[venue] }).errors).toEqual({});
         expect(validateBooking({ ...ok, venue: 'perth' }).errors.venue).toBeTruthy();
+    });
+
+    it('preferred day: West Mon/Wed nights + Sat/Sun, Mickleham Tue/Thu nights (Andy, 8 Dec 2026)', () => {
+        for (const d of ['mon', 'wed', 'sat', 'sun']) expect(validateBooking({ ...ok, venue: 'ravenhall', preferred_session: d }).errors).toEqual({});
+        for (const d of ['tue', 'thu']) expect(validateBooking({ ...ok, venue: 'mickleham', preferred_session: d }).errors).toEqual({});
+        expect(validateBooking({ ...ok, venue: 'mickleham', preferred_session: 'mon' }).errors.preferred_session).toBeTruthy();
+        expect(validateBooking({ ...ok, venue: 'ravenhall', preferred_session: '' }).errors.preferred_session).toBeTruthy();
+        // Hallam's days aren't set: no day needed, and any sent is dropped.
+        const h = validateBooking({ ...ok, venue: 'hallam', preferred_session: 'mon' });
+        expect(h.errors).toEqual({});
+        expect(h.clean.preferred_session).toBeNull();
     });
 
     it('ages 10 to 25; 18+ book for themselves and skip the Parent/Guardian Code; the playing standard is required', () => {

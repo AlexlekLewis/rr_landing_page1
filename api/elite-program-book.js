@@ -16,7 +16,7 @@
 import Stripe from 'stripe';
 import { consentErrors, consentColumns } from '../src/lib/governance.js';
 import {
-    planFor, isOpen, VENUES, MIN_AGE, MAX_AGE, isAdult, SHIRT_SIZE_LABELS, SHORTS_SIZE_LABELS, TRAINING_SHIRT_CENTS,
+    planFor, isOpen, VENUES, sessionsFor, MIN_AGE, MAX_AGE, isAdult, SHIRT_SIZE_LABELS, SHORTS_SIZE_LABELS, TRAINING_SHIRT_CENTS,
 } from '../src/lib/eliteProgram2027.js';
 import { TABLE, getSupabase, buildStripeSession, baseFor } from './_lib/eliteProgram.js';
 import { attributionMetadata } from './_lib/metaCapi.js';
@@ -43,6 +43,7 @@ export function validateBooking(b) {
         player_age: parseInt(b.player_age, 10),
         player_club: str(b.club, 120) || null,
         venue: str(b.venue, 40),
+        preferred_session: str(b.preferred_session, 10) || null,
         heard: str(b.heard, 80) || null,
         source: str(b.source, 300) || null,
         // Where they have played (the entry standard). Labels as shown on the form; codes from
@@ -64,6 +65,11 @@ export function validateBooking(b) {
     if (!clean.player_last_name) errors.player_last_name = 'Please enter the participant’s last name.';
     if (!(clean.player_age >= MIN_AGE && clean.player_age <= MAX_AGE)) errors.player_age = `The Elite Program is for participants aged ${MIN_AGE} to ${MAX_AGE}.`;
     if (!VENUES.some((v) => v.slug === clean.venue)) errors.venue = 'Please choose a venue.';
+    else {
+        const days = sessionsFor(clean.venue);
+        if (!days.length) clean.preferred_session = null;
+        else if (!days.some((d) => d.slug === clean.preferred_session)) errors.preferred_session = 'Please choose your preferred session day.';
+    }
     if (!clean.player_club) errors.club = 'Please enter the participant’s current club.';
     if (!clean.club_grade) errors.club_grade = 'Please choose the highest club grade played.';
     if (b.accept_playing_standard !== true) errors.accept_playing_standard = 'Please confirm you understand the playing standard.';
