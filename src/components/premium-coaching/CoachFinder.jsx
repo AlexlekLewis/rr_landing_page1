@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
 import { CENTRES, COACHES, centreOf, coachPath } from './premiumCoachingData';
+import { centreFromUrl, scrollToFormSoon } from '../../lib/centreParam';
 
 // "Meet our coaches", a marketplace (Andy, 18 Nov 2026): no prices and no coach hierarchy
 // on the page; coaches shown by location, A–Z. Each card: photo, name, next available time
@@ -38,13 +39,16 @@ const CoachCard = ({ c, location }) => {
 };
 
 const CoachFinder = () => {
-    const [location, setLocation] = useState(CENTRES[0].slug);
+    const rootRef = useRef(null);
+    const linkedCentre = () => { const c = centreFromUrl(); return CENTRES.some((x) => x.slug === c) ? c : ''; };
+    const [location, setLocation] = useState(() => linkedCentre() || CENTRES[0].slug);
+    useEffect(() => { if (linkedCentre()) scrollToFormSoon(rootRef.current); }, []);
     const centre = centreOf(location);
     const shown = COACHES.filter((c) => c.centres.includes(location)).sort((a, b) => a.name.localeCompare(b.name));
     const chip = (on) => `text-left rounded-2xl border-2 px-4 py-3 transition-colors ${on ? 'border-rr-dark bg-rr-dark text-white' : 'border-slate-200 bg-white text-rr-dark hover:border-rr-dark/40'}`;
 
     return (
-        <section className="bg-slate-50 py-20 md:py-28">
+        <section ref={rootRef} className="bg-slate-50 py-20 md:py-28">
             <div className="max-w-6xl mx-auto px-4 sm:px-6">
                 <div className="max-w-2xl mb-10">
                     <p className="text-xs font-black uppercase tracking-[0.3em] mb-3 text-rr-pink">Find your coach</p>

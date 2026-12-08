@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 import GovernanceConsents from '../shared/GovernanceConsents';
 import TrainingShirtStep from '../shared/TrainingShirtStep';
@@ -12,6 +12,7 @@ import {
     SHIRT_SIZE_LABELS, SHORTS_SIZE_LABELS, INSTALMENT_EXTRA, MIN_AGE, MAX_AGE, isAdult, STANDARD,
 } from '../../lib/eliteProgram2027';
 import { HEARD, CTA } from './eliteData';
+import { centreFromUrl, scrollToFormSoon } from '../../lib/centreParam';
 
 // ─────────────────────────────────────────────────────────────
 // ELITE PROGRAM 2027 sign-up: participant → contact → cricket profile and playing standard →
@@ -47,7 +48,10 @@ const Choice = ({ on, error, children, ...p }) => (
 
 const EliteForm = () => {
     const plans = useMemo(() => plansFor(), []);
-    const [f, setF] = useState(EMPTY);
+    const rootRef = useRef(null);
+    const linkedVenue = () => { const c = centreFromUrl(); return VENUES.some((v) => v.slug === c) ? c : ''; };
+    const [f, setF] = useState(() => ({ ...EMPTY, venue: linkedVenue() }));
+    useEffect(() => { if (linkedVenue()) scrollToFormSoon(rootRef.current); }, []);
     const [shirt, setShirt] = useState(EMPTY_SHIRT);
     const [consents, setConsents] = useState(EMPTY_CONSENTS);
     const [errors, setErrors] = useState({});
@@ -172,7 +176,7 @@ const EliteForm = () => {
 
     if (!isOpen()) {
         return (
-            <section className="bg-rr-dark py-20 sm:py-28" data-elite-form>
+            <section ref={rootRef} className="bg-rr-dark py-20 sm:py-28" data-elite-form>
                 <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
                     <h2 className="text-4xl font-black uppercase text-white">Bookings have closed</h2>
                     <p className="mt-4 text-base font-semibold text-white/80">Email <a className="underline" href={`mailto:${INFO_EMAIL}`}>{INFO_EMAIL}</a> and we’ll let you know about the next intake.</p>
@@ -182,7 +186,7 @@ const EliteForm = () => {
     }
 
     return (
-        <section className="bg-rr-dark py-20 sm:py-28" data-elite-form>
+        <section ref={rootRef} className="bg-rr-dark py-20 sm:py-28" data-elite-form>
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
                 <p className="text-xs font-black uppercase tracking-[0.28em] text-rr-pink">Sign up</p>
                 <h2 className="mt-4 text-4xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-6xl">{CTA}</h2>
