@@ -51,6 +51,7 @@ const ALEX_PHOTOS = [
     { type: 'image', src: `${ALEX}/drive-demo.jpg`, alt: 'Alex Thornhill demonstrating the follow-through of a drive to a group of young batters in helmets', caption: `The follow-through of a drive, step by step.`, group: 'demo' },
     { type: 'image', src: `${ALEX}/lane-briefing.jpg`, alt: 'Alex Thornhill with a bat, briefing a line of batters in a lane, with an assistant coach beside him', caption: `Setting up the next drill.`, group: 'lane-line' },
     { type: 'image', src: `${ALEX}/power-league-bench.jpg`, alt: 'Alex Thornhill sitting with his Power League team on the bench, talking the game through', caption: `Managing his Power League team from the bench.`, group: 'pl-bench' },
+    { type: 'image', src: `${ALEX}/power-league-watching.jpg`, alt: 'Alex Thornhill on the bench with his Power League players, watching the match closely', caption: `Reading the game with his players.`, group: 'pl-watch' },
     { type: 'image', src: `${ALEX}/power-league.jpg`, alt: 'Alex Thornhill smiling courtside at a Power League match, in a Royals Academy hoodie and pink cap', caption: `Game day at the Power League.`, group: 'pl' },
     { type: 'image', src: `${ALEX}/lane-pointing.jpg`, alt: 'Alex Thornhill pointing with his bat while explaining to two helmeted batters in lane 6', caption: `One point at a time.`, group: 'lane6' },
 ];
