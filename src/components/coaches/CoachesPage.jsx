@@ -54,20 +54,26 @@ const CoachesPage = () => {
                         <div className="prog-grid">
                             {shown.map((c) => (
                                 <article key={c.slug} className="prog-card coach-card" id={`coach-${c.slug}`}>
-                                    <div className="prog-img coach-img">
-                                        {c.img
-                                            ? <img src={c.img} alt={c.name} loading="lazy" decoding="async" style={{ objectPosition: c.pos }} />
-                                            : <span className="coach-initials" aria-hidden="true">{initials(c.name)}</span>}
-                                    </div>
+                                    {/* Andy, 8 Dec 2026: the photo and name go to the coach's own page too */}
+                                    {(() => {
+                                        const pic = (
+                                            <div className="prog-img coach-img">
+                                                {c.img
+                                                    ? <img src={c.img} alt={c.name} loading="lazy" decoding="async" style={{ objectPosition: c.pos }} />
+                                                    : <span className="coach-initials" aria-hidden="true">{initials(c.name)}</span>}
+                                            </div>
+                                        );
+                                        return c.link ? <Link to={c.link} aria-label={`${c.name}: private coaching`} data-cta={`coaches-photo-${c.slug}`}>{pic}</Link> : pic;
+                                    })()}
                                     <div className="prog-body">
-                                        <h2>{c.name}</h2>
+                                        <h2>{c.link ? <Link to={c.link} data-cta={`coaches-name-${c.slug}`}>{c.name}</Link> : c.name}</h2>
                                         <p className="coach-role">{c.role}</p>
                                         {c.where && <p className="coach-where"><MapPin aria-hidden="true" />{c.where}</p>}
                                         {c.specialism && <p className="prog-line">{c.specialism}</p>}
                                         {c.bio && <p className="prog-detail">{c.bio}</p>}
                                         {c.link && (
                                             <Link className="btn prog-btn" to={c.link} data-cta={`coaches-book-${c.slug}`}>
-                                                Private coaching <ArrowRight />
+                                                See {c.name.split(' ')[0]} coach <ArrowRight />
                                             </Link>
                                         )}
                                     </div>

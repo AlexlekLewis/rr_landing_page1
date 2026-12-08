@@ -278,6 +278,23 @@ export const COACHES = [
         normalTimes: null,
         terms: null,
         payLinks: true, // the coach-led Stripe funnel (pay links, ticks). Alex only for now (Andy, 22 Nov 2026).
+        // His showcase (Andy, 8 Dec 2026: "wow, this is Alex. Look at him coach"). Facts from his bio;
+        // quotes are his own words from his coaching footage (Video Studio soundbites).
+        profile: {
+            tagline: 'Batting specialist. From UK county academies to the Dowling Shield.',
+            specialties: ['Technical development', 'Video analysis', 'Mental preparation', 'Power-hitting mechanics'],
+            credentials: [
+                { top: 'UK county academies', sub: 'Batting coach' },
+                { top: 'Sussex Premier League', sub: 'Champion, 2023' },
+                { top: 'Oakleigh CC', sub: 'Head Coach' },
+                { top: 'Fitzroy Doncaster CC', sub: 'Dowling Shield program' },
+            ],
+            quotes: [
+                { text: 'Smaller stride, full face, and then we roll it round.', about: 'Technique, to a junior squad' },
+                { text: 'I want you to tell me what the difference is between the two.', about: 'His method: players work it out' },
+                { text: 'The bat speed is way faster because your hip now isn’t getting in the way.', about: 'Power, from the hips' },
+            ],
+        },
     },
     {
         // Spelling from his own profile sheet (Andy, 22 Nov 2026): Siddhartha. Known as Sid.
