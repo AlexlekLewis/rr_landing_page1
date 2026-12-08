@@ -4,8 +4,8 @@ Nothing here is published, posted or scheduled until Andy approves it directly.
 
 | File | Use |
 |---|---|
-| `RRA_Mitch-Clark-Congratulations_v5_DRAFT_16x9_1080p.mp4` | 16:9 1920x1080 master, H.264/AAC, faststart, 41.6 s |
-| `RRA_Mitch-Clark-Congratulations_v5_DRAFT_16x9_WEB720.mp4` | 16:9 1280x720 web encode for the article player (11.7 MB) |
+| `RRA_Mitch-Clark-Congratulations_v5b_DRAFT_16x9_MASTER.mp4` | 16:9 1920x1080 master (v5b: full frame, no heads cut, no upscaling; upright clips blur-filled) |
+| `RRA_Mitch-Clark-Congratulations_v5b_DRAFT_16x9_WEB1080.mp4` | 16:9 1920x1080 web encode for the article player (29.5 MB). Replaces the old WEB720 file |
 | `RRA_Mitch-Clark-Congratulations_v5_DRAFT_WHATSAPP.mp4` | 9:16 phone version, 720x1280 |
 
 Captions are burned in (the player starts muted). The corner bug is the Academy crest | Power League.
