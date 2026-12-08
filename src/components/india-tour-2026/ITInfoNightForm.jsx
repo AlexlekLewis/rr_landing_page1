@@ -55,9 +55,10 @@ const Pills = ({ id, title, options, value, onChange, error, optional = false, c
 );
 
 // Thank-you screen: the optional questions, asked after the place is saved so the sign-up form
-// stays short (Andy, 6 Dec 2026). Saves through the same API with action 'details'.
+// stays short (Andy, 6 Dec 2026; who's coming, age and member moved here 8 Dec). Saves through the
+// same API with action 'details'.
 const TailorNight = ({ id, track }) => {
-    const [d, setD] = useState({ player_name: '', suburb: '', cricket_level: '', question: '' });
+    const [d, setD] = useState({ attendee_role: '', player_age_band: '', academy_member: '', player_name: '', suburb: '', cricket_level: '', question: '' });
     const [state, setState] = useState('idle'); // idle | busy | saved | error
     const setK = (k) => (v) => setD((x) => ({ ...x, [k]: v }));
     const any = Object.values(d).some((v) => String(v).trim());
@@ -81,6 +82,9 @@ const TailorNight = ({ id, track }) => {
                 <p className="text-lg font-black text-rr-dark tracking-tight">Help us tailor the night</p>
                 <p className={helper}>A few quick questions. Skip any you like.</p>
             </div>
+            <Pills id="in-role" title="Who’s coming?" optional cols={2} options={ROLES} value={d.attendee_role} onChange={setK('attendee_role')} />
+            <Pills id="in-age" title="Player’s age" optional options={AGE_BANDS} value={d.player_age_band} onChange={setK('player_age_band')} />
+            <Pills id="in-member" title="Is the player an Academy member?" optional options={MEMBER_OPTIONS} value={d.academy_member} onChange={setK('academy_member')} />
             <Field id="in-player" title="Player’s name (if it’s not you)" optional value={d.player_name} onChange={setK('player_name')} placeholder="First name is fine" autoComplete="off" maxLength={MAX.player_name} />
             <Field id="in-suburb" title="Your suburb" optional value={d.suburb} onChange={setK('suburb')} placeholder="e.g. Point Cook" autoComplete="address-level2" maxLength={MAX.suburb} />
             <Pills id="in-level" title="Highest level the player plays now" optional cols={2} options={CRICKET_LEVELS} value={d.cricket_level} onChange={setK('cricket_level')} />
@@ -115,7 +119,7 @@ const downloadIcs = (session, id) => {
 
 // scrollTargetId: the section to bring into view after a sign-up ('register' on /tours/info-night,
 // 'info-night' on /hpc).
-const ITInfoNightForm = ({ onTrack, now, scrollTargetId = 'register' }) => {
+const ITInfoNightForm = ({ onTrack, onDone, now, scrollTargetId = 'register' }) => {
     const sessions = useMemo(() => openSessions(now || new Date()), [now]);
     const preselect = useMemo(() => {
         try {
@@ -208,6 +212,7 @@ const ITInfoNightForm = ({ onTrack, now, scrollTargetId = 'register' }) => {
                 pixel('Lead', { content_name: 'HPC Camp 2027 info night', content_category: 'hpc-info-night' }, { eventID: j.id });
             }
             setDone({ id: j.id, session: j.session });
+            try { onDone?.(); } catch { /* never blocks */ }
             setBusy(false);
             setTimeout(() => document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
         } catch {
@@ -222,23 +227,21 @@ const ITInfoNightForm = ({ onTrack, now, scrollTargetId = 'register' }) => {
             <div data-error={!!errors.session_id}>
                 <p id="in-session" className={label}>Choose a night <Req /></p>
                 <p className="text-xs text-rr-charcoal/70 font-medium -mt-1 mb-3">All 8:15pm Melbourne time, 45 minutes, on Zoom.</p>
-                <div role="radiogroup" aria-labelledby="in-session" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div role="radiogroup" aria-labelledby="in-session" className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
                     {sessions.map((s) => {
                         const on = f.session_id === s.id;
                         return (
                             <button
                                 key={s.id} type="button" role="radio" aria-checked={on} onClick={() => set('session_id')(s.id)} data-session={s.id}
-                                className={`relative text-left rounded-xl border-2 px-4 py-4 transition-all ${on ? 'border-rr-pink bg-rr-pink/5' : `${errors.session_id ? 'border-red-300' : 'border-slate-200'} bg-slate-50 hover:border-rr-pink/60`}`}
+                                className={`relative text-left rounded-xl border-2 px-4 py-3 transition-all ${on ? 'border-rr-pink bg-rr-pink/5' : `${errors.session_id ? 'border-red-300' : 'border-slate-200'} bg-slate-50 hover:border-rr-pink/60`}`}
                             >
                                 <span className="flex items-start gap-3">
-                                    <span className={`mt-0.5 w-5 h-5 shrink-0 rounded-full border-2 flex items-center justify-center ${on ? 'border-rr-pink bg-rr-pink' : 'border-slate-300 bg-white'}`}>
+                                    <span className={`mt-px w-5 h-5 shrink-0 rounded-full border-2 flex items-center justify-center ${on ? 'border-rr-pink bg-rr-pink' : 'border-slate-300 bg-white'}`}>
                                         {on && <span className="w-2 h-2 rounded-full bg-white" />}
                                     </span>
                                     <span>
                                         <span className="block text-base font-black text-rr-dark">{fmtSessionLabel(s)}</span>
-                                        {s.label
-                                            ? <span className="block mt-1 text-xs font-bold text-rr-pink">{s.label}</span>
-                                            : <span className="block mt-1 text-xs font-medium text-rr-charcoal/60">45 min · Zoom</span>}
+                                        {s.label && <span className="block mt-0.5 text-xs font-bold text-rr-pink">{s.label}</span>}
                                     </span>
                                 </span>
                             </button>
@@ -256,13 +259,6 @@ const ITInfoNightForm = ({ onTrack, now, scrollTargetId = 'register' }) => {
                     <Field id="in-mobile" title="Mobile" type="tel" inputMode="tel" value={f.mobile} onChange={set('mobile')} error={errors.mobile} placeholder="0412 345 678" autoComplete="tel" maxLength={MAX.mobile} />
                     {!errors.mobile && <p className={helper}>For a text if anything changes on the night.</p>}
                 </div>
-            </div>
-
-            {/* 3. The player */}
-            <div className="space-y-5">
-                <Pills id="in-role" title="Who’s coming?" options={ROLES} value={f.attendee_role} onChange={set('attendee_role')} error={errors.attendee_role} />
-                <Pills id="in-age" title="Player’s age" options={AGE_BANDS} value={f.player_age_band} onChange={set('player_age_band')} error={errors.player_age_band} />
-                <Pills id="in-member" title="Is the player an Academy member?" options={MEMBER_OPTIONS} value={f.academy_member} onChange={set('academy_member')} error={errors.academy_member} />
             </div>
 
             {/* Honeypot: hidden from people, bots fill it in. */}

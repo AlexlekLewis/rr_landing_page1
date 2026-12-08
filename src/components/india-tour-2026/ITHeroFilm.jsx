@@ -2,11 +2,12 @@ import React, { useRef, useState } from 'react';
 
 // The approved 48-second HPC promo film (Video Studio agent, 2 Dec 2026), in the hero so anyone
 // landing on /tours can play it (Andy: "a web and phone-based version of our video").
-//   wide  = 16:9 website cut (desktop)   /tours/hpc-promo-16x9.mp4
+//   wide  = 16:9 full-frame cut (laptops, landscape screens) /tours/hpc-promo-16x9-full.mp4
+//           (Video Studio agent, 7 Dec 2026, approved by Andy; replaced the side-panel cut)
 //   tall  = 9:16 phone cut (phones)      /tours/hpc-promo-9x16.mp4
 // Nothing downloads until play is pressed (preload="none"), so the page stays fast on mobile data.
 const FILMS = {
-    wide: { src: '/tours/hpc-promo-16x9.mp4', poster: '/tours/hpc-promo-16x9.jpg', aspect: 'aspect-video' },
+    wide: { src: '/tours/hpc-promo-16x9-full.mp4', poster: '/tours/hpc-promo-16x9-full.jpg', aspect: 'aspect-video' },
     tall: { src: '/tours/hpc-promo-9x16.mp4', poster: '/tours/hpc-promo-9x16.jpg', aspect: 'aspect-[9/16]' },
 };
 

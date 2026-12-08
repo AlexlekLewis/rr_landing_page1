@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Video, Clock, CalendarDays } from 'lucide-react';
 import usePageAnalytics from '../../hooks/usePageAnalytics';
@@ -29,6 +29,24 @@ const scrollToForm = () => document.getElementById('register')?.scrollIntoView({
 const ITInfoNightPage = () => {
     const { trackEvent } = usePageAnalytics('/tours/info-night', { sections: ['hero', 'cover', 'register'] });
     const next = openSessions()[0];
+
+    // Phones: a "Save my free place" bar stays on screen until the form is in view (Andy, 8 Dec 2026).
+    // Hidden while the hero button is showing, while the form is on screen, and after a sign-up.
+    const [barOn, setBarOn] = useState(false);
+    const [signedUp, setSignedUp] = useState(false);
+    useEffect(() => {
+        const hero = document.querySelector('[data-cta="hero-save-place"]');
+        const form = document.getElementById('register');
+        if (!hero || !form || typeof IntersectionObserver === 'undefined') return undefined;
+        const seen = { hero: true, form: false };
+        const io = new IntersectionObserver((entries) => {
+            for (const e of entries) seen[e.target === hero ? 'hero' : 'form'] = e.isIntersecting;
+            setBarOn(!seen.hero && !seen.form);
+        }, { threshold: 0 });
+        io.observe(hero);
+        io.observe(form);
+        return () => io.disconnect();
+    }, []);
 
     return (
         <div className="min-h-screen bg-white text-rr-dark font-sans flex flex-col selection:bg-rr-pink selection:text-white relative">
@@ -102,7 +120,7 @@ const ITInfoNightPage = () => {
                 {/* What we'll cover + the form */}
                 <section className="bg-slate-50 py-10 md:py-20">
                     <div className="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[1fr_1.25fr] gap-8 lg:gap-12 items-start">
-                        <div id="cover" className="lg:sticky lg:top-28">
+                        <div id="cover" className="order-2 lg:order-1 lg:sticky lg:top-28">
                             <p className="text-xs font-bold text-rr-pink uppercase tracking-[0.3em] mb-2">In 45 minutes</p>
                             <h2 className="text-3xl md:text-4xl font-black text-rr-dark uppercase tracking-tight leading-none mb-5">What we’ll <span className="text-rr-pink">cover</span></h2>
                             <ul className="space-y-3">
@@ -115,14 +133,25 @@ const ITInfoNightPage = () => {
                             </ul>
                             <div className="mt-7"><ITBookNowCard cta="info-night-secure-place" /></div>
                         </div>
-                        <div id="register" className="scroll-mt-24">
+                        <div id="register" className="order-1 lg:order-2 scroll-mt-24">
                             <h2 className="sr-only">Save your place</h2>
-                            <ITInfoNightForm onTrack={trackEvent} />
+                            <ITInfoNightForm onTrack={trackEvent} onDone={() => setSignedUp(true)} />
                         </div>
                     </div>
                 </section>
             </main>
             <p className="bg-white py-5 px-6 text-center text-xs text-rr-charcoal/60 font-medium">Tour operated by Whitewall Sport Tours.</p>
+            {next && (
+                <div aria-hidden={!(barOn && !signedUp)}
+                    className={`md:hidden fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 bg-rr-dark/95 backdrop-blur border-t border-white/10 transition-transform duration-300 ${barOn && !signedUp ? 'translate-y-0' : 'translate-y-full'}`}
+                    data-sticky-save>
+                    <button type="button" onClick={scrollToForm} data-cta="sticky-save-place" tabIndex={barOn && !signedUp ? 0 : -1}
+                        className="w-full bg-rr-pink active:bg-rr-light-pink text-white font-black uppercase tracking-widest text-sm px-6 py-3.5 rounded-full">
+                        Save my free place
+                    </button>
+                    <p className="mt-1.5 text-center text-[11px] text-white/70 font-bold">Next: {fmtSessionLabel(next)} · Free · 45 min on Zoom</p>
+                </div>
+            )}
             <Footer />
         </div>
     );

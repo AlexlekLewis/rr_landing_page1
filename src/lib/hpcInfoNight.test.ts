@@ -55,8 +55,16 @@ describe('validateRegistration', () => {
     });
     it('explains each missing field in plain English', () => {
         const { errors } = validateRegistration({}, { now });
-        expect(Object.keys(errors).sort()).toEqual(['academy_member', 'attendee_role', 'consent_emails', 'email', 'mobile', 'parent_name', 'player_age_band', 'session_id']);
+        expect(Object.keys(errors).sort()).toEqual(['consent_emails', 'email', 'mobile', 'parent_name', 'session_id']);
         expect(errors.email).toMatch(/Zoom link/);
+    });
+    it('only asks for the night, name, email, mobile and consent before sign-up (Andy, 8 Dec 2026)', () => {
+        const { attendee_role, player_age_band, academy_member, ...short } = good;
+        const { errors, clean } = validateRegistration(short, { now });
+        expect(errors).toEqual({});
+        expect(clean).toMatchObject({ attendee_role: null, player_age_band: null, academy_member: null });
+        expect(validateRegistration({ ...good, academy_member: 'maybe' }, { now }).clean.academy_member).toBeNull();
+        expect(validateRegistration(good, { now }).clean).toMatchObject({ attendee_role: 'parent', player_age_band: '12-14', academy_member: 'not-sure' });
     });
     it('rejects a closed session and a non-mobile number', () => {
         const { errors } = validateRegistration({ ...good, mobile: '03 9123 4567' }, { now: at(DEC17, -H) });
@@ -162,7 +170,12 @@ describe('validateDetails (thank-you screen extras)', () => {
         expect(validateDetails({ id, cricket_level: 'tests' }).ok).toBe(false);
     });
     it('cannot touch other columns', () => {
-        const d = validateDetails({ id, suburb: 'x', email: 'a@b.com', academy_member: 'yes' });
+        const d = validateDetails({ id, suburb: 'x', email: 'a@b.com', parent_name: 'X', session_id: '2027-01-13' });
         expect(Object.keys(d.set)).toEqual(['suburb']);
+    });
+    it('takes who is coming, the age and member status (moved here 8 Dec 2026)', () => {
+        const d = validateDetails({ id, attendee_role: 'player', player_age_band: '18-24', academy_member: 'yes' });
+        expect(d.set).toEqual({ attendee_role: 'player', player_age_band: '18-24', academy_member: 'yes' });
+        expect(validateDetails({ id, academy_member: 'perhaps' }).ok).toBe(false);
     });
 });
