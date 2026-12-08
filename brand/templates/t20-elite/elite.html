@@ -53,7 +53,7 @@ ${P.photo&&!plain?`<img class="ph" src="${P.photo}" style="object-position:${(S&
 <div class="sh" style="background:${shade}"></div>
 <div class="top" style="top:${TOP+6}px">${k==='cover'?'':`${String(P.i).padStart(2,'0')} <b>/</b> ${String(P.total).padStart(2,'0')}<br>`}<span style="opacity:.9">Elite Program 2027</span></div>
 <img class="logo" src="../../logos/rra-melbourne-white.svg" style="top:${TOP}px">
-<div class="tx" style="${plain?`top:${TOP+200}px`:`bottom:${BOT}px`}">${tx}</div></div>`;
+<div class="tx" style="${P.band?'background:rgba(0,20,52,.94);padding:36px 40px;left:24px;right:24px;':''}${plain?`top:${TOP+200}px`:`bottom:${BOT}px`}">${tx}</div></div>`;
 document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{
  document.querySelectorAll('.fit').forEach(el=>{let f=parseFloat(el.style.fontSize);const mx=P.maxh||(S?560:520);while(el.getBoundingClientRect().height>mx&&f>40){f-=2;el.style.fontSize=f+'px'}});
  document.body.dataset.ready=1});

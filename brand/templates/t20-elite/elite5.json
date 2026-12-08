@@ -122,10 +122,11 @@
 {
 "kind": "photo",
 "photo": "serious.jpg",
-"pos": "50% 40%",
+"pos": "40% 40%",
 "lab": "Entry standard",
 "t": "Built for <em>serious cricketers.</em>",
-"b": "VMCU or Country rep and above, or senior club cricket: Premier, Sub-District or association 2nd XI and up."
+"b": "VMCU or Country rep and above, or senior club cricket: Premier, Sub-District or association 2nd XI and up.",
+"band": true
 },
 {
 "kind": "grid",
