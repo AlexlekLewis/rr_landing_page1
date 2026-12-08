@@ -1,22 +1,164 @@
 [
-{"kind":"cover","photo":"cover.jpg","pos":"40% 40%"},
-{"kind":"hook","photo":"strike.jpg","pos":"50% 30%","t":"Is your strike rate <em>holding you back?</em>"},
-{"kind":"hook","photo":"powerplay.jpg","pos":"55% 35%","t":"Do you get tied down in the powerplay, or <em>go too hard and get out?</em>","fs":80},
-{"kind":"hook","photo":"bowl.jpg","pos":"45% 30%","t":"Do you leak runs bowling in the powerplay or <em>at the death?</em>","fs":80},
-{"kind":"photo","photo":"welcome.jpg","pos":"50% 40%","lab":"Welcome","t":"Welcome to the <em>Elite Program 2027.</em>","fs":84,"b":"Built for the modern game: all-format players who score 360, hit with power, bowl with speed and spin, and field at the highest level."},
-{"kind":"quote","photo":"sidpower.jpg","pos":"50% 35%","q":"The game is power. The game is speed.","by":"Siddhartha Lahiri · Rajasthan Royals","fs":104},
-{"kind":"photo","photo":"power.jpg","pos":"50% 30%","lab":"Power","t":"Power is a skill. <em>It can be taught.</em>"},
-{"kind":"photo","photo":"sweep.jpg","pos":"50% 45%","lab":"360","t":"Every part of the ground is a <em>scoring area.</em>","fs":88},
-{"kind":"photo","photo":"speedgun.jpg","pos":"30% 30%","lab":"Speed","t":"Pace, with the <em>speed gun</em> on it."},
-{"kind":"photo","photo":"spin.jpg","pos":"50% 40%","lab":"Spin","t":"Bowl it. <em>Play it.</em>","fs":120},
-{"kind":"quote","photo":"sidfield.jpg","pos":"50% 30%","q":"The number one thing is you’ve got to be an outstanding fielder.","by":"Siddhartha Lahiri · Rajasthan Royals","fs":80},
-{"kind":"photo","photo":"dive.jpg","pos":"60% 50%","lab":"Fielding","t":"Diving, catching and throwing. <em>Every session.</em>","fs":84},
-{"kind":"photo","photo":"eyes.jpg","pos":"50% 50%","lab":"Neurovision eye training","t":"Mind-eye <em>connection.</em>","b":"Priming the eyes to pick up the ball better."},
-{"kind":"photo","photo":"matchcentre.jpg","pos":"50% 30%","lab":"Match Centre","t":"See every ball <em>you face.</em>"},
-{"kind":"photo","photo":"coached.jpg","pos":"40% 35%","lab":"Royals coaches","t":"Coached the <em>Royals way.</em>"},
-{"kind":"photo","photo":"env.jpg","pos":"50% 35%","lab":"The Royals environment","t":"This isn’t just a coaching session. <em>This is the Royals environment.</em>","fs":70},
-{"kind":"photo","photo":"serious.jpg","pos":"55% 35%","lab":"Entry standard","t":"Built for <em>serious cricketers.</em>","b":"VMCU or Country rep and above, or senior club cricket: Premier, Sub-District or association 2nd XI and up."},
-{"kind":"grid","cells":[["12 weeks","The program"],["13 April","Starts Tuesday, 2027"],["3 venues","Ravenhall · Mickleham · Hallam"],["10–25","Ages"]]},
-{"kind":"offer"},
-{"kind":"cta","photo":"huddle.jpg","pos":"50% 45%"}
+{
+"kind": "cover",
+"photo": "cover2.jpg",
+"pos": "57% 50%",
+"zoom": 1.5
+},
+{
+"kind": "hook",
+"photo": "strike.jpg",
+"pos": "50% 35%",
+"t": "Is your strike rate <em>holding you back?</em>",
+"zoom": 1.6
+},
+{
+"kind": "hook",
+"photo": "powerplay.jpg",
+"pos": "55% 35%",
+"t": "Do you get tied down in the powerplay, or <em>go too hard and get out?</em>",
+"fs": 80
+},
+{
+"kind": "hook",
+"photo": "bowl.jpg",
+"pos": "25% 45%",
+"t": "Do you leak runs bowling in the powerplay or <em>at the death?</em>",
+"fs": 80,
+"zoom": 1.6
+},
+{
+"kind": "photo",
+"photo": "welcome.jpg",
+"pos": "70% 45%",
+"lab": "Welcome",
+"t": "Welcome to the <em>Elite Program 2027.</em>",
+"fs": 84,
+"b": "Built for the modern game: all-format players who score 360, hit with power, bowl with speed and spin, and field at the highest level.",
+"zoom": 1.5
+},
+{
+"kind": "quote",
+"pos": "50% 35%",
+"q": "The game is power. The game is speed.",
+"by": "Siddhartha Lahiri · Rajasthan Royals",
+"fs": 104,
+"fsq": 132,
+"maxh": 900
+},
+{
+"kind": "photo",
+"photo": "power2.jpg",
+"pos": "62% 30%",
+"lab": "Power",
+"t": "Power is a skill. <em>It can be taught.</em>",
+"zoom": 1.35
+},
+{
+"kind": "photo",
+"photo": "sweep.jpg",
+"pos": "50% 45%",
+"lab": "360",
+"t": "Every part of the ground is a <em>scoring area.</em>",
+"fs": 88
+},
+{
+"kind": "photo",
+"photo": "speedgun.jpg",
+"pos": "30% 30%",
+"lab": "Speed",
+"t": "Pace, with the <em>speed gun</em> on it."
+},
+{
+"kind": "photo",
+"photo": "spin.jpg",
+"pos": "50% 40%",
+"lab": "Spin",
+"t": "Bowl it. <em>Play it.</em>",
+"fs": 120
+},
+{
+"kind": "quote",
+"pos": "50% 30%",
+"q": "The number one thing is you’ve got to be an outstanding fielder.",
+"by": "Siddhartha Lahiri · Rajasthan Royals",
+"fs": 80,
+"fsq": 104,
+"maxh": 900
+},
+{
+"kind": "photo",
+"photo": "dive.jpg",
+"pos": "60% 50%",
+"lab": "Fielding",
+"t": "Diving, catching and throwing. <em>Every session.</em>",
+"fs": 84
+},
+{
+"kind": "photo",
+"photo": "eyes.jpg",
+"pos": "50% 50%",
+"lab": "Neurovision eye training",
+"t": "Mind-eye <em>connection.</em>",
+"b": "Priming the eyes to pick up the ball better."
+},
+{
+"kind": "photo",
+"photo": "matchcentre.jpg",
+"pos": "50% 30%",
+"lab": "Match Centre",
+"t": "Study <em>the game.</em>"
+},
+{
+"kind": "photo",
+"photo": "coached.jpg",
+"pos": "40% 35%",
+"lab": "Royals coaches",
+"t": "Coached the <em>Royals way.</em>"
+},
+{
+"kind": "photo",
+"photo": "env.jpg",
+"pos": "50% 35%",
+"lab": "The Royals environment",
+"t": "This isn’t just a coaching session. <em>This is the Royals environment.</em>",
+"fs": 70
+},
+{
+"kind": "photo",
+"photo": "serious.jpg",
+"pos": "55% 35%",
+"lab": "Entry standard",
+"t": "Built for <em>serious cricketers.</em>",
+"b": "VMCU or Country rep and above, or senior club cricket: Premier, Sub-District or association 2nd XI and up."
+},
+{
+"kind": "grid",
+"cells": [
+[
+"12 weeks",
+"The program"
+],
+[
+"13 Apr 2027",
+"Starts Tuesday"
+],
+[
+"3 venues",
+"Ravenhall · Mickleham · Hallam"
+],
+[
+"10–25",
+"Ages"
+]
+]
+},
+{
+"kind": "offer"
+},
+{
+"kind": "cta",
+"photo": "huddle.jpg",
+"pos": "50% 45%"
+}
 ]

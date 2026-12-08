@@ -8,7 +8,8 @@
 @font-face{font-family:M;src:url(../../fonts/montserrat-latin-900-normal.woff2);font-weight:900}
 *{margin:0;padding:0;box-sizing:border-box}body{font-family:M,sans-serif;color:#fff;background:#001D48}
 .f{position:relative;width:1080px;overflow:hidden;background:#001D48}
-.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(1.06) brightness(.97)}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.18) saturate(1.12) brightness(.9) sepia(.06)}
+.grade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 45%,rgba(0,10,30,.55) 100%),linear-gradient(rgba(0,29,72,.22),rgba(0,29,72,.22));mix-blend-mode:multiply}
 .sh{position:absolute;inset:0}
 .logo{position:absolute;right:56px;height:150px}
 .top{position:absolute;left:64px;font-weight:800;font-size:20px;letter-spacing:.2em;text-transform:uppercase}
@@ -33,13 +34,14 @@
 .swipe{font-weight:800;font-size:24px;letter-spacing:.2em;text-transform:uppercase;margin-top:30px;opacity:.9}.swipe em{font-style:normal;color:#E11F8F}
 </style></head><body><script>
 const P=window.P,S=!!P.story,H=S?1920:1350,TOP=S?290:56,BOT=S?420:72;
-const plain=['grid','offer'].includes(P.kind);
+const plain=['grid','offer'].includes(P.kind)||(P.kind==='quote'&&!P.photo);
 const shade=plain?'linear-gradient(150deg,#001D48 0%,#0b1f6b 55%,#3a1250 100%)'
  :P.kind==='hook'||P.kind==='quote'||P.kind==='cover'?`linear-gradient(0deg,rgba(0,20,52,.96) 0%,rgba(0,20,52,.88) ${S?40:46}%,rgba(0,20,52,.35) ${S?58:66}%,rgba(0,20,52,.1) 80%),linear-gradient(180deg,rgba(0,20,52,.7),rgba(0,20,52,0) 20%)`
  :`linear-gradient(0deg,rgba(0,20,52,.96) 0%,rgba(0,20,52,.85) ${S?30:26}%,rgba(0,20,52,.25) ${S?46:46}%,rgba(0,20,52,0) 60%),linear-gradient(180deg,rgba(0,20,52,.7),rgba(0,20,52,0) 20%)`;
 let tx='';const k=P.kind;
 if(k==='cover') tx=`<div class="t" style="font-size:190px">Is this<br><em>you?</em></div><div class="lab" style="color:#fff;margin-top:26px">Elite Program 2027 · <span style="color:#E11F8F">Rajasthan Royals Academy</span></div><div class="swipe">Swipe <em>→</em></div>`;
 else if(k==='hook') tx=`<div class="lab">Is this you?</div><div class="rule"></div><div class="t fit" style="font-size:${P.fs||92}px">${P.t}</div>`;
+else if(k==='quote'&&!P.photo) tx=`<div class="lab">${P.lab||'Rajasthan Royals'}</div><div class="rule"></div><div class="q fit" style="font-size:${P.fsq||124}px">${P.q}</div><div class="by" style="color:#E11F8F">${P.by}</div>`;
 else if(k==='quote') tx=`<div class="q fit" style="font-size:${P.fs||84}px">${P.q}</div><div class="by">${P.by}</div>`;
 else if(k==='photo') tx=`${P.lab?`<div class="lab">${P.lab}</div><div class="rule"></div>`:''}<div class="t fit" style="font-size:${P.fs||96}px">${P.t}</div>${P.b?`<div class="b">${P.b}</div>`:''}`;
 else if(k==='grid') tx=`<div class="lab">Elite Program 2027</div><div class="rule"></div><div class="t" style="font-size:96px;margin-bottom:40px">The<br><em>details.</em></div><div class="grid">${P.cells.map(c=>`<div class="cell"><div class="v">${c[0]}</div><div class="k">${c[1]}</div></div>`).join('')}</div>${P.b?`<div class="b" style="font-size:26px;margin-top:30px;opacity:.85">${P.b}</div>`:''}`;
@@ -47,7 +49,7 @@ else if(k==='offer') tx=`<div class="lab">Early bird</div><div class="rule"></di
 else if(k==='cta') tx=`<div class="lab">Elite Program 2027</div><div class="rule"></div><div class="t" style="font-size:120px">Places are<br><em>limited.</em></div><div class="b">12 weeks from Tuesday 13 April 2027.</div><div class="url">RRAMELBOURNE.COM/ELITE-ROYALS</div>`;
 const posY=plain?'':(k==='grid'||k==='offer'?`top:${TOP+190}px`:`bottom:${BOT}px`);
 document.body.innerHTML=`<div class="f" style="height:${H}px">
-${P.photo&&!plain?`<img class="ph" src="${P.photo}" style="object-position:${(S&&P.posS)||P.pos||'50% 50%'}">`:''}
+${P.photo&&!plain?`<img class="ph" src="${P.photo}" style="object-position:${(S&&P.posS)||P.pos||'50% 50%'};transform-origin:${(S&&P.posS)||P.pos||'50% 50%'};transform:scale(${(S&&P.zoomS)||P.zoom||1})"><div class="grade"></div>`:''}
 <div class="sh" style="background:${shade}"></div>
 <div class="top" style="top:${TOP+6}px">${k==='cover'?'':`${String(P.i).padStart(2,'0')} <b>/</b> ${String(P.total).padStart(2,'0')}<br>`}<span style="opacity:.9">Elite Program 2027</span></div>
 <img class="logo" src="../../logos/rra-melbourne-white.svg" style="top:${TOP}px">
