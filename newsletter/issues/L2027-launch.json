@@ -8,9 +8,9 @@
   "campaign": "royals-report-2027-launch",
   "subjects": [
     "The Elite Program is back in April 🏏",
-    "Mitch Clark: from our Elite Program to the scouts"
+    "Scouted: Mitch Clark, Melbourne to Paarl"
   ],
-  "preheader": "Plus how Mitch Clark went from our Elite Program to the scouts, inside our Nagpur tour, and the Academy opening in Melbourne's West.",
+  "preheader": "Plus Mitch Clark goes from our Elite Program to Paarl, inside our Nagpur tour, and the Academy opening in Melbourne's West.",
   "cover": {
     "photo": "/assets/news/india-tour-centre-wicket.jpg",
     "position": "50% 40%",
@@ -31,7 +31,7 @@
       },
       {
         "hi": "Scouted",
-        "text": "Mitch Clark, from our Elite Program",
+        "text": "Mitch Clark, Melbourne to Paarl",
         "href": "/news",
         "slot": "contents-mitch-clark"
       },
@@ -93,9 +93,9 @@
     ]
   },
   "story": {
-    "kicker": "Scouting",
-    "title": "Mitch Clark: from our nets to the scouts",
-    "body": "Mitch Clark trained in our 2026 Elite Program. The Greenvale Kangaroos Second XI fast bowler took 2/16 from nine overs, including three maidens, for Victoria Country against Tasmania at the U17 national championships, and three wickets in the first six overs of a Premier Thirds one-day game against Essendon. This season our scouting team put together his talent ID file and reel. [TBC: what the scouting has led to (the SA20?), team, dates, and a quote from Mitch or Andy]",
+    "kicker": "Scouted",
+    "title": "Mitch Clark: Melbourne to Paarl",
+    "body": "Mitch Clark trained in our 2026 Elite Program. The Greenvale Kangaroos Second XI fast bowler took 2/16 from nine overs, including three maidens, for Victoria Country against Tasmania at the U17 national championships, and three wickets in the first six overs of a Premier Thirds one-day game against Essendon. Our scouting team put together his talent ID file and reel, and his next stop is Paarl, home of the Paarl Royals, the Rajasthan Royals' team in South Africa's SA20. [TBC: when he goes, what he'll be doing there, and a quote from Mitch or Andy]",
     "image": "/assets/newsletter/2027/mitch-clark.jpg",
     "alt": "Mitch Clark in his follow-through, the ball in the air, bowling for the Academy on 15 November",
     "cta": {
