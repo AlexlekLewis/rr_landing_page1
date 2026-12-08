@@ -271,11 +271,12 @@ const Entry = () => (
 // The film and who it's for (Andy, 7 Dec 2026): the Video Studio's Elite Program 2027 film
 // beside the questions the program answers. The same questions run in the ads.
 // Two versions of the film (Andy, 8 Dec 2026): landscape (16:9) on wide screens, portrait (9:16)
-// as the screen narrows. Wide = at least 768px wide AND wider than it is tall, so laptops, desktops,
-// landscape tablets and phones turned sideways get 16:9; phones and upright tablets get 9:16. It
+// as the screen narrows. Wide = at least 1024px wide AND wider than it is tall, so laptops, desktops
+// and landscape tablets get 16:9. Phones always get the original 9:16, even turned sideways (Andy,
+// 8 Dec 2026: "I don't want to see that landscape version on a phone"), as do upright tablets. It
 // switches live as the window is resized or the device turned, keeping the viewer's place in the
 // film (the two versions share one timeline). Until the 16:9 render exists everyone gets 9:16.
-const WIDE_QUERY = '(min-width: 768px) and (min-aspect-ratio: 1/1)';
+const WIDE_QUERY = '(min-width: 1024px) and (min-aspect-ratio: 1/1)';
 const useWideFilm = () => {
     const get = () => Boolean(FILM.wide.ready && typeof window !== 'undefined' && window.matchMedia?.(WIDE_QUERY).matches);
     const [wide, setWide] = useState(get);

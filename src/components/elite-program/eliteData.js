@@ -94,37 +94,37 @@ export const PROMO_SLIDES = [
         key: '360', tab: '360 power hitting', kicker: 'Inside the 12-week program · Power · 360',
         title: ['360', 'power hitting.'], accent: 1,
         line: 'Every part of the ground is a scoring area. Power is taught, and so is the reverse sweep. Now it is part of the game.',
-        img: '/assets/elite-program/score-360-sweep.webp', alt: 'Batter down on one knee sweeping, the ball at the bat', pos: '55% 55%',
+        img: '/assets/elite-program/hero-power-swing.webp', alt: 'Elite Program batter in the nets, mid power swing', pos: '40% 45%', layout: 'split',
     },
     {
         key: 'speed', tab: 'Speed', kicker: 'Inside the 12-week program · Speed',
         title: ['The game is', 'speed.'], accent: 1,
         line: 'Pace, with the speed gun on it. Fast-bowling workloads follow Cricket Victoria and Cricket Australia guidance.',
-        img: '/assets/elite-program/bowler-delivery.webp', alt: 'Fast bowler at the point of delivery', pos: '55% 30%',
+        img: '/assets/elite-program/hero-pace-bowler.webp', alt: 'Fast bowler in his delivery stride, ball in hand', pos: '50% 35%', layout: 'split',
     },
     {
         key: 'spin', tab: 'Spin', kicker: 'Inside the 12-week program · Spin',
         title: ['Bowl spin.', 'Play spin.'], accent: 1,
         line: 'The skills that take wickets and score runs in every format.',
-        img: '/assets/elite-program/spin-delivery.webp', alt: 'Spin bowler at the top of his delivery', pos: '60% 30%',
+        img: '/assets/elite-program/hero-spin-release.webp', alt: 'Bowler releasing the ball in the nets', pos: '50% 50%', layout: 'split',
     },
     {
         key: 'fielding', tab: 'Fielding', kicker: 'Inside the 12-week program · Fielding',
         title: ['An outstanding', 'fielder.'], accent: 1,
         line: '\u201cThe number one thing is you\u2019ve got to be an outstanding fielder.\u201d Siddhartha Lahiri, Rajasthan Royals.',
-        img: '/assets/elite-program/fielding-dive.webp', alt: 'Fielder diving full length to take a catch', pos: '50% 60%',
+        img: '/assets/elite-program/hero-fielding-dive.webp', alt: 'Fielder diving full length onto the mat to take the ball', pos: '55% 50%', layout: 'split',
     },
     {
         key: 'match-centre', tab: 'Match Centre', kicker: 'Inside the 12-week program · Match Centre · Matchups',
         title: ['Match Centre.', 'Matchups 1v1 · 1v2 · 2v2.'], accent: 1,
         line: 'Wagon wheels and match data from every session, and batter against bowler in match situations.',
-        img: '/assets/elite-program/match-centre.webp', alt: 'Coach holding a tablet showing a player\u2019s wagon wheel in Match Centre', pos: '50% 60%',
+        img: '/assets/elite-program/hero-match-centre.webp', alt: 'Coach holding a tablet showing a player\u2019s wagon wheel in Match Centre', pos: '50% 50%', layout: 'split',
     },
     {
         key: 'environment', tab: 'Royals environment', kicker: 'Inside the 12-week program · Individualised sessions',
         title: ['This is the', 'Royals environment.'], accent: 1,
         line: 'Individualised sessions, measuring improvement and movement analysis, coached the Royals way.',
-        img: '/assets/elite-program/coach-briefing.webp', alt: 'Coach briefing Elite Program players in the nets', pos: '40% 35%',
+        img: '/assets/elite-program/hero-alex-coaching.webp', alt: 'Head coach Alex Lewis talking to Elite Program players in the nets', pos: '45% 40%', layout: 'split',
     },
 ];
 
