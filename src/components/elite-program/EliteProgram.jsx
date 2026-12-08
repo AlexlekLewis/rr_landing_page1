@@ -331,7 +331,7 @@ const FilmPlayer = ({ wide }) => {
 const WhyList = ({ side, label = true }) => (
     <div>
         {label && <p className="mb-2 text-xs font-black uppercase tracking-[0.25em] text-rr-light-pink">{side.label}</p>}
-        <h3 className=text-3xl font-black uppercase leading-none tracking-tight text-white sm:text-4xl">{side.title[0]} <span className="text-rr-pink">{side.title[1]}</span></h3>
+        <h3 className="text-3xl font-black uppercase leading-none tracking-tight text-white sm:text-4xl">{side.title[0]} <span className="text-rr-pink">{side.title[1]}</span></h3>
         <ul className="mt-5 divide-y divide-white/10 border-y border-white/10">
             {side.items.map((it) => (
                 <li key={it.problem} className="py-4">

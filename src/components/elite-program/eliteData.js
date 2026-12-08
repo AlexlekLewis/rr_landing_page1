@@ -241,20 +241,20 @@ export const FILM = {
 // (Supabase: program_feedback end-of-program survey, July 2026, and the players' weekly
 // reflections, weeks 4 and 6). Spelling tidied only. Never name a player.
 // (Replaces the 7 Dec "Is this you?" questions; the Meta ad copy should follow this.)
-const BY_PLAYER = 'Player, Elite Program 2026';
-const BY_PARENT = 'Parent, Elite Program 2026';
+const BY_PLAYER = 'Player \u00b7 2026';
+const BY_PARENT = 'Parent \u00b7 2026';
 export const WHY = {
     eyebrow: 'Why the Elite Program',
-    intro: 'Built on what players and parents told us after the 2026 program.',
+    intro: 'In the words of 2026\u2019s players and parents.',
     players: {
         label: 'For players',
         title: ['Is this', 'you?'],
         items: [
-            { problem: 'Can\u2019t score all around the ground?', proof: 'The ramp was something I barely ever, if ever, played. Now I\u2019d back myself to play it.', by: BY_PLAYER },
-            { problem: 'Can\u2019t clear the rope when the game needs it?', proof: 'Just the ability to hit in the air, feeling confident enough to clear the fence.', by: BY_PLAYER },
-            { problem: 'Freeze in a tight chase?', proof: 'I was chasing 14 off 6 balls\u2026 I managed to get 22 off 6 just playing the shots I\u2019m good at.', by: BY_PLAYER },
-            { problem: 'Tentative against the short ball?', proof: 'I used to be very tentative and worried I might top-edge it. Now I\u2019m confident hitting anyone for six over square leg.', by: BY_PLAYER },
-            { problem: 'Guessing which shot to play?', proof: 'The match centre helped me be smarter about where I need to get the ball into the right gaps.', by: BY_PLAYER },
+            { problem: 'Can\u2019t score 360?', proof: 'The ramp was something I barely ever played. Now I\u2019d back myself to play it.', by: BY_PLAYER },
+            { problem: 'Can\u2019t clear the rope?', proof: 'Feeling confident enough to clear the fence.', by: BY_PLAYER },
+            { problem: 'Freeze in a tight chase?', proof: 'I was chasing 14 off 6 balls\u2026 I managed to get 22.', by: BY_PLAYER },
+            { problem: 'Tentative against the short ball?', proof: 'I used to be very tentative\u2026 Now I\u2019m confident hitting anyone for six over square leg.', by: BY_PLAYER },
+            { problem: 'Guessing which shot to play?', proof: 'The match centre helped me be smarter about where I need to get the ball.', by: BY_PLAYER },
         ],
     },
     parents: {
@@ -264,8 +264,8 @@ export const WHY = {
             { problem: 'Capable of more than they\u2019re showing?', proof: 'Did not realise he could play these shots until these sessions.', by: BY_PARENT },
             { problem: 'Struggling against spin?', proof: 'Happy to see him play spin the way he does now.', by: BY_PARENT },
             { problem: 'Short on confidence?', proof: 'The confidence it gave me.', by: BY_PLAYER },
-            { problem: 'Not being pushed at training?', proof: 'Kids challenge themselves every day to get better.', by: BY_PARENT },
-            { problem: 'Want coaching that\u2019s properly planned?', proof: 'Exceptionally planned and well-managed coaching sessions.', by: 'Parent and player, Elite Program 2026' },
+            { problem: 'Not being pushed?', proof: 'Kids challenge themselves every day to get better.', by: BY_PARENT },
+            { problem: 'Sessions that just fill time?', proof: 'Exceptionally planned and well-managed coaching sessions.', by: BY_PARENT },
         ],
     },
     // Travel distance was the main 2026 complaint; solved for 2027 (Andy, 8 Dec 2026: "more places
@@ -273,15 +273,15 @@ export const WHY = {
     access: {
         problem: 'Too far to travel?',
         answer: 'Not any more.',
-        body: 'For 2027 the Elite Program runs at three venues across Melbourne, West, North and South-East, with weeknight and weekend sessions.',
+        body: 'Three venues across Melbourne. Weeknights and weekends.',
         venues: [
-            { region: 'West', place: 'M9 Sports Centre, Ravenhall', days: 'Mon & Wed nights · Sat · Sun' },
+            { region: 'West', place: 'M9 Sports Centre, Ravenhall', days: 'Mon & Wed nights \u00b7 Sat \u00b7 Sun' },
             { region: 'North', place: 'Mickleham Indoor Sports Centre', days: 'Tue & Thu nights' },
             { region: 'South-East', place: 'Elite Cricket Centre, Hallam', days: 'Days to be confirmed' },
         ],
     },
-    answer: 'If you said yes to any of these, the Elite Program is built for you.',
-    answerLine: '12 weeks to build the power, range, skills and game sense the modern game demands, coached the Royals way.',
+    answer: 'Said yes? The Elite Program is built for you.',
+    answerLine: '12 weeks of power, range, skill and game sense, coached the Royals way.',
 };
 
 // Clips: all from the program's own footage (Drive: General 2026 Content / 23/04/26 RR
