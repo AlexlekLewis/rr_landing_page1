@@ -1,0 +1,26 @@
+RRA - Alex Thornhill coaching film - DRAFT for Andy
+All audio is Alex Thornhill's own live coaching sound (lapel mic). No voice-over, no AI voice.
+Transcribed with Whisper small.en, then checked against the word timings. Whisper hears "bat" as "back"; the captions say "bat".
+v2 (Andy's fixes): film length 30.9 s, 8 cuts with Alex speaking (0-27.6 s), then a 3.3 s end card over music. Words and audio unchanged from v1; only the pictures under bites 1, 4, 5 and 6 were reframed or replaced so every shot holds on Alex.
+Music: S/t20/build/music/opt1.mp3 (ElevenLabs, 124 BPM), ducked about 15 dB under speech. Cuts land on the beat.
+
+USED (in film order)
+#  film time    source file (Drive ID)                                  source in-out   words (captioned)
+1  0.00-5.32    IMG_3830.MOV (1MASBTGgiKzaomclWiZ5OQ0a2ORzRc2ym)       0:29.0-0:34.1   "You've got time to open up much more against spin and play it there. Against pace, you don't have time to open up."   [HOOK / PRINCIPLE: front-on, bat in hand. Super: ALEX THORNHILL / Head Coach · South-East Region / Batting specialist · UK county academies]
+2  5.32-7.74    IMG_3835.mov (1slN8e0c-VSbjdkIAaK-wSpwdJt9_cXla)       0:14.2-0:16.2   "As soon as this back leg comes around, what happens to my hips?"   [DIAGNOSIS: hands-on with a helmeted batter, net 1]
+3  7.74-10.16   IMG_3835.mov                                           0:20.9-0:22.9   "That's why you're slicing a lot of these balls."
+4  10.16-13.06  audio IMG_3834.MOV (13Jui_HnJBPn-rmONsvFUd3Y17UH2aUTH) 0:27.8-0:30.1 / picture IMG_3838 0:23.7   "I want you to tell me what the difference is between the two."   [METHOD: Alex instructing a batter in the nets]
+5  13.06-16.94  audio IMG_3834.MOV 0:55.1-0:58.5 / picture IMG_3834 0:33.85   "The bat speed is way faster because your hip now isn't getting in the way."   [Alex watching his batter at the machine]
+6  16.94-20.81  IMG_3827.MOV (1Z-FNkzmlQRknbpEchg6_zy3kFeW-khCs)       0:48.3-0:51.2   "Smaller stride, full face, and then we roll it round."   [GROUP COMMAND: demo to a junior squad]
+7  20.81-25.16  audio IMG_3834.MOV 1:10.1-1:14.1 / picture IMG_3835.mov 0:26.0   "Much easier bat path. You get more bat speed, more consistent bat path as well."   [PAYOFF: hands-on, shaping the back leg]
+8  25.16-27.58  IMG_3838.MOV (1UMws6lZsKlLXFSOnYnaOL8ivPh638Hqs)       0:36.2-0:37.5   "Way more power. Good work."   [CLOSE: glove bump with the batter]
+End card 27.6-30.9: Private coaching with Alex Thornhill / 1-on-1s or 1-to-2 training partner sessions / Cranbourne North & Hallam / rramelbourne.com/private-coaching-alex-thornhill
+Facts: premiumCoachingData.js (role "Head Coach, South-East Region"; "batting coach in county academies in the UK"; centres cranbourne-north + hallam; formats 1-to-1 / training partner). No prices.
+
+ALTERNATES (all Alex)
+A1 IMG_3835.mov 0:26.0-0:41.0  "Can we keep this back leg? ... a little bit more side on with that back toe pointing more towards point? All of a sudden, the bat path can come down at a far better angle than if this rotates. That's when that slice is happening."
+A2 IMG_3838.MOV 0:27.7-0:31.4  "If you want to reach for power and go for six, that might be a way to actually create some power."
+A3 IMG_3830.MOV 1:18.7-1:20.2  "Much better. You've got much better bat path there."
+A4 IMG_3835.mov 1:25.6-1:27.2  "Very good. Great set."   (could close the film instead of #8)
+A5 IMG_3827.MOV 0:39.5-0:46.1  "If I took a long stride and had to come round here, how much of the bat am I then showing? ... That's where we get our leading edges."
+A6 IMG_3835.mov 1:04.7-1:06.2  "Yeah, that's fantastic. Hold it."
