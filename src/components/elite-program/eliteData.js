@@ -225,11 +225,11 @@ export const FILM = {
     src: '/assets/elite-program/elite-program-2027-film.mp4',
     poster: '/assets/elite-program/film-poster-2027.webp',
     // Landscape (16:9): desktop and wide screens, rebuilt from the same edit by the Video Studio.
-    // Until it lands (wide.ready false), every screen gets the portrait film.
+    // v2 approved by Andy 8 Dec 2026. Web copy (CRF 21, 53 MB) of the Video Studio's 80 MB master.
     wide: {
         src: '/assets/elite-program/elite-program-2027-film-16x9.mp4',
         poster: '/assets/elite-program/film-poster-2027-16x9.webp',
-        ready: false,
+        ready: true,
     },
     length: '1:46',
     ready: true,
