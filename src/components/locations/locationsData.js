@@ -12,50 +12,15 @@
 // changes these pages by itself.
 // ─────────────────────────────────────────────────────────────
 
-import { ALL_PROGRAMS } from '../programs/programsData';
 import { ALL_COACHES, coachAt } from '../coaches/coachesPageData';
-import { CENTRES as PC_CENTRES, COACHES as PC_COACHES } from '../premium-coaching/premiumCoachingData';
-import { JR_T4, JR_PHOTOS, JR_VIDEOS, bookingOpen as jrBookingOpen, breakLine as jrBreakLine } from '../junior-royals-t3/jrTerm4Data';
-import { CLUBS as SPIN_CLUBS, upcomingNights } from '../spin-club/scOptions';
-import { ACTIVE_CENTRES as SQUAD_CENTRES } from '../performance-squads/data';
+import { JR_PHOTOS, JR_VIDEOS } from '../junior-royals-t3/jrTerm4Data';
 import { RAVENHALL } from '../invitation/invitations';
 import { VENUES } from './venues';
+import { localProgramsAt, everywherePrograms } from './centrePrograms';
 
-const slugOfSuburb = (suburb) => VENUES.find((v) => v.suburb === suburb)?.slug;
-
-// ── WHERE EACH PROGRAM RUNS ───────────────────────────────
-// One entry per program in the Programs menu: (now) → [{ slug, here }], where `here` is the
-// line about THIS centre (its night, its coach). A program with no centre in Melbourne (the
-// India camp) returns []. A program that is between seasons returns [] too, so a centre page
-// never offers something a family cannot book today.
-//
-// A NEW PROGRAM IN THE MENU MUST BE ADDED HERE: locations.test.ts fails until it is.
-export const AT = {
-    '/junior-royals': (now) => JR_T4.centres.map((c) => ({
-        slug: c.value,
-        here: jrBookingOpen(c, now) ? `${c.night}, ${c.times} at this centre` : jrBreakLine(c),
-    })),
-    // Sold one night at a time: off the centre pages once the last night has been played.
-    '/spin-club': (now) => (upcomingNights(now).length ? SPIN_CLUBS.map((c) => ({
-        slug: slugOfSuburb(c.suburb),
-        here: `${c.name}, with ${c.coach.name}`,
-    })) : []),
-    '/performance-squads': () => SQUAD_CENTRES.map((c) => ({
-        slug: slugOfSuburb(c.suburb),
-        here: `Home of the ${c.name} squad · ${c.coachTitle}: ${c.coach}`,
-    })),
-    '/private-coaching': () => PC_CENTRES.map((c) => {
-        const names = PC_COACHES.filter((k) => k.centres.includes(c.slug)).map((k) => k.name);
-        return { slug: c.slug, here: names.length ? `Coaches at this centre: ${names.join(', ')}` : '' };
-    }),
-    '/tours': () => [], // India
-    '/lower-plenty-junior-royals-day': () => [], // a one-day event at a club ground
-};
-
-export const programsAt = (slug, now = new Date()) => ALL_PROGRAMS.flatMap((p) => {
-    const hit = (AT[p.route]?.(now) || []).find((x) => x.slug === slug);
-    return hit ? [{ ...p, here: hit.here }] : [];
-});
+// ── WHAT RUNS AT EACH CENTRE ──────────────────────────────
+// Built per centre, from each program's own data, in centrePrograms.js.
+export const programsAt = (slug, now = new Date()) => localProgramsAt(slug, now);
 
 // ── COACHES ───────────────────────────────────────────────
 // The /coaches list and its own "who coaches where" rule, most experienced first.
@@ -120,6 +85,7 @@ export const mediaAt = (slug) => (TAGS[slug] || []).flatMap((src) => {
 export const venueView = (v, now = new Date()) => ({
     ...v,
     programs: v.comingSoon ? [] : programsAt(v.slug, now),
+    everywhere: v.comingSoon ? [] : everywherePrograms(now),
     coaches: v.comingSoon ? [] : coachesAt(v.slug),
     media: mediaAt(v.slug),
     // Ravenhall's opening sessions are by invitation; the centre page links to that list while it is open.

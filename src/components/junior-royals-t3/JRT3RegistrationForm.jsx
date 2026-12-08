@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { supabase } from '../../lib/supabase';
 import { Link } from 'react-router-dom';
 import { HONEYPOT_FIELD, isHoneypotTripped } from '../../lib/security/bot.js';
@@ -9,6 +9,7 @@ import GovernanceConsents from '../shared/GovernanceConsents';
 import { EMPTY_CONSENTS, consentErrors, consentColumns } from '../../lib/governance';
 import { EMPTY_SHIRT, shirtError, shirtTag, needsShirt, TRAINING_SHIRT } from '../../lib/kit/trainingShirt';
 import { utmSearchParams } from '../../lib/attribution';
+import { centreFromUrl, scrollToFormSoon } from '../../lib/centreParam';
 
 // Junior Royals booking form (paid from 19 Oct 2026). JOIN ANY WEEK, WEEKLY ONLY
 // (8 Nov 2026): one way to pay, the weekly subscription; the player starts at the
@@ -87,7 +88,14 @@ const readPending = () => {
     try { return JSON.parse(window.sessionStorage.getItem(PENDING_KEY) || 'null'); } catch { return null; }
 };
 
+const centreFromLink = () => {
+    const c = centreFromUrl();
+    return JR_T4.centres.some((x) => x.value === c) ? c : '';
+};
+
 const JRT3RegistrationForm = () => {
+    const sectionRef = useRef(null);
+    useEffect(() => { if (centreFromLink()) scrollToFormSoon(sectionRef.current); }, []);
     const [nightChoice, setNightChoice] = useState('offered');   // 'offered' | 'other'
     const [altDay, setAltDay] = useState('');
     const [standby, setStandby] = useState(null);
@@ -101,7 +109,7 @@ const JRT3RegistrationForm = () => {
     const [consents, setConsents] = useState(EMPTY_CONSENTS);
     const [form, setForm] = useState({
         parent_name: '', parent_email: '', parent_phone: '',
-        player_name: '', player_age: '', preferred_centre: '',
+        player_name: '', player_age: '', preferred_centre: centreFromLink(),
     });
 
     const handleChange = (e) => {
@@ -206,7 +214,7 @@ const JRT3RegistrationForm = () => {
     const choice = (on) => `flex-1 text-left rounded-xl border-2 px-4 py-3 transition-colors ${on ? 'border-rr-pink bg-rr-pink/5' : 'border-slate-200 hover:border-rr-pink/50'}`;
 
     return (
-        <section id="registration-form" className="py-24 bg-rr-dark">
+        <section id="registration-form" ref={sectionRef} className="py-24 bg-rr-dark">
             <div className="max-w-2xl mx-auto px-6">
                 <div className="text-center mb-10">
                     <p className="text-xs font-bold text-rr-pink uppercase tracking-widest mb-6">Junior Royals · Melbourne</p>

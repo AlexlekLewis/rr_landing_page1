@@ -4,9 +4,10 @@ import { join } from 'node:path';
 // @ts-expect-error plain JS data
 import { VENUES, SHORT_LINKS, LOCATION_ROUTES, LOCATIONS_SEO } from './venues.js';
 // @ts-expect-error plain JS data
-import { AT, TAGS, mediaAt, programsAt, coachesAt, allVenues, searchVenues } from './locationsData.js';
+import { TAGS, mediaAt, programsAt, coachesAt, allVenues, searchVenues } from './locationsData.js';
 // @ts-expect-error plain JS data
 import { PROGRAMS_DROPDOWN } from '../Navbar';
+import { LOCAL, EVERYWHERE, ELSEWHERE, everywherePrograms } from './centrePrograms.js';
 // @ts-expect-error plain JS data
 import { NIGHT_DATES } from '../spin-club/scOptions';
 // @ts-expect-error plain JS data
@@ -34,22 +35,45 @@ describe('centre pages', () => {
         expect(new Set(names).size).toBe(names.length);
     });
 
-    it('every program in the Programs menu says which centres it runs at', () => {
-        for (const p of PROGRAMS_DROPDOWN) expect(AT, `add ${p.route} to AT in locationsData.js`).toHaveProperty([p.route]);
-        for (const fn of Object.values(AT) as any[]) {
-            for (const hit of fn(new Date('2026-11-27T12:00:00+11:00'))) expect(slugs).toContain(hit.slug);
+    it('every program in the Programs menu is placed: at centres, open to every centre, or elsewhere', () => {
+        for (const p of PROGRAMS_DROPDOWN) {
+            const placed = p.route in LOCAL || p.route in EVERYWHERE || ELSEWHERE.includes(p.route);
+            expect(placed, `add ${p.route} to centrePrograms.js`).toBe(true);
         }
     });
 
-    it('feeds programs and coaches to each centre from the program pages', () => {
-        const during = new Date('2026-11-02T12:00:00+11:00'); // mid Term 4, Spin Club running
-        expect(programsAt('mickleham', during).map((p: any) => p.route)).toEqual(
-            expect.arrayContaining(['/junior-royals', '/spin-club', '/performance-squads', '/private-coaching']),
-        );
-        expect(programsAt('hallam', during).map((p: any) => p.route)).toEqual(['/private-coaching']);
-        expect(programsAt('ravenhall', during).map((p: any) => p.route)).toEqual(['/private-coaching']);
-        expect(programsAt('mickleham', during).map((p: any) => p.route)).not.toContain('/tours');
+    const during = new Date('2026-11-02T12:00:00+11:00'); // mid Term 4, Spin Club running, Elite early bird
+    const routes = (slug: string, at = during) => programsAt(slug, at).map((p: any) => p.route);
+
+    it('shows each centre exactly what runs there, from the program pages', () => {
+        expect(routes('mickleham')).toEqual(['/junior-royals', '/spin-club', '/performance-squads', '/elite-royals', '/private-coaching']);
+        expect(routes('cranbourne-north')).toEqual(['/junior-royals', '/spin-club', '/performance-squads', '/private-coaching']);
+        expect(routes('hallam')).toEqual(['/elite-royals', '/private-coaching']);
+        expect(routes('ravenhall')).toEqual(['/elite-royals', '/private-coaching']);
+        expect(routes('mickleham')).not.toContain('/tours');
+        expect(everywherePrograms(during).map((p: any) => p.route)).toEqual(['/tours']);
         for (const s of ['mickleham', 'cranbourne-north', 'hallam', 'ravenhall']) expect(coachesAt(s).length).toBeGreaterThan(0);
+    });
+
+    it('gives every program its facts and a button into its own form with the centre chosen', () => {
+        for (const slug of ['mickleham', 'cranbourne-north', 'hallam', 'ravenhall']) {
+            for (const p of programsAt(slug, during) as any[]) {
+                expect(p.name && p.forLine && p.status, `${p.route} at ${slug}`).toBeTruthy();
+                for (const f of p.facts) expect(f.v, `${p.route} ${f.k} at ${slug}`).toBeTruthy();
+                expect(p.cta, `${p.route} at ${slug} has no booking button`).toBeTruthy();
+                if (p.route !== '/performance-squads') expect(p.cta.href).toContain(`?centre=${slug}`);
+            }
+        }
+        const sc = (programsAt('cranbourne-north', during) as any[]).find((p) => p.route === '/spin-club');
+        expect(sc.name).toBe('Spin Club South');
+        expect(sc.facts.find((f: any) => f.k === 'Coach').v).toContain('Harkirat Bajwa');
+    });
+
+    it('puts every program running at a centre into that centre\'s Google description', () => {
+        for (const v of VENUES.filter((x: any) => !x.comingSoon) as any[]) {
+            const d = LOCATIONS_SEO[v.route].description.toLowerCase();
+            for (const p of programsAt(v.slug, during) as any[]) expect(d, `${p.seoName} missing from ${v.slug}'s offer line in venues.js`).toContain(p.seoName.toLowerCase());
+        }
     });
 
     it('drops a program from the centre pages once its last night has been played', () => {

@@ -32,16 +32,21 @@ const PAGES = {
         route: '/mickleham-indoor-sports-centre',
         short: ['/mickleham'],
         area: 'North Melbourne',
+        // For Google's snippet (this file can't read the program pages at build time).
+        // locations.test.ts fails if a program running here is missing from this line.
+        offer: 'Junior Royals, Spin Club, Performance Squads, Elite Program and private coaching',
     },
     'cranbourne-north': {
         route: '/cranbourne-north-elite-cricket-centre',
         short: ['/cranbourne-north'],
         area: 'South-East Melbourne',
+        offer: 'Junior Royals, Spin Club, Performance Squads and private coaching',
     },
     hallam: {
         route: '/hallam-elite-cricket-centre',
         short: ['/hallam'],
         area: 'South-East Melbourne',
+        offer: 'Elite Program and private coaching',
     },
     ravenhall: {
         route: '/ravenhall-m9-sports-centre',
@@ -49,6 +54,7 @@ const PAGES = {
         // until those sessions are done; this page links across to it while it is open.
         short: [],
         area: "Melbourne's West",
+        offer: 'Elite Program and private coaching',
         invitationRoute: '/ravenhall',
     },
 };
@@ -125,7 +131,7 @@ const seoFor = (v) => {
         '@context': 'https://schema.org',
         '@type': 'SportsActivityLocation',
         name: `Rajasthan Royals Academy Melbourne at ${v.fullName}`,
-        description: `Rajasthan Royals Academy cricket coaching at ${v.fullName}, ${v.area}.`,
+        description: `Rajasthan Royals Academy cricket coaching at ${v.fullName}, ${v.area}${v.offer ? `: ${v.offer}` : ''}.`,
         url: `https://rramelbourne.com${v.route}`,
         sport: 'Cricket',
         email: 'info@rramelbourne.com',
@@ -151,7 +157,9 @@ const seoFor = (v) => {
     }
     return {
         title: `Cricket Coaching ${v.suburb} | Rajasthan Royals Academy`,
-        description: `Rajasthan Royals Academy cricket coaching at ${where}. See the programs, coaches, days and times at this centre.`.slice(0, 300),
+        description: (v.offer
+            ? `${v.offer} at ${where}. Rajasthan Royals Academy cricket coaching: days, times, prices and coaches at this centre.`
+            : `Rajasthan Royals Academy cricket coaching at ${where}. See the programs, coaches, days and times at this centre.`).slice(0, 300),
         jsonLd,
     };
 };

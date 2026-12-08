@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, MapPin, Navigation, MessageSquare } from 'lucide-react';
+import { ArrowRight, Check, MapPin, Navigation, MessageSquare } from 'lucide-react';
 import PartnerStack from '../power-game/PartnerStack';
 import usePageAnalytics from '../../hooks/usePageAnalytics';
 import { HomeHeader, HomeFooter } from '../home-v2/HomeV2Parts';
@@ -19,6 +19,65 @@ import './locations.css';
 
 const initials = (n) => n.split(' ').map((w) => w[0]).join('');
 
+const jump = (id) => (e) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
+// One program, as it runs at this centre: who it's for, the facts, what's included, and a
+// button straight into the program's own booking form with this centre already chosen.
+const ProgramPanel = ({ p, where, compact }) => (
+    <article className={compact ? 'loc-prog compact' : 'loc-prog'} id={`at-${p.key}`}>
+        <div className="loc-prog-img">
+            {p.src && <img src={p.src} alt={p.alt || ''} loading="lazy" decoding="async" style={p.position ? { objectPosition: p.position } : undefined} />}
+            <span className={p.open ? 'tag green' : 'tag'}>{p.status}</span>
+        </div>
+        <div className="loc-prog-body">
+            <h3>{p.name}</h3>
+            <p className="loc-prog-for">{p.forLine}</p>
+            {p.lead && <p className="loc-prog-lead">{p.lead}</p>}
+            {p.facts.length > 0 && (
+                <dl className="loc-facts">
+                    {p.facts.map((f) => (
+                        <div key={f.k}><dt>{f.k}</dt><dd>{f.v}</dd></div>
+                    ))}
+                </dl>
+            )}
+            {p.included.length > 0 && (
+                <ul className="loc-ticks">{p.included.map((x) => <li key={x}><Check aria-hidden="true" />{x}</li>)}</ul>
+            )}
+            {p.note && <p className="loc-prog-note">{p.note}</p>}
+            <div className="loc-actions">
+                {p.cta && (
+                    p.cta.href.startsWith('http')
+                        ? <a className="btn" href={p.cta.href} data-cta={`venue-${where}-book-${p.key}`}>{p.cta.label} <ArrowRight /></a>
+                        : <Link className="btn" to={p.cta.href} data-cta={`venue-${where}-book-${p.key}`}>{p.cta.label} <ArrowRight /></Link>
+                )}
+                {p.more && <Link className="loc-more" to={p.more.href} data-cta={`venue-${where}-more-${p.key}`}>{p.more.label} →</Link>}
+            </div>
+        </div>
+    </article>
+);
+
+// What runs here, for Google: the centre with each program as an offer (added on the page,
+// beside the centre's own JSON-LD that the prerender bakes into the head).
+const programsLd = (v) => ({
+    '@context': 'https://schema.org',
+    '@type': 'SportsActivityLocation',
+    name: `Rajasthan Royals Academy Melbourne at ${v.fullName}`,
+    url: `https://rramelbourne.com${v.route}`,
+    makesOffer: [...v.programs, ...v.everywhere].map((p) => ({
+        '@type': 'Offer',
+        name: `${p.name} at ${v.fullName}`,
+        description: [p.forLine, ...p.facts.map((f) => `${f.k}: ${f.v}`)].join(' '),
+        url: `https://rramelbourne.com${p.route}`,
+        category: 'Cricket coaching',
+        availability: p.open ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+    })),
+});
+
 const VenuePage = ({ venue }) => {
     const v = useMemo(() => venueView(venue), [venue]);
     const others = useMemo(() => allVenues().filter((o) => o.slug !== v.slug), [v.slug]);
@@ -27,6 +86,15 @@ const VenuePage = ({ venue }) => {
         : ['venue-hero', 'venue-programs', 'venue-coaches', 'venue-media', 'venue-find', 'venue-others', 'venue-help'];
     usePageAnalytics(v.route, { sections });
     useEffect(() => { window.scrollTo(0, 0); }, [v.route]);
+    useEffect(() => {
+        if (v.comingSoon || !v.programs.length) return undefined;
+        const el = document.createElement('script');
+        el.type = 'application/ld+json';
+        el.id = 'venue-programs-ld';
+        el.text = JSON.stringify(programsLd(v));
+        document.head.appendChild(el);
+        return () => el.remove();
+    }, [v]);
     const toPrograms = () => document.getElementById(v.comingSoon ? 'newsletter' : 'venue-programs')?.scrollIntoView({ behavior: 'smooth' });
 
     return (
@@ -75,8 +143,19 @@ const VenuePage = ({ venue }) => {
                 {!v.comingSoon && (
                     <section className="strip" id="venue-programs">
                         <div className="wrap">
-                            <div className="strip-head"><div><span className="eyebrow">{v.suburb}</span><h2>PROGRAMS AT THIS CENTRE</h2></div></div>
-                            <p className="strip-sub">Choose a program to see the days, times and prices, and to register.</p>
+                            <div className="strip-head"><div><span className="eyebrow">{v.fullName}</span><h2>WHAT&rsquo;S ON AT {v.suburb.toUpperCase()}</h2></div></div>
+                            <p className="strip-sub">Every program at this centre, with its days, times and prices here. Book from this page and {v.suburb} is already chosen for you.</p>
+                            {v.programs.length > 1 && (
+                                <nav className="loc-fit" aria-label={`Programs at ${v.suburb}`}>
+                                    <span className="loc-fit-label">Find your fit</span>
+                                    {v.programs.map((p) => (
+                                        <a key={p.key} href={`#at-${p.key}`} onClick={jump(`at-${p.key}`)} data-cta={`venue-fit-${p.key}`}>
+                                            <b>{p.name}</b>
+                                            <span>{p.forLine}</span>
+                                        </a>
+                                    ))}
+                                </nav>
+                            )}
                             {v.invitation && (
                                 <Link className="loc-note" to={v.invitation.route} data-cta="venue-invitation">
                                     <span className="tag">{v.invitation.hero.badge}</span>
@@ -84,22 +163,17 @@ const VenuePage = ({ venue }) => {
                                     <span className="loc-note-go">{v.invitation.cta} <ArrowRight /></span>
                                 </Link>
                             )}
-                            <div className="prog-grid">
-                                {v.programs.map((p) => (
-                                    <Link key={p.route} to={p.route} className="prog-card" data-cta={`venue-program-${p.route.slice(1)}`}>
-                                        <div className="prog-img">
-                                            <img src={p.src} alt={p.alt} loading="lazy" decoding="async" style={p.position ? { objectPosition: p.position } : undefined} />
-                                            {p.badge && <span className={p.green ? 'tag green' : 'tag'}>{p.badge}</span>}
-                                        </div>
-                                        <div className="prog-body">
-                                            <h3>{p.name}</h3>
-                                            {p.line && <p className="prog-line">{p.line}</p>}
-                                            {p.here && <p className="prog-detail loc-here"><MapPin aria-hidden="true" />{p.here}</p>}
-                                            <span className="btn prog-btn">{p.cta} <ArrowRight /></span>
-                                        </div>
-                                    </Link>
-                                ))}
+                            <div className="loc-progs">
+                                {v.programs.map((p) => <ProgramPanel key={p.key} p={p} where={v.slug} />)}
                             </div>
+                            {v.everywhere.length > 0 && (
+                                <>
+                                    <h3 className="loc-every-head">Open to players from every centre</h3>
+                                    <div className="loc-progs">
+                                        {v.everywhere.map((p) => <ProgramPanel key={p.key} p={p} where={v.slug} compact />)}
+                                    </div>
+                                </>
+                            )}
                         </div>
                     </section>
                 )}
