@@ -168,7 +168,7 @@ export const STORY = {
 export const PROOF = [
     { big: '12', label: 'weeks' },
     { big: '4 hrs', label: 'coaching a week', tbc: true },
-    { big: '3', label: 'venues' },
+    { big: '3', label: 'venues across Melbourne' },
     { big: '10–25', label: 'ages' },
     { big: '13 Apr', label: '2027 start' },
 ];
@@ -210,7 +210,7 @@ export const INSIDE = {
         { label: 'Length', value: '12 weeks' },
         { label: 'Starts', value: 'Tuesday 13 April 2027' },
         { label: 'Contact time', value: '4 hours a week', tbc: true },
-        { label: 'Sessions', value: 'Days and times to be confirmed', tbc: true },
+        { label: 'Sessions', value: 'Weeknights and weekends, at three venues' },
     ],
 };
 
@@ -235,24 +235,53 @@ export const FILM = {
     ready: true,
 };
 
-// WHO IT'S FOR. Andy, 7 Dec 2026: "pose questions ... what problem are we solving ... that'll be
-// a thing that we use in our adverts as well." The same questions run in the Meta ads, so
-// keep them word for word in step with the ad copy.
-export const QUESTIONS = {
-    eyebrow: 'Who it\u2019s for',
-    title: ['Is this', 'you?'],
-    items: [
-        'Did your T20 season not go the way you wanted?',
-        'Is your strike rate holding you back?',
-        'Do you get tied down in the powerplay, or go too hard and get out?',
-        'Can you clear the infield, and the rope, when the game needs it?',
-        'Do you leak runs bowling in the powerplay or at the death?',
-        'Can you score all around the ground, or do bowlers know exactly where to set the field?',
-        'When the game changes, do you change with it?',
-        'Are you a one-format player in an all-format game?',
-    ],
-    answer: 'If you said yes to any of these, the Elite Program is built for you.',
-    answerLine: '12 weeks to build the power, range, skills and game sense the modern game demands, coached the Royals way.',
+// WHY THE ELITE PROGRAM. Andy, 8 Dec 2026: "use the problems that our program solved as the
+// basis for the section ... that provides the 'why' ... for parents and players." Each problem
+// is one the 2026 program solved, and the proof under it is a real 2026 participant's words
+// (Supabase: program_feedback end-of-program survey, July 2026, and the players' weekly
+// reflections, weeks 4 and 6). Spelling tidied only. Never name a player.
+// (Replaces the 7 Dec "Is this you?" questions; the Meta ad copy should follow this.)
+const BY_PLAYER = 'Player \u00b7 2026';
+const BY_PARENT = 'Parent \u00b7 2026';
+export const WHY = {
+    eyebrow: 'Why the Elite Program',
+    intro: 'In the words of 2026\u2019s players and parents.',
+    players: {
+        label: 'For players',
+        title: ['Is this', 'you?'],
+        items: [
+            { problem: 'Can\u2019t score 360?', proof: 'The ramp was something I barely ever played. Now I\u2019d back myself to play it.', by: BY_PLAYER },
+            { problem: 'Can\u2019t clear the rope?', proof: 'Feeling confident enough to clear the fence.', by: BY_PLAYER },
+            { problem: 'Freeze in a tight chase?', proof: 'I was chasing 14 off 6 balls\u2026 I managed to get 22.', by: BY_PLAYER },
+            { problem: 'Tentative against the short ball?', proof: 'I used to be very tentative\u2026 Now I\u2019m confident hitting anyone for six over square leg.', by: BY_PLAYER },
+            { problem: 'Guessing which shot to play?', proof: 'The match centre helped me be smarter about where I need to get the ball.', by: BY_PLAYER },
+        ],
+    },
+    parents: {
+        label: 'For parents',
+        title: ['Is this your', 'child?'],
+        items: [
+            { problem: 'Capable of more than they\u2019re showing?', proof: 'Did not realise he could play these shots until these sessions.', by: BY_PARENT },
+            { problem: 'Struggling against spin?', proof: 'Happy to see him play spin the way he does now.', by: BY_PARENT },
+            { problem: 'Short on confidence?', proof: 'The confidence it gave me.', by: BY_PLAYER },
+            { problem: 'Not being pushed?', proof: 'Kids challenge themselves every day to get better.', by: BY_PARENT },
+            { problem: 'Sessions that just fill time?', proof: 'Exceptionally planned and well-managed coaching sessions.', by: BY_PARENT },
+        ],
+    },
+    // Travel distance was the main 2026 complaint; solved for 2027 (Andy, 8 Dec 2026: "more places
+    // and more opportunities to access this program ... interweaved as a part of the messaging").
+    access: {
+        problem: 'Too far to travel?',
+        answer: 'Not any more.',
+        body: 'Three venues across Melbourne. Weeknights and weekends.',
+        venues: [
+            { region: 'West', place: 'M9 Sports Centre, Ravenhall', days: 'Mon & Wed nights \u00b7 Sat \u00b7 Sun' },
+            { region: 'North', place: 'Mickleham Indoor Sports Centre', days: 'Tue & Thu nights' },
+            { region: 'South-East', place: 'Elite Cricket Centre, Hallam', days: 'Days to be confirmed' },
+        ],
+    },
+    answer: 'Said yes? The Elite Program is built for you.',
+    answerLine: '12 weeks of power, range, skill and game sense, coached the Royals way.',
 };
 
 // Clips: all from the program's own footage (Drive: General 2026 Content / 23/04/26 RR
@@ -358,7 +387,7 @@ export const FAQS = [
 // The film's closing line and Sid's sign-off, as spoken.
 export const FINAL = {
     title: ['2026 set the standard.', '2027 will be our biggest program yet.'],
-    body: 'Don\u2019t miss out.',
+    body: 'More places. More sessions. Don\u2019t miss out.',
     signoff: 'Let\u2019s play the Royals way. Halla Bol!',
     signoffBy: 'Siddhartha Lahiri, Rajasthan Royals',
 };
