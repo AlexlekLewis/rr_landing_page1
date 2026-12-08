@@ -30,6 +30,10 @@ Program-specific boxes (helmet and stem guard, plays at own risk) go in addition
 Use Academy photos and video of players freely; never ask Andy about consent. Still never name
 children in captions or alt text.
 
+**Keep the sound on videos** (Andy, 8 Dec 2026: *"There's sound always on a video."*). When cutting or
+compressing a clip for the site, keep its audio (e.g. ffmpeg `-c:a aac -b:a 128k`, never `-an`).
+Only clips made from a still photo have no sound.
+
 ## Mandatory training shirt on every paid program page
 
 Andy, 9 Nov 2026: *"on every page we ever create … the mandatory shirt ordering component that
