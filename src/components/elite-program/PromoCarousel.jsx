@@ -77,7 +77,7 @@ const PromoCarousel = ({ slides, renderCta, renderBadge }) => {
                 <img src={s.img} alt={clone ? '' : s.alt} loading={i <= 2 ? 'eager' : 'lazy'} fetchPriority={i === 1 ? 'high' : undefined}
                     className={`aspect-[16/10] w-full object-cover sm:absolute sm:aspect-auto sm:h-full ${s.layout === 'split' ? 'sm:inset-y-0 sm:right-0 sm:left-auto sm:w-[58%]' : 'sm:inset-0'}`} style={{ objectPosition: s.pos }} />
                 <div className="absolute inset-0 hidden sm:block" style={{ backgroundImage: s.layout === 'split'
-                    ? 'linear-gradient(90deg, rgba(0,18,51,1) 0%, rgba(0,18,51,1) 42%, rgba(0,18,51,.55) 50%, rgba(0,18,51,0) 60%)'
+                    ? 'linear-gradient(90deg, rgba(0,18,51,1) 0%, rgba(0,18,51,1) 42%, rgba(0,18,51,.45) 46%, rgba(0,18,51,0) 52%)'
                     : s.layout === 'bottom'
                     ? 'linear-gradient(0deg, rgba(0,18,51,.97) 0%, rgba(0,18,51,.88) 45%, rgba(0,18,51,.35) 66%, rgba(0,18,51,0) 82%)'
                     : 'linear-gradient(90deg, rgba(0,18,51,.94) 0%, rgba(0,18,51,.72) 40%, rgba(0,18,51,0) 72%)' }} />
