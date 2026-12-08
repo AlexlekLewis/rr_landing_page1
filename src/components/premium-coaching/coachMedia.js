@@ -39,8 +39,7 @@ export const sameMomentSideBySide = (items) => items.some((m, i) => i > 0 && m.g
 
 // From the Drive library (03_LIBRARY/People/Alex Thornhill (P0001); index RRA_Master_Index tab
 // Alex_Thornhill). April 2026 holiday program at Bundoora, and the Elite Cricket Centre (Oct 2026).
-// Photo consent is PENDING in the library (no records yet): no children named, and shots where
-// players are side-on, from behind or in helmets are preferred. `group` = the same moment: 'lane6' is one session
+// Andy, 8 Dec 2026: every player has photo consent. Children are still never named in captions. `group` = the same moment: 'lane6' is one session
 // with the same batters in lane 6; 'demo' is one demonstration to the same group.
 export const COACH_MEDIA_INTRO = { 'alex-thornhill': 'Alex at work: in the lanes at the Elite Cricket Centre, our April holiday program and the Power League.' };
 const ALEX_PHOTOS = [
