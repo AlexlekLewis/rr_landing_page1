@@ -48,21 +48,27 @@ const ALEX_PHOTOS = [
     { type: 'image', src: `${ALEX}/with-sid-lahiri-ecc.jpg`, alt: 'Alex Thornhill with the Match Centre iPad, alongside Siddhartha Lahiri of the Rajasthan Royals, with two batters in a lane at the Elite Cricket Centre', caption: `With the Royals’ Siddhartha Lahiri at the Elite Cricket Centre, Match Centre iPad in hand.`, group: 'ecc' },
     { type: 'image', src: `${ALEX}/hall-briefing.jpg`, alt: 'Alex Thornhill briefing a large group of young cricketers, some with hands up, in the indoor centre', caption: `Questions first: briefing the whole group.`, group: 'hall' },
     { type: 'image', src: `${ALEX}/drive-demo.jpg`, alt: 'Alex Thornhill demonstrating the follow-through of a drive to a group of young batters in helmets', caption: `The follow-through of a drive, step by step.`, group: 'demo' },
-    { type: 'image', src: `${ALEX}/lane-briefing.jpg`, alt: 'Alex Thornhill with a bat, briefing a line of batters in a lane, with an assistant coach beside him', caption: `Setting up the next drill.`, group: 'lane-line' },
     { type: 'image', src: `${ALEX}/power-league-bench.jpg`, alt: 'Alex Thornhill sitting with his Power League team on the bench, talking the game through', caption: `Managing his Power League team from the bench.`, group: 'pl-bench' },
     { type: 'image', src: `${ALEX}/power-league-watching.jpg`, alt: 'Alex Thornhill on the bench with his Power League players, watching the match closely', caption: `Reading the game with his players.`, group: 'pl-watch' },
     { type: 'image', src: `${ALEX}/power-league.jpg`, alt: 'Alex Thornhill smiling courtside at a Power League match, in a Royals Academy hoodie and pink cap', caption: `Game day at the Power League.`, group: 'pl' },
-    { type: 'image', src: `${ALEX}/lane-pointing.jpg`, alt: 'Alex Thornhill pointing with his bat while explaining to two helmeted batters in lane 6', caption: `One point at a time.`, group: 'lane6' },
 ];
-// All real footage (from the library's tagged clips under 10 MB).
 const ALEX_VIDEOS = [
+    // Cut by the Video Studio session from Alex's own footage, with sound; approved by Andy (8 Dec 2026).
+    { src: `${ALEX}/alex-thornhill-1.mp4`, poster: `${ALEX}/alex-thornhill-1.jpg`, title: 'Hands on', alt: 'Alex Thornhill one-to-one, hands-on, fixing a batter’s back leg and bat path', caption: `One-to-one: fixing the back leg and bat path.`, group: 'net1' },
     { src: `${ALEX}/bat-tracking.mp4`, poster: `${ALEX}/bat-tracking-poster.jpg`, title: 'Bat tracking', alt: 'Alex Thornhill reading bat-tracking data on a tablet, then talking it through with padded-up batters', caption: `Bat-tracking on the tablet, then straight to the batters.`, group: 'ecc-tablet' },
-    { src: `${ALEX}/with-sid-lahiri.mp4`, poster: `${ALEX}/with-sid-lahiri-poster.jpg`, title: 'With Sid Lahiri', alt: 'Alex Thornhill with a tablet beside Siddhartha Lahiri of the Rajasthan Royals while batters face up in the lanes at the Elite Cricket Centre', caption: `In the lanes with the Royals’ Siddhartha Lahiri.`, group: 'ecc' },
-    { src: `${ALEX}/shot-demo.mp4`, poster: `${ALEX}/shot-demo-poster.jpg`, title: 'Showing the shot', alt: 'Alex Thornhill demonstrating a shot with a bat to young batters in helmets in net 6', caption: `Showing the shot before the batters try it.`, group: 'shot-apr10' },
-    { src: `${ALEX}/net-six.mp4`, poster: `${ALEX}/net-six-poster.jpg`, title: 'Net 6', alt: 'Alex Thornhill coaching four batters in net 6', caption: `Coaching four batters in net 6.`, group: 'lane6' },
+    { src: `${ALEX}/alex-thornhill-3.mp4`, poster: `${ALEX}/alex-thornhill-3.jpg`, title: 'Way more power', alt: 'Alex Thornhill giving a batter high-energy feedback and a glove bump', caption: `“Way more power, good work.”`, group: 'drill' },
+    { src: `${ALEX}/alex-thornhill-6.mp4`, poster: `${ALEX}/alex-thornhill-6.jpg`, title: 'Asking, not telling', alt: 'Alex Thornhill at the bowling machines, questioning a batter about the shot', caption: `At the bowling machines: asking, not telling.`, group: 'machine' },
+    { src: `${ALEX}/alex-thornhill-4.mp4`, poster: `${ALEX}/alex-thornhill-4.jpg`, title: 'With Sid Lahiri', alt: 'Alex Thornhill with Siddhartha Lahiri of the Rajasthan Royals, talking technique, ending with a handshake', caption: `Talking technique with the Royals’ Siddhartha Lahiri.`, group: 'sid-2' },
+    { src: `${ALEX}/alex-thornhill-2.mp4`, poster: `${ALEX}/alex-thornhill-2.jpg`, title: 'Smaller stride', alt: 'Alex Thornhill demonstrating to a group: smaller stride, full face, then roll it round', caption: `“Smaller stride, full face, and then we roll it round.”`, group: 'net1' },
+    { src: `${ALEX}/alex-thornhill-7.mp4`, poster: `${ALEX}/alex-thornhill-7.jpg`, title: 'Back-foot punch', alt: 'Alex Thornhill demonstrating the back-foot punch', caption: `The back-foot punch, shown step by step.`, group: 'machine' },
 ];
 
 export const COACH_MEDIA = {
     'alex-thornhill': mixMedia(ALEX_PHOTOS, ALEX_VIDEOS.map((v) => ({ ...v, type: 'video' }))),
 };
+// A short film on the coach's page, above the carousel (Andy, 8 Dec 2026).
+export const COACH_FILM = {
+    'alex-thornhill': { src: `${ALEX}/alex-thornhill-coaching-film.mp4`, poster: `${ALEX}/alex-thornhill-coaching-film.jpg`, title: 'Watch Alex coach', line: '30 seconds in the lane with Alex, in his own words.' },
+};
+
 export const coachMediaFor = (slug) => COACH_MEDIA[slug] || [];

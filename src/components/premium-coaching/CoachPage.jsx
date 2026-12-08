@@ -9,7 +9,7 @@ import { Field, Photo } from './pcUi';
 import { input, labelCls, utm, waDigits, telHref } from './pcHelpers';
 import { SMS_NUMBER, SMS_DISPLAY, INFO_EMAIL } from '../../lib/academyContact';
 import HomeMedia from '../home-page/HomeMedia';
-import { coachMediaFor, COACH_MEDIA_INTRO } from './coachMedia';
+import { coachMediaFor, COACH_MEDIA_INTRO, COACH_FILM } from './coachMedia';
 
 // A coach's own page (Andy, 22 Nov 2026, coach-led like the "cash coach" economy):
 // /private-coaching-<coach>. Their bio, usual times, terms and specialities. No prices on
@@ -133,6 +133,7 @@ const CoachPage = ({ slug }) => {
     if (!coach) return null;
     const first = coach.name.split(' ')[0];
     const media = coachMediaFor(coach.slug);
+    const film = COACH_FILM[coach.slug];
     const book = () => { setOpen(true); setTimeout(() => document.getElementById('book')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); };
 
     return (
@@ -208,6 +209,24 @@ const CoachPage = ({ slug }) => {
                         </div>
                     </div>
                 </section>
+
+                {/* The coach's short film (Andy, 8 Dec 2026), then the photo and video carousel */}
+                {film && (
+                    <section className="bg-rr-dark text-white py-14 md:py-20" data-coach-film={coach.slug}>
+                        <div className="max-w-5xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-8 md:gap-12 items-center">
+                            <div className="md:col-span-6 md:order-2">
+                                <video src={film.src} poster={film.poster} controls playsInline preload="none"
+                                    className="w-full max-w-sm mx-auto aspect-[9/16] rounded-3xl bg-black object-cover" aria-label={`${film.title}: ${coach.name} coaching`} />
+                            </div>
+                            <div className="md:col-span-6 md:order-1">
+                                <p className="text-xs font-black uppercase tracking-[0.3em] mb-3 text-rr-light-pink">Video</p>
+                                <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight leading-[0.95] mb-4">{film.title}</h2>
+                                <p className="text-white/80 font-medium leading-relaxed mb-6">{film.line}</p>
+                                <button type="button" onClick={book} className="bg-rr-pink hover:bg-rr-light-pink text-white font-black uppercase tracking-widest px-8 py-4 rounded-full transition-colors">Enquire now</button>
+                            </div>
+                        </div>
+                    </section>
+                )}
 
                 {/* The coach's own photos and videos (Andy, 7 Dec 2026): same carousel as every page */}
                 {media.length > 0 && (
