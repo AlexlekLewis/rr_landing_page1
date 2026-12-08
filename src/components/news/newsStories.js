@@ -47,6 +47,35 @@ const IMG = '/assets/news';
 
 export const NEWS_STORIES = [
     {
+        slug: 'weekly-wrap-30-november-6-december',
+        sites: ['rra-melbourne'],
+        brand: 'Weekly Wrap',
+        type: 'article',
+        publishedAt: '2026-12-07',
+        title: 'Pulibandla’s 78 and Shah’s 4/5 headline the Weekly Wrap',
+        excerpt:
+            'Sahasra Pulibandla hit 78 off 45, Jinang Shah took 4/5 and two of our players made half-centuries at the Under-19 Female National Championships.',
+        heroImage: `${IMG}/weekly-wrap-30-nov-6-dec-header.jpg`,
+        heroAlt: 'Weekly Wrap, 30 November to 6 December: our top performers',
+        gallery: [
+            { src: `${IMG}/weekly-wrap-30-nov-6-dec-top-knocks.jpg`, alt: 'Top knocks, 30 November to 6 December' },
+            { src: `${IMG}/weekly-wrap-30-nov-6-dec-more-knocks.jpg`, alt: 'More knocks' },
+            { src: `${IMG}/weekly-wrap-30-nov-6-dec-top-spells.jpg`, alt: 'Top spells, 30 November to 6 December' },
+            { src: `${IMG}/weekly-wrap-30-nov-6-dec-more-spells.jpg`, alt: 'More spells' },
+        ],
+        galleryAspect: '4/5',
+        body: paragraphs(
+            'Sahasra Pulibandla’s 78 off 45 balls and Jinang Shah’s 4/5 led the way as players from our T20 Elite Program, Power Game Pre-Season and Performance Squads made their mark in club and representative cricket from 30 November to 6 December.',
+            'Pulibandla hit 11 fours and three sixes as Westmeadows Women beat Melbourne University by 27 runs. Shah took 4/5 from 3.4 overs in a T20 between Brown Hill and Bacchus Marsh.',
+            'Two of our players starred at the Under-19 Female National Championships. Rituja Talekar made 65 not out against New South Wales Metro and 51 off 40 balls against Tasmania for Western Australia, and Ishita Tiwari hit 51 for Victoria Metro against New South Wales Country.',
+            'Mubasheeruddin Jamal Mohammed made 63 not out off 57 balls, with three sixes, in the Under-18 game between Williamstown Imperials and Keilor, and added 31 for Richmond’s 3rd XI.',
+            'Angad Singh Pantlya made 61 off 75 as Brunswick 4 beat Flemington by 181 runs, then took 3/10 in a community challenge match. Dheer Chaudhari hit 55 off 59 in Donvale Sunday 3rd XI’s 41-run win, Yamun Yadev made 54 off 55 as Eastern Rebels’ Grade 4B side won by 81 runs, and Shayaan Anwar scored 53 for Beaconsfield’s Under-18s.',
+            'Veersumatt Singh Sidhu made 50 not out and 48 off 33 in two Darebin Chargers Under-16 wins, Aadhya Patel hit 46 and 45 in two Greenvale Kangaroos women’s wins, and Zach van der Nest made 45 off 20 balls in the Under-16 game between East Sandringham and Parkdale.',
+            'With the ball, Shaurya Pratap Mondal took 3/6 and three catches as Mt Waverley won a T20 by six wickets, Upraj Kaura took 3/12 in Merrifield Under-17s’ 216-run win, and Jaskaran Ghotra took 3/15 as Richmond’s 4th XI beat Carlton by seven wickets.',
+            'Aiden Boby took 3/18 and made 44 not out in Ringwood 4th XI’s seven-wicket win, Jayden Valente took 3/16 for Rivergum’s 5th XI, Aarav Bhasin 3/27 for Hampton’s Under-18s, Jake Frederiksen 3/33 in Diamond Creek’s 70-run 1st XI win, and Ananya Mahajan 3/48 from 10 overs as Essendon Maribyrnong Park beat Geelong in women’s Premier 1sts.',
+        ),
+    },
+    {
         // Andy approved for both sites, 4 Dec 2026. Figures: Alex Lewis's Spin Club PDF (Play Cricket,
         // 7 Oct-29 Nov v 2025). Alex's quote written at Andy's request. Spin Club sign-ups tick the
         // photo/social consent (GovernanceConsents in SCForm). Power Cricket has its own copy.

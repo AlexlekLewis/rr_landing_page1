@@ -85,46 +85,46 @@ export const HERO = {
 export const PROMO_SLIDES = [
     {
         key: 'program', tab: 'Elite Program', h1: true, wide: true, kicker: 'Rajasthan Royals Academy Melbourne',
-        title: ['Welcome to the', 'Elite Program 2027.'], accent: 1,
+        title: ['Welcome to the', 'Elite Program', '2027.'], accent: 1,
         line: 'Designed to build cricketers for the modern game: all\u2011format players who score 360, hit with power, bowl with speed and spin, and field at the highest level. This isn\u2019t just a coaching session. This is the Royals environment.',
         facts: 'Starts Tuesday 13 April 2027 · 12 weeks · Ravenhall · Mickleham · Hallam',
-        img: '/assets/elite-program/squad-together.webp', alt: 'The Elite Program squad together in the nets, padded up', pos: '50% 40%', layout: 'bottom',
+        img: '/assets/elite-program/squad-huddle.webp', alt: 'The Elite Program squad and coaches in a huddle, arms around each other', pos: '50% 25%', layout: 'split',
     },
     {
         key: '360', tab: '360 power hitting', kicker: 'Inside the 12-week program · Power · 360',
         title: ['360', 'power hitting.'], accent: 1,
         line: 'Every part of the ground is a scoring area. Power is taught, and so is the reverse sweep. Now it is part of the game.',
-        img: '/assets/elite-program/score-360-sweep.webp', alt: 'Batter down on one knee sweeping, the ball at the bat', pos: '55% 55%',
+        img: '/assets/elite-program/hero-power-swing.webp', alt: 'Elite Program batter in the nets, mid power swing', pos: '40% 45%', layout: 'split',
     },
     {
         key: 'speed', tab: 'Speed', kicker: 'Inside the 12-week program · Speed',
         title: ['The game is', 'speed.'], accent: 1,
         line: 'Pace, with the speed gun on it. Fast-bowling workloads follow Cricket Victoria and Cricket Australia guidance.',
-        img: '/assets/elite-program/bowler-delivery.webp', alt: 'Fast bowler at the point of delivery', pos: '55% 30%',
+        img: '/assets/elite-program/hero-pace-bowler.webp', alt: 'Fast bowler in his delivery stride, ball in hand', pos: '50% 35%', layout: 'split',
     },
     {
         key: 'spin', tab: 'Spin', kicker: 'Inside the 12-week program · Spin',
         title: ['Bowl spin.', 'Play spin.'], accent: 1,
         line: 'The skills that take wickets and score runs in every format.',
-        img: '/assets/elite-program/spin-delivery.webp', alt: 'Spin bowler at the top of his delivery', pos: '60% 30%',
+        img: '/assets/elite-program/hero-spin-release.webp', alt: 'Bowler releasing the ball in the nets', pos: '50% 50%', layout: 'split',
     },
     {
         key: 'fielding', tab: 'Fielding', kicker: 'Inside the 12-week program · Fielding',
         title: ['An outstanding', 'fielder.'], accent: 1,
         line: '\u201cThe number one thing is you\u2019ve got to be an outstanding fielder.\u201d Siddhartha Lahiri, Rajasthan Royals.',
-        img: '/assets/elite-program/fielding-dive.webp', alt: 'Fielder diving full length to take a catch', pos: '50% 60%',
+        img: '/assets/elite-program/hero-fielding-dive.webp', alt: 'Fielder diving full length onto the mat to take the ball', pos: '55% 50%', layout: 'split',
     },
     {
         key: 'match-centre', tab: 'Match Centre', kicker: 'Inside the 12-week program · Match Centre · Matchups',
         title: ['Match Centre.', 'Matchups 1v1 · 1v2 · 2v2.'], accent: 1,
         line: 'Wagon wheels and match data from every session, and batter against bowler in match situations.',
-        img: '/assets/elite-program/match-centre.webp', alt: 'Coach holding a tablet showing a player\u2019s wagon wheel in Match Centre', pos: '50% 60%',
+        img: '/assets/elite-program/hero-match-centre.webp', alt: 'Coach holding a tablet showing a player\u2019s wagon wheel in Match Centre', pos: '50% 50%', layout: 'split',
     },
     {
         key: 'environment', tab: 'Royals environment', kicker: 'Inside the 12-week program · Individualised sessions',
         title: ['This is the', 'Royals environment.'], accent: 1,
         line: 'Individualised sessions, measuring improvement and movement analysis, coached the Royals way.',
-        img: '/assets/elite-program/coach-briefing.webp', alt: 'Coach briefing Elite Program players in the nets', pos: '40% 35%',
+        img: '/assets/elite-program/hero-alex-coaching.webp', alt: 'Head coach Alex Lewis talking to Elite Program players in the nets', pos: '45% 40%', layout: 'split',
     },
 ];
 
@@ -219,11 +219,40 @@ export const INSIDE = {
 // `ready: false` until the final render is approved and copied here as FILM.src.
 export const FILM = {
     title: 'Elite Program 2027',
+    // Draft 15 from the Video Studio agent, approved by Andy 4 Dec 2026 (9:16, 1:46).
+    // Web encode 1080x1920 H.264, ~22 MB, faststart.
+    // Portrait (9:16): phones and small screens. Andy, 8 Dec 2026: never change this version.
     src: '/assets/elite-program/elite-program-2027-film.mp4',
-    poster: '/assets/elite-program/film-poster.webp', // portrait, like the film
-    ready: false,
-    // The film's on-screen cards for its closing line, shown beside it.
-    cards: ['Designed to create modern all\u2011format players', '2026 set the standard', '2027 · our biggest program yet', 'Don\u2019t miss out'],
+    poster: '/assets/elite-program/film-poster-2027.webp',
+    // Landscape (16:9): desktop and wide screens, rebuilt from the same edit by the Video Studio.
+    // v2 approved by Andy 8 Dec 2026. Web copy (CRF 21, 53 MB) of the Video Studio's 80 MB master.
+    wide: {
+        src: '/assets/elite-program/elite-program-2027-film-16x9.mp4',
+        poster: '/assets/elite-program/film-poster-2027-16x9.webp',
+        ready: true,
+    },
+    length: '1:46',
+    ready: true,
+};
+
+// WHO IT'S FOR. Andy, 7 Dec 2026: "pose questions ... what problem are we solving ... that'll be
+// a thing that we use in our adverts as well." The same questions run in the Meta ads, so
+// keep them word for word in step with the ad copy.
+export const QUESTIONS = {
+    eyebrow: 'Who it\u2019s for',
+    title: ['Is this', 'you?'],
+    items: [
+        'Did your T20 season not go the way you wanted?',
+        'Is your strike rate holding you back?',
+        'Do you get tied down in the powerplay, or go too hard and get out?',
+        'Can you clear the infield, and the rope, when the game needs it?',
+        'Do you leak runs bowling in the powerplay or at the death?',
+        'Can you score all around the ground, or do bowlers know exactly where to set the field?',
+        'When the game changes, do you change with it?',
+        'Are you a one-format player in an all-format game?',
+    ],
+    answer: 'If you said yes to any of these, the Elite Program is built for you.',
+    answerLine: '12 weeks to build the power, range, skills and game sense the modern game demands, coached the Royals way.',
 };
 
 // Clips: all from the program's own footage (Drive: General 2026 Content / 23/04/26 RR
@@ -263,7 +292,7 @@ export const COACHES = {
 // clips mixed; short clips play muted on a loop when they're on screen, interviews have sound.
 const A = '/assets/elite-program/';
 export const HIGHLIGHTS = [
-    { type: 'photo', src: A + 'squad-together.webp', caption: 'The squad, together' },
+    { type: 'photo', src: A + 'squad-together.webp', caption: 'One squad' },
     { type: 'clip', src: A + 'clip-power.mp4', poster: A + 'power-hit.webp', caption: 'Power' },
     { type: 'interview', src: A + 'video-andy-qa.mp4', poster: A + 'video-andy-qa.webp', caption: 'Andy Crook on the program' },
     { type: 'clip', src: A + 'clip-sweep.mp4', poster: A + 'score-360-sweep.webp', caption: '360' },

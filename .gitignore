@@ -54,6 +54,9 @@ Media/LP2/Kumar Interview V3.mov
 # Exception: compressed web video for Power Game page (needed for Vercel to serve)
 !public/assets/powergame/andy-crook-video.mp4
 !public/assets/powergame/royals-academy-video.mp4
+# Elite Program 2027 film on /elite-royals (web encode, ~22 MB)
+!public/assets/elite-program/elite-program-2027-film.mp4
+!public/assets/elite-program/elite-program-2027-film-16x9.mp4
 # Exception: compressed web videos for the /tours page (scripts/compress-tour-videos.sh)
 !public/tours/*.mp4
 # Exception: compressed web videos for /junior-royals (720x1080 H.264, like /tours)

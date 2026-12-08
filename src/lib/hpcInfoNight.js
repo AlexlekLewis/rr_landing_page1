@@ -193,9 +193,8 @@ export function validateRegistration(body = {}, { now = new Date(), checkSession
     else if (!EMAIL_RE.test(email)) errors.email = 'That email doesn’t look right. Please check it.';
     if (!mobileRaw) errors.mobile = 'Please enter your mobile number.';
     else if (!mobile) errors.mobile = 'Please enter an Australian mobile, like 0412 345 678.';
-    if (!ROLES.some((r) => r.value === attendee_role)) errors.attendee_role = 'Please tell us if you’re the player or a parent.';
-    if (!AGE_BANDS.some((a) => a.value === player_age_band)) errors.player_age_band = 'Please choose the player’s age.';
-    if (!MEMBER_OPTIONS.some((m) => m.value === academy_member)) errors.academy_member = 'Please tell us if the player is an Academy member.';
+    // Who's coming, the player's age and member status are optional (Andy, 8 Dec 2026: only the night,
+    // name, email and mobile before sign-up). They're asked again on the thank-you screen.
     if (body.consent_emails !== true) errors.consent_emails = 'Please tick the box so we can email you the Zoom link.';
 
     return {
@@ -206,9 +205,9 @@ export function validateRegistration(body = {}, { now = new Date(), checkSession
             email,
             mobile: mobile || mobileRaw,
             player_name: player_name || null,
-            attendee_role,
-            player_age_band,
-            academy_member,
+            attendee_role: ROLES.some((r) => r.value === attendee_role) ? attendee_role : null,
+            player_age_band: AGE_BANDS.some((a) => a.value === player_age_band) ? player_age_band : null,
+            academy_member: MEMBER_OPTIONS.some((m) => m.value === academy_member) ? academy_member : null,
             suburb: suburb || null,
             cricket_level,
             question: question || null,
@@ -218,7 +217,9 @@ export function validateRegistration(body = {}, { now = new Date(), checkSession
 }
 
 // Optional extras asked on the thank-you screen, after the place is saved (Andy, 6 Dec 2026:
-// shorter form before sign-up). Only these four columns can be changed this way.
+// shorter form before sign-up; 8 Dec: plus who's coming, age and member). Only these seven
+// columns can be changed this way.
+const pick = (options, v) => { const x = str(v, 20); return options.some((o) => o.value === x) ? x : null; };
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export function validateDetails(body = {}) {
     const id = str(body.id, 40);
@@ -229,6 +230,9 @@ export function validateDetails(body = {}) {
         suburb: str(body.suburb, MAX.suburb) || null,
         cricket_level: CRICKET_LEVELS.some((l) => l.value === levelRaw) ? levelRaw : null,
         question: str(body.question, MAX.question) || null,
+        attendee_role: pick(ROLES, body.attendee_role),
+        player_age_band: pick(AGE_BANDS, body.player_age_band),
+        academy_member: pick(MEMBER_OPTIONS, body.academy_member),
     };
     const set = Object.fromEntries(Object.entries(clean).filter(([, v]) => v !== null));
     return { ok: Object.keys(set).length > 0, id, set };
