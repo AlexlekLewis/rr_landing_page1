@@ -94,37 +94,37 @@ export const PROMO_SLIDES = [
         key: '360', tab: '360 power hitting', kicker: 'Inside the 12-week program · Power · 360',
         title: ['360', 'power hitting.'], accent: 1,
         line: 'Every part of the ground is a scoring area. Power is taught, and so is the reverse sweep. Now it is part of the game.',
-        img: '/assets/elite-program/score-360-sweep.webp', alt: 'Batter down on one knee sweeping, the ball at the bat', pos: '55% 55%',
+        img: '/assets/elite-program/hero-power-swing.webp', alt: 'Elite Program batter in the nets, mid power swing', pos: '40% 45%', layout: 'split',
     },
     {
         key: 'speed', tab: 'Speed', kicker: 'Inside the 12-week program · Speed',
         title: ['The game is', 'speed.'], accent: 1,
         line: 'Pace, with the speed gun on it. Fast-bowling workloads follow Cricket Victoria and Cricket Australia guidance.',
-        img: '/assets/elite-program/bowler-delivery.webp', alt: 'Fast bowler at the point of delivery', pos: '55% 30%',
+        img: '/assets/elite-program/hero-pace-bowler.webp', alt: 'Fast bowler in his delivery stride, ball in hand', pos: '50% 35%', layout: 'split',
     },
     {
         key: 'spin', tab: 'Spin', kicker: 'Inside the 12-week program · Spin',
         title: ['Bowl spin.', 'Play spin.'], accent: 1,
         line: 'The skills that take wickets and score runs in every format.',
-        img: '/assets/elite-program/spin-delivery.webp', alt: 'Spin bowler at the top of his delivery', pos: '60% 30%',
+        img: '/assets/elite-program/hero-spin-release.webp', alt: 'Bowler releasing the ball in the nets', pos: '50% 50%', layout: 'split',
     },
     {
         key: 'fielding', tab: 'Fielding', kicker: 'Inside the 12-week program · Fielding',
         title: ['An outstanding', 'fielder.'], accent: 1,
         line: '\u201cThe number one thing is you\u2019ve got to be an outstanding fielder.\u201d Siddhartha Lahiri, Rajasthan Royals.',
-        img: '/assets/elite-program/fielding-dive.webp', alt: 'Fielder diving full length to take a catch', pos: '50% 60%',
+        img: '/assets/elite-program/hero-fielding-dive.webp', alt: 'Fielder diving full length onto the mat to take the ball', pos: '55% 50%', layout: 'split',
     },
     {
         key: 'match-centre', tab: 'Match Centre', kicker: 'Inside the 12-week program · Match Centre · Matchups',
         title: ['Match Centre.', 'Matchups 1v1 · 1v2 · 2v2.'], accent: 1,
         line: 'Wagon wheels and match data from every session, and batter against bowler in match situations.',
-        img: '/assets/elite-program/match-centre.webp', alt: 'Coach holding a tablet showing a player\u2019s wagon wheel in Match Centre', pos: '50% 60%',
+        img: '/assets/elite-program/hero-match-centre.webp', alt: 'Coach holding a tablet showing a player\u2019s wagon wheel in Match Centre', pos: '50% 50%', layout: 'split',
     },
     {
         key: 'environment', tab: 'Royals environment', kicker: 'Inside the 12-week program · Individualised sessions',
         title: ['This is the', 'Royals environment.'], accent: 1,
         line: 'Individualised sessions, measuring improvement and movement analysis, coached the Royals way.',
-        img: '/assets/elite-program/coach-briefing.webp', alt: 'Coach briefing Elite Program players in the nets', pos: '40% 35%',
+        img: '/assets/elite-program/hero-alex-coaching.webp', alt: 'Head coach Alex Lewis talking to Elite Program players in the nets', pos: '45% 40%', layout: 'split',
     },
 ];
 
@@ -134,7 +134,7 @@ export const ENTRY = {
     title: ['A benchmark', 'to get in.'],
     points: [
         { k: 'Ages', v: '10 to 25' },
-        { k: 'Venues', v: 'Choose from M9 Sports Centre, Ravenhall; Mickleham Indoor Sports Centre, Mickleham; or Elite Cricket Centre, Hallam. More venues to come.' },
+        { k: 'Venues and days', v: 'West: M9 Sports Centre, Ravenhall, on Monday or Wednesday night, Saturday or Sunday. Mickleham Indoor Sports Centre, Mickleham, on Tuesday or Thursday night. Elite Cricket Centre, Hallam, days to be confirmed. Choose your preferred venue and day; the RRA Melbourne team will endeavour to give you your preferred time.' },
         { k: 'Minimum playing standard', v: 'VMCU / Country representative cricket or higher, or senior club cricket at Premier, Sub-District or association 2nd XI level and up' },
         { k: 'At sign-up', v: 'Each participant nominates where they have played: their club, highest representative level and highest club grade' },
         { k: 'Reviewed', v: 'Our coaching team reviews every participant against the benchmark' },
@@ -225,11 +225,11 @@ export const FILM = {
     src: '/assets/elite-program/elite-program-2027-film.mp4',
     poster: '/assets/elite-program/film-poster-2027.webp',
     // Landscape (16:9): desktop and wide screens, rebuilt from the same edit by the Video Studio.
-    // Until it lands (wide.ready false), every screen gets the portrait film.
+    // v2 approved by Andy 8 Dec 2026. Web copy (CRF 21, 53 MB) of the Video Studio's 80 MB master.
     wide: {
         src: '/assets/elite-program/elite-program-2027-film-16x9.mp4',
         poster: '/assets/elite-program/film-poster-2027-16x9.webp',
-        ready: false,
+        ready: true,
     },
     length: '1:46',
     ready: true,
@@ -349,7 +349,7 @@ export const FAQS = [
     { q: 'Can I pay in instalments?', a: 'Yes. Pay a $1,000 deposit today, then the rest in equal monthly payments on the 1st of each month, with the last one on 1 June 2027. Paying by instalments costs $150 more ($3,145 incl. GST in total). The payments come off the card you book with, automatically, and stop after the last one.' },
     { q: 'Who is the Elite Program for?', a: 'Participants aged 10 to 25 who meet the program’s playing standard and want to become modern all-format players. Participants 18 and over book for themselves; under 18, a parent or guardian books.' },
     { q: 'What is the playing standard?', a: 'The minimum playing standard is VMCU / Country representative cricket or higher, or senior club cricket at Premier, Sub-District or association 2nd XI level and up. At sign-up each participant nominates where they have played, and our coaching team reviews every participant against this benchmark. If a participant isn’t yet at this standard, we reserve the right to recommend a more suitable Royals program, or, if they’d prefer not to continue, to refund the program fee less a $50 administration fee.' },
-    { q: 'Where and when is it?', a: 'Choose any of three venues: M9 Sports Centre in Ravenhall, Mickleham Indoor Sports Centre in Mickleham, or Elite Cricket Centre in Hallam, with more venues to come. The program runs for 12 weeks from Tuesday 13 April 2027. Session days and times are to be confirmed, and we will let every participant know them for their venue before it starts.' },
+    { q: 'Where and when is it?', a: 'The program runs for 12 weeks from Tuesday 13 April 2027. In the West, at M9 Sports Centre in Ravenhall, sessions run on Monday and Wednesday nights, Saturdays and Sundays. At Mickleham Indoor Sports Centre they run on Tuesday and Thursday nights. Days at Elite Cricket Centre in Hallam are still being set. When you book, choose your preferred venue and day: the RRA Melbourne team will endeavour to give you your preferred time, and we will confirm your day and time before the program starts.' },
     { q: 'What if a participant misses a week?', a: 'Tell your coach as early as you can and we will help the participant catch up.' },
     { q: 'What is the refund policy?', a: 'Our Terms & Conditions set out refunds and changes. Nothing in them limits your rights under the Australian Consumer Law.' },
     { q: 'What does a participant need?', a: 'Their own cricket gear and the Royals Academy training shirt. Pay in full and the shirt, shorts and cap are free; on instalments the shirt is $29.95 incl. GST if they need one.' },

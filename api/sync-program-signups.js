@@ -629,6 +629,7 @@ export const ELITE_HEADERS = [
   'Representative History',
   'PlayHQ / MyCricket Link',
   'Venue',
+  'Preferred Session',
   'Booked By',
   'Contact Name',
   'Email',
@@ -651,6 +652,7 @@ const ELITE_STATUS = {
   cancelled: 'Cancelled',
 };
 const ELITE_VENUES = { ravenhall: 'Ravenhall (M9 Sports Centre)', mickleham: 'Mickleham (Mickleham Indoor Sports Centre)', hallam: 'Hallam (Elite Cricket Centre)' };
+const ELITE_SESSIONS = { mon: 'Monday night', tue: 'Tuesday night', wed: 'Wednesday night', thu: 'Thursday night', sat: 'Saturday', sun: 'Sunday' };
 
 export const eliteRow = (r) => ([
   r.id || '',
@@ -665,6 +667,7 @@ export const eliteRow = (r) => ([
   r.rep_history || '',
   r.profile_link || '',
   ELITE_VENUES[r.venue] || r.venue || '',
+  ELITE_SESSIONS[r.preferred_session] || (r.venue === 'hallam' ? 'Days tbc' : ''),
   r.booked_by === 'participant' ? 'Participant (18+)' : r.booked_by === 'parent' ? 'Parent / guardian' : '',
   r.parent_name || '',
   r.email || '',
