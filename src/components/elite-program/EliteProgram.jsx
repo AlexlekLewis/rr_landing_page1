@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Check, Play } from 'lucide-react';
+import { ChevronDown, Check, Play, MapPin } from 'lucide-react';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
 import PartnerStack from '../power-game/PartnerStack';
@@ -14,7 +14,7 @@ import HomeNews from '../news/HomeNews';
 import { LEADERS, TEAM } from '../home-v2/homeV2Data';
 import {
     ROUTE, DRAFT, PROGRAM, CTA, OFFER, offerLive, PROOF, PROOF_NOTE, PILLARS, PILLARS_HEADING,
-    COACHES, INCLUDED, FAQS, FINAL, PROMO_SLIDES, NEWS, ENTRY, HIGHLIGHTS, DEMANDS, FILM, QUESTIONS,
+    COACHES, INCLUDED, FAQS, FINAL, PROMO_SLIDES, NEWS, ENTRY, HIGHLIGHTS, DEMANDS, FILM, WHY,
 } from './eliteData';
 
 // ─────────────────────────────────────────────────────────────
@@ -326,22 +326,70 @@ const FilmPlayer = ({ wide }) => {
     );
 };
 
-const Questions = ({ wide }) => (
+// Why the Elite Program: the problems the 2026 program solved, for players and for parents,
+// each with a real 2026 participant's words as the proof.
+const WhyList = ({ side, label = true }) => (
     <div>
-        <Eyebrow>{QUESTIONS.eyebrow}</Eyebrow>
-        <H2 className="mt-4">{QUESTIONS.title[0]} <span className="text-rr-pink">{QUESTIONS.title[1]}</span></H2>
-        <ul className={`mt-8 border-y border-white/10 ${wide ? 'grid grid-cols-2 gap-x-10 [&>li]:border-b [&>li]:border-white/10 [&>li:nth-last-child(-n+2)]:border-b-0' : 'divide-y divide-white/10'}`}>
-            {QUESTIONS.items.map((q) => (
-                <li key={q} className="flex gap-4 py-3.5 text-base font-bold leading-snug text-white sm:text-lg">
-                    <span aria-hidden="true" className="mt-0.5 font-black text-rr-pink">?</span>{q}
+        {label && <p className="mb-2 text-xs font-black uppercase tracking-[0.25em] text-rr-light-pink">{side.label}</p>}
+        <h3 className=text-3xl font-black uppercase leading-none tracking-tight text-white sm:text-4xl">{side.title[0]} <span className="text-rr-pink">{side.title[1]}</span></h3>
+        <ul className="mt-5 divide-y divide-white/10 border-y border-white/10">
+            {side.items.map((it) => (
+                <li key={it.problem} className="py-4">
+                    <p className="flex gap-3 text-base font-black leading-snug text-white sm:text-lg"><span aria-hidden="true" className="font-black text-rr-pink">?</span>{it.problem}</p>
+                    <blockquote className="ml-6 mt-2.5 border-l-2 border-rr-pink/70 pl-4">
+                        <p className="text-[15px] font-medium italic leading-relaxed text-white/85">{'\u201c'}{it.proof}{'\u201d'}</p>
+                        <footer className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-white/45">{it.by}</footer>
+                    </blockquote>
                 </li>
             ))}
         </ul>
-        <p className="mt-8 text-xl font-black uppercase leading-tight tracking-tight text-white sm:text-2xl">{QUESTIONS.answer}</p>
-        <p className="mt-3 max-w-xl text-base font-medium leading-relaxed text-white/75">{QUESTIONS.answerLine}</p>
-        <SectionCta />
     </div>
 );
+
+// Wide screens: players and parents side by side. Narrower: a switch, so each reads their own five.
+const Questions = ({ wide }) => {
+    const [who, setWho] = useState('players');
+    return (
+    <div data-why>
+        <Eyebrow>{WHY.eyebrow}</Eyebrow>
+        <p className="mt-3 max-w-xl text-base font-medium leading-relaxed text-white/75">{WHY.intro}</p>
+        {wide ? (
+            <div className="mt-8 grid grid-cols-2 gap-x-12">
+                <WhyList side={WHY.players} />
+                <WhyList side={WHY.parents} />
+            </div>
+        ) : (
+            <>
+                <div role="tablist" aria-label="Who is reading" className="mt-6 inline-flex rounded-full bg-white/10 p-1 ring-1 ring-white/10">
+                    {['players', 'parents'].map((k) => (
+                        <button key={k} type="button" role="tab" aria-selected={who === k} onClick={() => setWho(k)}
+                            className={`rounded-full px-5 py-2 text-xs font-black uppercase tracking-[0.18em] transition-colors ${who === k ? 'bg-rr-pink text-white shadow' : 'text-white/70 hover:text-white'}`}>
+                            {WHY[k].label}
+                        </button>
+                    ))}
+                </div>
+                <div role="tabpanel" className="mt-6"><WhyList side={WHY[who]} label={false} /></div>
+            </>
+        )}
+        <div className="mt-10 rounded-2xl border border-rr-pink/40 bg-gradient-to-br from-rr-pink/15 to-transparent p-6 sm:p-8" data-why-access>
+            <p className="text-2xl font-black uppercase leading-none tracking-tight text-white sm:text-3xl">{WHY.access.problem} <span className="text-rr-pink">{WHY.access.answer}</span></p>
+            <p className="mt-3 max-w-2xl text-base font-medium leading-relaxed text-white/80">{WHY.access.body}</p>
+            <ul className={`mt-5 grid gap-3 ${wide ? 'grid-cols-3' : 'sm:grid-cols-3'}`}>
+                {WHY.access.venues.map((v) => (
+                    <li key={v.region} className="rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
+                        <p className="flex items-center gap-1.5 text-xs font-black uppercase tracking-[0.2em] text-rr-light-pink"><MapPin aria-hidden="true" className="h-3.5 w-3.5" />{v.region}</p>
+                        <p className="mt-1.5 text-sm font-black leading-snug text-white">{v.place}</p>
+                        <p className="mt-1 text-xs font-bold text-white/60">{v.days}</p>
+                    </li>
+                ))}
+            </ul>
+        </div>
+        <p className="mt-10 text-xl font-black uppercase leading-tight tracking-tight text-white sm:text-2xl">{WHY.answer}</p>
+        <p className="mt-3 max-w-xl text-base font-medium leading-relaxed text-white/75">{WHY.answerLine}</p>
+        <SectionCta />
+    </div>
+    );
+};
 
 const FilmAndQuestions = () => {
     const wide = useWideFilm();
