@@ -124,6 +124,14 @@ const Contact = ({ coach, done }) => {
     );
 };
 
+// An "Enquire now" in every section (Andy, 8 Dec 2026).
+const EnquireButton = ({ onClick, first }) => (
+    <button type="button" onClick={onClick} data-cta="enquire-section"
+        className="bg-rr-pink hover:bg-rr-light-pink text-white font-black uppercase tracking-widest px-8 py-4 rounded-full transition-colors">
+        Enquire now with {first}
+    </button>
+);
+
 const CoachPage = ({ slug }) => {
     usePageAnalytics();
     const coach = coachOf(slug);
@@ -158,7 +166,33 @@ const CoachPage = ({ slug }) => {
                     </div>
                 </section>
 
-                {/* Prices, times, specialities, terms */}
+                {/* Who he is first (Andy, 8 Dec 2026): bio above, then his film and carousel, then the written detail */}
+                {film && (
+                    <section className="bg-rr-dark text-white py-14 md:py-20" data-coach-film={coach.slug}>
+                        <div className="max-w-5xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-8 md:gap-12 items-center">
+                            <div className="md:col-span-6 md:order-2">
+                                <video src={film.src} poster={film.poster} controls playsInline preload="none"
+                                    className="w-full max-w-sm mx-auto aspect-[9/16] rounded-3xl bg-black object-cover" aria-label={`${film.title}: ${coach.name} coaching`} />
+                            </div>
+                            <div className="md:col-span-6 md:order-1">
+                                <p className="text-xs font-black uppercase tracking-[0.3em] mb-3 text-rr-light-pink">Video</p>
+                                <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight leading-[0.95] mb-4">{film.title}</h2>
+                                <p className="text-white/80 font-medium leading-relaxed mb-6">{film.line}</p>
+                                <button type="button" onClick={book} className="bg-rr-pink hover:bg-rr-light-pink text-white font-black uppercase tracking-widest px-8 py-4 rounded-full transition-colors">Enquire now</button>
+                            </div>
+                        </div>
+                    </section>
+                )}
+
+                {/* The coach's own photos and videos (Andy, 7 Dec 2026): same carousel as every page */}
+                {media.length > 0 && (
+                    <HomeMedia items={media} idPrefix={`coach-media-${coach.slug}`} eyebrow="Photos & videos"
+                        title={<>{first} <span className="text-rr-pink">in the lane</span></>}
+                        label={`Photos and videos of ${coach.name} coaching`} intro={COACH_MEDIA_INTRO[coach.slug]} sectionClass="pt-14 md:pt-20 pb-6 bg-white" />
+                )}
+                {media.length > 0 && <div className="bg-white pb-14 md:pb-20"><div className="max-w-6xl mx-auto px-6"><EnquireButton onClick={book} first={first} /></div></div>}
+
+                {/* The written detail: sessions, what he coaches, where and when, terms, how it works */}
                 <section className="py-14 md:py-20 bg-slate-50">
                     <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
                         <div>
@@ -207,33 +241,10 @@ const CoachPage = ({ slug }) => {
                                 ))}
                             </ol>
                         </div>
+                        <EnquireButton onClick={book} first={first} />
                     </div>
                 </section>
 
-                {/* The coach's short film (Andy, 8 Dec 2026), then the photo and video carousel */}
-                {film && (
-                    <section className="bg-rr-dark text-white py-14 md:py-20" data-coach-film={coach.slug}>
-                        <div className="max-w-5xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-8 md:gap-12 items-center">
-                            <div className="md:col-span-6 md:order-2">
-                                <video src={film.src} poster={film.poster} controls playsInline preload="none"
-                                    className="w-full max-w-sm mx-auto aspect-[9/16] rounded-3xl bg-black object-cover" aria-label={`${film.title}: ${coach.name} coaching`} />
-                            </div>
-                            <div className="md:col-span-6 md:order-1">
-                                <p className="text-xs font-black uppercase tracking-[0.3em] mb-3 text-rr-light-pink">Video</p>
-                                <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight leading-[0.95] mb-4">{film.title}</h2>
-                                <p className="text-white/80 font-medium leading-relaxed mb-6">{film.line}</p>
-                                <button type="button" onClick={book} className="bg-rr-pink hover:bg-rr-light-pink text-white font-black uppercase tracking-widest px-8 py-4 rounded-full transition-colors">Enquire now</button>
-                            </div>
-                        </div>
-                    </section>
-                )}
-
-                {/* The coach's own photos and videos (Andy, 7 Dec 2026): same carousel as every page */}
-                {media.length > 0 && (
-                    <HomeMedia items={media} idPrefix={`coach-media-${coach.slug}`} eyebrow="Photos & videos"
-                        title={<>{first} <span className="text-rr-pink">in the lane</span></>}
-                        label={`Photos and videos of ${coach.name} coaching`} intro={COACH_MEDIA_INTRO[coach.slug]} sectionClass="py-14 md:py-20 bg-white" />
-                )}
 
                 {/* Book now */}
                 <section id="book" className="py-14 md:py-20 scroll-mt-24">
