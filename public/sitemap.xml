@@ -59,12 +59,6 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
-    <loc>https://rramelbourne.com/surf-coast-cricket-club</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <priority>0.8</priority>
-  </url>
   <!-- Core program / money pages -->
   <url>
     <loc>https://rramelbourne.com/junior-royals</loc>

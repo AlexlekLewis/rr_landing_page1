@@ -259,7 +259,7 @@ function App() {
         {/* Andy, 23 Nov 2026: /mickleham now goes to Royals Private Coaching (/private-coaching), so old
             ads, flyers and QR codes land on the new page. vercel.json redirects it too. */}
         {/* Our centres (Andy, 27 Nov 2026): /locations to search them, one page per venue, and the
-            short suburb links (/mickleham, /cranbourne-north, /hallam, /surf-coast) go to that
+            short suburb links (/mickleham, /cranbourne-north, /hallam) go to that
             venue's page. /mickleham used to go to Private Coaching (23 Nov 2026); vercel.json
             redirects the short links too. One entry in components/locations/venues.js = one page. */}
         <Route path={LOCATIONS_ROUTE} element={<LocationsPage />} />

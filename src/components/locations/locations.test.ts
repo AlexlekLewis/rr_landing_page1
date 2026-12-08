@@ -26,7 +26,6 @@ describe('centre pages', () => {
             '/cranbourne-north-elite-cricket-centre',
             '/hallam-elite-cricket-centre',
             '/ravenhall-m9-sports-centre',
-            '/surf-coast-cricket-club',
         ]);
     });
 
@@ -83,12 +82,11 @@ describe('centre pages', () => {
         expect(programsAt('mickleham', after).map((p: any) => p.route)).not.toContain('/spin-club');
     });
 
-    it('shows nothing but the sign-up on a centre that is not open yet', () => {
-        const surf = allVenues().find((v: any) => v.slug === 'surf-coast');
-        expect(surf.comingSoon).toBe(true);
-        expect(surf.programs).toEqual([]);
-        expect(surf.coaches).toEqual([]);
-        expect(LOCATIONS_SEO[surf.route].jsonLd).toBeUndefined();
+    it('keeps Surf Coast off the site until Andy launches it', () => {
+        expect(slugs).not.toContain('surf-coast');
+        expect(LOCATION_ROUTES).not.toContain('/surf-coast-cricket-club');
+        expect(readFileSync(join(process.cwd(), 'public/sitemap.xml'), 'utf8')).not.toContain('surf-coast');
+        expect(readFileSync(join(process.cwd(), 'vercel.json'), 'utf8')).not.toContain('/surf-coast');
     });
 
     it('every tagged photo and video is a real file from a real gallery', () => {
@@ -150,6 +148,6 @@ describe('centre pages can be found', () => {
             expect(r?.destination, `${l.from} is missing from vercel.json redirects`).toBe(l.to);
             expect(INVITATION_ROUTES).not.toContain(l.from);
         }
-        expect(SHORT_LINKS.map((l: any) => l.from)).toEqual(['/mickleham', '/cranbourne-north', '/hallam', '/surf-coast']);
+        expect(SHORT_LINKS.map((l: any) => l.from)).toEqual(['/mickleham', '/cranbourne-north', '/hallam']);
     });
 });

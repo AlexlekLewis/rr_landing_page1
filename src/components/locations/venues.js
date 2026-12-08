@@ -76,6 +76,10 @@ const STANDALONE = [
         short: ['/surf-coast'],
         area: 'Surf Coast, Victoria',
         comingSoon: true,
+        // NOT LIVE (Andy, 8 Dec 2026: "ensure Surf Coast isn't live yet"). While false there is no
+        // page, no short link, no sitemap entry and no mention on /locations or the top bar.
+        // To launch: set true, then add /surf-coast to vercel.json and the page to sitemap.xml.
+        live: false,
     },
 ];
 
@@ -103,7 +107,7 @@ const rank = (v) => (ORDER.includes(v.slug) ? ORDER.indexOf(v.slug) : ORDER.leng
 
 export const VENUES = [
     ...CENTRES.filter((c) => PAGES[c.slug]).map((c) => ({ ...c, ...PAGES[c.slug] })),
-    ...STANDALONE,
+    ...STANDALONE.filter((v) => v.live !== false),
 ].sort((a, b) => rank(a) - rank(b)).map((v) => ({
     comingSoon: false,
     short: [],

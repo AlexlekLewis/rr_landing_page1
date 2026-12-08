@@ -150,11 +150,6 @@
       "permanent": false
     },
     {
-      "source": "/surf-coast",
-      "destination": "/surf-coast-cricket-club",
-      "permanent": false
-    },
-    {
       "source": "/mickleham",
       "destination": "/mickleham-indoor-sports-centre",
       "permanent": false

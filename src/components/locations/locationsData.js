@@ -60,7 +60,6 @@ export const TAGS = {
     ],
     hallam: [],
     ravenhall: [],
-    'surf-coast': [],
 };
 
 // Benefit photos carry their file name as a caption on the Junior Royals page (never shown
