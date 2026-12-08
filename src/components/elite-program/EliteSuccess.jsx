@@ -4,7 +4,7 @@ import { MessageCircle, Mail } from 'lucide-react';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
 import { SMS_NUMBER, SMS_DISPLAY, INFO_EMAIL } from '../../lib/academyContact';
-import { PROGRAM_NAME, FULL_NAME, PROGRAM_DATES_LABEL, PLAN_LABELS, money, dueLabel, venueName } from '../../lib/eliteProgram2027';
+import { PROGRAM_NAME, FULL_NAME, PROGRAM_DATES_LABEL, PLAN_LABELS, money, dueLabel, venueName, sessionLabel, PREFERENCE_PROMISE } from '../../lib/eliteProgram2027';
 
 // /elite-royals/confirmed — where Stripe sends every Elite Program 2027 payment (CLAUDE.md:
 // confirmation page + Purchase pixel). Reads the booking from the server (works on any
@@ -84,7 +84,8 @@ const EliteSuccess = () => {
                         <div className="bg-white rounded-2xl p-6 md:p-8 mb-6" data-booking-summary>
                             <p className="text-xs font-black uppercase tracking-[0.25em] text-rr-pink mb-4">Your booking</p>
                             <dl className="space-y-3 text-sm">
-                                <div className="flex justify-between gap-4"><dt className="text-rr-charcoal/70 font-medium">Venue</dt><dd className="font-bold text-rr-dark text-right">{venueName(info.venue)}</dd></div>
+                                <div className="flex justify-between gap-4"><dt className="text-rr-charcoal/70 font-medium">Preferred venue</dt><dd className="font-bold text-rr-dark text-right">{venueName(info.venue)}</dd></div>
+                                {info.preferredSession && <div className="flex justify-between gap-4"><dt className="text-rr-charcoal/70 font-medium">Preferred day</dt><dd className="font-bold text-rr-dark text-right">{sessionLabel(info.venue, info.preferredSession)}</dd></div>}
                                 <div className="flex justify-between gap-4"><dt className="text-rr-charcoal/70 font-medium">Payment option</dt><dd className="font-bold text-rr-dark text-right">{PLAN_LABELS[info.plan]}</dd></div>
                                 <div className="flex justify-between gap-4"><dt className="text-rr-charcoal/70 font-medium">Program price</dt><dd className="font-bold text-rr-dark tabular-nums">{money(info.programTotalCents)} incl. GST</dd></div>
                                 <div className="flex justify-between gap-4"><dt className="text-rr-charcoal/70 font-medium">Royals training kit</dt><dd className="font-bold text-rr-dark text-right">{info.kitLine}</dd></div>
@@ -101,7 +102,7 @@ const EliteSuccess = () => {
                         <p className="text-xs font-black uppercase tracking-[0.25em] text-rr-pink mb-4">What happens next</p>
                         <ol className="space-y-3 text-sm text-white/85 font-medium list-decimal pl-5">
                             <li>Check your inbox for your confirmation email and Stripe receipt.</li>
-                            <li>Session days and times are to be confirmed. We’ll send them for your venue before the program starts on Tuesday 13 April 2027.</li>
+                            <li>We’ll confirm your session day and time before the program starts on Tuesday 13 April 2027. {PREFERENCE_PROMISE}</li>
                             <li>Kit is handed out at the first session.</li>
                         </ol>
                     </div>
