@@ -40,16 +40,16 @@ const HomeAbout = () => {
                         transition={{ duration: 0.7, delay: 0.2 }}
                         className="space-y-4"
                     >
-                        {/* Vaibhav Suryavanshi */}
+                        {/* Vaibhav Sooryavanshi */}
                         <div className="relative rounded-2xl overflow-hidden h-56 sm:h-72 lg:h-80">
                             <img
                                 src="/assets/vaibhav-100-celebration.jpg"
-                                alt="Vaibhav Suryavanshi — Rajasthan Royals"
+                                alt="Vaibhav Sooryavanshi — Rajasthan Royals"
                                 className="w-full h-full object-cover object-center"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-rr-dark/60 via-transparent to-transparent" />
                             <div className="absolute bottom-4 left-4">
-                                <p className="text-white font-black uppercase tracking-wide text-sm">Vaibhav Suryavanshi</p>
+                                <p className="text-white font-black uppercase tracking-wide text-sm">Vaibhav Sooryavanshi</p>
                                 <p className="text-rr-pink text-xs font-bold uppercase tracking-widest mt-0.5">Discovered by the Royals</p>
                             </div>
                         </div>

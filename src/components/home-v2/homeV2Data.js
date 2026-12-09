@@ -99,7 +99,7 @@ export const ROYALS_WAY = {
         'We believe every cricketer — regardless of age or current skill level — deserves access to an environment such as the one the Royals Academy provides. Our programs are built from the basics of cricket and expand into techniques of the modern game, guided by Royals qualified coaches who live and breathe the Royals Way.',
     ],
     tiles: [
-        { src: '/assets/vaibhav-100-celebration.jpg', alt: 'Vaibhav Suryavanshi — Rajasthan Royals', title: 'Vaibhav Suryavanshi', line: 'Discovered by the Royals', pos: 'center 30%' },
+        { src: '/assets/vaibhav-100-celebration.jpg', alt: 'Vaibhav Sooryavanshi — Rajasthan Royals', title: 'Vaibhav Sooryavanshi', line: 'Discovered by the Royals', pos: 'center 30%' },
         { src: '/assets/royals-2008-win.webp', alt: 'Rajasthan Royals — 2008 IPL Champions', title: '2008 IPL Champions', line: 'Led by #1 Royal — Shane Warne' },
     ],
 };
