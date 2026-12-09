@@ -33,7 +33,7 @@ const PrivacyPolicy = () => {
 
                     <section>
                     <h2 className="text-2xl font-bold uppercase tracking-wide text-rr-navy mb-4">1. Who we are and what this covers</h2>
-                    <p className="text-rr-dark/80 leading-relaxed mb-4">Rajasthan Royals Academy Melbourne ("the Academy", "we", "us") is a cricket academy in Melbourne, Victoria, with centres in Mickleham and Cranbourne North. Most of our players are under 18.</p>
+                    <p className="text-rr-dark/80 leading-relaxed mb-4">Rajasthan Royals Academy Melbourne ("the Academy", "we", "us") is run by Whitewall Sport. It is a cricket academy in Melbourne, Victoria, with centres in Mickleham and Cranbourne North. Most of our players are under 18.</p>
                     <p className="text-rr-dark/80 leading-relaxed mb-4">This policy covers the personal information we handle through:</p>
                     <ul className="list-disc pl-6 space-y-2 text-rr-dark/80 mb-4">
                     <li><strong>our website</strong>, rramelbourne.com, where families enquire, register and pay;</li>
@@ -131,7 +131,6 @@ const PrivacyPolicy = () => {
                     <h3 className="text-lg font-bold text-rr-navy mt-8 mb-3">7.2 What software does on its own</h3>
                     <ul className="list-disc pl-6 space-y-2 text-rr-dark/80 mb-4">
                     <li><strong>Creates a player record after payment.</strong> When a website registration is paid and clearly matches one person, the portal creates the player's record without staff input. If the match is unclear, a staff member reviews it.</li>
-                    <li><strong>Adds a $35 late-cancellation fee</strong> when a booked session is cancelled less than 24 hours before it starts. A no-show fee is different: a coach must claim it and a head coach must approve it.</li>
                     <li><strong>Works out a player's "T20 identity"</strong> (batting and bowling style) from their quiz answers in the DNA app, and shows it to the player. A coach can record a different one.</li>
                     <li><strong>Awards fitness badges</strong> when the set exercises are logged.</li>
                     <li><strong>Sends reminder emails</strong> about sessions and payments.</li>
@@ -153,7 +152,7 @@ const PrivacyPolicy = () => {
                     <p className="text-rr-dark/80 leading-relaxed mb-4"><strong>Outside the Academy</strong>, we share personal information only with:</p>
                     <ul className="list-disc pl-6 space-y-2 text-rr-dark/80 mb-4">
                     <li>the service providers in section 9, who may use it only to provide their service to us;</li>
-                    <li>the Rajasthan Royals group, based in India, when a player is being put forward for a Royals opportunity: name, age and cricket profile only;</li>
+                    <li>the Rajasthan Royals group, which has teams in India and other countries, only when an individual player is put forward for a Royals opportunity overseas. A staff member sends that player's details by hand. We send the Royals nothing as a routine, and no software or AI does it;</li>
                     <li>tour partners (travel agent, airline, visa service), as set out in the tour notice;</li>
                     <li>emergency services or a doctor if a player is hurt or unwell;</li>
                     <li>child protection authorities, police or regulators where the law requires or allows it;</li>
