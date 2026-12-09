@@ -233,16 +233,21 @@ export const FILM = {
 };
 
 // WHY THE ELITE PROGRAM. Andy, 8 Dec 2026: "use the problems that our program solved as the
-// basis for the section ... that provides the 'why' ... for parents and players." Each problem
-// is one the 2026 program solved, and the proof under it is a real 2026 participant's words
-// (Supabase: program_feedback end-of-program survey, July 2026, and the players' weekly
-// reflections, weeks 4 and 6). Spelling tidied only. Never name a player.
-// (Replaces the 7 Dec "Is this you?" questions; the Meta ad copy should follow this.)
-const BY_PLAYER = 'Player \u00b7 2026';
-const BY_PARENT = 'Parent \u00b7 2026';
+// basis for the section ... that provides the 'why' ... for parents and players."
+//
+// Alex, 9 Dec 2026: "reverse engineer the reviews and phrase them as questions, 'is this
+// you'." So each question is written FROM one real 2026 review, in the reviewer's own words,
+// and that review sits under it as the answer. Every quote is from the end-of-program survey
+// (Supabase: program_feedback, July 2026), rated 4 or 5 out of 5; the three 3-out-of-5
+// responses are not quoted (Alex: "leave the critical reviews out"). Spelling tidied only.
+// Never name a player. Say "player", never "child" (standing Academy rule).
+// (The Meta ad copy should follow this.)
+const BY_PLAYER = 'Player · 2026';
+const BY_PARENT = 'Parent · 2026';
+const BY_PLAYER_MC = 'Player · 2026, on Match Centre';
 export const WHY = {
     eyebrow: 'Why the Elite Program',
-    intro: 'In the words of 2026\u2019s players and parents.',
+    intro: 'In the words of 2026’s players and parents.',
     players: {
         label: 'For players',
         title: ['Is this', 'you?'],
@@ -251,38 +256,37 @@ export const WHY = {
             {
                 key: 'bat', label: 'Batters',
                 items: [
-                    { problem: 'Can\u2019t score 360?', proof: 'The ramp was something I barely ever played. Now I\u2019d back myself to play it.', by: BY_PLAYER },
-                    { problem: 'Can\u2019t clear the rope?', proof: 'Feeling confident enough to clear the fence.', by: BY_PLAYER },
-                    { problem: 'Freeze in a tight chase?', proof: 'I was chasing 14 off 6 balls\u2026 I managed to get 22.', by: BY_PLAYER },
+                    { problem: 'Not confident playing the ramp or the sweep?', proof: 'I’ve learnt to ramp the ball with better technique and became more confident with my sweep shots.', by: BY_PLAYER },
+                    { problem: 'Lose your balance when you swing hard?', proof: 'The snap of the hips and how it affected the power in a shot… without losing my head position and balance.', by: BY_PLAYER },
+                    { problem: 'Hitting the fielder instead of the gap?', proof: 'The match centre helped me be smarter about where I need to get the ball into the right gaps.', by: BY_PLAYER_MC },
                 ],
             },
             {
                 key: 'bowl', label: 'Bowlers',
                 items: [
-                    { problem: 'Bowling without a plan?', proof: 'Very helpful, used it against most batters when I was bowling.', by: 'Player \u00b7 2026, on Match Centre' },
-                    { problem: 'Only one pace?', proof: 'I thought my knuckle ball wasn\u2019t bad for my first time doing it.', by: BY_PLAYER },
-                    { problem: 'Spraying it?', proof: 'I started to run to my target\u2026 it can help me bowl fewer extras and get it more accurate.', by: BY_PLAYER },
+                    { problem: 'Don’t know where batters are hitting you?', proof: 'Helped me to understand where I get hit as a bowler.', by: BY_PLAYER_MC },
+                    { problem: 'No plan for the batter in front of you?', proof: 'Very helpful, used it against most batters when I was bowling.', by: BY_PLAYER_MC },
+                    { problem: 'Good in the nets, but not in a game?', proof: 'Translated well as a bowler.', by: 'Player · 2026, on match simulation' },
                 ],
             },
             {
                 key: 'all', label: 'All-rounders',
                 items: [
-                    { problem: 'Bat or ball? Why not both?', proof: 'I\u2019ve improved heaps with my bowling, my cricket IQ and my batting.', by: BY_PLAYER },
-                    { problem: 'Training not carrying into games?', proof: 'Translated well as a bowler.', by: BY_PLAYER },
-                    { problem: 'Guessing which option to take?', proof: 'The match centre helped me be smarter about where I need to get the ball.', by: BY_PLAYER },
+                    { problem: 'Want your batting, bowling and cricket IQ to all improve?', proof: 'I’ve improved heaps with my bowling, my cricket IQ and my batting.', by: BY_PLAYER },
+                    { problem: 'Not sure your skills hold up in a match?', proof: 'Good chance to test my improvement and how my skills stood up in a match simulation.', by: BY_PLAYER },
+                    { problem: 'Still working out what suits your game?', proof: 'The experimenting and exploring what works for you.', by: BY_PLAYER },
                 ],
             },
         ],
     },
     parents: {
         label: 'For parents',
-        title: ['Is this your', 'child?'],
+        title: ['Is this your', 'player?'],
         items: [
-            { problem: 'Capable of more than they\u2019re showing?', proof: 'Did not realise he could play these shots until these sessions.', by: BY_PARENT },
-            { problem: 'Struggling against spin?', proof: 'Happy to see him play spin the way he does now.', by: BY_PARENT },
-            { problem: 'Short on confidence?', proof: 'The confidence it gave me.', by: BY_PLAYER },
-            { problem: 'Not being pushed?', proof: 'Kids challenge themselves every day to get better.', by: BY_PARENT },
-            { problem: 'Sessions that just fill time?', proof: 'Exceptionally planned and well-managed coaching sessions.', by: BY_PARENT },
+            { problem: 'Think your player has more shots than they show?', proof: 'Did not realise he could play these shots until these sessions.', by: BY_PARENT },
+            { problem: 'Does your player struggle against spin?', proof: 'Happy to see him play spin the way he does now.', by: BY_PARENT },
+            { problem: 'Does your player coast at training?', proof: 'Kids challenge themselves every day to get better.', by: BY_PARENT },
+            { problem: 'Tired of sessions that feel made up on the night?', proof: 'Exceptionally planned and well-managed coaching sessions.', by: BY_PARENT },
         ],
     },
     // Travel distance was the main 2026 complaint; solved for 2027 (Andy, 8 Dec 2026: "more places
