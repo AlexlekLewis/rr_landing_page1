@@ -9,7 +9,12 @@
 // "just T20". The film's approved lines and on-screen words are reused here as written:
 //   "One complete program, designed to create modern all-format players. 2026 set the
 //    standard. 2027 will be our biggest program yet. Don't miss out."
-//   Skills: POWER · 360 · SPEED · SPIN · FIELDING
+//   Skills (film): POWER · 360 · SPEED · SPIN · FIELDING. REPLACED on the page by Andy, 9 Dec 2026:
+//   "Speed and spin aren't really a thing. It's the ability to bowl and execute to a plan ...
+//   world class and modern language even for the bowlers." The page now uses modern T20
+//   language (see PILLARS): range hitting, 360 scoring, bowling to a plan, game smarts,
+//   fielding impact. Never "power fielding" (not a cricket term), never pace/speed or spin
+//   sold on their own, no "speed gun".
 //   Inside: INDIVIDUALISED SESSIONS · MEASURING IMPROVEMENT · MOVEMENT ANALYSIS ·
 //           MATCH CENTRE · MATCHUPS 1V1 · 1V2 · 2V2 · NEUROVISION EYE TRAINING · PACE
 //   End card: STARTS TUESDAY 13 APRIL 2027 · ELITE PROGRAM · 12 WEEKS · EARLY BIRD OFFER ·
@@ -73,7 +78,7 @@ export const HERO = {
     // The film's approved line: "designed to create modern all-format players".
     title: ['Designed to create', 'modern all\u2011format', 'players.'], // non-breaking hyphen keeps "all-format" together
     accentWord: 1,
-    sub: 'One complete program: 360 power hitting, speed, spin and fielding. This isn\u2019t just a coaching session. This is the Royals environment.',
+    sub: 'One complete program: range hitting, 360 scoring, bowling to a plan, game smarts and fielding impact. This isn\u2019t just a coaching session. This is the Royals environment.',
     img: '/assets/elite-program/power-hit.webp',
     imgAlt: 'Elite Program batter finishing a lofted hit in the nets',
     imgPos: '40% 35%',
@@ -86,31 +91,31 @@ export const PROMO_SLIDES = [
     {
         key: 'program', tab: 'Elite Program', h1: true, wide: true, kicker: 'Rajasthan Royals Academy Melbourne',
         title: ['Welcome to the', 'Elite Program', '2027.'], accent: 1,
-        line: 'Designed to build cricketers for the modern game: all\u2011format players who score 360, hit with power, bowl with speed and spin, and field at the highest level. This isn\u2019t just a coaching session. This is the Royals environment.',
+        line: 'Built for how the game is played now: batters who clear the rope and score all around the ground, bowlers who execute to a plan, and fielders who change games. This isn\u2019t just a coaching session. This is the Royals environment.',
         facts: 'Starts Tuesday 13 April 2027 · 12 weeks · Ravenhall · Mickleham · Hallam',
         img: '/assets/elite-program/squad-huddle.webp', alt: 'The Elite Program squad and coaches in a huddle, arms around each other', pos: '50% 25%', layout: 'split',
     },
     {
-        key: '360', tab: '360 power hitting', kicker: 'Inside the 12-week program · Power · 360',
-        title: ['360', 'power hitting.'], accent: 1,
-        line: 'Every part of the ground is a scoring area. Power is taught, and so is the reverse sweep. Now it is part of the game.',
+        key: '360', tab: 'Range hitting · 360', kicker: 'Inside the 12-week program · Batting',
+        title: ['Clear the rope.', 'Score 360.'], accent: 1,
+        line: 'Bat speed and clean striking to clear the boundary, and the ramps, sweeps and reverse sweeps that leave no field safe. Then knowing when to play them.',
         img: '/assets/elite-program/hero-power-swing.webp', alt: 'Elite Program batter in the nets, mid power swing', pos: '40% 45%', layout: 'split',
     },
     {
-        key: 'speed', tab: 'Speed', kicker: 'Inside the 12-week program · Speed',
-        title: ['The game is', 'speed.'], accent: 1,
-        line: 'Pace, with the speed gun on it. Fast-bowling workloads follow Cricket Victoria and Cricket Australia guidance.',
-        img: '/assets/elite-program/hero-pace-bowler.webp', alt: 'Fast bowler in his delivery stride, ball in hand', pos: '50% 35%', layout: 'split',
+        key: 'bowling', tab: 'Bowling to a plan', kicker: 'Inside the 12-week program · Bowling',
+        title: ['Bowl to a', 'plan.'], accent: 1,
+        line: 'Pace or spin: on and off pace, hide the ball, nail the yorker, wide or straight. Every ball bowled to your field. Fast-bowling workloads follow Cricket Victoria and Cricket Australia guidance.',
+        img: '/assets/elite-program/hero-pace-bowler.webp', alt: 'Bowler in the delivery stride, ball in hand', pos: '50% 35%', layout: 'split',
     },
     {
-        key: 'spin', tab: 'Spin', kicker: 'Inside the 12-week program · Spin',
-        title: ['Bowl spin.', 'Play spin.'], accent: 1,
-        line: 'The skills that take wickets and score runs in every format.',
+        key: 'phases', tab: 'Every phase', kicker: 'Inside the 12-week program · Game smarts',
+        title: ['Powerplay. Middle.', 'Death.'], accent: 1,
+        line: 'Know your job in every phase, with the bat and the ball: the matchups, the field and the option that wins the over.',
         img: '/assets/elite-program/hero-spin-release.webp', alt: 'Bowler releasing the ball in the nets', pos: '50% 50%', layout: 'split',
     },
     {
-        key: 'fielding', tab: 'Fielding', kicker: 'Inside the 12-week program · Fielding',
-        title: ['An outstanding', 'fielder.'], accent: 1,
+        key: 'fielding', tab: 'Fielding impact', kicker: 'Inside the 12-week program · Fielding impact',
+        title: ['Fielding', 'impact.'], accent: 1,
         line: '\u201cThe number one thing is you\u2019ve got to be an outstanding fielder.\u201d Siddhartha Lahiri, Rajasthan Royals.',
         img: '/assets/elite-program/hero-fielding-dive.webp', alt: 'Fielder diving full length onto the mat to take the ball', pos: '55% 50%', layout: 'split',
     },
@@ -148,23 +153,6 @@ export const NEWS = {
     title: ['What\u2019s happening at', 'the Academy'],
 };
 
-// The story, in the film's words. Quotes are exactly as spoken in the film.
-export const STORY = {
-    eyebrow: 'The game has changed',
-    title: ['The game is power.', 'The game is speed.'],
-    titleBy: 'Siddhartha Lahiri, Rajasthan Royals',
-    body: [
-        'Young players are walking into a different game. Players now need to play every format, in a modern way, here in Melbourne and around the world.',
-        'The Elite Program is one complete program, designed to create modern all-format players.',
-    ],
-    quotes: [
-        { text: 'When I was young, growing up playing cricket, reverse sweeps were never heard of.', by: 'Kumar Sangakkara', role: 'Director of Cricket, Rajasthan Royals' },
-        { text: 'Now it is part of the game.', by: 'Alex Lewis', role: 'Director of Cricket, Royals Academy Melbourne' },
-        { text: 'You have to be curious, curious and creative.', by: 'Kumar Sangakkara', role: 'Director of Cricket, Rajasthan Royals' },
-    ],
-    formats: ['T20', 'One-day', 'Multi-day', 'All formats'],
-};
-
 export const PROOF = [
     { big: '12', label: 'weeks' },
     { big: '4 hrs', label: 'coaching a week', tbc: true },
@@ -174,15 +162,15 @@ export const PROOF = [
 ];
 export const PROOF_NOTE = 'As seen on Star Sports India';
 
-// The five skills, named as on the film's skill cards: POWER · 360 · SPEED · SPIN · FIELDING.
-// Heading: Andy, 30 Nov 2026 ("demands, not asks for").
-export const PILLARS_HEADING = ['Five things the', 'modern', 'game demands.'];
+// The five skills, in modern T20 language (Andy, 9 Dec 2026; research on how elite T20 coaches,
+// CricViz and the ICC talk about the game). Words only.
+export const PILLARS_HEADING = ['Five skills.', 'One complete', 'cricketer.'];
 export const PILLARS = [
-    { key: 'power', title: 'Power.', body: 'Power is a skill, and it can be taught. Players learn where power comes from and how to use it, in every format.', img: '/assets/elite-program/power-hit.webp', alt: 'Elite Program batter finishing a lofted hit in lane one', pos: '40% 40%' },
-    { key: '360', title: '360.', body: 'Every part of the ground is a scoring area. 360 power hitting: the reverse sweep, the sweep and the shots players need, and when to play them.', img: '/assets/elite-program/score-360-sweep.webp', alt: 'Elite Program batter down on one knee sweeping, the ball at the bat', pos: '50% 55%' },
-    { key: 'speed', title: 'Speed.', body: 'Pace, with the speed gun on it. Fast-bowling workloads follow Cricket Victoria and Cricket Australia guidance.', img: '/assets/elite-program/bowler-delivery.webp', alt: 'Elite Program fast bowler at the point of delivery', pos: '55% 30%' },
-    { key: 'spin', title: 'Spin.', body: 'Bowling spin, and playing it. The skills that take wickets and score runs in every format.', img: '/assets/elite-program/spin-delivery.webp', alt: 'Elite Program spin bowler at the top of his delivery', pos: '60% 30%' },
-    { key: 'fielding', title: 'Fielding.', quote: 'The number one thing is you\u2019ve got to be an outstanding fielder.', quoteBy: 'Siddhartha Lahiri, Rajasthan Royals', body: 'Diving, catching and throwing, trained in every session.', img: '/assets/elite-program/fielding-dive.webp', alt: 'Elite Program fielder diving full length to take a catch', pos: '50% 60%' },
+    { key: 'range', title: 'Range hitting.', body: 'Bat speed, clean striking and clearing the rope, without losing your technique.' },
+    { key: '360', title: '360 scoring.', body: 'Ramps, sweeps and reverse sweeps, so no field can box you in. And knowing when to play them.' },
+    { key: 'bowling', title: 'Bowling to a plan.', body: 'Pace or spin: on and off pace, hide the ball, wide and straight yorkers, hard lengths. Every ball bowled to your field.' },
+    { key: 'smarts', title: 'Game smarts.', body: 'Matchups, phases and Match Centre data. Know your job in the powerplay, the middle overs and the death.' },
+    { key: 'fielding', title: 'Fielding impact.', body: 'Catches, direct hits and boundary saves. The runs you save count as much as the runs you make.' },
 ];
 
 // Inside the program: the film's own labels (Andy, 3 Dec 2026: "Individualised Sessions
@@ -249,12 +237,32 @@ export const WHY = {
     players: {
         label: 'For players',
         title: ['Is this', 'you?'],
-        items: [
-            { problem: 'Can\u2019t score 360?', proof: 'The ramp was something I barely ever played. Now I\u2019d back myself to play it.', by: BY_PLAYER },
-            { problem: 'Can\u2019t clear the rope?', proof: 'Feeling confident enough to clear the fence.', by: BY_PLAYER },
-            { problem: 'Freeze in a tight chase?', proof: 'I was chasing 14 off 6 balls\u2026 I managed to get 22.', by: BY_PLAYER },
-            { problem: 'Tentative against the short ball?', proof: 'I used to be very tentative\u2026 Now I\u2019m confident hitting anyone for six over square leg.', by: BY_PLAYER },
-            { problem: 'Guessing which shot to play?', proof: 'The match centre helped me be smarter about where I need to get the ball.', by: BY_PLAYER },
+        // Batters, bowlers, all-rounders (Andy, 9 Dec 2026: "a bowling and allround element").
+        roles: [
+            {
+                key: 'bat', label: 'Batters',
+                items: [
+                    { problem: 'Can\u2019t score 360?', proof: 'The ramp was something I barely ever played. Now I\u2019d back myself to play it.', by: BY_PLAYER },
+                    { problem: 'Can\u2019t clear the rope?', proof: 'Feeling confident enough to clear the fence.', by: BY_PLAYER },
+                    { problem: 'Freeze in a tight chase?', proof: 'I was chasing 14 off 6 balls\u2026 I managed to get 22.', by: BY_PLAYER },
+                ],
+            },
+            {
+                key: 'bowl', label: 'Bowlers',
+                items: [
+                    { problem: 'Bowling without a plan?', proof: 'Very helpful, used it against most batters when I was bowling.', by: 'Player \u00b7 2026, on Match Centre' },
+                    { problem: 'Only one pace?', proof: 'I thought my knuckle ball wasn\u2019t bad for my first time doing it.', by: BY_PLAYER },
+                    { problem: 'Spraying it?', proof: 'I started to run to my target\u2026 it can help me bowl fewer extras and get it more accurate.', by: BY_PLAYER },
+                ],
+            },
+            {
+                key: 'all', label: 'All-rounders',
+                items: [
+                    { problem: 'Bat or ball? Why not both?', proof: 'I\u2019ve improved heaps with my bowling, my cricket IQ and my batting.', by: BY_PLAYER },
+                    { problem: 'Training not carrying into games?', proof: 'Translated well as a bowler.', by: BY_PLAYER },
+                    { problem: 'Guessing which option to take?', proof: 'The match centre helped me be smarter about where I need to get the ball.', by: BY_PLAYER },
+                ],
+            },
         ],
     },
     parents: {
@@ -281,22 +289,8 @@ export const WHY = {
         ],
     },
     answer: 'Said yes? The Elite Program is built for you.',
-    answerLine: '12 weeks of power, range, skill and game sense, coached the Royals way.',
+    answerLine: '12 weeks of range hitting, 360 scoring, bowling to a plan, game smarts and fielding impact, coached the Royals way.',
 };
-
-// Clips: all from the program's own footage (Drive: General 2026 Content / 23/04/26 RR
-// Filming, and T20 Elite Program (Andy phone download)), cut 30 Nov and 4 Dec 2026.
-export const VIDEOS = [
-    { key: 'andy-qa', title: 'Andy Crook on the program', note: 'Interview', poster: '/assets/elite-program/video-andy-qa.webp', src: '/assets/elite-program/video-andy-qa.mp4', ready: true, sound: true },
-    { key: 'power', title: 'Power', poster: '/assets/elite-program/power-hit.webp', src: '/assets/elite-program/clip-power.mp4', ready: true },
-    { key: 'sweep', title: '360', poster: '/assets/elite-program/score-360-sweep.webp', src: '/assets/elite-program/clip-sweep.mp4', ready: true },
-    { key: 'speed', title: 'Speed', poster: '/assets/elite-program/bowler-delivery.webp', src: '/assets/elite-program/clip-bowler.mp4', ready: true },
-    { key: 'spin', title: 'Spin', poster: '/assets/elite-program/spin-delivery.webp', src: '/assets/elite-program/clip-spin.mp4', ready: true },
-    { key: 'fielding', title: 'Fielding', poster: '/assets/elite-program/fielding-dive.webp', src: '/assets/elite-program/clip-fielding.mp4', ready: true },
-    { key: 'catching', title: 'Catching in the nets', poster: '/assets/elite-program/catching-drill.webp', src: '/assets/elite-program/clip-catching.mp4', ready: true },
-    { key: 'drill', title: 'Fielding drill', poster: '/assets/elite-program/drill-low-five.webp', src: '/assets/elite-program/clip-drill.mp4', ready: true },
-    { key: 'andy-alex', title: 'Andy Crook and Alex Lewis', note: 'Interview', poster: '/assets/elite-program/video-andy-alex.webp', src: '/assets/elite-program/video-andy-alex.mp4', ready: true, sound: true },
-];
 
 // Coaches: the SAME coaches as the home page (Andy, 4 Dec 2026: "similar to the coaches section
 // on the front page ... all the coaches that we've used previously"). The leaders and coaching
@@ -314,56 +308,53 @@ export const COACHES = {
     },
 };
 
-// Photos: all stills from the program's own footage. Consent for each player to be checked
-// before the page goes live.
-// The one highlights carousel (Andy, 4 Dec 2026: "one nice carousel like you have on the Junior
-// Royals ... shows all the good bits about the program, and images ... little videos"). Photos and
-// clips mixed; short clips play muted on a loop when they're on screen, interviews have sound.
+// HIGHLIGHTS (Andy, 9 Dec 2026: "The clips don't play. There aren't enough high quality clips
+// and decent stills. Also you don't need me speaking in it."). No interviews. Clips are native
+// 1080x1350 cuts of the 2026 program's own phone footage (no upscaling), sound kept; they play
+// muted on a loop while on screen and a tap turns the sound on. Stills are the best program
+// photos. `wide` stills span two columns. Captions in the page's modern language; never name a player.
 const A = '/assets/elite-program/';
+export const HIGHLIGHTS_HEAD = { eyebrow: 'Inside the 12-week program', title: ['See it', 'in action.'] };
 export const HIGHLIGHTS = [
-    { type: 'photo', src: A + 'squad-together.webp', caption: 'One squad' },
-    { type: 'clip', src: A + 'clip-power.mp4', poster: A + 'power-hit.webp', caption: 'Power' },
-    { type: 'interview', src: A + 'video-andy-qa.mp4', poster: A + 'video-andy-qa.webp', caption: 'Andy Crook on the program' },
-    { type: 'clip', src: A + 'clip-sweep.mp4', poster: A + 'score-360-sweep.webp', caption: '360' },
-    { type: 'photo', src: A + 'coach-briefing.webp', caption: 'Coached the Royals way' },
-    { type: 'clip', src: A + 'clip-bowler.mp4', poster: A + 'bowler-delivery.webp', caption: 'Speed' },
-    { type: 'photo', src: A + 'match-centre.webp', caption: 'Match Centre: data from every session' },
-    { type: 'clip', src: A + 'clip-spin.mp4', poster: A + 'spin-delivery.webp', caption: 'Spin' },
-    { type: 'clip', src: A + 'clip-fielding.mp4', poster: A + 'fielding-dive.webp', caption: 'Fielding' },
-    { type: 'photo', src: A + 'drill-low-five.webp', caption: 'Fielding drills, coach in with the players' },
-    { type: 'clip', src: A + 'clip-catching.mp4', poster: A + 'catching-drill.webp', caption: 'Catching in the nets' },
-    { type: 'interview', src: A + 'video-andy-alex.mp4', poster: A + 'video-andy-alex.webp', caption: 'Andy Crook and Alex Lewis' },
-    { type: 'clip', src: A + 'clip-drill.mp4', poster: A + 'low-five-2.webp', caption: 'Every session, flat out' },
-    { type: 'photo', src: A + 'nets-wide.webp', caption: 'Six lanes, one program' },
+    { type: 'photo', src: A + 'squad-huddle.webp', caption: 'One squad. The Royals way.', pos: '50% 30%', wide: true },
+    { type: 'clip', src: A + 'reel-power.mp4', poster: A + 'reel-power.webp', caption: 'Range hitting' },
+    { type: 'clip', src: A + 'reel-measure.mp4', poster: A + 'reel-measure.webp', caption: 'Measured, every session' },
+    { type: 'clip', src: A + 'reel-matchcentre.mp4', poster: A + 'reel-matchcentre.webp', caption: 'Match Centre: every ball logged' },
+    { type: 'clip', src: A + 'reel-coaching.mp4', poster: A + 'reel-coaching.webp', caption: 'Individualised coaching' },
+    { type: 'clip', src: A + 'reel-speed.mp4', poster: A + 'reel-speed.webp', caption: 'Pace, bowled to a plan' },
+    { type: 'photo', src: A + 'hero-spin-release.webp', caption: 'Hide the ball. Execute.', pos: '50% 45%', wide: true },
+    { type: 'clip', src: A + 'reel-spin.mp4', poster: A + 'reel-spin.webp', caption: 'Spin, bowled to a plan' },
+    { type: 'photo', src: A + 'hero-fielding-dive.webp', caption: 'Fielding impact', pos: '55% 50%' },
+    { type: 'clip', src: A + 'reel-footwork.mp4', poster: A + 'reel-footwork.webp', caption: 'Movement and footwork' },
+    { type: 'quote', text: 'I loved the challenge.', by: 'Player \u00b7 2026' },
+    { type: 'photo', src: A + 'hero-power-swing.webp', caption: 'Clear the rope', pos: '40% 45%', wideMobile: true },
+    { type: 'clip', src: A + 'reel-briefing.mp4', poster: A + 'reel-briefing.webp', caption: 'The plan, before every session' },
 ];
+
+// VOICES: one quote at a time, near the price, so the proof is there without a wall of text
+// (Andy, 9 Dec 2026). Real 2026 end-of-program survey answers (program_feedback); spelling
+// tidied only. 18 responses; coaching rated 4.5 out of 5 on average.
+export const VOICES = {
+    stat: { big: '4.5/5', label: 'Coaching, rated by 2026 players and parents' },
+    quotes: [
+        { text: 'I loved the coaching and how much improvement I felt I had, as well as the coaching structure of Royals.', by: 'Player \u00b7 2026' },
+        { text: 'Kids challenge themselves every day to get better. The matchups are a great tool.', by: 'Parent \u00b7 2026' },
+        { text: 'I\u2019ve improved heaps with my bowling, my cricket IQ and my batting.', by: 'Player \u00b7 2026' },
+        { text: 'Great effort from all the coaches. Exceptionally planned and well-managed coaching sessions. Love it.', by: 'Parent \u00b7 2026' },
+        { text: 'I used to be very tentative\u2026 Now I\u2019m confident hitting anyone for six over square leg.', by: 'Player \u00b7 2026' },
+        { text: 'Coaching, and positive energy throughout the sessions.', by: 'Parent \u00b7 2026' },
+    ],
+};
 
 // Statements: the five things, words only, and Sid's line.
 export const DEMANDS = {
-    quotes: ['The game is power. The game is speed.', 'The number one thing is you\u2019ve got to be an outstanding fielder.'],
+    quotes: ['The number one thing is you\u2019ve got to be an outstanding fielder.'],
     quoteBy: 'Siddhartha Lahiri, Rajasthan Royals',
 };
 
-export const GALLERY = [
-    { img: '/assets/elite-program/power-hit.webp', alt: 'Batter finishing a lofted drive' },
-    { img: '/assets/elite-program/score-360-sweep.webp', alt: 'Batter sweeping from one knee' },
-    { img: '/assets/elite-program/bowler-delivery.webp', alt: 'Fast bowler at the point of delivery' },
-    { img: '/assets/elite-program/spin-delivery.webp', alt: 'Spin bowler at the top of his delivery' },
-    { img: '/assets/elite-program/fielding-dive.webp', alt: 'Fielder diving full length to take a catch' },
-    { img: '/assets/elite-program/drill-low-five.webp', alt: 'Players in a fielding drill, coach crouching with them' },
-    { img: '/assets/elite-program/coach-briefing.webp', alt: 'Coach in a pink cap briefing players' },
-    { img: '/assets/elite-program/batting-lane-3.webp', alt: 'Batter facing up in lane three' },
-    { img: '/assets/elite-program/catching-drill.webp', alt: 'Catching drill in the nets' },
-    { img: '/assets/elite-program/low-five-2.webp', alt: 'Player and coach low-five during a drill' },
-    { img: '/assets/elite-program/nets-wide.webp', alt: 'Players moving between net lanes' },
-    { img: '/assets/elite-program/bat-raised.webp', alt: 'Batter with the bat raised in lane two' },
-    { img: '/assets/elite-program/coach-talk.webp', alt: 'Coach talking to the group' },
-    { img: '/assets/elite-program/waiting-to-bat.webp', alt: 'Player in a helmet waiting to bat' },
-    { img: '/assets/elite-program/padded-up.webp', alt: 'Players padded up, heading into the nets' },
-];
-
 export const INCLUDED = [
     '12 weeks of the Elite Program, starting Tuesday 13 April 2027',
-    'Power, 360, speed, spin and fielding',
+    'Range hitting, 360 scoring, bowling to a plan, game smarts and fielding impact',
     'Individualised sessions, with improvement measured',
     'Match Centre data and video of each participant',
 ];
