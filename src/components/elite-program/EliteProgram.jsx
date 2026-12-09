@@ -31,8 +31,7 @@ import {
 // ./eliteData.js, written in the words of the Elite Program 2027 film.
 //
 // Look: dark navy with the navy → blue → pink gradient, solid white type with
-// Royals Pink words, the trumpeting lion used large, and one diagonal line that
-// runs behind every section.
+// Royals Pink words and the trumpeting lion used large. No diagonal lines (Andy, 9 Dec 2026).
 // ─────────────────────────────────────────────────────────────
 
 const SECTIONS = ['hero', 'proof', 'film', 'news', 'highlights', 'demands', 'coaches', 'entry', 'price', 'register-pay', 'faq', 'final'];
@@ -46,14 +45,6 @@ const Btn = ({ children, className = '', ...p }) => (
         className={`inline-flex items-center justify-center rounded-full bg-rr-pink px-8 py-4 text-sm font-black uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-rr-pink ${className}`}>
         {children}
     </button>
-);
-
-// The line in the background: one thin diagonal, pink into blue, crossing each section.
-const Line = ({ flip = false }) => (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className={`absolute left-[-20%] top-1/2 h-[3px] w-[140%] ${flip ? 'rotate-[9deg]' : '-rotate-[9deg]'}`}
-            style={{ backgroundImage: 'linear-gradient(90deg, rgba(225,31,143,0) 0%, #E11F8F 30%, #1226AA 70%, rgba(18,38,170,0) 100%)' }} />
-    </div>
 );
 
 const Eyebrow = ({ children }) => <p className="text-xs font-black uppercase tracking-[0.28em] text-rr-pink">{children}</p>;
@@ -535,7 +526,6 @@ const Faq = () => {
 const Final = () => (
     <section className="relative overflow-hidden bg-rr-navy py-24 text-center sm:py-32">
         <img src={LION} alt="" aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[130%] w-auto -translate-x-1/2 -translate-y-1/2 opacity-[0.08]" />
-        <Line />
         <div className="relative mx-auto max-w-3xl px-5">
             <H2>{FINAL.title[0]} <span className="text-rr-pink">{FINAL.title[1]}</span></H2>
             <p className="mt-6 text-2xl font-black uppercase tracking-tight text-white">{FINAL.body}</p>
