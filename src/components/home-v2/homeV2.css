@@ -559,3 +559,22 @@
 .rrh .leaders + .team{margin-top:28px;padding-top:22px}
 @media (max-width:1100px){.rrh .leaders{grid-template-columns:1fr;gap:12px;max-width:640px}}
 @media (max-width:860px){.rrh .leader .limg{width:104px}.rrh .leader .ltext{padding:12px 14px}.rrh .leader .cname{font-size:18px}.rrh .leader .cbio{-webkit-line-clamp:3}}
+
+/* ── Register your interest for future programs (RegisterInterest.jsx, Andy 9 Dec 2026) ──
+   Light card so it reads differently from the purple newsletter band. Form fields reuse .nl-*. */
+.rrh .ri{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:40px;align-items:center;padding:36px 40px;border-radius:10px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--pink)}
+.rrh .ri .eyebrow{color:var(--pink)}
+.rrh .ri h2{margin:0 0 10px;font-size:clamp(26px,3vw,38px);font-weight:800;line-height:1.02;color:var(--ink)}
+.rrh .ri-copy p{margin:0 0 16px;font-size:15px;line-height:1.55;color:var(--muted);max-width:460px}
+.rrh .ri-ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rrh .ri-ticks li{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;color:var(--ink)}
+.rrh .ri-ticks svg{flex:none;width:18px;height:18px;color:var(--pink);margin-top:1px}
+.rrh .ri-form{display:flex;flex-direction:column;gap:12px;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:20px}
+.rrh .ri-done{display:flex;gap:14px;align-items:center;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:22px;color:var(--ink)}
+.rrh .ri-done b{display:block;font-size:17px;margin-bottom:4px}
+.rrh .ri-done span{font-size:13.5px;color:var(--muted)}
+.rrh .ri-done .ri-tick{flex:none;width:44px;height:44px;border-radius:50%;background:var(--pink);color:var(--white);display:grid;place-items:center}
+.rrh .ri-tick svg{width:22px;height:22px}
+.rrh .ri-form .nl-field input,.rrh .ri-form .nl-field select{background:var(--white)}
+@media (max-width:860px){.rrh .ri{grid-template-columns:1fr;gap:22px;padding:26px 18px}}
+@media (max-width:480px){.rrh .ri .nl-row{grid-template-columns:1fr}.rrh .ri-form{padding:16px}}
