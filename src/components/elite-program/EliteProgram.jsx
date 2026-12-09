@@ -405,20 +405,42 @@ const FilmPlayer = ({ wide }) => {
 
 // Why the Elite Program: the problems the 2026 program solved, for players and for parents,
 // each with a real 2026 participant's words as the proof.
-const WhyItems = ({ items }) => (
-    <ul className="mt-5 divide-y divide-white/10 border-y border-white/10">
-        {items.map((it) => (
-            <li key={it.problem} className="py-4">
-                <p className="flex gap-3 text-base font-black leading-snug text-white sm:text-lg"><span aria-hidden="true" className="font-black text-rr-pink">?</span>{it.problem}</p>
-                <blockquote className="ml-6 mt-2.5 border-l-2 border-rr-pink/70 pl-4">
-                    <p className="text-[15px] font-medium italic leading-relaxed text-white/85">{'\u201c'}{it.proof}{'\u201d'}</p>
-                    <footer className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-white/45">{it.by}</footer>
-                </blockquote>
-            </li>
-        ))}
-    </ul>
-);
-// Players choose their role (batter, bowler, all-rounder): three problems each, not a wall of nine.
+// On phones a list longer than four shows its first three, with one button for the rest
+// (Alex, 9 Dec 2026: "optimise for phone"; 80% of visitors are on a phone). Wider screens show all.
+const WHY_PHONE_FIRST = 3;
+const WhyItems = ({ items }) => {
+    const [open, setOpen] = useState(false);
+    const fold = items.length > WHY_PHONE_FIRST + 1;
+    const more = items.length - WHY_PHONE_FIRST;
+    return (
+        <div>
+            <ul className="mt-5 divide-y divide-white/10 border-y border-white/10">
+                {items.map((it, i) => (
+                    <li key={it.problem} className={`py-4 ${fold && !open && i >= WHY_PHONE_FIRST ? 'hidden sm:block' : ''}`}>
+                        <p className="flex gap-3 text-base font-black leading-snug text-white sm:text-lg"><span aria-hidden="true" className="font-black text-rr-pink">?</span>{it.problem}</p>
+                        <blockquote className="ml-6 mt-2.5 border-l-2 border-rr-pink/70 pl-4">
+                            <p className="text-[15px] font-medium italic leading-relaxed text-white/85">{'\u201c'}{it.proof}{'\u201d'}</p>
+                            <footer className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-white/45">{it.by}</footer>
+                        </blockquote>
+                        {it.stat && (
+                            <div className="ml-6 mt-3 rounded-[5px] bg-white/[0.06] px-3 py-2.5" data-why-stat>
+                                <p className="text-sm font-black leading-snug text-white">{it.stat.lead}</p>
+                                <p className="mt-1 text-xs font-medium leading-relaxed text-white/60">{it.stat.note}</p>
+                            </div>
+                        )}
+                    </li>
+                ))}
+            </ul>
+            {fold && !open && (
+                <button type="button" onClick={() => setOpen(true)} data-why-more
+                    className="mt-4 flex min-h-[44px] w-full items-center justify-center rounded-[5px] border border-white/25 px-4 text-xs font-black uppercase tracking-[0.14em] text-white sm:hidden">
+                    Show {more} more questions
+                </button>
+            )}
+        </div>
+    );
+};
+// Players choose their role (batter, bowler, all-rounder), so nobody reads a wall of twelve.
 const RolePicker = ({ roles }) => {
     const [role, setRole] = useState(roles[0].key);
     const r = roles.find((x) => x.key === role);
@@ -432,7 +454,7 @@ const RolePicker = ({ roles }) => {
                     </button>
                 ))}
             </div>
-            <div role="tabpanel" aria-label={r.label}><WhyItems items={r.items} /></div>
+            <div role="tabpanel" aria-label={r.label}><WhyItems key={r.key} items={r.items} /></div>
         </div>
     );
 };
