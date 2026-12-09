@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Check, Play, MapPin } from 'lucide-react';
+import { ChevronDown, Check, Play, MapPin, Volume2, VolumeX, Quote } from 'lucide-react';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
 import PartnerStack from '../power-game/PartnerStack';
@@ -8,13 +8,12 @@ import usePageAnalytics from '../../hooks/usePageAnalytics';
 import EliteForm from './EliteForm';
 import { plansFor, instalmentLine, INSTALMENT_EXTRA, money as centsMoney } from '../../lib/eliteProgram2027';
 import Tbc from './ui';
-import Carousel from './Carousel';
 import PromoCarousel from './PromoCarousel';
 import HomeNews from '../news/HomeNews';
 import { LEADERS, TEAM } from '../home-v2/homeV2Data';
 import {
     ROUTE, DRAFT, PROGRAM, CTA, OFFER, offerLive, PROOF, PROOF_NOTE, PILLARS, PILLARS_HEADING,
-    COACHES, INCLUDED, FAQS, FINAL, PROMO_SLIDES, NEWS, ENTRY, HIGHLIGHTS, DEMANDS, FILM, WHY,
+    COACHES, INCLUDED, FAQS, FINAL, PROMO_SLIDES, NEWS, ENTRY, HIGHLIGHTS, HIGHLIGHTS_HEAD, VOICES, DEMANDS, FILM, WHY,
 } from './eliteData';
 
 // ─────────────────────────────────────────────────────────────
@@ -108,51 +107,112 @@ const Proof = () => (
     </section>
 );
 
-// One carousel of the best of the program: photos, short clips (muted, looping while on
-// screen) and the interviews (with sound, tap to play).
-const Clip = ({ h }) => {
+// HIGHLIGHTS: a grid of the program's own clips and stills (Andy, 9 Dec 2026). Each clip plays
+// muted on a loop while it is on screen (iOS and Android both allow muted inline autoplay) and
+// pauses off screen; one tap turns its sound on and mutes every other clip. Reduced motion:
+// nothing autoplays, a tap plays.
+const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const ClipTile = ({ h, soundOn, onSound }) => {
     const ref = useRef(null);
     useEffect(() => {
         const el = ref.current;
-        if (!el || typeof IntersectionObserver === 'undefined') return undefined;
-        const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) el.play().catch(() => {}); else el.pause(); }, { threshold: 0.6 });
+        if (!el) return undefined;
+        el.muted = true;
+        if (typeof IntersectionObserver === 'undefined' || reduceMotion()) return undefined;
+        const io = new IntersectionObserver(([e]) => {
+            if (e.isIntersecting) el.play().catch(() => {});
+            else { el.pause(); if (!el.muted) onSound(null); }
+        }, { threshold: 0.35 });
         io.observe(el);
         return () => io.disconnect();
-    }, []);
-    return <video ref={ref} className="h-full w-full object-cover" muted loop playsInline preload="none" poster={h.poster} aria-label={h.caption}><source src={h.src} type="video/mp4" /></video>;
+    }, [onSound]);
+    useEffect(() => { const el = ref.current; if (el) { el.muted = !soundOn; if (soundOn) el.play().catch(() => {}); } }, [soundOn]);
+    return (
+        <button type="button" onClick={() => onSound(soundOn ? null : h.src)} aria-pressed={soundOn}
+            aria-label={`${h.caption}: ${soundOn ? 'turn sound off' : 'play with sound'}`} className="group absolute inset-0 block h-full w-full text-left">
+            <video ref={ref} className="h-full w-full object-cover" muted loop playsInline preload="metadata" poster={h.poster} aria-hidden="true">
+                <source src={h.src} type="video/mp4" />
+            </video>
+            <span className={`absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-md transition ${soundOn ? 'bg-rr-pink text-white' : 'bg-black/45 text-white/90 group-hover:bg-black/65'}`}>
+                {soundOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+            </span>
+        </button>
+    );
 };
-const HighlightSlide = ({ h }) => (
-    <figure>
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-black sm:aspect-[4/3]">
-            {h.type === 'photo' && <img src={h.src} alt={h.caption} loading="lazy" className="h-full w-full object-cover" />}
-            {h.type === 'clip' && <Clip h={h} />}
-            {h.type === 'interview' && (
-                <video data-elite-video className="h-full w-full object-cover" controls playsInline preload="none" poster={h.poster}
-                    onPlay={(e) => document.querySelectorAll('[data-elite-video]').forEach((el) => { if (el !== e.currentTarget) el.pause(); })}>
-                    <source src={h.src} type="video/mp4" />
-                </video>
-            )}
-            {h.type !== 'photo' && (
-                <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-rr-dark/70 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-white">
-                    <Play className="h-3 w-3 fill-white" />{h.type === 'interview' ? 'Interview' : 'Clip'}
-                </span>
-            )}
-        </div>
-        <figcaption className="mt-3 text-sm font-black uppercase tracking-wide text-white">{h.caption}</figcaption>
-    </figure>
-);
-const Highlights = () => (
-    <section className="bg-rr-dark py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <Eyebrow>Inside the 12-week program</Eyebrow>
-            <H2 className="mt-4 mb-10">See the <span className="text-rr-pink">Elite Program</span></H2>
-            <Carousel label="Elite Program highlights" slideClass="w-[82%] sm:w-[46%] lg:w-[36%]">
-                {HIGHLIGHTS.map((h) => <HighlightSlide key={h.src} h={h} />)}
-            </Carousel>
-            <SectionCta />
-        </div>
-    </section>
-);
+const Highlights = () => {
+    const [sound, setSound] = useState(null);
+    const onSound = React.useCallback((src) => setSound(src), []);
+    const tile = 'relative overflow-hidden rounded-2xl bg-rr-navy ring-1 ring-white/10';
+    return (
+        <section className="bg-rr-dark py-20 sm:py-28">
+            <div className="mx-auto max-w-6xl px-5 sm:px-8">
+                <Eyebrow>{HIGHLIGHTS_HEAD.eyebrow}</Eyebrow>
+                <H2 className="mt-4">{HIGHLIGHTS_HEAD.title[0]} <span className="text-rr-pink">{HIGHLIGHTS_HEAD.title[1]}</span></H2>
+                <p className="mt-3 text-sm font-bold text-white/60">Real sessions from 2026. Tap a clip for sound.</p>
+                <ul className="mt-10 grid grid-flow-row-dense grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3" data-highlights>
+                    {HIGHLIGHTS.map((h) => {
+                        if (h.type === 'quote') return (
+                            <li key={h.text} className={`${tile} flex aspect-[4/5] flex-col justify-between p-5 sm:p-7`} style={GRADIENT}>
+                                <Quote aria-hidden="true" className="h-8 w-8 text-white/80" />
+                                <blockquote>
+                                    <p className="text-2xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-4xl">{h.text}</p>
+                                    <footer className="mt-3 text-[11px] font-black uppercase tracking-[0.2em] text-white/80">{h.by}</footer>
+                                </blockquote>
+                            </li>
+                        );
+                        const span = h.wide ? 'col-span-2 aspect-[8/5]' : h.wideMobile ? 'col-span-2 aspect-[8/5] lg:col-span-1 lg:aspect-[4/5]' : 'aspect-[4/5]';
+                        return (
+                            <li key={h.src} className={`${tile} ${span}`}>
+                                {h.type === 'photo'
+                                    ? <img src={h.src} alt={h.caption} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: h.pos }} />
+                                    : <ClipTile h={h} soundOn={sound === h.src} onSound={onSound} />}
+                                <p className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-3 pb-3 pt-10 text-xs font-black uppercase tracking-wide text-white sm:px-4 sm:pb-4 sm:text-sm">{h.caption}</p>
+                            </li>
+                        );
+                    })}
+                </ul>
+                <SectionCta />
+            </div>
+        </section>
+    );
+};
+
+// VOICES: one 2026 quote at a time beside the coaching rating, just before the price. Rotates
+// every 7 s (paused on hover, focus, or reduced motion); dots to choose.
+const Voices = () => {
+    const [i, setI] = useState(0);
+    const [paused, setPaused] = useState(false);
+    const n = VOICES.quotes.length;
+    useEffect(() => {
+        if (paused || reduceMotion()) return undefined;
+        const t = setInterval(() => setI((x) => (x + 1) % n), 7000);
+        return () => clearInterval(t);
+    }, [paused, n]);
+    const q = VOICES.quotes[i];
+    return (
+        <section className="border-y border-white/10 bg-rr-dark" data-voices onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+            <style>{'@keyframes eliteFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}'}</style>
+            <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 py-12 sm:px-8 md:grid-cols-[220px_1fr] md:gap-12 md:py-16">
+                <div className="flex items-baseline gap-3 md:block">
+                    <p className="text-5xl font-black leading-none tracking-tight text-rr-pink md:text-6xl">{VOICES.stat.big}</p>
+                    <p className="text-[11px] font-black uppercase leading-snug tracking-[0.18em] text-white/70 md:mt-3">{VOICES.stat.label}</p>
+                </div>
+                <figure aria-live="polite" className="min-h-[9rem] md:min-h-[7.5rem]">
+                    <blockquote key={i} className="animate-[eliteFade_.5s_ease]">
+                        <p className="text-xl font-bold leading-snug text-white sm:text-2xl">{'\u201c'}{q.text}{'\u201d'}</p>
+                    </blockquote>
+                    <figcaption className="mt-3 text-[11px] font-black uppercase tracking-[0.2em] text-white/50">{q.by}</figcaption>
+                    <div className="mt-5 flex gap-2" role="group" aria-label="Choose a quote">
+                        {VOICES.quotes.map((v, k) => (
+                            <button key={v.text} type="button" onClick={() => setI(k)} aria-label={`Quote ${k + 1} of ${n}`} aria-current={k === i}
+                                className={`h-1.5 rounded-full transition-all ${k === i ? 'w-8 bg-rr-pink' : 'w-3 bg-white/25 hover:bg-white/50'}`} />
+                        ))}
+                    </div>
+                </figure>
+            </div>
+        </section>
+    );
+};
 
 // The five things, as statements: words only, no photos (Andy, 4 Dec 2026).
 const Demands = () => (
@@ -165,7 +225,7 @@ const Demands = () => (
                 {PILLARS.map((p, i) => (
                     <li key={p.key} className="bg-rr-navy p-6">
                         <p className="text-sm font-black text-rr-pink">0{i + 1}</p>
-                        <h3 className="mt-2 text-3xl font-black uppercase leading-none tracking-tight text-white">{p.title}</h3>
+                        <h3 className="mt-2 text-2xl font-black uppercase leading-none tracking-tight text-white">{p.title}</h3>
                         <p className="mt-3 text-sm font-medium leading-relaxed text-white/75">{p.body}</p>
                     </li>
                 ))}
@@ -328,21 +388,42 @@ const FilmPlayer = ({ wide }) => {
 
 // Why the Elite Program: the problems the 2026 program solved, for players and for parents,
 // each with a real 2026 participant's words as the proof.
+const WhyItems = ({ items }) => (
+    <ul className="mt-5 divide-y divide-white/10 border-y border-white/10">
+        {items.map((it) => (
+            <li key={it.problem} className="py-4">
+                <p className="flex gap-3 text-base font-black leading-snug text-white sm:text-lg"><span aria-hidden="true" className="font-black text-rr-pink">?</span>{it.problem}</p>
+                <blockquote className="ml-6 mt-2.5 border-l-2 border-rr-pink/70 pl-4">
+                    <p className="text-[15px] font-medium italic leading-relaxed text-white/85">{'\u201c'}{it.proof}{'\u201d'}</p>
+                    <footer className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-white/45">{it.by}</footer>
+                </blockquote>
+            </li>
+        ))}
+    </ul>
+);
+// Players choose their role (batter, bowler, all-rounder): three problems each, not a wall of nine.
+const RolePicker = ({ roles }) => {
+    const [role, setRole] = useState(roles[0].key);
+    const r = roles.find((x) => x.key === role);
+    return (
+        <div>
+            <div role="tablist" aria-label="Your role" className="mt-5 flex flex-wrap gap-1.5 sm:gap-2">
+                {roles.map((x) => (
+                    <button key={x.key} type="button" role="tab" aria-selected={role === x.key} onClick={() => setRole(x.key)}
+                        className={`rounded-full border px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.1em] sm:px-4 sm:text-[11px] sm:tracking-[0.16em] transition-colors ${role === x.key ? 'border-rr-pink bg-rr-pink/15 text-white' : 'border-white/20 text-white/65 hover:border-white/50 hover:text-white'}`}>
+                        {x.label}
+                    </button>
+                ))}
+            </div>
+            <div role="tabpanel" aria-label={r.label}><WhyItems items={r.items} /></div>
+        </div>
+    );
+};
 const WhyList = ({ side, label = true }) => (
     <div>
         {label && <p className="mb-2 text-xs font-black uppercase tracking-[0.25em] text-rr-light-pink">{side.label}</p>}
         <h3 className="text-3xl font-black uppercase leading-none tracking-tight text-white sm:text-4xl">{side.title[0]} <span className="text-rr-pink">{side.title[1]}</span></h3>
-        <ul className="mt-5 divide-y divide-white/10 border-y border-white/10">
-            {side.items.map((it) => (
-                <li key={it.problem} className="py-4">
-                    <p className="flex gap-3 text-base font-black leading-snug text-white sm:text-lg"><span aria-hidden="true" className="font-black text-rr-pink">?</span>{it.problem}</p>
-                    <blockquote className="ml-6 mt-2.5 border-l-2 border-rr-pink/70 pl-4">
-                        <p className="text-[15px] font-medium italic leading-relaxed text-white/85">{'\u201c'}{it.proof}{'\u201d'}</p>
-                        <footer className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-white/45">{it.by}</footer>
-                    </blockquote>
-                </li>
-            ))}
-        </ul>
+        {side.roles ? <RolePicker roles={side.roles} /> : <WhyItems items={side.items} />}
     </div>
 );
 
@@ -525,6 +606,7 @@ const EliteProgram = () => {
                 <div id="demands"><Demands /></div>
                 <div id="coaches"><Coaches /></div>
                 <div id="entry"><Entry /></div>
+                <div id="voices"><Voices /></div>
                 <div id="price"><Price /></div>
                 <div id="register-pay" className="scroll-mt-24"><EliteForm /></div>
                 <div id="faq"><Faq /></div>
