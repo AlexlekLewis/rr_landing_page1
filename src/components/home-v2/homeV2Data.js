@@ -23,6 +23,8 @@ import { PRODUCTS } from '../academy-shop/shopConfig';
 // The banner: the welcome slide, then one slide per program currently on the hero list.
 // Photos are chosen per program page; a program without one here uses the welcome photo.
 export const SLIDE_PHOTO = {
+    // Elite Program 2027: a real frame from the program footage (the page's own hero set).
+    '/elite-royals': { src: '/assets/elite-program/hero-power-swing.webp', alt: 'An Elite Program batter mid swing in the nets at a Rajasthan Royals Academy Melbourne session', position: '50% 22%' },
     // One of our own players bowling (Andy, 23 Nov 2026: "a spin bowler bowling from within our
     // academy"), from a Power League match; cropped so the bowler sits right of the headline.
     '/spin-club': { src: '/assets/home/spin-club-bowler.jpg', alt: 'A Rajasthan Royals Academy Melbourne bowler gathering to bowl in a Power League match, with the umpire watching' },

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import Button from './Button';
+import { ROUTE as ELITE_ROUTE, earlyBirdLive } from '../lib/eliteProgram2027';
 import { PROGRAM_ROW as LP_JR_DAY_ROW, LP_JR_DAY_ROUTE, lpJrDayOpen } from './lower-plenty-junior-royals-day/lpJrDayPromo';
 
 const LP1_NAV = [
@@ -63,9 +64,8 @@ const PC_NAV = [
 
 // This dropdown appears on EVERY page, so a stale badge here is wrong everywhere.
 // Two rules: only claim "now open"/"enrolling" for something a visitor can join
-// today, and only link to pages that render this Navbar. "Elite Program" was
-// removed in Aug 2026 on both counts — /elite-royals is the closed Power Game
-// page, and it renders no Navbar, so it dead-ends the visitor.
+// today, and only link to pages that render this Navbar. /elite-royals is now the
+// Elite Program 2027 page, open and with this Navbar, so it is back (9 Dec 2026).
 // The Masterclass was added 20 Aug 2026; it renders this Navbar (variant
 // 'masterclass'), so it satisfies the same rule.
 //
@@ -85,6 +85,9 @@ const PC_NAV = [
 //                        (Alex, 27 Nov 2026; spin-club/scOptions.js).
 //                        REVIEW 18 DEC 2026: Christmas break until 27 Jan.
 export const PROGRAMS_DROPDOWN = [
+    // Elite Program 2027 (Andy, 9 Dec 2026: "make this discoverable now on home page"). The page
+    // now renders this Navbar. The badge switches itself after the early bird (31 Dec 2026).
+    { label: 'Elite Program 2027 · ages 10-25', route: ELITE_ROUTE, badge: earlyBirdLive() ? 'Early bird until 31 Dec' : 'Starts 13 April 2027', badgeColor: 'bg-rr-pink' },
     ...(lpJrDayOpen() ? [{ label: LP_JR_DAY_ROW.navLabel, route: LP_JR_DAY_ROUTE, badge: LP_JR_DAY_ROW.navBadge, badgeColor: 'bg-rr-pink' }] : []),
     { label: 'Spin Club · Spinners 10-25', route: '/spin-club', badge: 'Wednesdays · $60 a week', badgeColor: 'bg-rr-pink' },
     // REVIEW 16 Dec 2026 — last Term 4 session; the badge is wrong after that.

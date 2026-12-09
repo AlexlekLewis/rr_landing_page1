@@ -31,6 +31,7 @@
 // fires on arrival at the destination. Every line has to make sense to someone
 // who has never heard of us — say what the thing is, who it's for, and what
 // the next step is.
+import { ROUTE as ELITE_ROUTE, earlyBirdLive } from '../../lib/eliteProgram2027';
 import { ANNOUNCEMENT as LP_JR_DAY_ANNOUNCEMENT, lpJrDayOpen } from '../lower-plenty-junior-royals-day/lpJrDayPromo';
 import { ANNOUNCEMENT as POWER_LEAGUE_ANNOUNCEMENT, powerLeagueOpen } from '../power-league/plPromo';
 
@@ -58,6 +59,16 @@ export const ANNOUNCEMENTS = [
     // 2026). Nearest real deadline (Fri 23 Oct, 9pm), and it drops out by itself
     // at that moment (lpJrDayOpen). REVIEW 26 OCT 2026: remove it and its import.
     ...(lpJrDayOpen() ? [LP_JR_DAY_ANNOUNCEMENT] : []),
+    {
+        // Elite Program 2027 (Andy, 9 Dec 2026: "make this discoverable now on home page").
+        // Early bird ends 31 Dec 2026; the tag drops the early bird by itself after that.
+        key: 'elite-program-2027',
+        name: 'Elite Program 2027',
+        tag: earlyBirdLive() ? 'Players 10 to 25 · 12 weeks from 13 April · early bird until 31 Dec' : 'Players 10 to 25 · 12 weeks from Tue 13 April 2027',
+        detail: 'Ravenhall, Mickleham & Hallam · 2027 at the 2026 price of $2,995 until 31 Dec · Royals Academy members $2,599',
+        href: ELITE_ROUTE,
+        badge: 'Secure your place',
+    },
     {
         // It says "register your interest" rather than "trials full": the
         // September trials and the open age trial are done, and a closed door on

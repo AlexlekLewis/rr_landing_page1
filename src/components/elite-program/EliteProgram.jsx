@@ -6,7 +6,7 @@ import PartnerStack from '../power-game/PartnerStack';
 import StickyCTA from '../performance-squads/StickyCTA';
 import usePageAnalytics from '../../hooks/usePageAnalytics';
 import EliteForm from './EliteForm';
-import { plansFor, instalmentLine, INSTALMENT_EXTRA, money as centsMoney, MEMBER_LABEL, MEMBER_PRICE, PRICE, COACHING_HOURS, perHour } from '../../lib/eliteProgram2027';
+import { plansFor, instalmentLine, INSTALMENT_EXTRA, money as centsMoney, MEMBER_LABEL, MEMBER_DEFINITION, MEMBER_PRICE, PRICE, COACHING_HOURS, perHour } from '../../lib/eliteProgram2027';
 import { SMS_NUMBER, SMS_DISPLAY } from '../../lib/academyContact';
 import useMember from './useMember';
 import Tbc from './ui';
@@ -195,7 +195,6 @@ const Demands = () => (
 // their approved bios, the coaching team row, then the guest coach framing.
 const Coaches = () => (
     <section className="relative bg-rr-navy py-20 sm:py-28">
-        <Line flip />
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
             <Eyebrow>{COACHES.eyebrow}</Eyebrow>
             <H2 className="mt-4 max-w-4xl">{COACHES.title[0]} <span className="text-rr-pink">{COACHES.title[1]}</span></H2>
@@ -498,6 +497,9 @@ const Price = () => {
                 </ul>
                 <p className="mt-3 text-xs font-medium text-white/70">
                     Players train in the Royals Academy training shirt. It's free when you pay in full; on instalments it's $29.95 incl. GST if the participant needs one. No other fees.
+                </p>
+                <p className="mt-3 text-xs font-medium leading-relaxed text-white/70" data-member-definition>
+                    <b className="text-white/85">Who is a member?</b> {MEMBER_DEFINITION} Member early bird {centsMoney(MEMBER_PRICE * 100)} until {OFFER.deadlineLabel}; then {centsMoney(PRICE * 100)}.
                 </p>
                 <Btn className="mt-7 w-full">{CTA}</Btn>
             </div>
