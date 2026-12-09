@@ -268,7 +268,10 @@ export const WHY = {
                         // Match Centre (scenario_balls), 2 June to 12 July 2026: balls logged short or
                         // back of a length, the 46 players who faced 20 or more, each player's first 10
                         // against their last 10. Dot balls 39.6% to 25.9%.
-                        stat: 'Measured in Match Centre: against short and back-of-a-length bowling, players failed to score from 40% of their first 10 balls and 26% of their last 10 (46 players, June and July 2026).',
+                        stat: {
+                            lead: 'Balls not scored from: 40% at the start, 26% by the end.',
+                            note: 'Match Centre, against short and back-of-a-length bowling: each player\u2019s first 10 balls and their last 10. 46 players, June and July 2026.',
+                        },
                     },
                     { problem: 'Want to hit sixes?', proof: 'How to power hit effectively and get a free swing of the bat to hit straight down the ground.', by: BY_PLAYER },
                     { problem: 'Want to hit the ball harder?', proof: 'The snap of the hips and how it affected the power in a shot… without losing my head position and balance.', by: BY_PLAYER },
