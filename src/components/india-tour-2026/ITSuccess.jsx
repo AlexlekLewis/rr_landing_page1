@@ -3,6 +3,7 @@ import { useLocation, Link } from 'react-router-dom';
 import { MessageCircle, Mail } from 'lucide-react';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
+import { trackGoogleAdsConversion } from '../../lib/googleAds';
 import { SMS_NUMBER, SMS_DISPLAY, INFO_EMAIL } from '../../lib/academyContact';
 import { PROGRAM_NAME, TOUR_DATES_LABEL, PLAN_LABELS, TERMS_ROUTE, money, dueLabel } from '../../lib/hpcCamp2027';
 
@@ -46,6 +47,9 @@ const ITSuccess = () => {
                 const key = `hpc_camp_purchase_${sessionId}`;
                 if (typeof window.fbq === 'function' && !sessionStorage.getItem(key)) {
                     window.fbq('track', 'Purchase', { content_name: PROGRAM_NAME, content_category: 'Tour', value: Number(value) || 0, currency: 'AUD' }, { eventID: sessionId });
+                }
+                if (!sessionStorage.getItem(key)) {
+                    trackGoogleAdsConversion('hpcCampBooking', { value: Number(value) || 0, transactionId: sessionId });
                     sessionStorage.setItem(key, '1');
                 }
             } catch { /* never blocks the page */ }

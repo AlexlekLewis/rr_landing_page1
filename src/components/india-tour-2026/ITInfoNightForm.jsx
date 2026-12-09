@@ -4,6 +4,7 @@ import { Check, Loader2, CalendarPlus, ArrowLeft } from 'lucide-react';
 import { getAttribution } from '../../lib/attribution';
 import ITBookNowCard from './ITBookNowCard';
 import { track as pixel } from '../../lib/metaPixel';
+import { trackGoogleAdsConversion } from '../../lib/googleAds';
 import {
     openSessions, sessionById, fmtSessionLabel, validateRegistration, buildIcs, ROLES, AGE_BANDS, MEMBER_OPTIONS, CRICKET_LEVELS, MAX,
 } from '../../lib/hpcInfoNight';
@@ -210,6 +211,7 @@ const ITInfoNightForm = ({ onTrack, onDone, now, scrollTargetId = 'register' }) 
             if (!leadSent.current) {
                 leadSent.current = true;
                 pixel('Lead', { content_name: 'HPC Camp 2027 info night', content_category: 'hpc-info-night' }, { eventID: j.id });
+                trackGoogleAdsConversion('hpcInfoNight', { transactionId: j.id });
             }
             setDone({ id: j.id, session: j.session });
             try { onDone?.(); } catch { /* never blocks */ }
