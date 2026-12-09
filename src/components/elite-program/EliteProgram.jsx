@@ -14,6 +14,7 @@ import PromoCarousel from './PromoCarousel';
 import HomeNews from '../news/HomeNews';
 import HomeMedia from '../home-page/HomeMedia';
 import { LEADERS, TEAM } from '../home-v2/homeV2Data';
+import { ELITE_EXTRA_COACHES } from './eliteData';
 import {
     ROUTE, DRAFT, PROGRAM, CTA, OFFER, offerLive, PROOF, PROOF_NOTE, PILLARS, PILLARS_HEADING,
     COACHES, INCLUDED, FAQS, FINAL, PROMO_SLIDES, NEWS, ENTRY, HIGHLIGHTS, HIGHLIGHTS_HEAD, VOICES, DEMANDS, FILM, WHY,
@@ -212,8 +213,8 @@ const Coaches = () => (
                 <h3 className="text-2xl font-black uppercase text-white">Our coaching team</h3>
                 <a href="/coaches" className="text-sm font-bold text-rr-light-pink underline">Meet all our coaches</a>
             </div>
-            <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
-                {TEAM.map((t) => (
+            <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+                {[...TEAM, ...ELITE_EXTRA_COACHES].map((t) => (
                     <a key={t.name} href="/coaches" className="group text-center">
                         {t.img
                             ? <img src={t.img} alt="" loading="lazy" className="mx-auto aspect-square w-full max-w-[140px] rounded-full object-cover ring-2 ring-white/15 transition group-hover:ring-rr-pink" style={t.pos ? { objectPosition: t.pos } : undefined} />

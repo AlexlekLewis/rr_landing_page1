@@ -117,7 +117,7 @@ export const PROMO_SLIDES = [
         key: 'fielding', tab: 'Fielding impact', kicker: 'Inside the 12-week program · Fielding impact',
         title: ['Fielding', 'impact.'], accent: 1,
         line: '\u201cThe number one thing is you\u2019ve got to be an outstanding fielder.\u201d Siddhartha Lahiri, Rajasthan Royals.',
-        img: '/assets/elite-program/hero-fielding-dive.webp', alt: 'Fielder diving full length onto the mat to take the ball', pos: '55% 50%', layout: 'split',
+        img: '/assets/elite-program/hero-fielding-dive.webp', alt: 'Fielder diving full stretch, eyes on the ball, to take it just above the mat', pos: '45% 60%', layout: 'split',
     },
     {
         key: 'match-centre', tab: 'Match Centre', kicker: 'Inside the 12-week program · Match Centre · Matchups',
@@ -129,7 +129,7 @@ export const PROMO_SLIDES = [
         key: 'environment', tab: 'Royals environment', kicker: 'Inside the 12-week program · Individualised sessions',
         title: ['This is the', 'Royals environment.'], accent: 1,
         line: 'Individualised sessions, measuring improvement and movement analysis, coached the Royals way.',
-        img: '/assets/elite-program/hero-alex-coaching.webp', alt: 'Head coach Alex Lewis talking to Elite Program players in the nets', pos: '45% 40%', layout: 'split',
+        img: '/assets/elite-program/hero-alex-coaching.webp', alt: 'Head coach Alex Lewis coaching Elite Program players at a session', pos: '30% 30%', layout: 'split',
     },
 ];
 
@@ -296,6 +296,12 @@ export const WHY = {
 // on the front page ... all the coaches that we've used previously"). The leaders and coaching
 // team are imported from home-v2/homeV2Data.js in EliteProgram.jsx, never copied here, so the
 // two pages can't drift. Guest coaches are framed but not named until they are announced.
+// The Elite coaching group: the Academy coaching team (home-v2 TEAM) plus the specialists
+// Andy added on 9 Dec 2026. Callum has no headshot on file yet, so he shows initials.
+export const ELITE_EXTRA_COACHES = [
+    { name: 'Harkirat Bajwa', line: 'Spin bowling · Australian U19', img: '/assets/coaches/harkirat-bajwa-halla.jpg', pos: '50% 22%' },
+    { name: 'Callum Stow', line: 'Victoria & Melbourne Renegades', img: null },
+];
 export const COACHES = {
     eyebrow: 'Coaching and leadership',
     title: ['Royals coaching', 'and leadership.'],
