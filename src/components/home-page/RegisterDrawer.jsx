@@ -4,6 +4,7 @@ import { X, ArrowRight, ChevronLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import RegisterInterest from '../home-v2/RegisterInterest';
 import { supabase } from '../../lib/supabase';
+import { ROUTE as ELITE_ROUTE, earlyBirdLive } from '../../lib/eliteProgram2027';
 import { PROGRAM_ROW as LP_JR_DAY_ROW, LP_JR_DAY_ROUTE, lpJrDayOpen } from '../lower-plenty-junior-royals-day/lpJrDayPromo';
 import { utmSearchParams } from '../../lib/attribution';
 import { track } from '../../lib/metaPixel';
@@ -14,7 +15,7 @@ const GENDER_OPTIONS = ['Male Cricket', 'Female Cricket', 'No Preference'];
 
 // Same rule as the home-page hero list: no urgency claim unless it is true today,
 // and nothing that lands on a page without the site's navigation. Elite Program
-// removed Aug 2026 — /elite-royals is the closed Power Game page and has no Navbar.
+// 2027 added 9 Dec 2026 (open intake; /elite-royals has the Navbar).
 // Kept in step with the Navbar dropdown, the home hero list and the What's On
 // modal — same programs, same order (26 Sep 2026).
 // The open age trial and the junior sessions with Sid came off 16 Oct 2026
@@ -23,6 +24,7 @@ const GENDER_OPTIONS = ['Male Cricket', 'Female Cricket', 'No Preference'];
 // 9:00pm (lpJrDayOpen). REVIEW 26 OCT 2026 — delete it and its import.
 const PROGRAMS = [
     ...(lpJrDayOpen() ? [{ label: LP_JR_DAY_ROW.heroLabel, route: LP_JR_DAY_ROUTE, urgency: LP_JR_DAY_ROW.drawerUrgency }] : []),
+    { label: 'Elite Program 2027', route: ELITE_ROUTE, urgency: earlyBirdLive() ? 'Ages 10 to 25 — 12 weeks from Tue 13 April 2027. Early bird: 2027 at the 2026 price until 31 Dec' : 'Ages 10 to 25 — 12 weeks from Tue 13 April 2027' },
     { label: 'Spin Club', route: '/spin-club', urgency: 'Spin bowlers 10 to 25 — every Wednesday at Mickleham and Cranbourne North, $60 a week incl. GST' },
     { label: 'Performance Squads', route: '/performance-squads', urgency: 'Register your interest for the next intake' },
     { label: 'Junior Royals', route: '/junior-royals', urgency: 'Join any week — Mondays at Mickleham, Wednesdays at Cranbourne North, 5–7pm, $44.95 a week incl. GST' },

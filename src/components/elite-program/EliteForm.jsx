@@ -7,7 +7,7 @@ import { EMPTY_SHIRT, shirtError, needsShirt, suggestedSize, TRAINING_SHIRT } fr
 import { SMS_NUMBER, SMS_DISPLAY, INFO_EMAIL } from '../../lib/academyContact';
 import { getAttribution } from '../../lib/attribution';
 import { REP_GROUPS, CLUB_GROUPS, clearsFloor } from '../power-game/apply/levels';
-import {
+import { MEMBER_DEFINITION,
     plansFor, isOpen, earlyBirdLive, money, dueLabel, instalmentLine, VENUES, venueName, weekdaysFor, weekendOptionsFor, weekendKey, preferenceLine, PREFERENCE_PROMISE, PREFERENCE_RULE, PROGRAM_NAME,
     MEMBER_PRICE, MEMBER_LABEL, PRICE,
     SHIRT_SIZE_LABELS, SHORTS_SIZE_LABELS, INSTALMENT_EXTRA, MIN_AGE, MAX_AGE, isAdult, STANDARD,
@@ -313,7 +313,7 @@ const EliteForm = () => {
                         {member && (
                             <div className="mt-5 rounded-2xl border-2 border-rr-pink/40 bg-rr-pink/5 p-5" data-member>
                                 <p className="text-sm font-black uppercase tracking-wider text-rr-dark">{MEMBER_LABEL}</p>
-                                <p className="mt-1 text-xs font-medium text-rr-charcoal">For current and previous Royals Academy participants. Tell us which program, and we’ll check it.</p>
+                                <p className="mt-1 text-xs font-medium text-rr-charcoal">{MEMBER_DEFINITION}</p>
                                 <div className="mt-3">
                                     <Label htmlFor="ep_member_program">Royals Academy program done *</Label>
                                     <input id="ep_member_program" value={f.member_program} onChange={set('member_program')} placeholder="e.g. Elite Program 2026, Junior Royals Term 4" className={input(errors.member_program)} />

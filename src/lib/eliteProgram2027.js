@@ -42,6 +42,9 @@ export const COACHING_HOURS = WEEKS * HOURS_PER_WEEK;
 // "$62.40" for $2,995 over 48 hours (rounded to the cent).
 export const perHour = (dollars) => `$${(Math.round((dollars * 100) / COACHING_HOURS) / 100).toFixed(2)}`;
 export const MEMBER_LABEL = 'Member early bird';
+// Who a member is (Andy, 9 Dec 2026: "our current participants or previous participants").
+// Shown as fine print under the price, in the FAQ and on the form.
+export const MEMBER_DEFINITION = 'A Royals Academy member is a player who is enrolled in, or has previously taken part in, a paid Rajasthan Royals Academy Melbourne program: the Elite Program, Power Game, Performance Squads, Junior Royals, Spin Club, a holiday program or private coaching. The member price is for that player only. We check the program named at sign-up; if we can’t confirm it, we’ll contact you before the program starts.';
 export const memberRateLive = (member, now = new Date()) => Boolean(member) && earlyBirdLive(now);
 export const priceFor = (member, now = new Date()) => (memberRateLive(member, now) ? MEMBER_PRICE : PRICE);
 export const DEPOSIT = 1000;

@@ -2,13 +2,12 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ROUTE as ELITE_ROUTE, earlyBirdLive } from '../../lib/eliteProgram2027';
 import { PROGRAM_ROW as LP_JR_DAY_ROW, LP_JR_DAY_ROUTE, lpJrDayOpen } from '../lower-plenty-junior-royals-day/lpJrDayPromo';
 
 // Only list programs a visitor can act on today, and only ones whose page sits
-// inside the site's navigation. "Elite Program" was dropped in Aug 2026: it
-// pointed at /elite-royals, which renders the closed Power Game sales page with
-// no Navbar — a dead end. Put Elite back when there is an open intake AND a page
-// with the site chrome on it.
+// inside the site's navigation. Elite Program 2027 is back (9 Dec 2026): an open
+// intake, and /elite-royals now has the site's Navbar.
 // SAME PROGRAMS, SAME ORDER, as the Navbar dropdown and the What's On
 // modal (26 Sep 2026). A program that is open has to be findable in all of
 // them, and no list may carry a status the others contradict: this one still
@@ -21,6 +20,8 @@ import { PROGRAM_ROW as LP_JR_DAY_ROW, LP_JR_DAY_ROUTE, lpJrDayOpen } from '../l
 // 9:00pm (lpJrDayOpen). REVIEW 26 OCT 2026 — delete it and its import.
 export const PROGRAMS = [
     ...(lpJrDayOpen() ? [{ label: LP_JR_DAY_ROW.heroLabel, route: LP_JR_DAY_ROUTE, badge: LP_JR_DAY_ROW.heroBadge, badgeColor: 'bg-rr-pink' }] : []),
+    // Elite Program 2027 (Andy, 9 Dec 2026). Its banner photo: SLIDE_PHOTO in home-v2/homeV2Data.js.
+    { label: 'Elite Program 2027', route: ELITE_ROUTE, badge: earlyBirdLive() ? 'Ages 10 to 25 · 12 weeks from 13 April · early bird to 31 Dec' : 'Ages 10 to 25 · 12 weeks from 13 April 2027', badgeColor: 'bg-rr-pink' },
     { label: 'Private Coaching', route: '/private-coaching', badge: '1-to-1 and training partner sessions · enquire now', badgeColor: 'bg-rr-pink' }, // Andy, 23 Nov 2026
     { label: 'Spin Club', route: '/spin-club', badge: 'Spin bowlers 10 to 25 · Wednesdays, $60 a week', badgeColor: 'bg-rr-pink' },
     { label: 'Performance Squads', route: '/performance-squads', badge: 'Register your interest · next intake', badgeColor: 'bg-green-500' },
