@@ -7,11 +7,12 @@ import { HomeHeader, HomeFooter } from '../home-v2/HomeV2Parts';
 import { WELCOME_SLIDE } from '../home-v2/homeV2Data';
 import { ALL_PROGRAMS } from './programsData';
 import Newsletter from '../home-v2/Newsletter';
+import RegisterInterest from '../home-v2/RegisterInterest';
 import '../home-v2/homeV2.css';
 
 // /programs: every program on one page, in the new home-page style (Andy, 23 Nov 2026).
 // Each card goes straight to that program's own page. Data: programsData.js.
-const SECTIONS = ['programs-hero', 'programs-list', 'newsletter', 'programs-help'];
+const SECTIONS = ['programs-hero', 'programs-list', 'newsletter', 'register-interest'];
 
 const ProgramsPage = () => {
     usePageAnalytics('/programs', { sections: SECTIONS });
@@ -53,15 +54,8 @@ const ProgramsPage = () => {
 
                 <Newsletter source="programs" />
 
-                <section className="strip white" id="programs-help">
-                    <div className="wrap prog-help">
-                        <div>
-                            <h2>NOT SURE WHICH PROGRAM IS RIGHT?</h2>
-                            <p className="strip-sub">Tell us about your player and we will point you to the right program.</p>
-                        </div>
-                        <a className="btn" href="mailto:info@rramelbourne.com" data-cta="programs-help-email">Email info@rramelbourne.com</a>
-                    </div>
-                </section>
+                {/* Can't find what you need? (Andy, 9 Dec 2026), in place of the "email us" box */}
+                <RegisterInterest source="programs" />
             </main>
             <PartnerStack theme="light" />
             <HomeFooter />

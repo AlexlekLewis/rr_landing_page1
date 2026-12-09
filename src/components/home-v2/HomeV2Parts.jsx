@@ -83,6 +83,8 @@ export const HomeHeader = ({ onRegister }) => {
                                 <div className="dd" id="progMenu">
                                     {progLinks}
                                     <Link className="all" to="/programs" data-cta="nav-all-programs" onClick={() => setProgOpen(false)}>View All Programs →</Link>
+                                    {/* Andy, 9 Dec 2026: the register-your-interest form, reachable from the menu */}
+                                    <a className="cant" href="/#register-interest" data-cta="nav-cant-find" onClick={(e) => { setProgOpen(false); jump('register-interest')(e); }}>Can't find what you need? Register your interest</a>
                                 </div>
                             </div>
                             <div className="ni"><a className="nl" href="#about" data-cta="nav-about" onClick={jump('about')}>About</a></div>
@@ -106,7 +108,7 @@ export const HomeHeader = ({ onRegister }) => {
             {menuOpen && (
                 <div className="mnav" id="mnav">
                     <div className="mlabel">Programs</div>
-                    <div className="msub">{progLinks}<Link to="/programs" data-cta="nav-phone-all-programs" onClick={() => setMenuOpen(false)}>View All Programs →</Link></div>
+                    <div className="msub">{progLinks}<Link to="/programs" data-cta="nav-phone-all-programs" onClick={() => setMenuOpen(false)}>View All Programs →</Link><a href="/#register-interest" data-cta="nav-phone-cant-find" onClick={jump('register-interest')}>Can't find what you need? →</a></div>
                     <a href="#about" onClick={jump('about')}>About</a>
                     <a href="#coaches" onClick={jump('coaches')}>Coaches</a>
                     <Link to={LOCATIONS_ROUTE} data-cta="nav-phone-locations">Locations</Link>

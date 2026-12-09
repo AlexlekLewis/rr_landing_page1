@@ -560,21 +560,43 @@
 @media (max-width:1100px){.rrh .leaders{grid-template-columns:1fr;gap:12px;max-width:640px}}
 @media (max-width:860px){.rrh .leader .limg{width:104px}.rrh .leader .ltext{padding:12px 14px}.rrh .leader .cname{font-size:18px}.rrh .leader .cbio{-webkit-line-clamp:3}}
 
-/* ── Register your interest for future programs (RegisterInterest.jsx, Andy 9 Dec 2026) ──
-   Light card so it reads differently from the purple newsletter band. Form fields reuse .nl-*. */
-.rrh .ri{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:40px;align-items:center;padding:36px 40px;border-radius:10px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--pink)}
+/* ── "Can't find what you need?" register your interest (RegisterInterest.jsx, Andy 9 Dec 2026) ──
+   Light card so it reads differently from the purple newsletter band. Text fields reuse .nl-*. */
+.rrh .ri{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:40px;align-items:start;padding:36px 40px;border-radius:10px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--pink)}
 .rrh .ri .eyebrow{color:var(--pink)}
 .rrh .ri h2{margin:0 0 10px;font-size:clamp(26px,3vw,38px);font-weight:800;line-height:1.02;color:var(--ink)}
+.rrh .ri-copy{padding-top:8px}
 .rrh .ri-copy p{margin:0 0 16px;font-size:15px;line-height:1.55;color:var(--muted);max-width:460px}
 .rrh .ri-ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .rrh .ri-ticks li{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;color:var(--ink)}
 .rrh .ri-ticks svg{flex:none;width:18px;height:18px;color:var(--pink);margin-top:1px}
-.rrh .ri-form{display:flex;flex-direction:column;gap:12px;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:20px}
-.rrh .ri-done{display:flex;gap:14px;align-items:center;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:22px;color:var(--ink)}
+.rrh .ri-form{display:flex;flex-direction:column;gap:16px;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:20px;color:var(--ink)}
+.rrh .ri-step{display:flex;flex-direction:column;gap:10px}
+.rrh .ri-step + .ri-step{border-top:1px solid var(--line);padding-top:14px}
+.rrh .ri-q{font-size:14px;font-weight:800;color:var(--ink)}
+.rrh .ri-q em{font-style:normal;font-weight:600;font-size:12px;color:var(--muted);margin-left:6px}
+.rrh .ri-sub{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:-4px}
+.rrh .ri-chips{display:flex;flex-wrap:wrap;gap:8px}
+.rrh .ri-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font:600 13.5px var(--font);cursor:pointer;transition:border-color .15s,background .15s}
+.rrh .ri-chip:hover{border-color:var(--pink)}
+.rrh .ri-chip.on{background:var(--pink);border-color:var(--pink);color:var(--white)}
+.rrh .ri-chip svg{width:15px;height:15px}
+.rrh .ri-chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.rrh .ri-form .nl-field input,.rrh .ri-form .nl-field select{background:var(--white)}
+.rrh .ri-legal{margin:-6px 0 0;font-size:12px;line-height:1.45;color:var(--muted);text-align:center}
+.rrh .ri-legal a{color:var(--pink);font-weight:700}
+.rrh .ri-done{display:flex;gap:14px;align-items:flex-start;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:22px;color:var(--ink)}
 .rrh .ri-done b{display:block;font-size:17px;margin-bottom:4px}
-.rrh .ri-done span{font-size:13.5px;color:var(--muted)}
+.rrh .ri-done > div > span{display:block;font-size:14px;line-height:1.5;color:var(--muted)}
 .rrh .ri-done .ri-tick{flex:none;width:44px;height:44px;border-radius:50%;background:var(--pink);color:var(--white);display:grid;place-items:center}
 .rrh .ri-tick svg{width:22px;height:22px}
-.rrh .ri-form .nl-field input,.rrh .ri-form .nl-field select{background:var(--white)}
+.rrh .ri-next{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.rrh .ri-next a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:5px;border:1px solid var(--ink);color:var(--ink);font-size:13px;font-weight:700;text-decoration:none}
+.rrh .ri-next a:hover{border-color:var(--pink);color:var(--pink)}
+.rrh .ri-next svg{width:16px;height:16px}
+.rrh.ri-compact{background:none}
+.rrh.ri-compact .ri-form{border:0;background:none;padding:0}
 @media (max-width:860px){.rrh .ri{grid-template-columns:1fr;gap:22px;padding:26px 18px}}
-@media (max-width:480px){.rrh .ri .nl-row{grid-template-columns:1fr}.rrh .ri-form{padding:16px}}
+@media (max-width:480px){.rrh .ri .nl-row,.rrh.ri-compact .nl-row{grid-template-columns:1fr}.rrh .ri-form{padding:16px}.rrh .ri-chip{font-size:13px;padding:0 12px}}
+.rrh .dd .cant{display:block;padding:10px 16px 12px;font-size:12.5px;font-weight:700;color:var(--ink);text-decoration:none;background:var(--page);border-radius:0 0 4px 4px}
+.rrh .dd .cant:hover{color:var(--pink)}
