@@ -6,6 +6,7 @@ import usePageAnalytics from '../../hooks/usePageAnalytics';
 import { HomeHeader, HomeFooter } from '../home-v2/HomeV2Parts';
 import HomeMedia from '../home-page/HomeMedia';
 import Newsletter from '../home-v2/Newsletter';
+import RegisterInterest from '../home-v2/RegisterInterest';
 import { SMS_NUMBER, SMS_DISPLAY, INFO_EMAIL } from '../../lib/academyContact';
 import { LOCATIONS_ROUTE } from './venues';
 import { venueView, allVenues } from './locationsData';
@@ -278,6 +279,8 @@ const VenuePage = ({ venue }) => {
                         </div>
                     </section>
                 )}
+                {/* Can't find what you need? (Andy, 9 Dec 2026): this centre pre-selected */}
+                <RegisterInterest source={`centre-${v.slug}`} centre={v.suburb} />
             </main>
             <PartnerStack theme="light" />
             <HomeFooter />

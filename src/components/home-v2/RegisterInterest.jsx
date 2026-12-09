@@ -1,136 +1,164 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, ArrowRight } from 'lucide-react';
+import { Check, ArrowRight, MapPin, LayoutGrid } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 
-// "Register your interest" for future programs (Andy, 9 Dec 2026: "a register your interest for future
-// programs type of section ... name, email and phone number, with a drop down ... if they can't find
-// what they need or if the program isn't yet available ... ask where they live"). Saves to
-// upcoming_program_interest, the same list as the Register Now drawer, so every lead for a future
-// program is in one place: the Home Leads dashboard and the unified people sheet. Insert only from
-// the site; only Academy staff can read it. No personal details go to analytics, only the click.
+// "CAN'T FIND WHAT YOU NEED?": register your interest for programs that aren't open yet, or aren't at
+// your centre yet (Andy, 9 Dec 2026: "a register your interest for future programs type of section ...
+// if they can't find what they need ... ask where they live ... please use world class best practice").
+//
+// Best practice it follows: options shown as tappable chips (not hidden in a dropdown) and more than
+// one can be picked; the essentials first and anything optional clearly marked; one short consent
+// line instead of an extra box; newsletter as an opt-in tick in the same form, not a second form;
+// a thank-you that says what happens next and offers somewhere to go.
+//
+// ONE list for every future-program lead: upcoming_program_interest (also used by the Register Now
+// drawer, read in the Home Leads dashboard and the unified people sheet). Insert only from the site;
+// only Academy staff can read it. Newsletter opt-ins also go to newsletter_subscribers.
+// Shown on: the home page, /programs, every centre page (centre pre-selected), the Register Now
+// drawer (compact), and linked from the Programs menu ("Can't find what you need?").
 
-const INTEREST_OPTIONS = [
-    'Junior Royals (ages 7–12)',
-    'Performance Squads (ages 10–25)',
-    'Royals Private Coaching',
-    'Spin Club',
-    'School holiday programs',
-    "Girls' and women's cricket",
-    'Adult / open age cricket',
-    'High Performance Camp · India',
-    'Something else / not sure yet',
+const PROGRAMS = [
+    'Junior Royals', 'Performance Squads', 'Private Coaching', 'Spin Club', 'Holiday programs',
+    "Girls' & women's", 'Adult / open age', 'India camp', 'Not sure yet',
 ];
-const CENTRES = ['Mickleham', 'Cranbourne North', 'Hallam', 'Ravenhall', 'None of these / not sure'];
+const CENTRES = ['Mickleham', 'Cranbourne North', 'Hallam', 'Ravenhall', 'Not sure'];
 const AGES = ['Under 7', '7–9', '10–12', '13–15', '16–18', '19+ / adult'];
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const PHONE_RE = /^[+()\d\s-]{8,20}$/;
 
-const RegisterInterest = ({ source = 'home-register-interest' }) => {
-    const [f, setF] = useState({ name: '', email: '', phone: '', program_interest: '', suburb: '', nearest_centre: '', age_group: '', consent: false });
+const Chips = ({ options, value, onToggle, multi, label }) => (
+    <div className="ri-chips" role="group" aria-label={label}>
+        {options.map((o) => {
+            const on = multi ? value.includes(o) : value === o;
+            return (
+                <button key={o} type="button" className={`ri-chip${on ? ' on' : ''}`} aria-pressed={on} onClick={() => onToggle(o)}>
+                    {on && <Check aria-hidden="true" />}{o}
+                </button>
+            );
+        })}
+    </div>
+);
+
+const RegisterInterest = ({ source = 'home', centre = '', compact = false }) => {
+    const [programs, setPrograms] = useState([]);
+    const [f, setF] = useState({ name: '', email: '', phone: '', suburb: '', centre: CENTRES.includes(centre) ? centre : '', age: '', newsletter: false });
     const [state, setState] = useState('idle'); // idle | sending | done | error
     const [msg, setMsg] = useState('');
     const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
+    const toggleProgram = (p) => setPrograms((xs) => (xs.includes(p) ? xs.filter((x) => x !== p) : [...xs, p]));
 
     const submit = async (e) => {
         e.preventDefault();
-        const problem = !f.name.trim() ? 'Please enter your name.'
-            : !EMAIL_RE.test(f.email.trim()) ? 'Please enter a valid email address.'
-                : !PHONE_RE.test(f.phone.trim()) ? 'Please enter a valid phone number.'
-                    : !f.program_interest ? 'Please choose what you are interested in.'
-                        : !f.suburb.trim() ? 'Please tell us the suburb you live in.'
-                            : !f.consent ? 'Please tick the box so we can contact you.' : '';
+        const problem = !programs.length ? 'Choose at least one thing you are looking for.'
+            : !f.name.trim() ? 'Please enter your name.'
+                : !EMAIL_RE.test(f.email.trim()) ? 'Please enter a valid email address.'
+                    : !PHONE_RE.test(f.phone.trim()) ? 'Please enter a valid phone number.'
+                        : !f.suburb.trim() ? 'Please tell us the suburb you live in.' : '';
         if (problem) { setState('error'); setMsg(problem); return; }
         setState('sending'); setMsg('');
         const q = new URLSearchParams(window.location.search);
+        const utm = { utm_source: q.get('utm_source'), utm_medium: q.get('utm_medium'), utm_campaign: q.get('utm_campaign') };
+        const email = f.email.trim().slice(0, 254);
         const { error } = await supabase.from('upcoming_program_interest').insert([{
             name: f.name.trim().slice(0, 120),
-            email: f.email.trim().slice(0, 254),
+            email,
             phone: f.phone.trim().slice(0, 20),
-            program_interest: f.program_interest,
+            program_interest: programs.join(', ').slice(0, 300),
             suburb: f.suburb.trim().slice(0, 80),
-            nearest_centre: f.nearest_centre || null,
-            age_group: f.age_group || null,
-            source,
-            utm_source: q.get('utm_source'),
-            utm_medium: q.get('utm_medium'),
-            utm_campaign: q.get('utm_campaign'),
+            nearest_centre: f.centre || null,
+            age_group: f.age || null,
+            source: `register-interest-${source}`.slice(0, 80),
+            ...utm,
             page_referrer: document.referrer || null,
         }]);
         if (error) { setState('error'); setMsg('Something went wrong. Please try again, or email info@rramelbourne.com.'); return; }
-        // Meta Lead event: the program only, never personal details.
-        try { window.fbq?.('track', 'Lead', { content_name: 'Register your interest', content_category: f.program_interest }); } catch { /* ignore */ }
+        if (f.newsletter) {
+            // Same opt-in as the newsletter section. A repeat email is fine: it is already on the list.
+            await supabase.from('newsletter_subscribers').insert([{
+                first_name: f.name.trim().split(/\s+/)[0].slice(0, 80) || null, email, interest: programs[0].slice(0, 60),
+                consent: true, source_page: `${window.location.pathname}#register-interest-${source}`.slice(0, 200), ...utm,
+            }]);
+        }
+        // Meta Lead event: what they want only, never personal details.
+        try { window.fbq?.('track', 'Lead', { content_name: "Can't find what you need", content_category: programs.join(', ') }); } catch { /* ignore */ }
         setState('done');
     };
 
+    const form = state === 'done' ? (
+        <div className="ri-done" role="status">
+            <span className="ri-tick"><Check /></span>
+            <div>
+                <b>Thanks {f.name.trim().split(/\s+/)[0]}, you're on our list.</b>
+                <span>We'll contact you as soon as {programs.length === 1 && programs[0] !== 'Not sure yet' ? programs[0] : 'a program that suits you'} opens near {f.suburb.trim()}. Usually by email, sometimes a quick call or text.</span>
+                <div className="ri-next">
+                    <Link to="/programs" data-cta={`register-interest-${source}-next-programs`}><LayoutGrid /> See what's on now</Link>
+                    <Link to="/locations" data-cta={`register-interest-${source}-next-centres`}><MapPin /> Find your nearest centre</Link>
+                </div>
+            </div>
+        </div>
+    ) : (
+        <form className="ri-form" onSubmit={submit} noValidate>
+            <div className="ri-step">
+                <span className="ri-q">1. What are you looking for? <em>Pick any</em></span>
+                <Chips options={PROGRAMS} value={programs} onToggle={toggleProgram} multi label="Programs you are interested in" />
+            </div>
+            <div className="ri-step">
+                <span className="ri-q">2. Your details</span>
+                <label className="nl-field"><span>Name</span>
+                    <input type="text" autoComplete="name" maxLength={120} value={f.name} onChange={set('name')} placeholder="Parent / guardian or player" />
+                </label>
+                <div className="nl-row">
+                    <label className="nl-field"><span>Email</span>
+                        <input type="email" inputMode="email" autoComplete="email" maxLength={254} value={f.email} onChange={set('email')} placeholder="you@email.com" />
+                    </label>
+                    <label className="nl-field"><span>Mobile</span>
+                        <input type="tel" inputMode="tel" autoComplete="tel" maxLength={20} value={f.phone} onChange={set('phone')} placeholder="04xx xxx xxx" />
+                    </label>
+                </div>
+                <label className="nl-field"><span>Suburb you live in</span>
+                    <input type="text" autoComplete="address-level2" maxLength={80} value={f.suburb} onChange={set('suburb')} placeholder="e.g. Craigieburn" />
+                </label>
+            </div>
+            <div className="ri-step">
+                <span className="ri-q">3. Helps us help you <em>Optional</em></span>
+                <span className="ri-sub">Nearest centre</span>
+                <Chips options={CENTRES} value={f.centre} onToggle={(c) => setF((x) => ({ ...x, centre: x.centre === c ? '' : c }))} label="Nearest centre" />
+                <label className="nl-field"><span>Player's age</span>
+                    <select value={f.age} onChange={set('age')}>
+                        <option value="">Choose</option>
+                        {AGES.map((o) => <option key={o}>{o}</option>)}
+                    </select>
+                </label>
+            </div>
+            <label className="nl-consent">
+                <input type="checkbox" checked={f.newsletter} onChange={set('newsletter')} />
+                <span>Also send me the Academy newsletter: new programs, trial dates and player stories.</span>
+            </label>
+            {state === 'error' && <p className="nl-err" role="alert">{msg}</p>}
+            <button className="btn nl-btn" type="submit" disabled={state === 'sending'} data-cta={`register-interest-${source}`}>
+                {state === 'sending' ? 'Registering…' : <>Register My Interest <ArrowRight /></>}
+            </button>
+            <p className="ri-legal">Free, no commitment. We'll only contact you about Rajasthan Royals Academy Melbourne programs. <Link to="/privacy-policy">Privacy Policy</Link></p>
+        </form>
+    );
+
+    if (compact) return <div className="rrh ri-compact">{form}</div>;
     return (
         <section className="strip ri-wrap" id="register-interest">
             <div className="wrap">
                 <div className="ri">
                     <div className="ri-copy">
                         <span className="eyebrow">Register your interest</span>
-                        <h2>CAN'T FIND THE RIGHT PROGRAM?</h2>
-                        <p>Tell us what you're looking for and where you live. When a program opens that suits you, near you, you'll be the first to know.</p>
+                        <h2>CAN'T FIND WHAT YOU NEED?</h2>
+                        <p>Looking for a program that isn't open yet, or isn't at your centre yet? Tell us what you want and where you live. You'll be the first to know when it opens near you.</p>
                         <ul className="ri-ticks">
-                            <li><Check /> Programs that aren't open yet, or not at your centre yet</li>
+                            <li><Check /> First to hear about new programs and centres</li>
                             <li><Check /> Boys, girls and adults, every age and level</li>
-                            <li><Check /> It takes a minute and costs nothing</li>
+                            <li><Check /> Takes about 30 seconds, free, no commitment</li>
                         </ul>
                     </div>
-                    {state === 'done' ? (
-                        <div className="ri-done" role="status">
-                            <span className="ri-tick"><Check /></span>
-                            <div>
-                                <b>Thanks {f.name.trim().split(' ')[0]}, you're registered.</b>
-                                <span>We'll be in touch about {f.program_interest.replace(/ \(.*\)$/, '')} near {f.suburb.trim()}.</span>
-                            </div>
-                        </div>
-                    ) : (
-                        <form className="ri-form" onSubmit={submit} noValidate>
-                            <label className="nl-field"><span>Name *</span>
-                                <input type="text" autoComplete="name" maxLength={120} value={f.name} onChange={set('name')} placeholder="Parent / guardian or player name" />
-                            </label>
-                            <div className="nl-row">
-                                <label className="nl-field"><span>Email *</span>
-                                    <input type="email" inputMode="email" autoComplete="email" maxLength={254} value={f.email} onChange={set('email')} placeholder="you@email.com" />
-                                </label>
-                                <label className="nl-field"><span>Phone *</span>
-                                    <input type="tel" inputMode="tel" autoComplete="tel" maxLength={20} value={f.phone} onChange={set('phone')} placeholder="04xx xxx xxx" />
-                                </label>
-                            </div>
-                            <label className="nl-field"><span>I'm interested in *</span>
-                                <select value={f.program_interest} onChange={set('program_interest')}>
-                                    <option value="" disabled>Choose a program</option>
-                                    {INTEREST_OPTIONS.map((o) => <option key={o}>{o}</option>)}
-                                </select>
-                            </label>
-                            <div className="nl-row">
-                                <label className="nl-field"><span>Suburb you live in *</span>
-                                    <input type="text" autoComplete="address-level2" maxLength={80} value={f.suburb} onChange={set('suburb')} placeholder="e.g. Craigieburn" />
-                                </label>
-                                <label className="nl-field"><span>Nearest centre</span>
-                                    <select value={f.nearest_centre} onChange={set('nearest_centre')}>
-                                        <option value="">Choose (optional)</option>
-                                        {CENTRES.map((o) => <option key={o}>{o}</option>)}
-                                    </select>
-                                </label>
-                            </div>
-                            <label className="nl-field"><span>Player's age</span>
-                                <select value={f.age_group} onChange={set('age_group')}>
-                                    <option value="">Choose (optional)</option>
-                                    {AGES.map((o) => <option key={o}>{o}</option>)}
-                                </select>
-                            </label>
-                            <label className="nl-consent">
-                                <input type="checkbox" checked={f.consent} onChange={set('consent')} />
-                                <span>I'm happy for Rajasthan Royals Academy Melbourne to contact me about programs. <Link to="/privacy-policy">Privacy Policy</Link></span>
-                            </label>
-                            {state === 'error' && <p className="nl-err" role="alert">{msg}</p>}
-                            <button className="btn nl-btn" type="submit" disabled={state === 'sending'} data-cta={`register-interest-${source}`}>
-                                {state === 'sending' ? 'Registering…' : <>Register My Interest <ArrowRight /></>}
-                            </button>
-                        </form>
-                    )}
+                    {form}
                 </div>
             </div>
         </section>

@@ -54,7 +54,7 @@ const HomePage = () => {
                 <RoyalsWay />
                 <Store />
                 {/* Register your interest for future programs (Andy, 9 Dec 2026) */}
-                <RegisterInterest source="home-register-interest" />
+                <RegisterInterest source="home" />
                 <Faq onRegister={openDrawer} />
                 {/* Register for more information: the newsletter (Andy, 24 Nov 2026) */}
                 <Newsletter source="home" />
