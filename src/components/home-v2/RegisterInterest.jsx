@@ -19,7 +19,7 @@ import { supabase } from '../../lib/supabase';
 // drawer (compact), and linked from the Programs menu ("Can't find what you need?").
 
 const PROGRAMS = [
-    'Junior Royals', 'Performance Squads', 'Private Coaching', 'Spin Club', 'Holiday programs',
+    'Elite Program', 'Junior Royals', 'Performance Squads', 'Private Coaching', 'Spin Club', 'Holiday programs',
     "Girls' & women's", 'Adult / open age', 'India camp', 'Not sure yet',
 ];
 const CENTRES = ['Mickleham', 'Cranbourne North', 'Hallam', 'Ravenhall', 'Not sure'];
