@@ -34,6 +34,13 @@ export const PRICE = 2995; // dollars, incl. GST: the 2026 price, held for 2027
 // Only through the members' link (?member=<code>; the server checks the code, see
 // api/_lib/eliteMember.js). The public page never shows this price.
 export const MEMBER_PRICE = 2599;
+// PER HOUR (Andy, 9 Dec 2026: "a per hour price too"): 12 weeks x 4 hours of coaching a week
+// (the page's "4 hrs coaching a week", still to be confirmed by Andy) = 48 hours.
+export const WEEKS = 12;
+export const HOURS_PER_WEEK = 4;
+export const COACHING_HOURS = WEEKS * HOURS_PER_WEEK;
+// "$62.40" for $2,995 over 48 hours (rounded to the cent).
+export const perHour = (dollars) => `$${(Math.round((dollars * 100) / COACHING_HOURS) / 100).toFixed(2)}`;
 export const MEMBER_LABEL = 'Member early bird';
 export const memberRateLive = (member, now = new Date()) => Boolean(member) && earlyBirdLive(now);
 export const priceFor = (member, now = new Date()) => (memberRateLive(member, now) ? MEMBER_PRICE : PRICE);

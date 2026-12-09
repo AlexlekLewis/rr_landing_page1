@@ -6,7 +6,8 @@ import PartnerStack from '../power-game/PartnerStack';
 import StickyCTA from '../performance-squads/StickyCTA';
 import usePageAnalytics from '../../hooks/usePageAnalytics';
 import EliteForm from './EliteForm';
-import { plansFor, instalmentLine, INSTALMENT_EXTRA, money as centsMoney, MEMBER_LABEL, MEMBER_PRICE, PRICE } from '../../lib/eliteProgram2027';
+import { plansFor, instalmentLine, INSTALMENT_EXTRA, money as centsMoney, MEMBER_LABEL, MEMBER_PRICE, PRICE, COACHING_HOURS, perHour } from '../../lib/eliteProgram2027';
+import { SMS_NUMBER, SMS_DISPLAY } from '../../lib/academyContact';
 import useMember from './useMember';
 import Tbc from './ui';
 import PromoCarousel from './PromoCarousel';
@@ -469,6 +470,15 @@ const Price = () => {
                 {memberLive && <p className="mt-3 inline-block rounded bg-amber-300 px-2 py-0.5 text-[11px] font-black uppercase tracking-widest text-rr-dark">{MEMBER_LABEL}</p>}
                 <p className="mt-2 text-6xl font-black leading-none text-white sm:text-7xl">{centsMoney((memberLive ? MEMBER_PRICE : PRICE) * 100)}</p>
                 <p className="mt-2 text-sm font-bold text-white/80">{memberLive ? `incl. GST. For current and previous Royals Academy participants, until ${OFFER.deadlineLabel}. Then ${centsMoney(PRICE * 100)}.` : 'incl. GST. The 2026 price, held for 2027.'}</p>
+                <p className="mt-3 inline-flex items-baseline gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-bold text-white" data-per-hour>
+                    <span className="font-black text-rr-light-pink">{perHour(memberLive ? MEMBER_PRICE : PRICE)} an hour</span><span className="text-white/75">· {COACHING_HOURS} hours of coaching</span>
+                </p>
+                {offerLive() && !memberLive && (
+                    <div className="mt-5 rounded-2xl border border-amber-300/60 bg-amber-300/10 px-4 py-3" data-member-note>
+                        <p className="text-sm font-black text-white"><span className="mr-2 rounded bg-amber-300 px-1.5 py-0.5 text-[10px] uppercase tracking-widest text-rr-dark">{MEMBER_LABEL}</span>{centsMoney(MEMBER_PRICE * 100)} for Royals Academy members</p>
+                        <p className="mt-1 text-xs font-semibold leading-relaxed text-white/80">Current and previous Royals Academy participants pay {centsMoney(MEMBER_PRICE * 100)} ({perHour(MEMBER_PRICE)} an hour) until {OFFER.deadlineShort}. Use the members’ link we sent you, or <a className="underline hover:text-white" href={`sms:${SMS_NUMBER}`}>text us on {SMS_DISPLAY}</a> for it.</p>
+                    </div>
+                )}
                 <div className="mt-6 space-y-3 border-t border-white/15 pt-6">
                     {plansFor(undefined, { member }).map((p) => (
                         <div key={p.id} className={`rounded-2xl px-4 py-3 ${p.id === 'full' ? 'bg-rr-pink/20 ring-1 ring-rr-pink' : 'bg-white/10'}`}>
