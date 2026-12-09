@@ -17,6 +17,8 @@
 //   heroImage     a LANDSCAPE photo in public/assets/news/ (cards and share previews are 16:9)
 //   body          paragraphs, separated by a blank line ('\n\n')
 //   gallery       optional extra photos shown under the story
+//   video         optional { src, poster, title, caption }: an MP4 in public/assets/news/,
+//                 shown as a "Watch" player under the story (16:9)
 //   cta           optional { label, href } button to the program the story is about
 //   source        optional { name, note }: where a story was pulled in from
 //   sites         where it appears: ['rra-melbourne'] (this site, the default if left out),
@@ -46,6 +48,39 @@ const paragraphs = (...ps) => ps.join('\n\n');
 const IMG = '/assets/news';
 
 export const NEWS_STORIES = [
+    {
+        // Andy approved for both sites, 9 Dec 2026 ("YES"). Video: Andy's approved v2g "Pathways" cut
+        // (Video Studio). Never describe a relationship between the Academy and the Paarl Royals:
+        // Mitch was scouted from the Academy and given an opportunity.
+        slug: 'mitch-clark-paarl-royals-sa20-training-partner',
+        sites: ['rra-melbourne'],
+        brand: 'Royals Academy',
+        type: 'article',
+        publishedAt: '2026-12-09',
+        title: 'Melbourne to Paarl: Mitch Clark selected as an SA20 training partner',
+        excerpt:
+            'Rajasthan Royals Academy Melbourne congratulates fast bowler Mitch Clark, selected as a training partner for the Paarl Royals in the SA20.',
+        heroImage: `${IMG}/mitch-clark-paarl-hero.jpg`,
+        heroAlt: 'Melbourne to Paarl: Mitch Clark, SA20 training partner',
+        video: {
+            src: `${IMG}/mitch-clark-paarl-video.mp4`,
+            poster: `${IMG}/mitch-clark-paarl-video-poster.jpg`,
+            title: 'Congratulations, Mitch',
+            caption: 'Andy Crook, Academy Director',
+        },
+        gallery: [
+            { src: `${IMG}/mitch-clark-with-sid-lahiri.jpg`, alt: 'Mitch Clark with Sid Lahiri at the Academy' },
+            { src: `${IMG}/mitch-clark-nets.jpg`, alt: 'Mitch Clark bowling in the Academy nets' },
+            { src: `${IMG}/mitch-clark-academy.jpg`, alt: 'Mitch Clark at Academy training' },
+        ],
+        body: paragraphs(
+            'Rajasthan Royals Academy Melbourne would like to congratulate Mitch Clark on being selected as a training partner for the Paarl Royals in the SA20.',
+            'Mitch was selected from a number of players put forward in the Academy’s scouting report, provided to Sid Lahiri and the Rajasthan Royals by Head Coach Alex Lewis and our coaching team following the 2026 Elite Program, which ran from April to July.',
+            'A strong, robust fast bowler, Mitch heads to South Africa to join the team in the middle of January, and will be in and around the squad through the build-up to the SA20 and the first part of the season.',
+            '“We wish Mitch all the best for this incredible opportunity to train with one of the leading franchises on the global T20 cricket stage,” Academy Director Andy Crook said. “The pathways on the global T20 scene have opened up, and we look forward to providing more opportunities to our players in the near future.”',
+            'Mitch plays his club cricket with Greenvale and has come through the Academy’s programs and the Power League.',
+        ),
+    },
     {
         slug: 'weekly-wrap-30-november-6-december',
         sites: ['rra-melbourne'],

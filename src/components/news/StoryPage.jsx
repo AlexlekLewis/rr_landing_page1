@@ -55,6 +55,19 @@ const StoryPage = () => {
                                 {story.body.map((p, i) => (
                                     <p key={i} className="mb-4 text-base md:text-[17px] leading-relaxed text-rr-charcoal">{p}</p>
                                 ))}
+                                {story.video && (
+                                    <figure className="my-8">
+                                        <p className="mb-3 text-[11px] font-black uppercase tracking-[0.16em] text-rr-charcoal/60">Watch</p>
+                                        <video src={story.video.src} poster={story.video.poster} controls playsInline preload="metadata"
+                                            className="w-full aspect-video rounded-2xl bg-black" aria-label={story.video.title || story.title} />
+                                        {(story.video.title || story.video.caption) && (
+                                            <figcaption className="mt-3">
+                                                {story.video.title && <span className="block text-sm font-black uppercase tracking-wide text-rr-dark">{story.video.title}</span>}
+                                                {story.video.caption && <span className="block text-sm text-rr-charcoal/70">{story.video.caption}</span>}
+                                            </figcaption>
+                                        )}
+                                    </figure>
+                                )}
                                 {story.gallery.length > 0 && (
                                     <div className="my-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
                                         {story.gallery.map((g) => (
