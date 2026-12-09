@@ -414,11 +414,12 @@ const WhyItems = ({ items }) => (
                     <p className="text-[15px] font-medium italic leading-relaxed text-white/85">{'\u201c'}{it.proof}{'\u201d'}</p>
                     <footer className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-white/45">{it.by}</footer>
                 </blockquote>
+                {it.stat && <p className="ml-6 mt-3 text-[13px] font-semibold leading-relaxed text-white/70" data-why-stat>{it.stat}</p>}
             </li>
         ))}
     </ul>
 );
-// Players choose their role (batter, bowler, all-rounder): three problems each, not a wall of nine.
+// Players choose their role (batter, bowler, all-rounder), so nobody reads a wall of twelve.
 const RolePicker = ({ roles }) => {
     const [role, setRole] = useState(roles[0].key);
     const r = roles.find((x) => x.key === role);

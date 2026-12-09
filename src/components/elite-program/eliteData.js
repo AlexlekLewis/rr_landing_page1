@@ -251,14 +251,30 @@ export const WHY = {
     players: {
         label: 'For players',
         title: ['Is this', 'you?'],
-        // Batters, bowlers, all-rounders (Andy, 9 Dec 2026: "a bowling and allround element").
+        // Batters lead with the six things players search Google for (Alex, 9 Dec 2026: "address
+        // what people are searching for"): the short ball, sixes, hitting harder, scoring more
+        // runs, spin and confidence (Google autocomplete, Australia, and Google Trends, Dec 2026).
+        // Each answer is a 2026 player's own words: the end-of-program survey (program_feedback)
+        // or their weekly journal (journal_entries, April to June 2026). Bowlers and all-rounders
+        // keep their own tabs (Andy, 9 Dec 2026: "a bowling and allround element").
         roles: [
             {
                 key: 'bat', label: 'Batters',
                 items: [
-                    { problem: 'Not confident playing the ramp or the sweep?', proof: 'I’ve learnt to ramp the ball with better technique and became more confident with my sweep shots.', by: BY_PLAYER },
-                    { problem: 'Lose your balance when you swing hard?', proof: 'The snap of the hips and how it affected the power in a shot… without losing my head position and balance.', by: BY_PLAYER },
+                    {
+                        problem: 'Scared of the short ball?',
+                        proof: 'I did really well in the short ball mat. I wasn’t scared of getting hit and middling every ball.',
+                        by: BY_PLAYER,
+                        // Match Centre (scenario_balls), 2 June to 12 July 2026: balls logged short or
+                        // back of a length, the 46 players who faced 20 or more, each player's first 10
+                        // against their last 10. Dot balls 39.6% to 25.9%.
+                        stat: 'Measured in Match Centre: against short and back-of-a-length bowling, players failed to score from 40% of their first 10 balls and 26% of their last 10 (46 players, June and July 2026).',
+                    },
+                    { problem: 'Want to hit sixes?', proof: 'How to power hit effectively and get a free swing of the bat to hit straight down the ground.', by: BY_PLAYER },
+                    { problem: 'Want to hit the ball harder?', proof: 'The snap of the hips and how it affected the power in a shot… without losing my head position and balance.', by: BY_PLAYER },
                     { problem: 'Hitting the fielder instead of the gap?', proof: 'The match centre helped me be smarter about where I need to get the ball into the right gaps.', by: BY_PLAYER_MC },
+                    { problem: 'Stuck against spin?', proof: 'Getting to the pitch when working on spin and either going over or driving it.', by: BY_PLAYER },
+                    { problem: 'Short on confidence?', proof: 'The confidence it gave me.', by: 'Player · 2026, on what they loved most' },
                 ],
             },
             {
