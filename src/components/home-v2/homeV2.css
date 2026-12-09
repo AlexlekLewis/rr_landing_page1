@@ -600,3 +600,23 @@
 @media (max-width:480px){.rrh .ri .nl-row,.rrh.ri-compact .nl-row{grid-template-columns:1fr}.rrh .ri-form{padding:16px}.rrh .ri-chip{font-size:13px;padding:0 12px}}
 .rrh .dd .cant{display:block;padding:10px 16px 12px;font-size:12.5px;font-weight:700;color:var(--ink);text-decoration:none;background:var(--page);border-radius:0 0 4px 4px}
 .rrh .dd .cant:hover{color:var(--pink)}
+
+/* "Visible but not too big" (Andy, 9 Dec 2026): tighter card, smaller chips, optional step folded away. */
+.rrh .ri{grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:32px;padding:26px 30px;align-items:center}
+.rrh .ri h2{font-size:clamp(22px,2.4vw,30px);margin-bottom:8px}
+.rrh .ri-copy p{font-size:14px;margin-bottom:12px}
+.rrh .ri-ticks{gap:6px}
+.rrh .ri-ticks li{font-size:13px}
+.rrh .ri-form{gap:12px;padding:16px}
+.rrh .ri-step{gap:8px}
+.rrh .ri-step + .ri-step{border-top:0;padding-top:0}
+.rrh .ri-q{font-size:13px}
+.rrh .ri-chips{gap:6px}
+.rrh .ri-chip{min-height:34px;padding:0 12px;font-size:13px}
+.rrh .ri-form .nl-field input,.rrh .ri-form .nl-field select{height:40px}
+.rrh .ri-form .nl-btn{height:44px}
+.rrh .ri-more{align-self:flex-start;text-align:left;display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:2px 0;color:var(--pink);font:700 13px var(--font);cursor:pointer}
+.rrh .ri-more svg{width:15px;height:15px}
+.rrh .ri-legal{margin-top:-4px;font-size:11.5px}
+@media (max-width:860px){.rrh .ri{grid-template-columns:1fr;gap:14px;padding:20px 16px}.rrh .ri-ticks{display:none}.rrh .ri-copy p{margin-bottom:0}}
+@media (max-width:480px){.rrh .ri .nl-row{grid-template-columns:1fr;gap:8px}.rrh .ri-form{padding:12px}.rrh .ri-chip{min-height:34px;font-size:12.5px;padding:0 10px}}

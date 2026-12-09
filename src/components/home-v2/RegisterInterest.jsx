@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, ArrowRight, MapPin, LayoutGrid } from 'lucide-react';
+import { Check, ArrowRight, MapPin, LayoutGrid, Plus } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 
 // "CAN'T FIND WHAT YOU NEED?": register your interest for programs that aren't open yet, or aren't at
@@ -43,6 +43,8 @@ const Chips = ({ options, value, onToggle, multi, label }) => (
 const RegisterInterest = ({ source = 'home', centre = '', compact = false }) => {
     const [programs, setPrograms] = useState([]);
     const [f, setF] = useState({ name: '', email: '', phone: '', suburb: '', centre: CENTRES.includes(centre) ? centre : '', age: '', newsletter: false });
+    // Optional extras stay folded away unless a centre is already known (Andy, 9 Dec 2026: "visible but not too big").
+    const [more, setMore] = useState(CENTRES.includes(centre));
     const [state, setState] = useState('idle'); // idle | sending | done | error
     const [msg, setMsg] = useState('');
     const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
@@ -100,14 +102,19 @@ const RegisterInterest = ({ source = 'home', centre = '', compact = false }) => 
     ) : (
         <form className="ri-form" onSubmit={submit} noValidate>
             <div className="ri-step">
-                <span className="ri-q">1. What are you looking for? <em>Pick any</em></span>
+                <span className="ri-q">What are you looking for? <em>Pick any</em></span>
                 <Chips options={PROGRAMS} value={programs} onToggle={toggleProgram} multi label="Programs you are interested in" />
             </div>
             <div className="ri-step">
-                <span className="ri-q">2. Your details</span>
-                <label className="nl-field"><span>Name</span>
-                    <input type="text" autoComplete="name" maxLength={120} value={f.name} onChange={set('name')} placeholder="Parent / guardian or player" />
-                </label>
+                <span className="ri-q">Your details</span>
+                <div className="nl-row">
+                    <label className="nl-field"><span>Name</span>
+                        <input type="text" autoComplete="name" maxLength={120} value={f.name} onChange={set('name')} placeholder="Parent / guardian or player" />
+                    </label>
+                    <label className="nl-field"><span>Suburb you live in</span>
+                        <input type="text" autoComplete="address-level2" maxLength={80} value={f.suburb} onChange={set('suburb')} placeholder="e.g. Craigieburn" />
+                    </label>
+                </div>
                 <div className="nl-row">
                     <label className="nl-field"><span>Email</span>
                         <input type="email" inputMode="email" autoComplete="email" maxLength={254} value={f.email} onChange={set('email')} placeholder="you@email.com" />
@@ -116,24 +123,24 @@ const RegisterInterest = ({ source = 'home', centre = '', compact = false }) => 
                         <input type="tel" inputMode="tel" autoComplete="tel" maxLength={20} value={f.phone} onChange={set('phone')} placeholder="04xx xxx xxx" />
                     </label>
                 </div>
-                <label className="nl-field"><span>Suburb you live in</span>
-                    <input type="text" autoComplete="address-level2" maxLength={80} value={f.suburb} onChange={set('suburb')} placeholder="e.g. Craigieburn" />
-                </label>
             </div>
-            <div className="ri-step">
-                <span className="ri-q">3. Helps us help you <em>Optional</em></span>
-                <span className="ri-sub">Nearest centre</span>
-                <Chips options={CENTRES} value={f.centre} onToggle={(c) => setF((x) => ({ ...x, centre: x.centre === c ? '' : c }))} label="Nearest centre" />
-                <label className="nl-field"><span>Player's age</span>
-                    <select value={f.age} onChange={set('age')}>
-                        <option value="">Choose</option>
-                        {AGES.map((o) => <option key={o}>{o}</option>)}
-                    </select>
-                </label>
-            </div>
+            {more ? (
+                <div className="ri-step">
+                    <span className="ri-q">Nearest centre <em>Optional</em></span>
+                    <Chips options={CENTRES} value={f.centre} onToggle={(c) => setF((x) => ({ ...x, centre: x.centre === c ? '' : c }))} label="Nearest centre" />
+                    <label className="nl-field"><span>Player's age</span>
+                        <select value={f.age} onChange={set('age')}>
+                            <option value="">Choose (optional)</option>
+                            {AGES.map((o) => <option key={o}>{o}</option>)}
+                        </select>
+                    </label>
+                </div>
+            ) : (
+                <button type="button" className="ri-more" onClick={() => setMore(true)} data-cta={`register-interest-${source}-more`}><Plus /> Add your nearest centre and age (optional)</button>
+            )}
             <label className="nl-consent">
                 <input type="checkbox" checked={f.newsletter} onChange={set('newsletter')} />
-                <span>Also send me the Academy newsletter: new programs, trial dates and player stories.</span>
+                <span>Also send me the Academy newsletter.</span>
             </label>
             {state === 'error' && <p className="nl-err" role="alert">{msg}</p>}
             <button className="btn nl-btn" type="submit" disabled={state === 'sending'} data-cta={`register-interest-${source}`}>
@@ -151,7 +158,7 @@ const RegisterInterest = ({ source = 'home', centre = '', compact = false }) => 
                     <div className="ri-copy">
                         <span className="eyebrow">Register your interest</span>
                         <h2>CAN'T FIND WHAT YOU NEED?</h2>
-                        <p>Looking for a program that isn't open yet, or isn't at your centre yet? Tell us what you want and where you live. You'll be the first to know when it opens near you.</p>
+                        <p>A program that isn't open yet, or isn't at your centre yet? Tell us what you want and where you live, and you'll be first to know when it opens near you.</p>
                         <ul className="ri-ticks">
                             <li><Check /> First to hear about new programs and centres</li>
                             <li><Check /> Boys, girls and adults, every age and level</li>
