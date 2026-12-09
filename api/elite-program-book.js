@@ -2,7 +2,9 @@
 // ============================================================
 // Elite Program 2027 booking (rramelbourne.com/elite-royals). Andy, 4 Dec 2026.
 //
-// POST /api/elite-program-book  { player…, parent…, venue, plan, shirt, shorts_size, consents }
+// GET  /api/elite-program-book?member=<code>  → { member, price } (the members' link check)
+// POST /api/elite-program-book  { player…, parent…, venue, plan, shirt, shorts_size, consents,
+//                                 member_code?, member_program? }
 //   Everything that decides the price happens HERE, never in the browser:
 //   1. validate (age 8+, four governance boxes, training shirt answer, sizes);
 //   2. plan + schedule from src/lib/eliteProgram2027.js for today's date;
@@ -16,10 +18,11 @@
 import Stripe from 'stripe';
 import { consentErrors, consentColumns } from '../src/lib/governance.js';
 import {
-    planFor, isOpen, VENUES, sessionsFor, MIN_AGE, MAX_AGE, isAdult, SHIRT_SIZE_LABELS, SHORTS_SIZE_LABELS, TRAINING_SHIRT_CENTS,
+    planFor, isOpen, memberRateLive, priceFor, VENUES, weekdaysFor, weekendOptionsFor, MIN_AGE, MAX_AGE, isAdult, SHIRT_SIZE_LABELS, SHORTS_SIZE_LABELS, TRAINING_SHIRT_CENTS,
 } from '../src/lib/eliteProgram2027.js';
 import { TABLE, getSupabase, buildStripeSession, baseFor } from './_lib/eliteProgram.js';
 import { attributionMetadata } from './_lib/metaCapi.js';
+import { isMemberCode } from './_lib/eliteMember.js';
 
 // Training shirt answer, checked here with the same sizes and tag as src/lib/kit/trainingShirt.js
 // (that file imports without a .js extension, so plain Node on the server can't load it).
@@ -44,6 +47,8 @@ export function validateBooking(b) {
         player_club: str(b.club, 120) || null,
         venue: str(b.venue, 40),
         preferred_session: str(b.preferred_session, 10) || null,
+        preferred_weekend: str(b.preferred_weekend, 10) || null,
+        preferred_weekend_venue: str(b.preferred_weekend_venue, 40) || null,
         heard: str(b.heard, 80) || null,
         source: str(b.source, 300) || null,
         // Where they have played (the entry standard). Labels as shown on the form; codes from
@@ -56,6 +61,9 @@ export function validateBooking(b) {
         rep_history: str(b.rep_history, 1000) || null,
         profile_link: str(b.profile_link, 300) || null,
         meets_standard: typeof b.meets_standard === 'boolean' ? b.meets_standard : null,
+        // Member early bird: only with a valid members' code while the early bird is on.
+        member_rate: memberRateLive(isMemberCode(b.member_code)),
+        member_program: str(b.member_program, 200) || null,
     };
     clean.booked_by = isAdult(clean.player_age) ? 'participant' : 'parent';
     if (!clean.parent_name) errors.parent_name = clean.booked_by === 'parent' ? 'Please enter the parent or guardian’s name.' : 'Please enter your name.';
@@ -66,13 +74,15 @@ export function validateBooking(b) {
     if (!(clean.player_age >= MIN_AGE && clean.player_age <= MAX_AGE)) errors.player_age = `The Elite Program is for participants aged ${MIN_AGE} to ${MAX_AGE}.`;
     if (!VENUES.some((v) => v.slug === clean.venue)) errors.venue = 'Please choose a venue.';
     else {
-        const days = sessionsFor(clean.venue);
-        if (!days.length) clean.preferred_session = null;
-        else if (!days.some((d) => d.slug === clean.preferred_session)) errors.preferred_session = 'Please choose your preferred session day.';
+        // One weeknight at their venue and one weekend session (Andy, 9 Dec 2026).
+        if (!weekdaysFor(clean.venue).some((d) => d.slug === clean.preferred_session)) errors.preferred_session = 'Please choose your preferred weeknight.';
+        if (!weekendOptionsFor(clean.venue).some((d) => d.slug === clean.preferred_weekend && d.venue === clean.preferred_weekend_venue)) errors.preferred_weekend = 'Please choose your preferred weekend session.';
     }
     if (!clean.player_club) errors.club = 'Please enter the participant’s current club.';
     if (!clean.club_grade) errors.club_grade = 'Please choose the highest club grade played.';
     if (b.accept_playing_standard !== true) errors.accept_playing_standard = 'Please confirm you understand the playing standard.';
+    if (clean.member_rate && !clean.member_program) errors.member_program = 'Please tell us which Royals Academy program the participant has done.';
+    if (!clean.member_rate) clean.member_program = null;
     if (!['full', 'instalments'].includes(b.plan)) errors.plan = 'Please choose how you’d like to pay.';
     const s = shirtError(b.shirt);
     if (s) errors.shirt = s;
@@ -85,6 +95,11 @@ export function validateBooking(b) {
 }
 
 export default async function handler(req, res) {
+    if (req.method === 'GET') {
+        const member = memberRateLive(isMemberCode(String(req.query?.member || '')));
+        res.setHeader('Cache-Control', 'no-store');
+        return res.status(200).json({ member, price: priceFor(member) });
+    }
     if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
     if (!process.env.SUPABASE_SERVICE_ROLE_KEY || !process.env.STRIPE_SECRET_KEY) return res.status(503).json({ error: 'Bookings are not set up yet.' });
     if (!isOpen()) return res.status(410).json({ error: 'Bookings for the Elite Program 2027 have closed.' });
@@ -93,7 +108,7 @@ export default async function handler(req, res) {
     const { errors, clean } = validateBooking(body);
     if (Object.keys(errors).length) return res.status(400).json({ error: 'Please check the form.', errors });
 
-    const plan = planFor(body.plan);
+    const plan = planFor(body.plan, undefined, { member: clean.member_rate });
     if (!plan) return res.status(400).json({ error: 'That payment option is no longer available. Please choose again.', errors: { plan: 'Please choose again.' } });
 
     const shirtHas = body.shirt.has === 'yes';

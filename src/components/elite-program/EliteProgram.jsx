@@ -6,7 +6,8 @@ import PartnerStack from '../power-game/PartnerStack';
 import StickyCTA from '../performance-squads/StickyCTA';
 import usePageAnalytics from '../../hooks/usePageAnalytics';
 import EliteForm from './EliteForm';
-import { plansFor, instalmentLine, INSTALMENT_EXTRA, money as centsMoney } from '../../lib/eliteProgram2027';
+import { plansFor, instalmentLine, INSTALMENT_EXTRA, money as centsMoney, MEMBER_LABEL, MEMBER_PRICE, PRICE } from '../../lib/eliteProgram2027';
+import useMember from './useMember';
 import Tbc from './ui';
 import PromoCarousel from './PromoCarousel';
 import HomeNews from '../news/HomeNews';
@@ -65,15 +66,19 @@ const OfferBadge = ({ dark = false }) => (offerLive() ? (
 ) : null);
 
 // Thin bar under the navigation: the early bird offer and the button, always first.
-const EarlyBirdBar = () => (offerLive() ? (
-    <div className="relative z-10 border-b-2 border-rr-pink bg-rr-navy">
+// Members' link (?member=…, Andy 9 Dec 2026): the bar shows the member early bird instead.
+const EarlyBirdBar = () => {
+    const { member } = useMember();
+    return offerLive() ? (
+    <div className="relative z-10 border-b-2 border-rr-pink bg-rr-navy" data-member-bar={member || undefined}>
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 py-3 text-center">
-            <span className="rounded bg-amber-300 px-2 py-0.5 text-[11px] font-black uppercase tracking-widest text-rr-dark">{OFFER.badge}</span>
-            <span className="text-sm font-bold text-white">2027 at 2026 prices until {OFFER.deadlineLabel}.<Tbc /></span>
+            <span className="rounded bg-amber-300 px-2 py-0.5 text-[11px] font-black uppercase tracking-widest text-rr-dark">{member ? MEMBER_LABEL : OFFER.badge}</span>
+            <span className="text-sm font-bold text-white">{member ? `${centsMoney(MEMBER_PRICE * 100)} for Royals Academy members until ${OFFER.deadlineLabel}. Then ${centsMoney(PRICE * 100)}.` : `2027 at 2026 prices until ${OFFER.deadlineLabel}.`}<Tbc /></span>
             <button type="button" data-cta onClick={toForm} className="text-sm font-black uppercase tracking-widest text-rr-light-pink underline underline-offset-4 hover:text-white">{CTA}</button>
         </div>
     </div>
-) : null);
+    ) : null;
+};
 
 // The call to action that closes every section.
 const SectionCta = ({ className = '', center = false }) => (
@@ -499,7 +504,10 @@ const News = () => (
     </div>
 );
 
-const Price = () => (
+const Price = () => {
+    const { member } = useMember();
+    const memberLive = member && offerLive();
+    return (
     <section className="relative overflow-hidden py-20 sm:py-28" style={GRADIENT}>
         <img src={LION} alt="" aria-hidden="true" className="pointer-events-none absolute -left-10 top-1/2 h-[110%] w-auto -translate-y-1/2 opacity-[0.10]" />
         <div className="relative mx-auto grid max-w-6xl gap-10 px-5 sm:grid-cols-2 sm:px-8">
@@ -508,17 +516,18 @@ const Price = () => (
                 {offerLive() ? (
                     <>
                         <H2 className="mt-4">{OFFER.headline[0]} <span className="text-rr-pink">{OFFER.headline[1]}</span></H2>
-                        <p className="mt-5 max-w-md text-base font-semibold leading-relaxed text-white/90">{OFFER.body}</p>
-                        <p className="mt-4 text-sm font-black uppercase tracking-widest text-white">Early bird offer ends {OFFER.deadlineLabel}</p>
+                        <p className="mt-5 max-w-md text-base font-semibold leading-relaxed text-white/90">{memberLive ? `${MEMBER_LABEL}: ${centsMoney(MEMBER_PRICE * 100)} for current and previous Royals Academy participants, then ${centsMoney(PRICE * 100)}. Pay in full and get a free cap, training shirt and shorts, or pay a $1,000 deposit and the rest monthly up to June.` : OFFER.body}</p>
+                        <p className="mt-4 text-sm font-black uppercase tracking-widest text-white">{memberLive ? MEMBER_LABEL : 'Early bird offer'} ends {OFFER.deadlineLabel}</p>
                     </>
                 ) : <H2 className="mt-4">One price. Everything in it.</H2>}
             </div>
             <div className="rounded-3xl border border-white/20 bg-rr-navy/75 p-7 backdrop-blur-sm sm:p-9">
                 <p className="text-xs font-black uppercase tracking-widest text-rr-light-pink">{PROGRAM.name} {PROGRAM.year}, per player</p>
-                <p className="mt-2 text-6xl font-black leading-none text-white sm:text-7xl">$2,995</p>
-                <p className="mt-2 text-sm font-bold text-white/80">incl. GST. The 2026 price, held for 2027.</p>
+                {memberLive && <p className="mt-3 inline-block rounded bg-amber-300 px-2 py-0.5 text-[11px] font-black uppercase tracking-widest text-rr-dark">{MEMBER_LABEL}</p>}
+                <p className="mt-2 text-6xl font-black leading-none text-white sm:text-7xl">{centsMoney((memberLive ? MEMBER_PRICE : PRICE) * 100)}</p>
+                <p className="mt-2 text-sm font-bold text-white/80">{memberLive ? `incl. GST. For current and previous Royals Academy participants, until ${OFFER.deadlineLabel}. Then ${centsMoney(PRICE * 100)}.` : 'incl. GST. The 2026 price, held for 2027.'}</p>
                 <div className="mt-6 space-y-3 border-t border-white/15 pt-6">
-                    {plansFor().map((p) => (
+                    {plansFor(undefined, { member }).map((p) => (
                         <div key={p.id} className={`rounded-2xl px-4 py-3 ${p.id === 'full' ? 'bg-rr-pink/20 ring-1 ring-rr-pink' : 'bg-white/10'}`}>
                             <p className="flex items-baseline justify-between gap-3 text-sm font-black uppercase tracking-wider text-white">{p.label}<span className="tabular-nums">{centsMoney(p.totalCents)}</span></p>
                             <p className="mt-1 text-xs font-semibold text-white/85">
@@ -541,7 +550,8 @@ const Price = () => (
             </div>
         </div>
     </section>
-);
+    );
+};
 
 const Faq = () => {
     const [open, setOpen] = useState(null);

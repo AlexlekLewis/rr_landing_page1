@@ -139,7 +139,7 @@ export const ENTRY = {
     title: ['A benchmark', 'to get in.'],
     points: [
         { k: 'Ages', v: '10 to 25' },
-        { k: 'Venues and days', v: 'West: M9 Sports Centre, Ravenhall, on Monday or Wednesday night, Saturday or Sunday. Mickleham Indoor Sports Centre, Mickleham, on Tuesday or Thursday night. Elite Cricket Centre, Hallam, days to be confirmed. Choose your preferred venue and day; the RRA Melbourne team will endeavour to give you your preferred time.' },
+        { k: 'Venues and sessions', v: 'One weeknight and one weekend session a week. West: M9 Sports Centre, Ravenhall, Monday or Wednesday night, Saturday or Sunday. North: Mickleham Indoor Sports Centre, Tuesday or Thursday night (weekend session at Ravenhall or Hallam). South-East: Elite Cricket Centre, Hallam, Tuesday or Thursday night 5:30 to 9:30pm, Saturday or Sunday afternoon 2 to 6pm. Choose your preferred venue and sessions; preferences are subject to final availability, and the RRA Melbourne team will endeavour to give you your preferred time.' },
         { k: 'Minimum playing standard', v: 'VMCU / Country representative cricket or higher, or senior club cricket at Premier, Sub-District or association 2nd XI level and up' },
         { k: 'At sign-up', v: 'Each participant nominates where they have played: their club, highest representative level and highest club grade' },
         { k: 'Reviewed', v: 'Our coaching team reviews every participant against the benchmark' },
@@ -198,7 +198,7 @@ export const INSIDE = {
         { label: 'Length', value: '12 weeks' },
         { label: 'Starts', value: 'Tuesday 13 April 2027' },
         { label: 'Contact time', value: '4 hours a week', tbc: true },
-        { label: 'Sessions', value: 'Weeknights and weekends, at three venues' },
+        { label: 'Sessions', value: 'One weeknight and one weekend session a week, at three venues' },
     ],
 };
 
@@ -281,11 +281,11 @@ export const WHY = {
     access: {
         problem: 'Too far to travel?',
         answer: 'Not any more.',
-        body: 'Three venues across Melbourne. Weeknights and weekends.',
+        body: 'Three venues across Melbourne. One weeknight and one weekend session, at times that suit you.',
         venues: [
             { region: 'West', place: 'M9 Sports Centre, Ravenhall', days: 'Mon & Wed nights \u00b7 Sat \u00b7 Sun' },
             { region: 'North', place: 'Mickleham Indoor Sports Centre', days: 'Tue & Thu nights' },
-            { region: 'South-East', place: 'Elite Cricket Centre, Hallam', days: 'Days to be confirmed' },
+            { region: 'South-East', place: 'Elite Cricket Centre, Hallam', days: 'Tue & Thu nights \u00b7 Sat & Sun afternoons' },
         ],
     },
     answer: 'Said yes? The Elite Program is built for you.',
@@ -369,7 +369,7 @@ export const FAQS = [
     { q: 'Can I pay in instalments?', a: 'Yes. Pay a $1,000 deposit today, then the rest in equal monthly payments on the 1st of each month, with the last one on 1 June 2027. Paying by instalments costs $150 more ($3,145 incl. GST in total). The payments come off the card you book with, automatically, and stop after the last one.' },
     { q: 'Who is the Elite Program for?', a: 'Participants aged 10 to 25 who meet the program’s playing standard and want to become modern all-format players. Participants 18 and over book for themselves; under 18, a parent or guardian books.' },
     { q: 'What is the playing standard?', a: 'The minimum playing standard is VMCU / Country representative cricket or higher, or senior club cricket at Premier, Sub-District or association 2nd XI level and up. At sign-up each participant nominates where they have played, and our coaching team reviews every participant against this benchmark. If a participant isn’t yet at this standard, we reserve the right to recommend a more suitable Royals program, or, if they’d prefer not to continue, to refund the program fee less a $50 administration fee.' },
-    { q: 'Where and when is it?', a: 'The program runs for 12 weeks from Tuesday 13 April 2027. In the West, at M9 Sports Centre in Ravenhall, sessions run on Monday and Wednesday nights, Saturdays and Sundays. At Mickleham Indoor Sports Centre they run on Tuesday and Thursday nights. Days at Elite Cricket Centre in Hallam are still being set. When you book, choose your preferred venue and day: the RRA Melbourne team will endeavour to give you your preferred time, and we will confirm your day and time before the program starts.' },
+    { q: 'Where and when is it?', a: 'The program runs for 12 weeks from Tuesday 13 April 2027. Each week is one weeknight and one weekend session. In the West, at M9 Sports Centre in Ravenhall, sessions run on Monday and Wednesday nights, Saturdays and Sundays. At Mickleham Indoor Sports Centre they run on Tuesday and Thursday nights, with the weekend session at Ravenhall or Hallam. At Elite Cricket Centre in Hallam they run on Tuesday and Thursday nights from 5:30 to 9:30pm, and Saturday and Sunday afternoons from 2 to 6pm. When you book, choose your preferred weeknight and weekend session. Preferences are subject to final availability: the RRA Melbourne team will endeavour to give you your preferred time, and we will confirm your sessions before the program starts.' },
     { q: 'What if a participant misses a week?', a: 'Tell your coach as early as you can and we will help the participant catch up.' },
     { q: 'What is the refund policy?', a: 'Our Terms & Conditions set out refunds and changes. Nothing in them limits your rights under the Australian Consumer Law.' },
     { q: 'What does a participant need?', a: 'Their own cricket gear and the Royals Academy training shirt. Pay in full and the shirt, shorts and cap are free; on instalments the shirt is $29.95 incl. GST if they need one.' },

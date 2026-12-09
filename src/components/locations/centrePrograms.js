@@ -179,7 +179,7 @@ const eliteProgram = (slug, now) => {
         facts: [
             { k: 'Ages', v: ELITE.ages.replace(/^Ages /, '') },
             { k: 'Starts', v: `${ELITE.startShort} · ${ELITE.weeks} weeks` },
-            { k: 'At this centre', v: `${venue.venue}, ${venue.name}. Session days and times to be confirmed.` },
+            { k: 'At this centre', v: `${venue.venue}, ${venue.name}. ${venue.sessions.length ? `${venue.sessions.map((d) => (d.time ? `${d.label} ${d.time}` : d.label)).join(', ')}. One weeknight and one weekend session a week${venue.sessions.some((d) => d.slug === 'sat' || d.slug === 'sun') ? '' : ' (weekends at Ravenhall or Hallam)'}.` : 'Session days and times to be confirmed.'}` },
             early
                 ? { k: 'Early bird', v: `${eliteMoney(ELITE_PRICE)} incl. GST, or a ${eliteMoney(ELITE_DEPOSIT)} deposit and the rest monthly` }
                 : { k: 'Price', v: 'See the program page' },

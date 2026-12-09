@@ -1,5 +1,6 @@
-import { describe, it, expect } from 'vitest';
-import { plansFor, planFor, INSTALMENT_DATES, PRICE, DEPOSIT, INSTALMENT_EXTRA } from './eliteProgram2027.js';
+import { describe, it, expect, vi } from 'vitest';
+import { plansFor, planFor, INSTALMENT_DATES, PRICE, DEPOSIT, INSTALMENT_EXTRA, MEMBER_PRICE, weekendOptionsFor, preferenceLine } from './eliteProgram2027.js';
+import { isMemberCode } from '../../api/_lib/eliteMember.js';
 import { validateBooking } from '../../api/elite-program-book.js';
 import { buildStripeSession } from '../../api/_lib/eliteProgram.js';
 import { eliteRow, ELITE_HEADERS } from '../../api/sync-program-signups.js';
@@ -39,7 +40,7 @@ describe('Elite Program 2027 plans (Andy, 4 Dec 2026)', () => {
 describe('Elite Program 2027 server checks', () => {
     const ok = {
         parent_name: 'Pat Parent', email: 'pat@example.com', phone: '0400 000 000',
-        player_first_name: 'Sam', player_last_name: 'Player', player_age: '13', venue: 'mickleham', preferred_session: 'tue',
+        player_first_name: 'Sam', player_last_name: 'Player', player_age: '13', venue: 'mickleham', preferred_session: 'tue', preferred_weekend: 'sat', preferred_weekend_venue: 'ravenhall',
         club: 'Greenvale Kangaroos', club_grade_code: 'SD1', club_grade: 'Sub-District 1st XI', accept_playing_standard: true,
         plan: 'full', shirt: { has: 'yes', size: '' }, free_shirt_size: '28', shorts_size: '12–14',
         consents: { accept_terms: true, accept_player_code: true, accept_parent_code: true, accept_social_media: true },
@@ -51,20 +52,54 @@ describe('Elite Program 2027 server checks', () => {
     });
 
     it('participants can choose any of the three venues (Andy, 4 Dec 2026)', () => {
-        const day = { ravenhall: 'mon', mickleham: 'tue', hallam: '' };
-        for (const venue of ['ravenhall', 'mickleham', 'hallam']) expect(validateBooking({ ...ok, venue, preferred_session: day[venue] }).errors).toEqual({});
+        const pick = { ravenhall: ['mon', 'sat', 'ravenhall'], mickleham: ['tue', 'sat', 'ravenhall'], hallam: ['thu', 'sun', 'hallam'] };
+        for (const venue of Object.keys(pick)) {
+            const [wd, we, wv] = pick[venue];
+            expect(validateBooking({ ...ok, venue, preferred_session: wd, preferred_weekend: we, preferred_weekend_venue: wv }).errors).toEqual({});
+        }
         expect(validateBooking({ ...ok, venue: 'perth' }).errors.venue).toBeTruthy();
     });
 
-    it('preferred day: West Mon/Wed nights + Sat/Sun, Mickleham Tue/Thu nights (Andy, 8 Dec 2026)', () => {
-        for (const d of ['mon', 'wed', 'sat', 'sun']) expect(validateBooking({ ...ok, venue: 'ravenhall', preferred_session: d }).errors).toEqual({});
-        for (const d of ['tue', 'thu']) expect(validateBooking({ ...ok, venue: 'mickleham', preferred_session: d }).errors).toEqual({});
-        expect(validateBooking({ ...ok, venue: 'mickleham', preferred_session: 'mon' }).errors.preferred_session).toBeTruthy();
-        expect(validateBooking({ ...ok, venue: 'ravenhall', preferred_session: '' }).errors.preferred_session).toBeTruthy();
-        // Hallam's days aren't set: no day needed, and any sent is dropped.
-        const h = validateBooking({ ...ok, venue: 'hallam', preferred_session: 'mon' });
-        expect(h.errors).toEqual({});
-        expect(h.clean.preferred_session).toBeNull();
+    it('one weeknight + one weekend session (Andy, 9 Dec 2026); Hallam Tue/Thu nights + Sat/Sun afternoons', () => {
+        for (const d of ['mon', 'wed']) expect(validateBooking({ ...ok, venue: 'ravenhall', preferred_session: d, preferred_weekend: 'sun', preferred_weekend_venue: 'ravenhall' }).errors).toEqual({});
+        for (const d of ['tue', 'thu']) expect(validateBooking({ ...ok, venue: 'hallam', preferred_session: d, preferred_weekend: 'sat', preferred_weekend_venue: 'hallam' }).errors).toEqual({});
+        // A weekend day is not a weeknight, and a weeknight is not a weekend session.
+        expect(validateBooking({ ...ok, venue: 'ravenhall', preferred_session: 'sat' }).errors.preferred_session).toBeTruthy();
+        expect(validateBooking({ ...ok, venue: 'hallam', preferred_session: 'tue', preferred_weekend: 'thu', preferred_weekend_venue: 'hallam' }).errors.preferred_weekend).toBeTruthy();
+        // Both are required.
+        expect(Object.keys(validateBooking({ ...ok, preferred_session: '', preferred_weekend: '' }).errors).sort()).toEqual(['preferred_session', 'preferred_weekend']);
+        // Mickleham has no weekend sessions: its weekend is at Ravenhall or Hallam, never "Mickleham Saturday".
+        expect(weekendOptionsFor('mickleham').map((o) => `${o.venue}:${o.slug}`)).toEqual(['ravenhall:sat', 'ravenhall:sun', 'hallam:sat', 'hallam:sun']);
+        expect(validateBooking({ ...ok, venue: 'mickleham', preferred_session: 'tue', preferred_weekend: 'sat', preferred_weekend_venue: 'mickleham' }).errors.preferred_weekend).toBeTruthy();
+        expect(preferenceLine({ venue: 'hallam', preferred_session: 'tue', preferred_weekend: 'sat', preferred_weekend_venue: 'hallam' }))
+            .toBe('Tuesday night, 5:30–9:30pm (Hallam) + Saturday afternoon, 2–6pm (Hallam)');
+    });
+
+    it('member early bird: $2,599 with a valid members\' code until 31 Dec, then $2,995 (Andy, 9 Dec 2026)', () => {
+        const dec = new Date('2026-12-10T00:00:00Z');
+        const jan = new Date('2027-01-02T00:00:00Z');
+        expect(planFor('full', dec, { member: true }).totalCents).toBe(MEMBER_PRICE * 100);
+        expect(planFor('full', dec, { member: true }).memberRate).toBe(true);
+        expect(planFor('instalments', dec, { member: true }).totalCents).toBe((MEMBER_PRICE + INSTALMENT_EXTRA) * 100);
+        expect(planFor('full', dec).totalCents).toBe(PRICE * 100);
+        expect(planFor('full', jan, { member: true }).totalCents).toBe(PRICE * 100);
+        expect(planFor('full', jan, { member: true }).memberRate).toBe(false);
+        expect(isMemberCode('royals-k7p4q')).toBe(true);
+        expect(isMemberCode('ROYALS-K7P4Q ')).toBe(true);
+        expect(isMemberCode('guess')).toBe(false);
+        expect(isMemberCode('')).toBe(false);
+    });
+
+    it('the members\' code is checked by the server: no code, no member rate, and a member must name their program', () => {
+        vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-10T00:00:00Z'));
+        try {
+            expect(validateBooking({ ...ok, member_code: 'wrong', member_program: 'x' }).clean.member_rate).toBe(false);
+            expect(validateBooking({ ...ok, member_code: 'wrong', member_program: 'x' }).clean.member_program).toBeNull();
+            const m = validateBooking({ ...ok, member_code: 'royals-k7p4q' });
+            expect(m.clean.member_rate).toBe(true);
+            expect(m.errors.member_program).toBeTruthy();
+            expect(validateBooking({ ...ok, member_code: 'royals-k7p4q', member_program: 'Elite Program 2026' }).errors).toEqual({});
+        } finally { vi.useRealTimers(); }
     });
 
     it('ages 10 to 25; 18+ book for themselves and skip the Parent/Guardian Code; the playing standard is required', () => {
