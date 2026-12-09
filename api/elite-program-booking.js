@@ -38,9 +38,13 @@ export default async function handler(req, res) {
         playerFirst: row.player_first_name,
         parentFirst: String(row.parent_name).split(' ')[0],
         venue: row.venue,
+        preferredSession: row.preferred_session || '',
+        preferredWeekend: row.preferred_weekend || '',
+        preferredWeekendVenue: row.preferred_weekend_venue || '',
         plan: row.plan,
         schedule: row.schedule,
         programTotalCents: row.program_total_cents,
+        memberRate: Boolean(row.member_rate),
         kitLine: shirtLine(row),
         amountPaidCents: row.amount_paid_cents,
     });

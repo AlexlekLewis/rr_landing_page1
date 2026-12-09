@@ -2,7 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowRight, ChevronLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import RegisterInterest from '../home-v2/RegisterInterest';
 import { supabase } from '../../lib/supabase';
+import { ROUTE as ELITE_ROUTE, earlyBirdLive } from '../../lib/eliteProgram2027';
 import { PROGRAM_ROW as LP_JR_DAY_ROW, LP_JR_DAY_ROUTE, lpJrDayOpen } from '../lower-plenty-junior-royals-day/lpJrDayPromo';
 import { utmSearchParams } from '../../lib/attribution';
 import { track } from '../../lib/metaPixel';
@@ -13,7 +15,7 @@ const GENDER_OPTIONS = ['Male Cricket', 'Female Cricket', 'No Preference'];
 
 // Same rule as the home-page hero list: no urgency claim unless it is true today,
 // and nothing that lands on a page without the site's navigation. Elite Program
-// removed Aug 2026 — /elite-royals is the closed Power Game page and has no Navbar.
+// 2027 added 9 Dec 2026 (open intake; /elite-royals has the Navbar).
 // Kept in step with the Navbar dropdown, the home hero list and the What's On
 // modal — same programs, same order (26 Sep 2026).
 // The open age trial and the junior sessions with Sid came off 16 Oct 2026
@@ -22,6 +24,7 @@ const GENDER_OPTIONS = ['Male Cricket', 'Female Cricket', 'No Preference'];
 // 9:00pm (lpJrDayOpen). REVIEW 26 OCT 2026 — delete it and its import.
 const PROGRAMS = [
     ...(lpJrDayOpen() ? [{ label: LP_JR_DAY_ROW.heroLabel, route: LP_JR_DAY_ROUTE, urgency: LP_JR_DAY_ROW.drawerUrgency }] : []),
+    { label: 'Elite Program 2027', route: ELITE_ROUTE, urgency: earlyBirdLive() ? 'Ages 10 to 25 — 12 weeks from Tue 13 April 2027. Early bird: 2027 at the 2026 price until 31 Dec' : 'Ages 10 to 25 — 12 weeks from Tue 13 April 2027' },
     { label: 'Spin Club', route: '/spin-club', urgency: 'Spin bowlers 10 to 25 — every Wednesday at Mickleham and Cranbourne North, $60 a week incl. GST' },
     { label: 'Performance Squads', route: '/performance-squads', urgency: 'Register your interest for the next intake' },
     { label: 'Junior Royals', route: '/junior-royals', urgency: 'Join any week — Mondays at Mickleham, Wednesdays at Cranbourne North, 5–7pm, $44.95 a week incl. GST' },
@@ -119,78 +122,6 @@ const PathBuy = ({ onBack }) => (
 );
 
 // PATH 2 — Upcoming Programs
-const PathUpcoming = ({ onBack, onSuccess }) => {
-    const [form, setForm] = useState({ name: '', email: '', phone: '', age_group: '', skill_level: '', postcode: '', gender_preference: '', questions: '' });
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState('');
-
-    const set = (k) => (e) => setForm(f => ({ ...f, [k]: e.target.value }));
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setLoading(true);
-        setError('');
-        try {
-            const params = utmSearchParams();
-            const { error: err } = await supabase.from('upcoming_program_interest').insert([{
-                ...form,
-                utm_source: params.get('utm_source') || null,
-                utm_medium: params.get('utm_medium') || null,
-                utm_campaign: params.get('utm_campaign') || null,
-                page_referrer: document.referrer || null,
-            }]);
-            if (err) throw err;
-            track('Lead', { content_name: 'Home register: upcoming programs', content_category: 'upcoming-program-interest' });
-            onSuccess('We\'ll be in touch as soon as new programs are announced. Our team will match you to the right opportunity.');
-        } catch {
-            setError('Something went wrong. Please try again or email us directly.');
-        }
-        setLoading(false);
-    };
-
-    return (
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
-            <button type="button" onClick={onBack} className="flex items-center gap-1 text-xs font-bold text-rr-charcoal/60 hover:text-rr-pink uppercase tracking-widest transition-colors mb-2">
-                <ChevronLeft className="w-3 h-3" /> Back
-            </button>
-            <h3 className="text-xl font-black text-rr-dark uppercase tracking-wide mb-1">Register for Upcoming Programs</h3>
-            <p className="text-sm text-rr-charcoal font-medium mb-4">Be first to know when new programs launch. We'll match you based on your details.</p>
-
-            <InputField label="Full Name" value={form.name} onChange={set('name')} placeholder="Your name" required />
-            <InputField label="Email" type="email" value={form.email} onChange={set('email')} placeholder="your@email.com" required />
-            <InputField label="Phone" type="tel" value={form.phone} onChange={set('phone')} placeholder="04XX XXX XXX" />
-            <div className="grid grid-cols-2 gap-3">
-                <SelectField label="Age Group" value={form.age_group} onChange={set('age_group')} options={AGE_GROUPS} />
-                <SelectField label="Skill Level" value={form.skill_level} onChange={set('skill_level')} options={SKILL_LEVELS} />
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-                <InputField label="Postcode" value={form.postcode} onChange={set('postcode')} placeholder="3000" />
-                <SelectField label="Cricket Type" value={form.gender_preference} onChange={set('gender_preference')} options={GENDER_OPTIONS} />
-            </div>
-            <div>
-                <label className="block text-xs font-bold text-rr-charcoal uppercase tracking-widest mb-1.5">Any Questions?</label>
-                <textarea
-                    value={form.questions}
-                    onChange={set('questions')}
-                    placeholder="Ask us anything..."
-                    rows={3}
-                    className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm font-medium text-rr-dark placeholder:text-slate-400 focus:outline-none focus:border-rr-pink transition-colors resize-none"
-                />
-            </div>
-
-            {error && <p className="text-red-500 text-xs font-medium">{error}</p>}
-
-            <button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-rr-pink hover:bg-rr-light-pink disabled:opacity-60 text-white font-bold uppercase tracking-widest py-4 rounded-full transition-all duration-300 hover:shadow-[0_0_20px_rgba(229,6,149,0.4)] text-sm"
-            >
-                {loading ? 'Submitting...' : 'Register Interest'}
-            </button>
-        </form>
-    );
-};
-
 // PATH 3 — More Information
 const PathMoreInfo = ({ onBack, onSuccess }) => {
     const [form, setForm] = useState({ name: '', email: '', phone: '', age_group: '', skill_level: '', postcode: '', gender_preference: '', looking_for: '' });
@@ -324,7 +255,15 @@ const RegisterDrawer = ({ isOpen, onClose }) => {
                         ) : path === 'buy' ? (
                             <PathBuy onBack={() => setPath(null)} />
                         ) : path === 'upcoming' ? (
-                            <PathUpcoming onBack={() => setPath(null)} onSuccess={handleSuccess} />
+                            // The same form as the home page's "Can't find what you need?" (Andy, 9 Dec 2026)
+                            <div className="p-6">
+                                <button type="button" onClick={() => setPath(null)} className="flex items-center gap-1 text-xs font-bold text-rr-charcoal/60 hover:text-rr-pink uppercase tracking-widest transition-colors mb-3">
+                                    <ChevronLeft className="w-3 h-3" /> Back
+                                </button>
+                                <h3 className="text-xl font-black text-rr-dark uppercase tracking-wide mb-1">Can't find what you need?</h3>
+                                <p className="text-sm text-rr-charcoal/70 mb-5">Tell us what you want and where you live. You'll be first to know when it opens near you.</p>
+                                <RegisterInterest source="drawer" compact />
+                            </div>
                         ) : path === 'info' ? (
                             <PathMoreInfo onBack={() => setPath(null)} onSuccess={handleSuccess} />
                         ) : (

@@ -1,20 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Check, Play } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Check, Play, MapPin, Star } from 'lucide-react';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
 import PartnerStack from '../power-game/PartnerStack';
 import StickyCTA from '../performance-squads/StickyCTA';
 import usePageAnalytics from '../../hooks/usePageAnalytics';
 import EliteForm from './EliteForm';
-import { plansFor, instalmentLine, INSTALMENT_EXTRA, money as centsMoney } from '../../lib/eliteProgram2027';
+import { plansFor, instalmentLine, INSTALMENT_EXTRA, money as centsMoney, MEMBER_LABEL, MEMBER_DEFINITION, MEMBER_PRICE, PRICE, COACHING_HOURS, perHour, VENUES, PREFERENCE_RULE } from '../../lib/eliteProgram2027';
+import { SMS_NUMBER, SMS_DISPLAY } from '../../lib/academyContact';
+import useMember from './useMember';
 import Tbc from './ui';
-import Carousel from './Carousel';
 import PromoCarousel from './PromoCarousel';
 import HomeNews from '../news/HomeNews';
+import HomeMedia from '../home-page/HomeMedia';
 import { LEADERS, TEAM } from '../home-v2/homeV2Data';
+import { ELITE_EXTRA_COACHES } from './eliteData';
 import {
     ROUTE, DRAFT, PROGRAM, CTA, OFFER, offerLive, PROOF, PROOF_NOTE, PILLARS, PILLARS_HEADING,
-    COACHES, INCLUDED, FAQS, FINAL, PROMO_SLIDES, NEWS, ENTRY, HIGHLIGHTS, DEMANDS, FILM, QUESTIONS,
+    COACHES, INCLUDED, FAQS, FINAL, PROMO_SLIDES, NEWS, ENTRY, HIGHLIGHTS, HIGHLIGHTS_HEAD, VOICES, DEMANDS, FILM, WHY,
 } from './eliteData';
 
 // ─────────────────────────────────────────────────────────────
@@ -29,8 +32,7 @@ import {
 // ./eliteData.js, written in the words of the Elite Program 2027 film.
 //
 // Look: dark navy with the navy → blue → pink gradient, solid white type with
-// Royals Pink words, the trumpeting lion used large, and one diagonal line that
-// runs behind every section.
+// Royals Pink words and the trumpeting lion used large. No diagonal lines (Andy, 9 Dec 2026).
 // ─────────────────────────────────────────────────────────────
 
 const SECTIONS = ['hero', 'proof', 'film', 'news', 'highlights', 'demands', 'coaches', 'entry', 'price', 'register-pay', 'faq', 'final'];
@@ -46,14 +48,6 @@ const Btn = ({ children, className = '', ...p }) => (
     </button>
 );
 
-// The line in the background: one thin diagonal, pink into blue, crossing each section.
-const Line = ({ flip = false }) => (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className={`absolute left-[-20%] top-1/2 h-[3px] w-[140%] ${flip ? 'rotate-[9deg]' : '-rotate-[9deg]'}`}
-            style={{ backgroundImage: 'linear-gradient(90deg, rgba(225,31,143,0) 0%, #E11F8F 30%, #1226AA 70%, rgba(18,38,170,0) 100%)' }} />
-    </div>
-);
-
 const Eyebrow = ({ children }) => <p className="text-xs font-black uppercase tracking-[0.28em] text-rr-pink">{children}</p>;
 const H2 = ({ children, className = '' }) => <h2 className={`text-4xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-6xl ${className}`}>{children}</h2>;
 
@@ -66,15 +60,19 @@ const OfferBadge = ({ dark = false }) => (offerLive() ? (
 ) : null);
 
 // Thin bar under the navigation: the early bird offer and the button, always first.
-const EarlyBirdBar = () => (offerLive() ? (
-    <div className="relative z-10 border-b-2 border-rr-pink bg-rr-navy">
+// Members' link (?member=…, Andy 9 Dec 2026): the bar shows the member early bird instead.
+const EarlyBirdBar = () => {
+    const { member } = useMember();
+    return offerLive() ? (
+    <div className="relative z-10 border-b-2 border-rr-pink bg-rr-navy" data-member-bar={member || undefined}>
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 py-3 text-center">
-            <span className="rounded bg-amber-300 px-2 py-0.5 text-[11px] font-black uppercase tracking-widest text-rr-dark">{OFFER.badge}</span>
-            <span className="text-sm font-bold text-white">2027 at 2026 prices until {OFFER.deadlineLabel}.<Tbc /></span>
+            <span className="rounded bg-amber-300 px-2 py-0.5 text-[11px] font-black uppercase tracking-widest text-rr-dark">{member ? MEMBER_LABEL : OFFER.badge}</span>
+            <span className="text-sm font-bold text-white">{member ? `${centsMoney(MEMBER_PRICE * 100)} for Royals Academy members until ${OFFER.deadlineLabel}. Then ${centsMoney(PRICE * 100)}.` : `2027 at 2026 prices until ${OFFER.deadlineLabel}.`}<Tbc /></span>
             <button type="button" data-cta onClick={toForm} className="text-sm font-black uppercase tracking-widest text-rr-light-pink underline underline-offset-4 hover:text-white">{CTA}</button>
         </div>
     </div>
-) : null);
+    ) : null;
+};
 
 // The call to action that closes every section.
 const SectionCta = ({ className = '', center = false }) => (
@@ -108,51 +106,80 @@ const Proof = () => (
     </section>
 );
 
-// One carousel of the best of the program: photos, short clips (muted, looping while on
-// screen) and the interviews (with sound, tap to play).
-const Clip = ({ h }) => {
-    const ref = useRef(null);
-    useEffect(() => {
-        const el = ref.current;
-        if (!el || typeof IntersectionObserver === 'undefined') return undefined;
-        const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) el.play().catch(() => {}); else el.pause(); }, { threshold: 0.6 });
-        io.observe(el);
-        return () => io.disconnect();
-    }, []);
-    return <video ref={ref} className="h-full w-full object-cover" muted loop playsInline preload="none" poster={h.poster} aria-label={h.caption}><source src={h.src} type="video/mp4" /></video>;
-};
-const HighlightSlide = ({ h }) => (
-    <figure>
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-black sm:aspect-[4/3]">
-            {h.type === 'photo' && <img src={h.src} alt={h.caption} loading="lazy" className="h-full w-full object-cover" />}
-            {h.type === 'clip' && <Clip h={h} />}
-            {h.type === 'interview' && (
-                <video data-elite-video className="h-full w-full object-cover" controls playsInline preload="none" poster={h.poster}
-                    onPlay={(e) => document.querySelectorAll('[data-elite-video]').forEach((el) => { if (el !== e.currentTarget) el.pause(); })}>
-                    <source src={h.src} type="video/mp4" />
-                </video>
-            )}
-            {h.type !== 'photo' && (
-                <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-rr-dark/70 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-white">
-                    <Play className="h-3 w-3 fill-white" />{h.type === 'interview' ? 'Interview' : 'Clip'}
-                </span>
-            )}
-        </div>
-        <figcaption className="mt-3 text-sm font-black uppercase tracking-wide text-white">{h.caption}</figcaption>
-    </figure>
-);
+
+// HIGHLIGHTS in the site's standard photo + video carousel (Andy, 9 Dec 2026).
 const Highlights = () => (
-    <section className="bg-rr-dark py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <Eyebrow>Inside the 12-week program</Eyebrow>
-            <H2 className="mt-4 mb-10">See the <span className="text-rr-pink">Elite Program</span></H2>
-            <Carousel label="Elite Program highlights" slideClass="w-[82%] sm:w-[46%] lg:w-[36%]">
-                {HIGHLIGHTS.map((h) => <HighlightSlide key={h.src} h={h} />)}
-            </Carousel>
-            <SectionCta />
-        </div>
-    </section>
+    <div>
+        <HomeMedia items={HIGHLIGHTS} idPrefix="elite-highlights" eyebrow={HIGHLIGHTS_HEAD.eyebrow}
+            title={<>{HIGHLIGHTS_HEAD.title[0]} <span className="text-rr-pink">{HIGHLIGHTS_HEAD.title[1]}</span></>}
+            intro="Real sessions from the 2026 program." label="Elite Program photos and videos" sectionClass="pt-16 md:pt-20 pb-6 bg-white" />
+        <div className="bg-white pb-16"><div className="mx-auto max-w-6xl px-6"><SectionCta className="!mt-0" /></div></div>
+    </div>
 );
+
+// VOICES (Andy, 9 Dec 2026: "more visual pop ... neat, concise, but really professional"): the
+// rating up front with stars, then every quote as a card in a swipeable row. Nothing rotates, so a
+// skim reader sees three quotes at once on a laptop and can swipe on a phone.
+const Stars = ({ score, className = 'h-6 w-6' }) => (
+    <span className="inline-flex gap-1" role="img" aria-label={`${score} out of 5 stars`}>
+        {[0, 1, 2, 3, 4].map((k) => {
+            const fill = Math.max(0, Math.min(1, score - k));
+            return (
+                <span key={k} className={`relative inline-block ${className}`}>
+                    <Star className="absolute inset-0 h-full w-full text-white/25" fill="currentColor" strokeWidth={0} />
+                    <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
+                        <Star className={`h-full ${className.split(' ').find((c) => c.startsWith('w-'))} text-amber-300`} fill="currentColor" strokeWidth={0} />
+                    </span>
+                </span>
+            );
+        })}
+    </span>
+);
+
+const Voices = () => {
+    const row = useRef(null);
+    const nudge = (dir) => { const el = row.current; if (el) el.scrollBy({ left: dir * el.clientWidth * 0.9, behavior: 'smooth' }); };
+    return (
+        <section className="relative overflow-hidden bg-rr-dark py-16 sm:py-24" data-voices>
+            <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-0 h-[28rem] w-[28rem] rounded-full bg-rr-pink/25 blur-[120px]" />
+            <div aria-hidden="true" className="pointer-events-none absolute -right-40 bottom-0 h-[24rem] w-[24rem] rounded-full bg-blue-600/25 blur-[120px]" />
+            <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+                <div className="flex flex-wrap items-end justify-between gap-8">
+                    <div className="flex items-center gap-5 sm:gap-7">
+                        <p className="text-7xl font-black leading-none tracking-tighter text-white sm:text-8xl">{VOICES.stat.score}<span className="text-3xl text-white/50 sm:text-4xl">/5</span></p>
+                        <div>
+                            <Stars score={VOICES.stat.score} className="h-6 w-6 sm:h-7 sm:w-7" />
+                            <p className="mt-2 max-w-[15rem] text-xs font-black uppercase leading-snug tracking-[0.18em] text-white/75">{VOICES.stat.label}</p>
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-4">
+                        <H2 className="!text-3xl sm:!text-4xl">{VOICES.title[0]} <span className="text-rr-pink">{VOICES.title[1]}</span></H2>
+                        <div className="hidden shrink-0 gap-2 md:flex">
+                            <button type="button" onClick={() => nudge(-1)} aria-label="Previous quotes" className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition hover:bg-rr-pink"><ChevronLeft className="h-5 w-5" /></button>
+                            <button type="button" onClick={() => nudge(1)} aria-label="More quotes" className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition hover:bg-rr-pink"><ChevronRight className="h-5 w-5" /></button>
+                        </div>
+                    </div>
+                </div>
+                <ul ref={row} className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 sm:scroll-px-8 [scrollbar-width:none] sm:-mx-8 sm:px-8 [&::-webkit-scrollbar]:hidden" aria-label="Quotes from 2026 players and parents">
+                    {VOICES.quotes.map((q) => {
+                        const parent = /parent/i.test(q.by);
+                        return (
+                            <li key={q.text} className="flex w-[85%] shrink-0 snap-start flex-col rounded-3xl bg-white p-6 shadow-2xl shadow-black/30 sm:w-[46%] sm:p-7 lg:w-[calc((100%-2rem)/3)]">
+                                <span aria-hidden="true" className="font-serif text-6xl font-black leading-[0.6] text-rr-pink">{'\u201c'}</span>
+                                <p className="mt-4 flex-1 text-lg font-bold leading-snug text-rr-dark">{q.text}</p>
+                                <div className="mt-6 flex items-center justify-between gap-3 border-t border-black/10 pt-4">
+                                    <span className={`rounded-full px-3 py-1 text-[11px] font-black uppercase tracking-widest text-white ${parent ? 'bg-blue-700' : 'bg-rr-pink'}`}>{parent ? 'Parent' : 'Player'}</span>
+                                    <span className="text-[11px] font-black uppercase tracking-widest text-rr-dark/50">Elite Program 2026</span>
+                                </div>
+                            </li>
+                        );
+                    })}
+                </ul>
+                <p className="mt-2 text-center text-[11px] font-black uppercase tracking-[0.2em] text-white/45 md:hidden">Swipe for more</p>
+            </div>
+        </section>
+    );
+};
 
 // The five things, as statements: words only, no photos (Andy, 4 Dec 2026).
 const Demands = () => (
@@ -165,7 +192,7 @@ const Demands = () => (
                 {PILLARS.map((p, i) => (
                     <li key={p.key} className="bg-rr-navy p-6">
                         <p className="text-sm font-black text-rr-pink">0{i + 1}</p>
-                        <h3 className="mt-2 text-3xl font-black uppercase leading-none tracking-tight text-white">{p.title}</h3>
+                        <h3 className="mt-2 text-2xl font-black uppercase leading-none tracking-tight text-white">{p.title}</h3>
                         <p className="mt-3 text-sm font-medium leading-relaxed text-white/75">{p.body}</p>
                     </li>
                 ))}
@@ -186,7 +213,6 @@ const Demands = () => (
 // their approved bios, the coaching team row, then the guest coach framing.
 const Coaches = () => (
     <section className="relative bg-rr-navy py-20 sm:py-28">
-        <Line flip />
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
             <Eyebrow>{COACHES.eyebrow}</Eyebrow>
             <H2 className="mt-4 max-w-4xl">{COACHES.title[0]} <span className="text-rr-pink">{COACHES.title[1]}</span></H2>
@@ -213,8 +239,8 @@ const Coaches = () => (
                 <h3 className="text-2xl font-black uppercase text-white">Our coaching team</h3>
                 <a href="/coaches" className="text-sm font-bold text-rr-light-pink underline">Meet all our coaches</a>
             </div>
-            <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
-                {TEAM.map((t) => (
+            <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+                {[...TEAM, ...ELITE_EXTRA_COACHES].map((t) => (
                     <a key={t.name} href="/coaches" className="group text-center">
                         {t.img
                             ? <img src={t.img} alt="" loading="lazy" className="mx-auto aspect-square w-full max-w-[140px] rounded-full object-cover ring-2 ring-white/15 transition group-hover:ring-rr-pink" style={t.pos ? { objectPosition: t.pos } : undefined} />
@@ -248,21 +274,72 @@ const Coaches = () => (
     </section>
 );
 
-// The entry standard: who the program is for, and the benchmark to get in.
+// The entry standard (Andy, 9 Dec 2026: "clumpy, lumpy ... they skim read"): three facts, the three
+// venues as cards with their sessions as chips, then three steps to get in. The refund detail sits
+// behind a tap.
+const Chip = ({ children, muted = false }) => (
+    <span className={`inline-flex items-baseline gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold ${muted ? 'bg-white/5 text-white/60 ring-1 ring-white/10' : 'bg-white/10 text-white ring-1 ring-white/15'}`}>{children}</span>
+);
+const SessionChips = ({ list }) => list.map((d) => (
+    <Chip key={d.slug}>{d.label.replace(/ (night|afternoon)$/, '')}<span className="font-semibold text-white/55">{d.time || d.label.match(/(night|afternoon)$/)?.[0] || ''}</span></Chip>
+));
+const WEEKEND_DAYS = new Set(['sat', 'sun']);
+
 const Entry = () => (
     <section className="relative bg-rr-dark py-20 sm:py-28">
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
             <Eyebrow>{ENTRY.eyebrow}</Eyebrow>
             <H2 className="mt-4">{ENTRY.title[0]} <span className="text-rr-pink">{ENTRY.title[1]}</span></H2>
-            <dl className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2">
-                {ENTRY.points.map((p) => (
-                    <div key={p.k} className="border-t-2 border-rr-pink pt-4">
-                        <dt className="text-xs font-black uppercase tracking-widest text-rr-light-pink">{p.k}</dt>
-                        <dd className="mt-2 text-lg font-bold leading-snug text-white">{p.v}</dd>
+
+            <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-3" data-entry-facts>
+                {ENTRY.facts.map((f) => (
+                    <div key={f.label} className="bg-rr-dark p-6">
+                        <dd className="text-3xl font-black uppercase leading-none tracking-tight text-white sm:text-4xl">{f.big}</dd>
+                        <dt className="mt-2 text-xs font-black uppercase tracking-widest text-rr-light-pink">{f.label}</dt>
+                        {f.more && <p className="mt-2 text-xs font-medium leading-relaxed text-white/60">{f.more}</p>}
                     </div>
                 ))}
             </dl>
-            <p className="mt-8 max-w-3xl text-sm font-medium leading-relaxed text-white/70">{ENTRY.note}</p>
+
+            <h3 className="mt-14 text-xl font-black uppercase tracking-tight text-white">{ENTRY.venuesTitle}</h3>
+            <div className="mt-5 grid gap-4 md:grid-cols-3" data-entry-venues>
+                {VENUES.map((v) => {
+                    const nights = v.sessions.filter((d) => !WEEKEND_DAYS.has(d.slug));
+                    const weekends = v.sessions.filter((d) => WEEKEND_DAYS.has(d.slug));
+                    const timed = v.sessions.some((d) => d.time);
+                    return (
+                        <article key={v.slug} className="flex flex-col rounded-3xl bg-gradient-to-b from-white/[0.09] to-white/[0.03] p-6 ring-1 ring-white/10">
+                            <p className="text-[11px] font-black uppercase tracking-[0.25em] text-rr-pink">{v.region}</p>
+                            <h4 className="mt-1 text-2xl font-black uppercase leading-none tracking-tight text-white">{v.name}</h4>
+                            <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-white/60"><MapPin className="h-3.5 w-3.5" />{v.venue}</p>
+                            <p className="mt-5 text-[10px] font-black uppercase tracking-[0.2em] text-white/50">Weeknight</p>
+                            <div className="mt-2 flex flex-wrap gap-2"><SessionChips list={nights} /></div>
+                            <p className="mt-4 text-[10px] font-black uppercase tracking-[0.2em] text-white/50">Weekend</p>
+                            <div className="mt-2 flex flex-wrap gap-2">{weekends.length ? <SessionChips list={weekends} /> : <Chip muted>{ENTRY.weekendElsewhere[v.slug]}</Chip>}</div>
+                            {!timed && <p className="mt-auto pt-5 text-[11px] font-semibold text-white/45">{ENTRY.timesTbc}</p>}
+                        </article>
+                    );
+                })}
+            </div>
+            <p className="mt-4 max-w-3xl text-sm font-medium text-white/65">{PREFERENCE_RULE}</p>
+
+            <ol className="mt-14 grid gap-4 sm:grid-cols-3" data-entry-steps>
+                {ENTRY.steps.map((s, i) => (
+                    <li key={s.title} className="flex gap-4">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rr-pink text-sm font-black text-white">{i + 1}</span>
+                        <div>
+                            <p className="text-base font-black uppercase leading-tight text-white">{s.title}</p>
+                            <p className="mt-1 text-sm font-medium leading-relaxed text-white/65">{s.body}</p>
+                        </div>
+                    </li>
+                ))}
+            </ol>
+            <details className="group mt-8 max-w-3xl">
+                <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-black uppercase tracking-wider text-rr-light-pink [&::-webkit-details-marker]:hidden">
+                    {ENTRY.notYet}<ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="mt-3 text-sm font-medium leading-relaxed text-white/70">{ENTRY.note}</p>
+            </details>
             <SectionCta />
         </div>
     </section>
@@ -326,22 +403,113 @@ const FilmPlayer = ({ wide }) => {
     );
 };
 
-const Questions = ({ wide }) => (
+// Why the Elite Program: the problems the 2026 program solved, for players and for parents,
+// each with a real 2026 participant's words as the proof.
+// On phones a list longer than four shows its first three, with one button for the rest
+// (Alex, 9 Dec 2026: "optimise for phone"; 80% of visitors are on a phone). Wider screens show all.
+const WHY_PHONE_FIRST = 3;
+const WhyItems = ({ items }) => {
+    const [open, setOpen] = useState(false);
+    const fold = items.length > WHY_PHONE_FIRST + 1;
+    const more = items.length - WHY_PHONE_FIRST;
+    return (
+        <div>
+            <ul className="mt-5 divide-y divide-white/10 border-y border-white/10">
+                {items.map((it, i) => (
+                    <li key={it.problem} className={`py-4 ${fold && !open && i >= WHY_PHONE_FIRST ? 'hidden sm:block' : ''}`}>
+                        <p className="flex gap-3 text-base font-black leading-snug text-white sm:text-lg"><span aria-hidden="true" className="font-black text-rr-pink">?</span>{it.problem}</p>
+                        <blockquote className="ml-6 mt-2.5 border-l-2 border-rr-pink/70 pl-4">
+                            <p className="text-[15px] font-medium italic leading-relaxed text-white/85">{'\u201c'}{it.proof}{'\u201d'}</p>
+                            <footer className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-white/45">{it.by}</footer>
+                        </blockquote>
+                        {it.stat && (
+                            <div className="ml-6 mt-3 rounded-[5px] bg-white/[0.06] px-3 py-2.5" data-why-stat>
+                                <p className="text-sm font-black leading-snug text-white">{it.stat.lead}</p>
+                                <p className="mt-1 text-xs font-medium leading-relaxed text-white/60">{it.stat.note}</p>
+                            </div>
+                        )}
+                    </li>
+                ))}
+            </ul>
+            {fold && !open && (
+                <button type="button" onClick={() => setOpen(true)} data-why-more
+                    className="mt-4 flex min-h-[44px] w-full items-center justify-center rounded-[5px] border border-white/25 px-4 text-xs font-black uppercase tracking-[0.14em] text-white sm:hidden">
+                    Show {more} more questions
+                </button>
+            )}
+        </div>
+    );
+};
+// Players choose their role (batter, bowler, all-rounder), so nobody reads a wall of twelve.
+const RolePicker = ({ roles }) => {
+    const [role, setRole] = useState(roles[0].key);
+    const r = roles.find((x) => x.key === role);
+    return (
+        <div>
+            <div role="tablist" aria-label="Your role" className="mt-5 flex flex-wrap gap-1.5 sm:gap-2">
+                {roles.map((x) => (
+                    <button key={x.key} type="button" role="tab" aria-selected={role === x.key} onClick={() => setRole(x.key)}
+                        className={`rounded-full border px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.1em] sm:px-4 sm:text-[11px] sm:tracking-[0.16em] transition-colors ${role === x.key ? 'border-rr-pink bg-rr-pink/15 text-white' : 'border-white/20 text-white/65 hover:border-white/50 hover:text-white'}`}>
+                        {x.label}
+                    </button>
+                ))}
+            </div>
+            <div role="tabpanel" aria-label={r.label}><WhyItems key={r.key} items={r.items} /></div>
+        </div>
+    );
+};
+const WhyList = ({ side, label = true }) => (
     <div>
-        <Eyebrow>{QUESTIONS.eyebrow}</Eyebrow>
-        <H2 className="mt-4">{QUESTIONS.title[0]} <span className="text-rr-pink">{QUESTIONS.title[1]}</span></H2>
-        <ul className={`mt-8 border-y border-white/10 ${wide ? 'grid grid-cols-2 gap-x-10 [&>li]:border-b [&>li]:border-white/10 [&>li:nth-last-child(-n+2)]:border-b-0' : 'divide-y divide-white/10'}`}>
-            {QUESTIONS.items.map((q) => (
-                <li key={q} className="flex gap-4 py-3.5 text-base font-bold leading-snug text-white sm:text-lg">
-                    <span aria-hidden="true" className="mt-0.5 font-black text-rr-pink">?</span>{q}
-                </li>
-            ))}
-        </ul>
-        <p className="mt-8 text-xl font-black uppercase leading-tight tracking-tight text-white sm:text-2xl">{QUESTIONS.answer}</p>
-        <p className="mt-3 max-w-xl text-base font-medium leading-relaxed text-white/75">{QUESTIONS.answerLine}</p>
-        <SectionCta />
+        {label && <p className="mb-2 text-xs font-black uppercase tracking-[0.25em] text-rr-light-pink">{side.label}</p>}
+        <h3 className="text-3xl font-black uppercase leading-none tracking-tight text-white sm:text-4xl">{side.title[0]} <span className="text-rr-pink">{side.title[1]}</span></h3>
+        {side.roles ? <RolePicker roles={side.roles} /> : <WhyItems items={side.items} />}
     </div>
 );
+
+// Wide screens: players and parents side by side. Narrower: a switch, so each reads their own five.
+const Questions = ({ wide }) => {
+    const [who, setWho] = useState('players');
+    return (
+    <div data-why>
+        <Eyebrow>{WHY.eyebrow}</Eyebrow>
+        <p className="mt-3 max-w-xl text-base font-medium leading-relaxed text-white/75">{WHY.intro}</p>
+        {wide ? (
+            <div className="mt-8 grid grid-cols-2 gap-x-12">
+                <WhyList side={WHY.players} />
+                <WhyList side={WHY.parents} />
+            </div>
+        ) : (
+            <>
+                <div role="tablist" aria-label="Who is reading" className="mt-6 inline-flex rounded-full bg-white/10 p-1 ring-1 ring-white/10">
+                    {['players', 'parents'].map((k) => (
+                        <button key={k} type="button" role="tab" aria-selected={who === k} onClick={() => setWho(k)}
+                            className={`rounded-full px-5 py-2 text-xs font-black uppercase tracking-[0.18em] transition-colors ${who === k ? 'bg-rr-pink text-white shadow' : 'text-white/70 hover:text-white'}`}>
+                            {WHY[k].label}
+                        </button>
+                    ))}
+                </div>
+                <div role="tabpanel" className="mt-6"><WhyList side={WHY[who]} label={false} /></div>
+            </>
+        )}
+        <div className="mt-10 rounded-2xl border border-rr-pink/40 bg-gradient-to-br from-rr-pink/15 to-transparent p-6 sm:p-8" data-why-access>
+            <p className="text-2xl font-black uppercase leading-none tracking-tight text-white sm:text-3xl">{WHY.access.problem} <span className="text-rr-pink">{WHY.access.answer}</span></p>
+            <p className="mt-3 max-w-2xl text-base font-medium leading-relaxed text-white/80">{WHY.access.body}</p>
+            <ul className={`mt-5 grid gap-3 ${wide ? 'grid-cols-3' : 'sm:grid-cols-3'}`}>
+                {WHY.access.venues.map((v) => (
+                    <li key={v.region} className="rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
+                        <p className="flex items-center gap-1.5 text-xs font-black uppercase tracking-[0.2em] text-rr-light-pink"><MapPin aria-hidden="true" className="h-3.5 w-3.5" />{v.region}</p>
+                        <p className="mt-1.5 text-sm font-black leading-snug text-white">{v.place}</p>
+                        <p className="mt-1 text-xs font-bold text-white/60">{v.days}</p>
+                    </li>
+                ))}
+            </ul>
+        </div>
+        <p className="mt-10 text-xl font-black uppercase leading-tight tracking-tight text-white sm:text-2xl">{WHY.answer}</p>
+        <p className="mt-3 max-w-xl text-base font-medium leading-relaxed text-white/75">{WHY.answerLine}</p>
+        <SectionCta />
+    </div>
+    );
+};
 
 const FilmAndQuestions = () => {
     const wide = useWideFilm();
@@ -370,7 +538,10 @@ const News = () => (
     </div>
 );
 
-const Price = () => (
+const Price = () => {
+    const { member } = useMember();
+    const memberLive = member && offerLive();
+    return (
     <section className="relative overflow-hidden py-20 sm:py-28" style={GRADIENT}>
         <img src={LION} alt="" aria-hidden="true" className="pointer-events-none absolute -left-10 top-1/2 h-[110%] w-auto -translate-y-1/2 opacity-[0.10]" />
         <div className="relative mx-auto grid max-w-6xl gap-10 px-5 sm:grid-cols-2 sm:px-8">
@@ -379,17 +550,27 @@ const Price = () => (
                 {offerLive() ? (
                     <>
                         <H2 className="mt-4">{OFFER.headline[0]} <span className="text-rr-pink">{OFFER.headline[1]}</span></H2>
-                        <p className="mt-5 max-w-md text-base font-semibold leading-relaxed text-white/90">{OFFER.body}</p>
-                        <p className="mt-4 text-sm font-black uppercase tracking-widest text-white">Early bird offer ends {OFFER.deadlineLabel}</p>
+                        <p className="mt-5 max-w-md text-base font-semibold leading-relaxed text-white/90">{memberLive ? `${MEMBER_LABEL}: ${centsMoney(MEMBER_PRICE * 100)} for current and previous Royals Academy participants, then ${centsMoney(PRICE * 100)}. Pay in full and get a free cap, training shirt and shorts, or pay a $1,000 deposit and the rest monthly up to June.` : OFFER.body}</p>
+                        <p className="mt-4 text-sm font-black uppercase tracking-widest text-white">{memberLive ? MEMBER_LABEL : 'Early bird offer'} ends {OFFER.deadlineLabel}</p>
                     </>
                 ) : <H2 className="mt-4">One price. Everything in it.</H2>}
             </div>
             <div className="rounded-3xl border border-white/20 bg-rr-navy/75 p-7 backdrop-blur-sm sm:p-9">
                 <p className="text-xs font-black uppercase tracking-widest text-rr-light-pink">{PROGRAM.name} {PROGRAM.year}, per player</p>
-                <p className="mt-2 text-6xl font-black leading-none text-white sm:text-7xl">$2,995</p>
-                <p className="mt-2 text-sm font-bold text-white/80">incl. GST. The 2026 price, held for 2027.</p>
+                {memberLive && <p className="mt-3 inline-block rounded bg-amber-300 px-2 py-0.5 text-[11px] font-black uppercase tracking-widest text-rr-dark">{MEMBER_LABEL}</p>}
+                <p className="mt-2 text-6xl font-black leading-none text-white sm:text-7xl">{centsMoney((memberLive ? MEMBER_PRICE : PRICE) * 100)}</p>
+                <p className="mt-2 text-sm font-bold text-white/80">{memberLive ? `incl. GST. For current and previous Royals Academy participants, until ${OFFER.deadlineLabel}. Then ${centsMoney(PRICE * 100)}.` : 'incl. GST. The 2026 price, held for 2027.'}</p>
+                <p className="mt-3 inline-flex items-baseline gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-bold text-white" data-per-hour>
+                    <span className="font-black text-rr-light-pink">{perHour(memberLive ? MEMBER_PRICE : PRICE)} an hour</span><span className="text-white/75">· {COACHING_HOURS} hours of coaching</span>
+                </p>
+                {offerLive() && !memberLive && (
+                    <div className="mt-5 rounded-2xl border border-amber-300/60 bg-amber-300/10 px-4 py-3" data-member-note>
+                        <p className="text-sm font-black text-white"><span className="mr-2 rounded bg-amber-300 px-1.5 py-0.5 text-[10px] uppercase tracking-widest text-rr-dark">{MEMBER_LABEL}</span>{centsMoney(MEMBER_PRICE * 100)} for Royals Academy members</p>
+                        <p className="mt-1 text-xs font-semibold leading-relaxed text-white/80">Current and previous Royals Academy participants pay {centsMoney(MEMBER_PRICE * 100)} ({perHour(MEMBER_PRICE)} an hour) until {OFFER.deadlineShort}. Use the members’ link we sent you, or <a className="underline hover:text-white" href={`sms:${SMS_NUMBER}`}>text us on {SMS_DISPLAY}</a> for it.</p>
+                    </div>
+                )}
                 <div className="mt-6 space-y-3 border-t border-white/15 pt-6">
-                    {plansFor().map((p) => (
+                    {plansFor(undefined, { member }).map((p) => (
                         <div key={p.id} className={`rounded-2xl px-4 py-3 ${p.id === 'full' ? 'bg-rr-pink/20 ring-1 ring-rr-pink' : 'bg-white/10'}`}>
                             <p className="flex items-baseline justify-between gap-3 text-sm font-black uppercase tracking-wider text-white">{p.label}<span className="tabular-nums">{centsMoney(p.totalCents)}</span></p>
                             <p className="mt-1 text-xs font-semibold text-white/85">
@@ -408,11 +589,15 @@ const Price = () => (
                 <p className="mt-3 text-xs font-medium text-white/70">
                     Players train in the Royals Academy training shirt. It's free when you pay in full; on instalments it's $29.95 incl. GST if the participant needs one. No other fees.
                 </p>
+                <p className="mt-3 text-xs font-medium leading-relaxed text-white/70" data-member-definition>
+                    <b className="text-white/85">Who is a member?</b> {MEMBER_DEFINITION} Member early bird {centsMoney(MEMBER_PRICE * 100)} until {OFFER.deadlineLabel}; then {centsMoney(PRICE * 100)}.
+                </p>
                 <Btn className="mt-7 w-full">{CTA}</Btn>
             </div>
         </div>
     </section>
-);
+    );
+};
 
 const Faq = () => {
     const [open, setOpen] = useState(null);
@@ -441,7 +626,6 @@ const Faq = () => {
 const Final = () => (
     <section className="relative overflow-hidden bg-rr-navy py-24 text-center sm:py-32">
         <img src={LION} alt="" aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[130%] w-auto -translate-x-1/2 -translate-y-1/2 opacity-[0.08]" />
-        <Line />
         <div className="relative mx-auto max-w-3xl px-5">
             <H2>{FINAL.title[0]} <span className="text-rr-pink">{FINAL.title[1]}</span></H2>
             <p className="mt-6 text-2xl font-black uppercase tracking-tight text-white">{FINAL.body}</p>
@@ -477,6 +661,7 @@ const EliteProgram = () => {
                 <div id="demands"><Demands /></div>
                 <div id="coaches"><Coaches /></div>
                 <div id="entry"><Entry /></div>
+                <div id="voices"><Voices /></div>
                 <div id="price"><Price /></div>
                 <div id="register-pay" className="scroll-mt-24"><EliteForm /></div>
                 <div id="faq"><Faq /></div>

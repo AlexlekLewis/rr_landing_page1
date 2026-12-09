@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 import GovernanceConsents from '../shared/GovernanceConsents';
 import TrainingShirtStep from '../shared/TrainingShirtStep';
@@ -7,11 +7,14 @@ import { EMPTY_SHIRT, shirtError, needsShirt, suggestedSize, TRAINING_SHIRT } fr
 import { SMS_NUMBER, SMS_DISPLAY, INFO_EMAIL } from '../../lib/academyContact';
 import { getAttribution } from '../../lib/attribution';
 import { REP_GROUPS, CLUB_GROUPS, clearsFloor } from '../power-game/apply/levels';
-import {
-    plansFor, isOpen, earlyBirdLive, money, dueLabel, instalmentLine, VENUES, venueName, PROGRAM_NAME,
+import { MEMBER_DEFINITION,
+    plansFor, isOpen, earlyBirdLive, money, dueLabel, instalmentLine, VENUES, venueName, weekdaysFor, weekendOptionsFor, weekendKey, preferenceLine, PREFERENCE_PROMISE, PREFERENCE_RULE, PROGRAM_NAME,
+    MEMBER_PRICE, MEMBER_LABEL, PRICE,
     SHIRT_SIZE_LABELS, SHORTS_SIZE_LABELS, INSTALMENT_EXTRA, MIN_AGE, MAX_AGE, isAdult, STANDARD,
 } from '../../lib/eliteProgram2027';
 import { HEARD, CTA } from './eliteData';
+import { centreFromUrl, scrollToFormSoon } from '../../lib/centreParam';
+import useMember from './useMember';
 
 // ─────────────────────────────────────────────────────────────
 // ELITE PROGRAM 2027 sign-up: participant → contact → cricket profile and playing standard →
@@ -27,7 +30,7 @@ import { HEARD, CTA } from './eliteData';
 
 const EMPTY = {
     parent_name: '', email: '', phone: '', player_first_name: '', player_last_name: '',
-    player_age: '', club: '', venue: '', plan: '', heard: '', free_shirt_size: '', shorts_size: '',
+    player_age: '', club: '', venue: '', preferred_session: '', preferred_weekend: '', member_program: '', plan: '', heard: '', free_shirt_size: '', shorts_size: '',
     rep_level_code: '', club_grade_code: '', rep_history: '', profile_link: '',
 };
 
@@ -46,8 +49,12 @@ const Choice = ({ on, error, children, ...p }) => (
 );
 
 const EliteForm = () => {
-    const plans = useMemo(() => plansFor(), []);
-    const [f, setF] = useState(EMPTY);
+    const { member, code: memberCode } = useMember();
+    const plans = useMemo(() => plansFor(undefined, { member }), [member]);
+    const rootRef = useRef(null);
+    const linkedVenue = () => { const c = centreFromUrl(); return VENUES.some((v) => v.slug === c) ? c : ''; };
+    const [f, setF] = useState(() => ({ ...EMPTY, venue: linkedVenue() }));
+    useEffect(() => { if (linkedVenue()) scrollToFormSoon(rootRef.current); }, []);
     const [shirt, setShirt] = useState(EMPTY_SHIRT);
     const [consents, setConsents] = useState(EMPTY_CONSENTS);
     const [errors, setErrors] = useState({});
@@ -84,6 +91,11 @@ const EliteForm = () => {
         if (!f.club_grade_code) e.club_grade = 'Please choose the highest club grade played.';
         if (!standardOk) e.accept_playing_standard = 'Please confirm you understand the playing standard.';
         if (!f.venue) e.venue = 'Please choose a venue.';
+        else {
+            if (!f.preferred_session) e.preferred_session = 'Please choose your preferred weeknight.';
+            if (!f.preferred_weekend) e.preferred_weekend = 'Please choose your preferred weekend session.';
+        }
+        if (member && !f.member_program.trim()) e.member_program = 'Please tell us which Royals Academy program the participant has done.';
         if (!plan) e.plan = 'Please choose how you’d like to pay.';
         const s = shirtError(shirt);
         if (s) e.shirt = s;
@@ -110,6 +122,9 @@ const EliteForm = () => {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     ...f,
+                    preferred_weekend: f.preferred_weekend.split(':')[1] || '',
+                    preferred_weekend_venue: f.preferred_weekend.split(':')[0] || '',
+                    member_code: member ? memberCode : '',
                     rep_level: labelOf(REP_GROUPS, f.rep_level_code),
                     club_grade: labelOf(CLUB_GROUPS, f.club_grade_code),
                     meets_standard: clearsFloor(f.rep_level_code) || clearsFloor(f.club_grade_code),
@@ -143,10 +158,11 @@ const EliteForm = () => {
             ) : (
                 <dl className="mt-4 space-y-3 text-sm">
                     <div className="flex justify-between gap-4">
-                        <dt className="font-semibold">{PROGRAM_NAME}{full ? ', paid in full' : ''}</dt>
+                        <dt className="font-semibold">{PROGRAM_NAME}{plan.memberRate ? ` · ${MEMBER_LABEL}` : ''}{full ? ', paid in full' : ''}</dt>
                         <dd className="font-black tabular-nums">{money(plan.totalCents)}</dd>
                     </div>
-                    {f.venue && <div className="flex justify-between gap-4 text-white/75"><dt>Venue</dt><dd className="font-semibold">{venueName(f.venue)}</dd></div>}
+                    {f.venue && <div className="flex justify-between gap-4 text-white/75"><dt>Preferred venue</dt><dd className="text-right font-semibold">{venueName(f.venue)}</dd></div>}
+                    {(f.preferred_session || f.preferred_weekend) && <div className="flex justify-between gap-4 text-white/75"><dt>Preferred sessions</dt><dd className="text-right font-semibold">{preferenceLine({ venue: f.venue, preferred_session: f.preferred_session, preferred_weekend: f.preferred_weekend.split(':')[1], preferred_weekend_venue: f.preferred_weekend.split(':')[0] })}</dd></div>}
                     {full && <div className="flex justify-between gap-4 text-white/75"><dt>Cap, training shirt and shorts</dt><dd className="font-semibold text-rr-light-pink">Free</dd></div>}
                     {!full && shirt.has === 'no' && (
                         <div className="flex justify-between gap-4">
@@ -170,7 +186,7 @@ const EliteForm = () => {
 
     if (!isOpen()) {
         return (
-            <section className="bg-rr-dark py-20 sm:py-28" data-elite-form>
+            <section ref={rootRef} className="bg-rr-dark py-20 sm:py-28" data-elite-form>
                 <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
                     <h2 className="text-4xl font-black uppercase text-white">Bookings have closed</h2>
                     <p className="mt-4 text-base font-semibold text-white/80">Email <a className="underline" href={`mailto:${INFO_EMAIL}`}>{INFO_EMAIL}</a> and we’ll let you know about the next intake.</p>
@@ -180,12 +196,12 @@ const EliteForm = () => {
     }
 
     return (
-        <section className="bg-rr-dark py-20 sm:py-28" data-elite-form>
+        <section ref={rootRef} className="bg-rr-dark py-20 sm:py-28" data-elite-form>
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
                 <p className="text-xs font-black uppercase tracking-[0.28em] text-rr-pink">Sign up</p>
                 <h2 className="mt-4 text-4xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-6xl">{CTA}</h2>
                 <p className="mt-4 max-w-xl text-base font-semibold text-white/80">
-                    {earlyBirdLive() ? 'Early bird offer: the 2026 price of $2,995 for 2027. ' : ''}Pay in full and get a free cap, training shirt and shorts, or pay a $1,000 deposit and the rest monthly to June. For participants aged {MIN_AGE} to {MAX_AGE} who meet the program&apos;s playing standard.
+                    {member ? `${MEMBER_LABEL}: ${money(MEMBER_PRICE * 100)} for current and previous Royals Academy participants (${money(PRICE * 100)} after 31 December). ` : earlyBirdLive() ? 'Early bird offer: the 2026 price of $2,995 for 2027. ' : ''}Pay in full and get a free cap, training shirt and shorts, or pay a $1,000 deposit and the rest monthly to June. For participants aged {MIN_AGE} to {MAX_AGE} who meet the program&apos;s playing standard.
                 </p>
 
                 <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1fr_360px]">
@@ -233,19 +249,49 @@ const EliteForm = () => {
                         </label>
                         <Err msg={!standardOk ? errors.accept_playing_standard : null} />
 
-                        <div className="mt-10"><Legend>4. Venue</Legend></div>
-                        <p className="-mt-3 mb-4 text-sm font-medium text-rr-charcoal">Choose any of our three venues. More venues to come.</p>
+                        <div className="mt-10"><Legend>4. Preferred venue and sessions</Legend></div>
+                        <p className="-mt-3 mb-4 text-sm font-medium text-rr-charcoal">{PREFERENCE_RULE} {PREFERENCE_PROMISE}</p>
                         <div className="grid gap-3 sm:grid-cols-3">
                             {VENUES.map((v) => (
-                                <Choice key={v.slug} name="venue" on={f.venue === v.slug} error={errors.venue} onChange={() => setF((s) => ({ ...s, venue: v.slug }))}>
-                                    <span className="block text-sm font-black text-rr-dark">{v.name}</span>
+                                <Choice key={v.slug} name="venue" on={f.venue === v.slug} error={errors.venue} onChange={() => setF((s) => ({ ...s, venue: v.slug, ...(s.venue === v.slug ? {} : { preferred_session: '', preferred_weekend: '' }) }))}>
+                                    <span className="block text-sm font-black text-rr-dark">{v.name}{v.region ? <span className="font-bold text-rr-charcoal"> · {v.region}</span> : null}</span>
                                     <span className="mt-1 block text-xs font-bold text-rr-dark">{v.venue}</span>
                                     <span className="mt-1 block text-xs font-medium text-rr-charcoal">{v.detail}</span>
+                                    <span className="mt-2 block text-xs font-bold text-rr-pink">{v.sessions.map((x) => x.label.split(' ')[0].slice(0, 3)).join(' · ')}</span>
                                 </Choice>
                             ))}
                         </div>
                         <Err msg={errors.venue} />
-                        <p className="mt-2 text-xs font-medium text-slate-500">Session days and times are to be confirmed. We’ll send them for your venue before the program starts on Tuesday 13 April 2027.</p>
+                        {f.venue && (
+                            <div className="mt-5 grid gap-5 sm:grid-cols-2" data-preferred-session>
+                                <div>
+                                    <p className="mb-3 text-sm font-black text-rr-dark">1 weeknight at {VENUES.find((v) => v.slug === f.venue).name} *</p>
+                                    <div className="grid gap-2">
+                                        {weekdaysFor(f.venue).map((d) => (
+                                            <Choice key={d.slug} name="preferred_session" on={f.preferred_session === d.slug} error={errors.preferred_session} onChange={() => setF((s) => ({ ...s, preferred_session: d.slug }))}>
+                                                <span className="block text-sm font-black text-rr-dark">{d.label}</span>
+                                                {d.time && <span className="block text-xs font-medium text-rr-charcoal">{d.time}</span>}
+                                            </Choice>
+                                        ))}
+                                    </div>
+                                    <Err msg={!f.preferred_session ? errors.preferred_session : null} />
+                                </div>
+                                <div>
+                                    <p className="mb-3 text-sm font-black text-rr-dark">1 weekend session{weekendOptionsFor(f.venue).every((o) => o.venue === f.venue) ? ` at ${VENUES.find((v) => v.slug === f.venue).name}` : ''} *</p>
+                                    <div className="grid gap-2">
+                                        {weekendOptionsFor(f.venue).map((o) => (
+                                            <Choice key={weekendKey(o)} name="preferred_weekend" on={f.preferred_weekend === weekendKey(o)} error={errors.preferred_weekend} onChange={() => setF((s) => ({ ...s, preferred_weekend: weekendKey(o) }))}>
+                                                <span className="block text-sm font-black text-rr-dark">{o.label}{o.venue !== f.venue ? <span className="font-bold text-rr-charcoal"> · {VENUES.find((v) => v.slug === o.venue).name}</span> : null}</span>
+                                                {o.time && <span className="block text-xs font-medium text-rr-charcoal">{o.time}</span>}
+                                            </Choice>
+                                        ))}
+                                    </div>
+                                    {!weekendOptionsFor(f.venue).every((o) => o.venue === f.venue) && <p className="mt-2 text-xs font-medium text-slate-500">{VENUES.find((v) => v.slug === f.venue).name} runs weeknights only, so choose a weekend session at another venue.</p>}
+                                    <Err msg={!f.preferred_weekend ? errors.preferred_weekend : null} />
+                                </div>
+                            </div>
+                        )}
+                        <p className="mt-3 text-xs font-medium text-slate-500">Preferences are subject to final availability. Ravenhall and Mickleham session times are to be confirmed. We’ll confirm your sessions before the program starts on Tuesday 13 April 2027.</p>
 
                         <div className="mt-10"><Legend>5. How you pay</Legend></div>
                         <div className="grid gap-3 sm:grid-cols-2">
@@ -264,6 +310,17 @@ const EliteForm = () => {
                             ))}
                         </div>
                         <Err msg={errors.plan} />
+                        {member && (
+                            <div className="mt-5 rounded-2xl border-2 border-rr-pink/40 bg-rr-pink/5 p-5" data-member>
+                                <p className="text-sm font-black uppercase tracking-wider text-rr-dark">{MEMBER_LABEL}</p>
+                                <p className="mt-1 text-xs font-medium text-rr-charcoal">{MEMBER_DEFINITION}</p>
+                                <div className="mt-3">
+                                    <Label htmlFor="ep_member_program">Royals Academy program done *</Label>
+                                    <input id="ep_member_program" value={f.member_program} onChange={set('member_program')} placeholder="e.g. Elite Program 2026, Junior Royals Term 4" className={input(errors.member_program)} />
+                                    <Err msg={errors.member_program} />
+                                </div>
+                            </div>
+                        )}
                         {plan && !full && (
                             <p className="mt-2 text-xs font-medium text-slate-500">Instalments are taken automatically from the card you pay with, at 9am on {later.map((s) => dueLabel(s.due)).join(', ')}. Nothing after that.</p>
                         )}

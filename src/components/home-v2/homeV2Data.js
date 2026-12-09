@@ -23,6 +23,8 @@ import { PRODUCTS } from '../academy-shop/shopConfig';
 // The banner: the welcome slide, then one slide per program currently on the hero list.
 // Photos are chosen per program page; a program without one here uses the welcome photo.
 export const SLIDE_PHOTO = {
+    // Elite Program 2027: a real frame from the program footage (the page's own hero set).
+    '/elite-royals': { src: '/assets/elite-program/hero-power-swing.webp', alt: 'An Elite Program batter mid swing in the nets at a Rajasthan Royals Academy Melbourne session', position: '50% 22%' },
     // One of our own players bowling (Andy, 23 Nov 2026: "a spin bowler bowling from within our
     // academy"), from a Power League match; cropped so the bowler sits right of the headline.
     '/spin-club': { src: '/assets/home/spin-club-bowler.jpg', alt: 'A Rajasthan Royals Academy Melbourne bowler gathering to bowl in a Power League match, with the umpire watching' },
@@ -97,7 +99,7 @@ export const ROYALS_WAY = {
         'We believe every cricketer — regardless of age or current skill level — deserves access to an environment such as the one the Royals Academy provides. Our programs are built from the basics of cricket and expand into techniques of the modern game, guided by Royals qualified coaches who live and breathe the Royals Way.',
     ],
     tiles: [
-        { src: '/assets/vaibhav-100-celebration.jpg', alt: 'Vaibhav Suryavanshi — Rajasthan Royals', title: 'Vaibhav Suryavanshi', line: 'Discovered by the Royals', pos: 'center 30%' },
+        { src: '/assets/vaibhav-100-celebration.jpg', alt: 'Vaibhav Sooryavanshi — Rajasthan Royals', title: 'Vaibhav Sooryavanshi', line: 'Discovered by the Royals', pos: 'center 30%' },
         { src: '/assets/royals-2008-win.webp', alt: 'Rajasthan Royals — 2008 IPL Champions', title: '2008 IPL Champions', line: 'Led by #1 Royal — Shane Warne' },
     ],
 };

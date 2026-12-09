@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { supabase } from '../../lib/supabase';
 import { CLUBS, PROGRAM, SPIN_TYPES, SQUAD_STATUS, SQUAD_NOTE, PRICES, CHRISTMAS_BREAK, subscriptionCheckoutUrl, upcomingNights } from './scOptions';
 import GovernanceConsents from '../shared/GovernanceConsents';
 import { EMPTY_CONSENTS, consentErrors, consentColumns } from '../../lib/governance';
 import { utmSearchParams } from '../../lib/attribution';
 import { track } from '../../lib/metaPixel';
+import { centreFromUrl, scrollToFormSoon } from '../../lib/centreParam';
 
 // Meta Pixel: program and price only. NIGHT_PRICE follows the price on the page.
 const PROGRAM_PIXEL_NAME = 'Spin Club';
@@ -35,7 +36,13 @@ const EMPTY = {
 };
 
 const SCForm = () => {
-    const [form, setForm] = useState(EMPTY);
+    const sectionRef = useRef(null);
+    const linkedClub = () => {
+        const c = centreFromUrl();
+        return c ? (CLUBS.find((x) => x.suburb.toLowerCase().replace(/\s+/g, '-') === c)?.key || '') : '';
+    };
+    const [form, setForm] = useState(() => ({ ...EMPTY, club_choice: linkedClub() }));
+    useEffect(() => { if (linkedClub()) scrollToFormSoon(sectionRef.current); }, []);
     const [error, setError] = useState('');
     const [submitting, setSubmitting] = useState(false);
     const [submitted, setSubmitted] = useState(false);
@@ -170,7 +177,7 @@ const SCForm = () => {
     const lc = 'block text-xs font-black text-rr-dark uppercase tracking-widest mb-2';
 
     return (
-        <section className="bg-white py-20 md:py-28">
+        <section ref={sectionRef} className="bg-white py-20 md:py-28">
             <div className="max-w-3xl mx-auto px-6">
                 <p className="text-xs font-black text-rr-pink uppercase tracking-[0.3em] mb-4">
                     Sign up

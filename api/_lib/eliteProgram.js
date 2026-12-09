@@ -9,8 +9,8 @@
 // ============================================================
 import { createClient } from '@supabase/supabase-js';
 import {
-    PROGRAM, PROGRAM_NAME, FULL_NAME, PROGRAM_DATES_LABEL, ROUTE, SUCCESS_ROUTE, PLAN_LABELS,
-    money, dueLabel, venueName,
+    PROGRAM, PROGRAM_NAME, FULL_NAME, PROGRAM_DATES_LABEL, ROUTE, SUCCESS_ROUTE, PLAN_LABELS, MEMBER_LABEL,
+    money, dueLabel, preferenceLine, PREFERENCE_PROMISE,
 } from '../../src/lib/eliteProgram2027.js';
 
 export const TABLE = 'elite_program_2027_bookings';
@@ -43,8 +43,12 @@ export function buildStripeSession({ booking, plan, kitLines, base, attribution 
         plan: plan.id,
         player_name: name.slice(0, 100),
         venue: booking.venue,
-        program_label: `${PROGRAM_NAME} · ${PLAN_LABELS[plan.id]}`,
+        preferred_session: booking.preferred_session || '',
+        preferred_weekend: booking.preferred_weekend ? `${booking.preferred_weekend_venue}:${booking.preferred_weekend}` : '',
+        program_label: `${PROGRAM_NAME} · ${plan.memberRate ? `${MEMBER_LABEL} · ` : ''}${PLAN_LABELS[plan.id]}`,
+        member_rate: plan.memberRate ? 'yes' : 'no',
     };
+    const rate = plan.memberRate ? ` · ${MEMBER_LABEL}` : '';
     const kitItems = kitLines.map((l) => ({
         quantity: 1,
         price_data: {
@@ -67,15 +71,15 @@ export function buildStripeSession({ booking, plan, kitLines, base, attribution 
         price_data: {
             currency: 'aud',
             unit_amount: cents,
-            product_data: { name: label, description: `${PROGRAM_DATES_LABEL} · ${venueName(booking.venue)} · ${name}` },
+            product_data: { name: label, description: `${PROGRAM_DATES_LABEL} · Preferred: ${preferenceLine(booking)} · ${name}` },
         },
     });
     if (!later.length) {
         return {
             ...params,
             mode: 'payment',
-            payment_intent_data: { metadata, description: `${PROGRAM_NAME} · ${name} · paid in full` },
-            line_items: [programLine(plan.schedule[0].cents, `${FULL_NAME} · paid in full`), ...kitItems],
+            payment_intent_data: { metadata, description: `${PROGRAM_NAME}${rate} · ${name} · paid in full` },
+            line_items: [programLine(plan.schedule[0].cents, `${FULL_NAME}${rate} · paid in full`), ...kitItems],
         };
     }
     // Later payments: a monthly subscription that starts (trial ends) on the first instalment
@@ -85,7 +89,7 @@ export function buildStripeSession({ booking, plan, kitLines, base, attribution 
         ...params,
         mode: 'subscription',
         line_items: [
-            programLine(plan.schedule[0].cents, `${FULL_NAME} · deposit`),
+            programLine(plan.schedule[0].cents, `${FULL_NAME}${rate} · deposit`),
             ...kitItems,
             { quantity: 1, price_data: { currency: 'aud', unit_amount: each, recurring: { interval: 'month' }, product_data: { name: `${PROGRAM_NAME}: monthly instalment` } } },
         ],
@@ -203,15 +207,16 @@ export async function sendEliteConfirmation(row) {
     const html = `
 <div style="font-family:Arial,sans-serif;color:#001D48;max-width:560px">
   <h2 style="margin:0 0 12px">You're in, ${first}!</h2>
-  <p><b>${esc(row.player_first_name)} ${esc(row.player_last_name)}</b> has a place in the <b>${FULL_NAME}</b>: ${PROGRAM_DATES_LABEL}, ${esc(venueName(row.venue))}.</p>
-  <p style="margin:18px 0 6px"><b>Your payments (${esc(PLAN_LABELS[row.plan])})</b></p>
+  <p><b>${esc(row.player_first_name)} ${esc(row.player_last_name)}</b> has a place in the <b>${FULL_NAME}</b>: ${PROGRAM_DATES_LABEL}.</p>
+  <p>Your preferred sessions: <b>${esc(preferenceLine(row))}</b>. These are preferences, subject to final availability. ${esc(PREFERENCE_PROMISE)}</p>
+  <p style="margin:18px 0 6px"><b>Your payments (${row.member_rate ? `${MEMBER_LABEL}, ` : ''}${esc(PLAN_LABELS[row.plan])})</b></p>
   <table style="border-collapse:collapse">${schedule}</table>
   ${row.schedule?.length > 1 ? '<p style="font-size:13px;color:#555">Later payments are taken automatically from the card you used, at 9am on each date. Nothing after the last one.</p>' : ''}
   <p style="margin:18px 0 6px"><b>Royals training kit</b></p>
   <p style="margin:0">${esc(shirtLine(row))}</p>
   <p style="margin:18px 0 6px"><b>What happens next</b></p>
   <ul style="padding-left:18px;margin:0">
-    <li>Session days and times are to be confirmed. We'll send them for ${esc(venueName(row.venue))} before the program starts.</li>
+    <li>We'll confirm your sessions before the program starts.</li>
     <li>Kit is handed out at the first session.</li>
   </ul>
   <p style="margin-top:18px">Questions? Text us on 0421 261 825 or email <a href="mailto:info@rramelbourne.com">info@rramelbourne.com</a>.</p>

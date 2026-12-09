@@ -84,6 +84,7 @@ import {
   reconcileTab, ensureTab, ensureProtectedRange,
   fmtMelb, asText, money, emailKey, colLetter,
 } from './_lib/sheetReconcile.js';
+import { preferenceLine } from '../src/lib/eliteProgram2027.js';
 
 export const config = { api: { bodyParser: { sizeLimit: '256kb' } } };
 
@@ -629,11 +630,13 @@ export const ELITE_HEADERS = [
   'Representative History',
   'PlayHQ / MyCricket Link',
   'Venue',
+  'Preferred Sessions (weeknight + weekend)',
   'Booked By',
   'Contact Name',
   'Email',
   'Phone',
   'Payment Option',
+  'Rate',
   'Program Price',
   'Paid So Far',
   'Instalments Paid',
@@ -665,11 +668,13 @@ export const eliteRow = (r) => ([
   r.rep_history || '',
   r.profile_link || '',
   ELITE_VENUES[r.venue] || r.venue || '',
+  r.preferred_session || r.preferred_weekend ? preferenceLine(r) : '',
   r.booked_by === 'participant' ? 'Participant (18+)' : r.booked_by === 'parent' ? 'Parent / guardian' : '',
   r.parent_name || '',
   r.email || '',
   asText(r.phone || ''),
   r.plan === 'full' ? 'Paid in full' : `Deposit + ${Math.max((r.schedule || []).length - 1, 0)} monthly instalments`,
+  r.member_rate ? `MEMBER early bird — check: ${r.member_program || 'no program given'}` : 'Standard',
   money(r.program_total_cents || 0),
   money(r.amount_paid_cents || 0),
   r.plan === 'full' ? 'n/a' : `${r.later_payments_made || 0} of ${Math.max((r.schedule || []).length - 1, 0)}`,
