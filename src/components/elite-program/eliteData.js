@@ -139,7 +139,7 @@ export const ENTRY = {
     title: ['A benchmark', 'to get in.'],
     points: [
         { k: 'Ages', v: '10 to 25' },
-        { k: 'Venues and days', v: 'West: M9 Sports Centre, Ravenhall, on Monday or Wednesday night, Saturday or Sunday. Mickleham Indoor Sports Centre, Mickleham, on Tuesday or Thursday night. Elite Cricket Centre, Hallam, days to be confirmed. Choose your preferred venue and day; the RRA Melbourne team will endeavour to give you your preferred time.' },
+        { k: 'Venues and sessions', v: 'One weeknight and one weekend session a week. West: M9 Sports Centre, Ravenhall, Monday or Wednesday night, Saturday or Sunday. North: Mickleham Indoor Sports Centre, Tuesday or Thursday night (weekend session at Ravenhall or Hallam). South-East: Elite Cricket Centre, Hallam, Tuesday or Thursday night 5:30 to 9:30pm, Saturday or Sunday afternoon 2 to 6pm. Choose your preferred venue and sessions; preferences are subject to final availability, and the RRA Melbourne team will endeavour to give you your preferred time.' },
         { k: 'Minimum playing standard', v: 'VMCU / Country representative cricket or higher, or senior club cricket at Premier, Sub-District or association 2nd XI level and up' },
         { k: 'At sign-up', v: 'Each participant nominates where they have played: their club, highest representative level and highest club grade' },
         { k: 'Reviewed', v: 'Our coaching team reviews every participant against the benchmark' },
@@ -198,7 +198,7 @@ export const INSIDE = {
         { label: 'Length', value: '12 weeks' },
         { label: 'Starts', value: 'Tuesday 13 April 2027' },
         { label: 'Contact time', value: '4 hours a week', tbc: true },
-        { label: 'Sessions', value: 'Weeknights and weekends, at three venues' },
+        { label: 'Sessions', value: 'One weeknight and one weekend session a week, at three venues' },
     ],
 };
 
@@ -281,11 +281,11 @@ export const WHY = {
     access: {
         problem: 'Too far to travel?',
         answer: 'Not any more.',
-        body: 'Three venues across Melbourne. Weeknights and weekends.',
+        body: 'Three venues across Melbourne. One weeknight and one weekend session, at times that suit you.',
         venues: [
             { region: 'West', place: 'M9 Sports Centre, Ravenhall', days: 'Mon & Wed nights \u00b7 Sat \u00b7 Sun' },
             { region: 'North', place: 'Mickleham Indoor Sports Centre', days: 'Tue & Thu nights' },
-            { region: 'South-East', place: 'Elite Cricket Centre, Hallam', days: 'Days to be confirmed' },
+            { region: 'South-East', place: 'Elite Cricket Centre, Hallam', days: 'Tue & Thu nights \u00b7 Sat & Sun afternoons' },
         ],
     },
     answer: 'Said yes? The Elite Program is built for you.',
@@ -309,26 +309,28 @@ export const COACHES = {
 };
 
 // HIGHLIGHTS (Andy, 9 Dec 2026: "The clips don't play. There aren't enough high quality clips
-// and decent stills. Also you don't need me speaking in it."). No interviews. Clips are native
-// 1080x1350 cuts of the 2026 program's own phone footage (no upscaling), sound kept; they play
-// muted on a loop while on screen and a tap turns the sound on. Stills are the best program
-// photos. `wide` stills span two columns. Captions in the page's modern language; never name a player.
+// and decent stills. Also you don't need me speaking in it." Then: "THIS NEEDS TO BE IN THE
+// STANDARD CAROUSEL"). The site's standard photo + video carousel (home-page/HomeMedia.jsx, as on
+// the home page, Junior Royals and the coach pages). No interviews. Clips are native 1080x1350
+// cuts of the 2026 program's own footage (no upscaling), sound kept; tap to play. Photos open full
+// screen. Captions in the page's modern language; never name a player.
 const A = '/assets/elite-program/';
 export const HIGHLIGHTS_HEAD = { eyebrow: 'Inside the 12-week program', title: ['See it', 'in action.'] };
+const clip = (key, title) => ({ type: 'video', src: `${A}reel-${key}.mp4`, poster: `${A}reel-${key}.webp`, title });
+const photo = (file, caption, alt) => ({ type: 'image', src: A + file, caption, alt: alt || caption });
 export const HIGHLIGHTS = [
-    { type: 'photo', src: A + 'squad-huddle.webp', caption: 'One squad. The Royals way.', pos: '50% 30%', wide: true },
-    { type: 'clip', src: A + 'reel-power.mp4', poster: A + 'reel-power.webp', caption: 'Range hitting' },
-    { type: 'clip', src: A + 'reel-measure.mp4', poster: A + 'reel-measure.webp', caption: 'Measured, every session' },
-    { type: 'clip', src: A + 'reel-matchcentre.mp4', poster: A + 'reel-matchcentre.webp', caption: 'Match Centre: every ball logged' },
-    { type: 'clip', src: A + 'reel-coaching.mp4', poster: A + 'reel-coaching.webp', caption: 'Individualised coaching' },
-    { type: 'clip', src: A + 'reel-speed.mp4', poster: A + 'reel-speed.webp', caption: 'Pace, bowled to a plan' },
-    { type: 'photo', src: A + 'hero-spin-release.webp', caption: 'Hide the ball. Execute.', pos: '50% 45%', wide: true },
-    { type: 'clip', src: A + 'reel-spin.mp4', poster: A + 'reel-spin.webp', caption: 'Spin, bowled to a plan' },
-    { type: 'photo', src: A + 'hero-fielding-dive.webp', caption: 'Fielding impact', pos: '55% 50%' },
-    { type: 'clip', src: A + 'reel-footwork.mp4', poster: A + 'reel-footwork.webp', caption: 'Movement and footwork' },
-    { type: 'quote', text: 'I loved the challenge.', by: 'Player \u00b7 2026' },
-    { type: 'photo', src: A + 'hero-power-swing.webp', caption: 'Clear the rope', pos: '40% 45%', wideMobile: true },
-    { type: 'clip', src: A + 'reel-briefing.mp4', poster: A + 'reel-briefing.webp', caption: 'The plan, before every session' },
+    clip('power', 'Range hitting'),
+    photo('squad-huddle.webp', 'One squad. The Royals way.', 'The Elite Program squad and coaches in a huddle'),
+    clip('measure', 'Measured, every session'),
+    clip('matchcentre', 'Match Centre: every ball logged'),
+    photo('hero-spin-release.webp', 'Hide the ball. Execute.', 'Bowler releasing the ball in the nets'),
+    clip('speed', 'Pace, bowled to a plan'),
+    clip('spin', 'Spin, bowled to a plan'),
+    photo('hero-fielding-dive.webp', 'Fielding impact', 'Fielder diving full length to take the ball on the mat'),
+    clip('coaching', 'Individualised coaching'),
+    clip('footwork', 'Movement and footwork'),
+    photo('hero-power-swing.webp', 'Clear the rope', 'Batter mid power swing in the nets'),
+    clip('briefing', 'The plan, before every session'),
 ];
 
 // VOICES: one quote at a time, near the price, so the proof is there without a wall of text
@@ -366,10 +368,12 @@ export const HEARD = ['Instagram or Facebook', 'Google', 'Email from the Academy
 export const FAQS = [
     { q: 'Is it just T20?', a: 'No. The Elite Program is designed to create modern all-format players. Players build the power, range and skills of the short formats, and learn to use them in every format of the game.' },
     { q: 'How much is it, and what is the early bird offer?', a: 'The early bird offer holds the 2026 price of $2,995 incl. GST for the 2027 program. Pay in full and the participant also gets a free Royals Academy cap, training shirt and training shorts.' },
+    { q: 'Is there a price for Royals Academy members?', a: 'Yes. Current and previous Royals Academy participants pay the member early bird price of $2,599 incl. GST ($54.15 an hour) until midnight on Thursday 31 December 2026, then $2,995. Book through the members’ link we sent you, or text us and we’ll send it. At sign-up you tell us which Royals Academy program the participant has done, and we check it.' },
+    { q: 'What does it work out to per hour?', a: 'The program is 12 weeks of 4 hours of coaching a week: 48 hours. At $2,995 that is $62.40 an hour, and $54.15 an hour at the member early bird price.' },
     { q: 'Can I pay in instalments?', a: 'Yes. Pay a $1,000 deposit today, then the rest in equal monthly payments on the 1st of each month, with the last one on 1 June 2027. Paying by instalments costs $150 more ($3,145 incl. GST in total). The payments come off the card you book with, automatically, and stop after the last one.' },
     { q: 'Who is the Elite Program for?', a: 'Participants aged 10 to 25 who meet the program’s playing standard and want to become modern all-format players. Participants 18 and over book for themselves; under 18, a parent or guardian books.' },
     { q: 'What is the playing standard?', a: 'The minimum playing standard is VMCU / Country representative cricket or higher, or senior club cricket at Premier, Sub-District or association 2nd XI level and up. At sign-up each participant nominates where they have played, and our coaching team reviews every participant against this benchmark. If a participant isn’t yet at this standard, we reserve the right to recommend a more suitable Royals program, or, if they’d prefer not to continue, to refund the program fee less a $50 administration fee.' },
-    { q: 'Where and when is it?', a: 'The program runs for 12 weeks from Tuesday 13 April 2027. In the West, at M9 Sports Centre in Ravenhall, sessions run on Monday and Wednesday nights, Saturdays and Sundays. At Mickleham Indoor Sports Centre they run on Tuesday and Thursday nights. Days at Elite Cricket Centre in Hallam are still being set. When you book, choose your preferred venue and day: the RRA Melbourne team will endeavour to give you your preferred time, and we will confirm your day and time before the program starts.' },
+    { q: 'Where and when is it?', a: 'The program runs for 12 weeks from Tuesday 13 April 2027. Each week is one weeknight and one weekend session. In the West, at M9 Sports Centre in Ravenhall, sessions run on Monday and Wednesday nights, Saturdays and Sundays. At Mickleham Indoor Sports Centre they run on Tuesday and Thursday nights, with the weekend session at Ravenhall or Hallam. At Elite Cricket Centre in Hallam they run on Tuesday and Thursday nights from 5:30 to 9:30pm, and Saturday and Sunday afternoons from 2 to 6pm. When you book, choose your preferred weeknight and weekend session. Preferences are subject to final availability: the RRA Melbourne team will endeavour to give you your preferred time, and we will confirm your sessions before the program starts.' },
     { q: 'What if a participant misses a week?', a: 'Tell your coach as early as you can and we will help the participant catch up.' },
     { q: 'What is the refund policy?', a: 'Our Terms & Conditions set out refunds and changes. Nothing in them limits your rights under the Australian Consumer Law.' },
     { q: 'What does a participant need?', a: 'Their own cricket gear and the Royals Academy training shirt. Pay in full and the shirt, shorts and cap are free; on instalments the shirt is $29.95 incl. GST if they need one.' },

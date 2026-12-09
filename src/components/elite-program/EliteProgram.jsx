@@ -1,15 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Check, Play, MapPin, Volume2, VolumeX, Quote } from 'lucide-react';
+import { ChevronDown, Check, Play, MapPin } from 'lucide-react';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
 import PartnerStack from '../power-game/PartnerStack';
 import StickyCTA from '../performance-squads/StickyCTA';
 import usePageAnalytics from '../../hooks/usePageAnalytics';
 import EliteForm from './EliteForm';
-import { plansFor, instalmentLine, INSTALMENT_EXTRA, money as centsMoney } from '../../lib/eliteProgram2027';
+import { plansFor, instalmentLine, INSTALMENT_EXTRA, money as centsMoney, MEMBER_LABEL, MEMBER_PRICE, PRICE, COACHING_HOURS, perHour } from '../../lib/eliteProgram2027';
+import { SMS_NUMBER, SMS_DISPLAY } from '../../lib/academyContact';
+import useMember from './useMember';
 import Tbc from './ui';
 import PromoCarousel from './PromoCarousel';
 import HomeNews from '../news/HomeNews';
+import HomeMedia from '../home-page/HomeMedia';
 import { LEADERS, TEAM } from '../home-v2/homeV2Data';
 import {
     ROUTE, DRAFT, PROGRAM, CTA, OFFER, offerLive, PROOF, PROOF_NOTE, PILLARS, PILLARS_HEADING,
@@ -65,15 +68,19 @@ const OfferBadge = ({ dark = false }) => (offerLive() ? (
 ) : null);
 
 // Thin bar under the navigation: the early bird offer and the button, always first.
-const EarlyBirdBar = () => (offerLive() ? (
-    <div className="relative z-10 border-b-2 border-rr-pink bg-rr-navy">
+// Members' link (?member=…, Andy 9 Dec 2026): the bar shows the member early bird instead.
+const EarlyBirdBar = () => {
+    const { member } = useMember();
+    return offerLive() ? (
+    <div className="relative z-10 border-b-2 border-rr-pink bg-rr-navy" data-member-bar={member || undefined}>
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 py-3 text-center">
-            <span className="rounded bg-amber-300 px-2 py-0.5 text-[11px] font-black uppercase tracking-widest text-rr-dark">{OFFER.badge}</span>
-            <span className="text-sm font-bold text-white">2027 at 2026 prices until {OFFER.deadlineLabel}.<Tbc /></span>
+            <span className="rounded bg-amber-300 px-2 py-0.5 text-[11px] font-black uppercase tracking-widest text-rr-dark">{member ? MEMBER_LABEL : OFFER.badge}</span>
+            <span className="text-sm font-bold text-white">{member ? `${centsMoney(MEMBER_PRICE * 100)} for Royals Academy members until ${OFFER.deadlineLabel}. Then ${centsMoney(PRICE * 100)}.` : `2027 at 2026 prices until ${OFFER.deadlineLabel}.`}<Tbc /></span>
             <button type="button" data-cta onClick={toForm} className="text-sm font-black uppercase tracking-widest text-rr-light-pink underline underline-offset-4 hover:text-white">{CTA}</button>
         </div>
     </div>
-) : null);
+    ) : null;
+};
 
 // The call to action that closes every section.
 const SectionCta = ({ className = '', center = false }) => (
@@ -107,75 +114,17 @@ const Proof = () => (
     </section>
 );
 
-// HIGHLIGHTS: a grid of the program's own clips and stills (Andy, 9 Dec 2026). Each clip plays
-// muted on a loop while it is on screen (iOS and Android both allow muted inline autoplay) and
-// pauses off screen; one tap turns its sound on and mutes every other clip. Reduced motion:
-// nothing autoplays, a tap plays.
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-const ClipTile = ({ h, soundOn, onSound }) => {
-    const ref = useRef(null);
-    useEffect(() => {
-        const el = ref.current;
-        if (!el) return undefined;
-        el.muted = true;
-        if (typeof IntersectionObserver === 'undefined' || reduceMotion()) return undefined;
-        const io = new IntersectionObserver(([e]) => {
-            if (e.isIntersecting) el.play().catch(() => {});
-            else { el.pause(); if (!el.muted) onSound(null); }
-        }, { threshold: 0.35 });
-        io.observe(el);
-        return () => io.disconnect();
-    }, [onSound]);
-    useEffect(() => { const el = ref.current; if (el) { el.muted = !soundOn; if (soundOn) el.play().catch(() => {}); } }, [soundOn]);
-    return (
-        <button type="button" onClick={() => onSound(soundOn ? null : h.src)} aria-pressed={soundOn}
-            aria-label={`${h.caption}: ${soundOn ? 'turn sound off' : 'play with sound'}`} className="group absolute inset-0 block h-full w-full text-left">
-            <video ref={ref} className="h-full w-full object-cover" muted loop playsInline preload="metadata" poster={h.poster} aria-hidden="true">
-                <source src={h.src} type="video/mp4" />
-            </video>
-            <span className={`absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-md transition ${soundOn ? 'bg-rr-pink text-white' : 'bg-black/45 text-white/90 group-hover:bg-black/65'}`}>
-                {soundOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-            </span>
-        </button>
-    );
-};
-const Highlights = () => {
-    const [sound, setSound] = useState(null);
-    const onSound = React.useCallback((src) => setSound(src), []);
-    const tile = 'relative overflow-hidden rounded-2xl bg-rr-navy ring-1 ring-white/10';
-    return (
-        <section className="bg-rr-dark py-20 sm:py-28">
-            <div className="mx-auto max-w-6xl px-5 sm:px-8">
-                <Eyebrow>{HIGHLIGHTS_HEAD.eyebrow}</Eyebrow>
-                <H2 className="mt-4">{HIGHLIGHTS_HEAD.title[0]} <span className="text-rr-pink">{HIGHLIGHTS_HEAD.title[1]}</span></H2>
-                <p className="mt-3 text-sm font-bold text-white/60">Real sessions from 2026. Tap a clip for sound.</p>
-                <ul className="mt-10 grid grid-flow-row-dense grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3" data-highlights>
-                    {HIGHLIGHTS.map((h) => {
-                        if (h.type === 'quote') return (
-                            <li key={h.text} className={`${tile} flex aspect-[4/5] flex-col justify-between p-5 sm:p-7`} style={GRADIENT}>
-                                <Quote aria-hidden="true" className="h-8 w-8 text-white/80" />
-                                <blockquote>
-                                    <p className="text-2xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-4xl">{h.text}</p>
-                                    <footer className="mt-3 text-[11px] font-black uppercase tracking-[0.2em] text-white/80">{h.by}</footer>
-                                </blockquote>
-                            </li>
-                        );
-                        const span = h.wide ? 'col-span-2 aspect-[8/5]' : h.wideMobile ? 'col-span-2 aspect-[8/5] lg:col-span-1 lg:aspect-[4/5]' : 'aspect-[4/5]';
-                        return (
-                            <li key={h.src} className={`${tile} ${span}`}>
-                                {h.type === 'photo'
-                                    ? <img src={h.src} alt={h.caption} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: h.pos }} />
-                                    : <ClipTile h={h} soundOn={sound === h.src} onSound={onSound} />}
-                                <p className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-3 pb-3 pt-10 text-xs font-black uppercase tracking-wide text-white sm:px-4 sm:pb-4 sm:text-sm">{h.caption}</p>
-                            </li>
-                        );
-                    })}
-                </ul>
-                <SectionCta />
-            </div>
-        </section>
-    );
-};
+
+// HIGHLIGHTS in the site's standard photo + video carousel (Andy, 9 Dec 2026).
+const Highlights = () => (
+    <div>
+        <HomeMedia items={HIGHLIGHTS} idPrefix="elite-highlights" eyebrow={HIGHLIGHTS_HEAD.eyebrow}
+            title={<>{HIGHLIGHTS_HEAD.title[0]} <span className="text-rr-pink">{HIGHLIGHTS_HEAD.title[1]}</span></>}
+            intro="Real sessions from the 2026 program." label="Elite Program photos and videos" sectionClass="pt-16 md:pt-20 pb-6 bg-white" />
+        <div className="bg-white pb-16"><div className="mx-auto max-w-6xl px-6"><SectionCta className="!mt-0" /></div></div>
+    </div>
+);
 
 // VOICES: one 2026 quote at a time beside the coaching rating, just before the price. Rotates
 // every 7 s (paused on hover, focus, or reduced motion); dots to choose.
@@ -499,7 +448,10 @@ const News = () => (
     </div>
 );
 
-const Price = () => (
+const Price = () => {
+    const { member } = useMember();
+    const memberLive = member && offerLive();
+    return (
     <section className="relative overflow-hidden py-20 sm:py-28" style={GRADIENT}>
         <img src={LION} alt="" aria-hidden="true" className="pointer-events-none absolute -left-10 top-1/2 h-[110%] w-auto -translate-y-1/2 opacity-[0.10]" />
         <div className="relative mx-auto grid max-w-6xl gap-10 px-5 sm:grid-cols-2 sm:px-8">
@@ -508,17 +460,27 @@ const Price = () => (
                 {offerLive() ? (
                     <>
                         <H2 className="mt-4">{OFFER.headline[0]} <span className="text-rr-pink">{OFFER.headline[1]}</span></H2>
-                        <p className="mt-5 max-w-md text-base font-semibold leading-relaxed text-white/90">{OFFER.body}</p>
-                        <p className="mt-4 text-sm font-black uppercase tracking-widest text-white">Early bird offer ends {OFFER.deadlineLabel}</p>
+                        <p className="mt-5 max-w-md text-base font-semibold leading-relaxed text-white/90">{memberLive ? `${MEMBER_LABEL}: ${centsMoney(MEMBER_PRICE * 100)} for current and previous Royals Academy participants, then ${centsMoney(PRICE * 100)}. Pay in full and get a free cap, training shirt and shorts, or pay a $1,000 deposit and the rest monthly up to June.` : OFFER.body}</p>
+                        <p className="mt-4 text-sm font-black uppercase tracking-widest text-white">{memberLive ? MEMBER_LABEL : 'Early bird offer'} ends {OFFER.deadlineLabel}</p>
                     </>
                 ) : <H2 className="mt-4">One price. Everything in it.</H2>}
             </div>
             <div className="rounded-3xl border border-white/20 bg-rr-navy/75 p-7 backdrop-blur-sm sm:p-9">
                 <p className="text-xs font-black uppercase tracking-widest text-rr-light-pink">{PROGRAM.name} {PROGRAM.year}, per player</p>
-                <p className="mt-2 text-6xl font-black leading-none text-white sm:text-7xl">$2,995</p>
-                <p className="mt-2 text-sm font-bold text-white/80">incl. GST. The 2026 price, held for 2027.</p>
+                {memberLive && <p className="mt-3 inline-block rounded bg-amber-300 px-2 py-0.5 text-[11px] font-black uppercase tracking-widest text-rr-dark">{MEMBER_LABEL}</p>}
+                <p className="mt-2 text-6xl font-black leading-none text-white sm:text-7xl">{centsMoney((memberLive ? MEMBER_PRICE : PRICE) * 100)}</p>
+                <p className="mt-2 text-sm font-bold text-white/80">{memberLive ? `incl. GST. For current and previous Royals Academy participants, until ${OFFER.deadlineLabel}. Then ${centsMoney(PRICE * 100)}.` : 'incl. GST. The 2026 price, held for 2027.'}</p>
+                <p className="mt-3 inline-flex items-baseline gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-bold text-white" data-per-hour>
+                    <span className="font-black text-rr-light-pink">{perHour(memberLive ? MEMBER_PRICE : PRICE)} an hour</span><span className="text-white/75">· {COACHING_HOURS} hours of coaching</span>
+                </p>
+                {offerLive() && !memberLive && (
+                    <div className="mt-5 rounded-2xl border border-amber-300/60 bg-amber-300/10 px-4 py-3" data-member-note>
+                        <p className="text-sm font-black text-white"><span className="mr-2 rounded bg-amber-300 px-1.5 py-0.5 text-[10px] uppercase tracking-widest text-rr-dark">{MEMBER_LABEL}</span>{centsMoney(MEMBER_PRICE * 100)} for Royals Academy members</p>
+                        <p className="mt-1 text-xs font-semibold leading-relaxed text-white/80">Current and previous Royals Academy participants pay {centsMoney(MEMBER_PRICE * 100)} ({perHour(MEMBER_PRICE)} an hour) until {OFFER.deadlineShort}. Use the members’ link we sent you, or <a className="underline hover:text-white" href={`sms:${SMS_NUMBER}`}>text us on {SMS_DISPLAY}</a> for it.</p>
+                    </div>
+                )}
                 <div className="mt-6 space-y-3 border-t border-white/15 pt-6">
-                    {plansFor().map((p) => (
+                    {plansFor(undefined, { member }).map((p) => (
                         <div key={p.id} className={`rounded-2xl px-4 py-3 ${p.id === 'full' ? 'bg-rr-pink/20 ring-1 ring-rr-pink' : 'bg-white/10'}`}>
                             <p className="flex items-baseline justify-between gap-3 text-sm font-black uppercase tracking-wider text-white">{p.label}<span className="tabular-nums">{centsMoney(p.totalCents)}</span></p>
                             <p className="mt-1 text-xs font-semibold text-white/85">
@@ -541,7 +503,8 @@ const Price = () => (
             </div>
         </div>
     </section>
-);
+    );
+};
 
 const Faq = () => {
     const [open, setOpen] = useState(null);

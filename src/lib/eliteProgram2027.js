@@ -29,6 +29,21 @@ export const ROUTE = '/elite-royals';
 export const SUCCESS_ROUTE = '/elite-royals/confirmed';
 
 export const PRICE = 2995; // dollars, incl. GST: the 2026 price, held for 2027
+// MEMBER EARLY BIRD (Andy, 9 Dec 2026): current and previous Royals Academy participants pay
+// $2,599 until the early bird ends (midnight 31 Dec 2026), then $2,995 like everyone else.
+// Only through the members' link (?member=<code>; the server checks the code, see
+// api/_lib/eliteMember.js). The public page never shows this price.
+export const MEMBER_PRICE = 2599;
+// PER HOUR (Andy, 9 Dec 2026: "a per hour price too"): 12 weeks x 4 hours of coaching a week
+// (the page's "4 hrs coaching a week", still to be confirmed by Andy) = 48 hours.
+export const WEEKS = 12;
+export const HOURS_PER_WEEK = 4;
+export const COACHING_HOURS = WEEKS * HOURS_PER_WEEK;
+// "$62.40" for $2,995 over 48 hours (rounded to the cent).
+export const perHour = (dollars) => `$${(Math.round((dollars * 100) / COACHING_HOURS) / 100).toFixed(2)}`;
+export const MEMBER_LABEL = 'Member early bird';
+export const memberRateLive = (member, now = new Date()) => Boolean(member) && earlyBirdLive(now);
+export const priceFor = (member, now = new Date()) => (memberRateLive(member, now) ? MEMBER_PRICE : PRICE);
 export const DEPOSIT = 1000;
 export const INSTALMENT_EXTRA = 150; // default until Andy sets it (see above)
 export const TRAINING_SHIRT_CENTS = 2995; // UNIFORM_CATALOG.shirt, api/_lib/uniformPricing.js
@@ -76,24 +91,26 @@ const laterDates = (now) => INSTALMENT_DATES.filter((d) => t(d) - new Date(now).
 // schedule[0] is "today"; later entries carry the ISO time Stripe charges them. The equal
 // monthly amount is rounded down to the cent and any leftover cents go on the deposit, so the
 // total is exact.
-export const plansFor = (now = new Date()) => {
+export const plansFor = (now = new Date(), { member = false } = {}) => {
     if (!isOpen(now)) return [];
-    const plans = [{ id: 'full', label: PLAN_LABELS.full, totalCents: cents(PRICE), schedule: [{ due: null, cents: cents(PRICE) }], freeKit: true }];
+    const memberRate = memberRateLive(member, now);
+    const price = priceFor(member, now);
+    const plans = [{ id: 'full', label: PLAN_LABELS.full, totalCents: cents(price), schedule: [{ due: null, cents: cents(price) }], freeKit: true, memberRate }];
     const dates = laterDates(now);
     if (dates.length) {
-        const totalCents = cents(PRICE + INSTALMENT_EXTRA);
+        const totalCents = cents(price + INSTALMENT_EXTRA);
         const rest = totalCents - cents(DEPOSIT);
         const each = Math.floor(rest / dates.length);
         const deposit = cents(DEPOSIT) + (rest - each * dates.length);
         plans.push({
             id: 'instalments', label: PLAN_LABELS.instalments, totalCents,
             schedule: [{ due: null, cents: deposit }, ...dates.map((due) => ({ due, cents: each }))],
-            freeKit: false,
+            freeKit: false, memberRate,
         });
     }
     return plans;
 };
-export const planFor = (id, now) => plansFor(now).find((p) => p.id === id) || null;
+export const planFor = (id, now, opts) => plansFor(now, opts).find((p) => p.id === id) || null;
 
 // ---- Display ---------------------------------------------------------------------
 export const money = (c) => {
@@ -135,13 +152,41 @@ export const VENUES = [
             { slug: 'tue', label: 'Tuesday night' },
             { slug: 'thu', label: 'Thursday night' },
         ] },
-    { slug: 'hallam', name: 'Hallam', region: 'South-East', venue: 'Elite Cricket Centre', detail: '8-9 Becon Ct, Hallam VIC 3803', sessions: [] },
+    // Hallam (Andy, 9 Dec 2026): Tue and Thu nights 5:30 to 9:30pm, Sat and Sun afternoons 2 to 6pm.
+    { slug: 'hallam', name: 'Hallam', region: 'South-East', venue: 'Elite Cricket Centre', detail: '8-9 Becon Ct, Hallam VIC 3803',
+        sessions: [
+            { slug: 'tue', label: 'Tuesday night', time: '5:30–9:30pm' },
+            { slug: 'thu', label: 'Thursday night', time: '5:30–9:30pm' },
+            { slug: 'sat', label: 'Saturday afternoon', time: '2–6pm' },
+            { slug: 'sun', label: 'Sunday afternoon', time: '2–6pm' },
+        ] },
 ];
 export const PREFERENCE_PROMISE = 'The RRA Melbourne team will endeavour to give you your preferred time.';
+// One weeknight AND one weekend session (Andy, 9 Dec 2026: "It has to be one weekday and one
+// weekend ... preferences ... subject to final availability or final confirmation").
+export const PREFERENCE_RULE = 'Choose one weeknight and one weekend session. These are your preferences, subject to final availability; we’ll confirm your sessions before the program starts.';
 export const sessionsFor = (venueSlug) => VENUES.find((v) => v.slug === venueSlug)?.sessions || [];
-export const sessionLabel = (venueSlug, sessionSlug) => sessionsFor(venueSlug).find((x) => x.slug === sessionSlug)?.label || '';
+export const sessionLabel = (venueSlug, sessionSlug) => { const x = sessionsFor(venueSlug).find((d) => d.slug === sessionSlug); return x ? (x.time ? `${x.label}, ${x.time}` : x.label) : ''; };
 // "Monday night, M9 Sports Centre, Ravenhall" (or just the venue when no day was chosen).
 export const preferenceLabel = (venueSlug, sessionSlug) => [sessionLabel(venueSlug, sessionSlug), venueName(venueSlug)].filter(Boolean).join(', ');
+const WEEKEND = new Set(['sat', 'sun']);
+export const weekdaysFor = (venueSlug) => sessionsFor(venueSlug).filter((d) => !WEEKEND.has(d.slug));
+// Weekend choices: the venue's own Saturday/Sunday sessions; where it has none (Mickleham), the
+// weekend sessions at the other venues.
+export const weekendOptionsFor = (venueSlug) => {
+    const own = sessionsFor(venueSlug).filter((d) => WEEKEND.has(d.slug)).map((d) => ({ ...d, venue: venueSlug }));
+    if (own.length) return own;
+    return VENUES.filter((v) => v.slug !== venueSlug)
+        .flatMap((v) => v.sessions.filter((d) => WEEKEND.has(d.slug)).map((d) => ({ ...d, venue: v.slug })));
+};
+export const weekendKey = (o) => `${o.venue}:${o.slug}`;
+// "Tuesday night, 5:30–9:30pm (Hallam) + Saturday afternoon, 2–6pm (Hallam)"
+export const preferenceLine = ({ venue, preferred_session: wd, preferred_weekend: we, preferred_weekend_venue: wv }) => {
+    const nameOf = (slug) => VENUES.find((v) => v.slug === slug)?.name || slug;
+    const a = sessionLabel(venue, wd);
+    const b = sessionLabel(wv || venue, we);
+    return [a && `${a} (${nameOf(venue)})`, b && `${b} (${nameOf(wv || venue)})`].filter(Boolean).join(' + ') || venueName(venue);
+};
 export const VENUES_LINE = 'M9 Sports Centre, Ravenhall · Mickleham Indoor Sports Centre, Mickleham · Elite Cricket Centre, Hallam';
 export const venueName = (slug) => { const v = VENUES.find((x) => x.slug === slug); return v ? `${v.venue}, ${v.name}` : slug; };
 
