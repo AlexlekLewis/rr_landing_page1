@@ -38,7 +38,7 @@ const PrivacyPolicy = () => {
                     <ul className="list-disc pl-6 space-y-2 text-rr-dark/80 mb-4">
                     <li><strong>our website</strong>, rramelbourne.com, where families enquire, register and pay;</li>
                     <li><strong>the Player Portal</strong>, portal.rramelbourne.com, where players and coaches log in for sessions, attendance, check-ins and assessments; and</li>
-                    <li><strong>the DNA app</strong>, dna.rramelbourne.com, where players in some programs build a cricket profile and coaches assess it.</li>
+                    <li><strong>the DNA app</strong>, where players in some 2026 programs built a cricket profile and coaches assessed it. Since 9 December 2026 the DNA app is closed to players and coaches: only the Academy's Director can open it. We still hold the records made in it, and this policy covers them.</li>
                     </ul>
                     <p className="text-rr-dark/80 leading-relaxed mb-4">It explains what we collect, why, who sees it, where it goes, how software and artificial intelligence (AI) are used, and how to see, correct or delete what we hold.</p>
                     <p className="text-rr-dark/80 leading-relaxed mb-4"><strong>Privacy contact:</strong> email <a href="mailto:info@rramelbourne.com" className="text-rr-pink underline">info@rramelbourne.com</a> with "Privacy" in the subject line. We acknowledge within 5 business days and answer within 30 days.</p>
@@ -131,7 +131,7 @@ const PrivacyPolicy = () => {
                     <h3 className="text-lg font-bold text-rr-navy mt-8 mb-3">7.2 What software does on its own</h3>
                     <ul className="list-disc pl-6 space-y-2 text-rr-dark/80 mb-4">
                     <li><strong>Creates a player record after payment.</strong> When a website registration is paid and clearly matches one person, the portal creates the player's record without staff input. If the match is unclear, a staff member reviews it.</li>
-                    <li><strong>Works out a player's "T20 identity"</strong> (batting and bowling style) from their quiz answers in the DNA app, and shows it to the player. A coach can record a different one.</li>
+                    <li><strong>Worked out a player's "T20 identity"</strong> (batting and bowling style) from their quiz answers in the DNA app, and showed it to the player. A coach could record a different one. No new ones are being made while the app is closed.</li>
                     <li><strong>Awards fitness badges</strong> when the set exercises are logged.</li>
                     <li><strong>Sends reminder emails</strong> about sessions and payments.</li>
                     </ul>
@@ -140,7 +140,7 @@ const PrivacyPolicy = () => {
                     <p className="text-rr-dark/80 leading-relaxed mb-4">We use <strong>Claude</strong>, an AI system made by Anthropic, a company in the United States. What we send is processed on Anthropic's servers in the United States.</p>
                     <ul className="list-disc pl-6 space-y-2 text-rr-dark/80 mb-4">
                     <li><strong>Assessment reports in the portal.</strong> A coach can press "Draft with AI". The player's name and the notes the coach has typed for that assessment are sent, and a draft report comes back for the coach to edit.</li>
-                    <li><strong>DNA profiles and batting reports in the DNA app.</strong> A coach can generate the written parts of a player's profile (summary, strengths, priorities and a development plan). The information listed in the table above is sent. The player's injury answers, journal entries and check-ins are not sent.</li>
+                    <li><strong>DNA profiles and batting reports in the DNA app.</strong> Before the app was closed, a coach could generate the written parts of a player's profile (summary, strengths, priorities and a development plan). The information listed in the table above was sent. Only the Director can do this now. The player's injury answers, journal entries and check-ins are not sent.</li>
                     <li><strong>Administration.</strong> Academy staff use Claude to help build reports, check records and draft messages. In doing this, the tool can read records we hold.</li>
                     </ul>
                     <p className="text-rr-dark/80 leading-relaxed mb-4">What AI does not do at the Academy: it does not select or grade players, it does not make decisions about health or welfare, and players do not chat with it. We do not use face recognition or voice recording.</p>
@@ -172,7 +172,7 @@ const PrivacyPolicy = () => {
                     <tr><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Stripe</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Takes payments</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Australia and United States</td></tr>
                     <tr><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Resend</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Sends our emails</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">United States</td></tr>
                     <tr><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Google (Sheets) and Zapier</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Hold copies of registrations so staff can manage rosters</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">United States</td></tr>
-                    <tr><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Slack</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Tells staff when a new DNA profile is submitted (name, club, role, date of birth)</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">United States</td></tr>
+                    <tr><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Slack</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Told staff when a new DNA profile was submitted (name, club, role, date of birth)</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">United States</td></tr>
                     <tr><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Meta and Google</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Advertising (section 10)</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">United States</td></tr>
                     <tr><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Cloudflare</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Checks that website forms are filled in by a person, not a bot</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">United States</td></tr>
                     </tbody></table></div>
@@ -184,7 +184,7 @@ const PrivacyPolicy = () => {
                     <ul className="list-disc pl-6 space-y-2 text-rr-dark/80 mb-4">
                     <li><strong>The website</strong> uses the Meta Pixel (Facebook and Instagram). It records the pages you view, the ad that brought you, and your device and internet address, so we can measure our ads and show them to people who have visited. Our systems also tell Meta and Google when a sign-up comes from one of their ads.</li>
                     <li><strong>Matching.</strong> We may send a parent's or adult player's email and phone number to Meta and Google in scrambled (hashed) form, so they can show or stop showing our ads to that person. We never send the details of players under 18.</li>
-                    <li><strong>The Player Portal and DNA app</strong> carry no advertising or advertising trackers. The DNA app keeps its own count of which screens are used, to improve it.</li>
+                    <li><strong>The Player Portal and DNA app</strong> carry no advertising or advertising trackers. The DNA app kept its own count of which screens were used, to improve it.</li>
                     <li><strong>Marketing emails</strong> go to parents and adult players, and every one has an unsubscribe link. Messages about a program you are enrolled in (times, changes, payments) are part of the program.</li>
                     <li><strong>To opt out</strong> of marketing or ad matching, email <a href="mailto:info@rramelbourne.com" className="text-rr-pink underline">info@rramelbourne.com</a> or use the unsubscribe link. You can also block cookies in your browser settings.</li>
                     </ul>
@@ -228,7 +228,7 @@ const PrivacyPolicy = () => {
                     
                     <section>
                     <h2 className="text-2xl font-bold uppercase tracking-wide text-rr-navy mb-4">15. Changes to this policy</h2>
-                    <p className="text-rr-dark/80 leading-relaxed mb-4">We update this policy when what we do changes. The version number and date are at the top. Version 2.0 (10 December 2026) added the Player Portal and DNA app, section 7 on software and AI, and section 9 on overseas handling.</p>
+                    <p className="text-rr-dark/80 leading-relaxed mb-4">We update this policy when what we do changes. The version number and date are at the top. Version 2.0 (10 December 2026) added the Player Portal and the DNA app's records, section 7 on software and AI, and section 9 on overseas handling.</p>
                     </section>
                     
                 </div>
