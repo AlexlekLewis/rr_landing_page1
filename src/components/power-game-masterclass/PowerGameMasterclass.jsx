@@ -237,7 +237,7 @@ const PowerGameMasterclass = () => {
             <section className="relative min-h-[94svh] w-full overflow-hidden flex items-end">
                 <img
                     src="/assets/masterclass/suryavanshi-six.webp"
-                    alt="Suryavanshi hitting a six under lights"
+                    alt="Sooryavanshi hitting a six under lights"
                     className="absolute inset-0 w-full h-full object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-rr-dark/35" />
