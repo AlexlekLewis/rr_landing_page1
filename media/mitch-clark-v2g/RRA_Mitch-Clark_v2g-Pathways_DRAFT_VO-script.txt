@@ -1,0 +1,12 @@
+RRA Mitch Clark v2g "Pathways" - voice-over script
+Voice: ElevenLabs "Andy v2" (cnmttVlAkPHZ0IlkTygk), eleven_multilingual_v2, stability 0.5, similarity 0.85, style 0.32, speaker boost on, speed 1.05 (ending: stability 0.6). TTS "Rajasthaan"; captions read "Rajasthan".
+  S1-S3 = v2e take 5, sample-identical to v2e except the three in-sentence breath cuts ("report," "Program," "up,"), now re-made with a 15 ms fade-out and a 20 ms fade-in (gap length unchanged at 0.15 s).
+  S4 = new take end_8 ("All the best, Mitch."), whole and unedited, level matched to v2e's ending (+0.94 dB).
+  Sentence pauses 0.40 s as v2e. No time-stretch.
+
+Rajasthan Royals Academy in Melbourne congratulates Mitch Clark, selected as a training partner for the Paarl Royals in the SA20.
+Thanks to our scouting report, provided to Sid Lahiri and the Rajasthan Royals by Head Coach Alex Lewis and our coaching team following the 2026 Elite Program, Mitch was selected from a number of players put forward.
+Mitch's journey to Paarl from Melbourne shows that the pathways have opened up, thanks to the global T20 circuit.
+All the best, Mitch.
+
+TTS spellings: "Parl", "S A twenty", "twenty twenty-six", "T twenty". All on-screen text reads "Paarl".
