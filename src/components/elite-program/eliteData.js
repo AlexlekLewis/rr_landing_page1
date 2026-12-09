@@ -297,8 +297,8 @@ export const WHY = {
 // team are imported from home-v2/homeV2Data.js in EliteProgram.jsx, never copied here, so the
 // two pages can't drift. Guest coaches are framed but not named until they are announced.
 export const COACHES = {
-    eyebrow: 'Coaches',
-    title: ['World-class coaching.', 'Royals coaches.'],
+    eyebrow: 'Coaching and leadership',
+    title: ['Royals coaching', 'and leadership.'],
     sub: 'The Elite Program is coached by the Royals Academy leadership and coaching team, with guest coaches joining across the 12 weeks.',
     guest: {
         eyebrow: 'In addition',
