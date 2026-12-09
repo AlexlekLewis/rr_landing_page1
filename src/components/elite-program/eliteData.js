@@ -309,26 +309,28 @@ export const COACHES = {
 };
 
 // HIGHLIGHTS (Andy, 9 Dec 2026: "The clips don't play. There aren't enough high quality clips
-// and decent stills. Also you don't need me speaking in it."). No interviews. Clips are native
-// 1080x1350 cuts of the 2026 program's own phone footage (no upscaling), sound kept; they play
-// muted on a loop while on screen and a tap turns the sound on. Stills are the best program
-// photos. `wide` stills span two columns. Captions in the page's modern language; never name a player.
+// and decent stills. Also you don't need me speaking in it." Then: "THIS NEEDS TO BE IN THE
+// STANDARD CAROUSEL"). The site's standard photo + video carousel (home-page/HomeMedia.jsx, as on
+// the home page, Junior Royals and the coach pages). No interviews. Clips are native 1080x1350
+// cuts of the 2026 program's own footage (no upscaling), sound kept; tap to play. Photos open full
+// screen. Captions in the page's modern language; never name a player.
 const A = '/assets/elite-program/';
 export const HIGHLIGHTS_HEAD = { eyebrow: 'Inside the 12-week program', title: ['See it', 'in action.'] };
+const clip = (key, title) => ({ type: 'video', src: `${A}reel-${key}.mp4`, poster: `${A}reel-${key}.webp`, title });
+const photo = (file, caption, alt) => ({ type: 'image', src: A + file, caption, alt: alt || caption });
 export const HIGHLIGHTS = [
-    { type: 'photo', src: A + 'squad-huddle.webp', caption: 'One squad. The Royals way.', pos: '50% 30%', wide: true },
-    { type: 'clip', src: A + 'reel-power.mp4', poster: A + 'reel-power.webp', caption: 'Range hitting' },
-    { type: 'clip', src: A + 'reel-measure.mp4', poster: A + 'reel-measure.webp', caption: 'Measured, every session' },
-    { type: 'clip', src: A + 'reel-matchcentre.mp4', poster: A + 'reel-matchcentre.webp', caption: 'Match Centre: every ball logged' },
-    { type: 'clip', src: A + 'reel-coaching.mp4', poster: A + 'reel-coaching.webp', caption: 'Individualised coaching' },
-    { type: 'clip', src: A + 'reel-speed.mp4', poster: A + 'reel-speed.webp', caption: 'Pace, bowled to a plan' },
-    { type: 'photo', src: A + 'hero-spin-release.webp', caption: 'Hide the ball. Execute.', pos: '50% 45%', wide: true },
-    { type: 'clip', src: A + 'reel-spin.mp4', poster: A + 'reel-spin.webp', caption: 'Spin, bowled to a plan' },
-    { type: 'photo', src: A + 'hero-fielding-dive.webp', caption: 'Fielding impact', pos: '55% 50%' },
-    { type: 'clip', src: A + 'reel-footwork.mp4', poster: A + 'reel-footwork.webp', caption: 'Movement and footwork' },
-    { type: 'quote', text: 'I loved the challenge.', by: 'Player \u00b7 2026' },
-    { type: 'photo', src: A + 'hero-power-swing.webp', caption: 'Clear the rope', pos: '40% 45%', wideMobile: true },
-    { type: 'clip', src: A + 'reel-briefing.mp4', poster: A + 'reel-briefing.webp', caption: 'The plan, before every session' },
+    clip('power', 'Range hitting'),
+    photo('squad-huddle.webp', 'One squad. The Royals way.', 'The Elite Program squad and coaches in a huddle'),
+    clip('measure', 'Measured, every session'),
+    clip('matchcentre', 'Match Centre: every ball logged'),
+    photo('hero-spin-release.webp', 'Hide the ball. Execute.', 'Bowler releasing the ball in the nets'),
+    clip('speed', 'Pace, bowled to a plan'),
+    clip('spin', 'Spin, bowled to a plan'),
+    photo('hero-fielding-dive.webp', 'Fielding impact', 'Fielder diving full length to take the ball on the mat'),
+    clip('coaching', 'Individualised coaching'),
+    clip('footwork', 'Movement and footwork'),
+    photo('hero-power-swing.webp', 'Clear the rope', 'Batter mid power swing in the nets'),
+    clip('briefing', 'The plan, before every session'),
 ];
 
 // VOICES: one quote at a time, near the price, so the proof is there without a wall of text

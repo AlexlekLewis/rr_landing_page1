@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Check, Play, MapPin, Volume2, VolumeX, Quote } from 'lucide-react';
+import { ChevronDown, Check, Play, MapPin } from 'lucide-react';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
 import PartnerStack from '../power-game/PartnerStack';
@@ -11,6 +11,7 @@ import useMember from './useMember';
 import Tbc from './ui';
 import PromoCarousel from './PromoCarousel';
 import HomeNews from '../news/HomeNews';
+import HomeMedia from '../home-page/HomeMedia';
 import { LEADERS, TEAM } from '../home-v2/homeV2Data';
 import {
     ROUTE, DRAFT, PROGRAM, CTA, OFFER, offerLive, PROOF, PROOF_NOTE, PILLARS, PILLARS_HEADING,
@@ -112,75 +113,17 @@ const Proof = () => (
     </section>
 );
 
-// HIGHLIGHTS: a grid of the program's own clips and stills (Andy, 9 Dec 2026). Each clip plays
-// muted on a loop while it is on screen (iOS and Android both allow muted inline autoplay) and
-// pauses off screen; one tap turns its sound on and mutes every other clip. Reduced motion:
-// nothing autoplays, a tap plays.
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-const ClipTile = ({ h, soundOn, onSound }) => {
-    const ref = useRef(null);
-    useEffect(() => {
-        const el = ref.current;
-        if (!el) return undefined;
-        el.muted = true;
-        if (typeof IntersectionObserver === 'undefined' || reduceMotion()) return undefined;
-        const io = new IntersectionObserver(([e]) => {
-            if (e.isIntersecting) el.play().catch(() => {});
-            else { el.pause(); if (!el.muted) onSound(null); }
-        }, { threshold: 0.35 });
-        io.observe(el);
-        return () => io.disconnect();
-    }, [onSound]);
-    useEffect(() => { const el = ref.current; if (el) { el.muted = !soundOn; if (soundOn) el.play().catch(() => {}); } }, [soundOn]);
-    return (
-        <button type="button" onClick={() => onSound(soundOn ? null : h.src)} aria-pressed={soundOn}
-            aria-label={`${h.caption}: ${soundOn ? 'turn sound off' : 'play with sound'}`} className="group absolute inset-0 block h-full w-full text-left">
-            <video ref={ref} className="h-full w-full object-cover" muted loop playsInline preload="metadata" poster={h.poster} aria-hidden="true">
-                <source src={h.src} type="video/mp4" />
-            </video>
-            <span className={`absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-md transition ${soundOn ? 'bg-rr-pink text-white' : 'bg-black/45 text-white/90 group-hover:bg-black/65'}`}>
-                {soundOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-            </span>
-        </button>
-    );
-};
-const Highlights = () => {
-    const [sound, setSound] = useState(null);
-    const onSound = React.useCallback((src) => setSound(src), []);
-    const tile = 'relative overflow-hidden rounded-2xl bg-rr-navy ring-1 ring-white/10';
-    return (
-        <section className="bg-rr-dark py-20 sm:py-28">
-            <div className="mx-auto max-w-6xl px-5 sm:px-8">
-                <Eyebrow>{HIGHLIGHTS_HEAD.eyebrow}</Eyebrow>
-                <H2 className="mt-4">{HIGHLIGHTS_HEAD.title[0]} <span className="text-rr-pink">{HIGHLIGHTS_HEAD.title[1]}</span></H2>
-                <p className="mt-3 text-sm font-bold text-white/60">Real sessions from 2026. Tap a clip for sound.</p>
-                <ul className="mt-10 grid grid-flow-row-dense grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3" data-highlights>
-                    {HIGHLIGHTS.map((h) => {
-                        if (h.type === 'quote') return (
-                            <li key={h.text} className={`${tile} flex aspect-[4/5] flex-col justify-between p-5 sm:p-7`} style={GRADIENT}>
-                                <Quote aria-hidden="true" className="h-8 w-8 text-white/80" />
-                                <blockquote>
-                                    <p className="text-2xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-4xl">{h.text}</p>
-                                    <footer className="mt-3 text-[11px] font-black uppercase tracking-[0.2em] text-white/80">{h.by}</footer>
-                                </blockquote>
-                            </li>
-                        );
-                        const span = h.wide ? 'col-span-2 aspect-[8/5]' : h.wideMobile ? 'col-span-2 aspect-[8/5] lg:col-span-1 lg:aspect-[4/5]' : 'aspect-[4/5]';
-                        return (
-                            <li key={h.src} className={`${tile} ${span}`}>
-                                {h.type === 'photo'
-                                    ? <img src={h.src} alt={h.caption} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: h.pos }} />
-                                    : <ClipTile h={h} soundOn={sound === h.src} onSound={onSound} />}
-                                <p className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-3 pb-3 pt-10 text-xs font-black uppercase tracking-wide text-white sm:px-4 sm:pb-4 sm:text-sm">{h.caption}</p>
-                            </li>
-                        );
-                    })}
-                </ul>
-                <SectionCta />
-            </div>
-        </section>
-    );
-};
+
+// HIGHLIGHTS in the site's standard photo + video carousel (Andy, 9 Dec 2026).
+const Highlights = () => (
+    <div>
+        <HomeMedia items={HIGHLIGHTS} idPrefix="elite-highlights" eyebrow={HIGHLIGHTS_HEAD.eyebrow}
+            title={<>{HIGHLIGHTS_HEAD.title[0]} <span className="text-rr-pink">{HIGHLIGHTS_HEAD.title[1]}</span></>}
+            intro="Real sessions from the 2026 program." label="Elite Program photos and videos" sectionClass="pt-16 md:pt-20 pb-6 bg-white" />
+        <div className="bg-white pb-16"><div className="mx-auto max-w-6xl px-6"><SectionCta className="!mt-0" /></div></div>
+    </div>
+);
 
 // VOICES: one 2026 quote at a time beside the coaching rating, just before the price. Rotates
 // every 7 s (paused on hover, focus, or reduced motion); dots to choose.
