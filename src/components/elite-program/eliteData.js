@@ -137,13 +137,22 @@ export const PROMO_SLIDES = [
 export const ENTRY = {
     eyebrow: 'The entry standard',
     title: ['A benchmark', 'to get in.'],
-    points: [
-        { k: 'Ages', v: '10 to 25' },
-        { k: 'Venues and sessions', v: 'One weeknight and one weekend session a week. West: M9 Sports Centre, Ravenhall, Monday or Wednesday night, Saturday or Sunday. North: Mickleham Indoor Sports Centre, Tuesday or Thursday night (weekend session at Ravenhall or Hallam). South-East: Elite Cricket Centre, Hallam, Tuesday or Thursday night 5:30 to 9:30pm, Saturday or Sunday afternoon 2 to 6pm. Choose your preferred venue and sessions; preferences are subject to final availability, and the RRA Melbourne team will endeavour to give you your preferred time.' },
-        { k: 'Minimum playing standard', v: 'VMCU / Country representative cricket or higher, or senior club cricket at Premier, Sub-District or association 2nd XI level and up' },
-        { k: 'At sign-up', v: 'Each participant nominates where they have played: their club, highest representative level and highest club grade' },
-        { k: 'Reviewed', v: 'Our coaching team reviews every participant against the benchmark' },
+    // Three facts to skim (Andy, 9 Dec 2026: "they skim read").
+    facts: [
+        { big: '10–25', label: 'Ages' },
+        { big: '2 a week', label: 'One weeknight + one weekend session' },
+        { big: 'Rep or senior club', label: 'Minimum playing standard', more: 'VMCU / Country representative cricket or higher, or senior club cricket at Premier, Sub-District or association 2nd XI level and up' },
     ],
+    venuesTitle: 'Venues and sessions',
+    // Mickleham has no weekend session of its own.
+    weekendElsewhere: { mickleham: 'At Ravenhall or Hallam' },
+    timesTbc: 'Times to be confirmed',
+    steps: [
+        { title: 'Tell us where you play', body: 'Club, highest representative level and highest club grade, at sign-up.' },
+        { title: 'Coaches review', body: 'Our coaching team reviews every participant against the benchmark.' },
+        { title: 'Sessions confirmed', body: 'We confirm your weeknight and weekend sessions before 13 April.' },
+    ],
+    notYet: 'Not at the standard yet?',
     note: 'If a participant isn’t yet at this standard, we reserve the right to recommend a more suitable Royals program, or, if they’d prefer not to continue, to refund the program fee less a $50 administration fee.',
 };
 
@@ -343,7 +352,8 @@ export const HIGHLIGHTS = [
 // (Andy, 9 Dec 2026). Real 2026 end-of-program survey answers (program_feedback); spelling
 // tidied only. 18 responses; coaching rated 4.5 out of 5 on average.
 export const VOICES = {
-    stat: { big: '4.5/5', label: 'Coaching, rated by 2026 players and parents' },
+    stat: { big: '4.5/5', score: 4.5, label: 'Coaching, rated by 2026 players and parents' },
+    title: ['What players and parents', 'say.'],
     quotes: [
         { text: 'I loved the coaching and how much improvement I felt I had, as well as the coaching structure of Royals.', by: 'Player \u00b7 2026' },
         { text: 'Kids challenge themselves every day to get better. The matchups are a great tool.', by: 'Parent \u00b7 2026' },

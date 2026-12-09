@@ -141,7 +141,7 @@ export const instalmentLine = (plan) => {
 // Session days (Andy, 8 Dec 2026): the West (Ravenhall) runs Monday and Wednesday nights plus
 // Saturday and Sunday; Mickleham runs Tuesday and Thursday nights. Families choose their PREFERRED
 // venue and day; "The RRA Melbourne team will endeavour to give you your preferred time." Hallam's
-// days aren't set yet (sessions: []), so there's no day to pick there. Times are to be confirmed.
+// days and times are set (below); Ravenhall and Mickleham times are still to be confirmed.
 export const VENUES = [
     { slug: 'ravenhall', name: 'Ravenhall', region: 'West', venue: 'M9 Sports Centre', detail: 'Ravenhall VIC',
         sessions: [

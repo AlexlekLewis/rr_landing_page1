@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Check, Play, MapPin } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Check, Play, MapPin, Star } from 'lucide-react';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
 import PartnerStack from '../power-game/PartnerStack';
 import StickyCTA from '../performance-squads/StickyCTA';
 import usePageAnalytics from '../../hooks/usePageAnalytics';
 import EliteForm from './EliteForm';
-import { plansFor, instalmentLine, INSTALMENT_EXTRA, money as centsMoney, MEMBER_LABEL, MEMBER_DEFINITION, MEMBER_PRICE, PRICE, COACHING_HOURS, perHour } from '../../lib/eliteProgram2027';
+import { plansFor, instalmentLine, INSTALMENT_EXTRA, money as centsMoney, MEMBER_LABEL, MEMBER_DEFINITION, MEMBER_PRICE, PRICE, COACHING_HOURS, perHour, VENUES, PREFERENCE_RULE } from '../../lib/eliteProgram2027';
 import { SMS_NUMBER, SMS_DISPLAY } from '../../lib/academyContact';
 import useMember from './useMember';
 import Tbc from './ui';
@@ -106,7 +106,6 @@ const Proof = () => (
     </section>
 );
 
-const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 // HIGHLIGHTS in the site's standard photo + video carousel (Andy, 9 Dec 2026).
 const Highlights = () => (
@@ -118,38 +117,65 @@ const Highlights = () => (
     </div>
 );
 
-// VOICES: one 2026 quote at a time beside the coaching rating, just before the price. Rotates
-// every 7 s (paused on hover, focus, or reduced motion); dots to choose.
+// VOICES (Andy, 9 Dec 2026: "more visual pop ... neat, concise, but really professional"): the
+// rating up front with stars, then every quote as a card in a swipeable row. Nothing rotates, so a
+// skim reader sees three quotes at once on a laptop and can swipe on a phone.
+const Stars = ({ score, className = 'h-6 w-6' }) => (
+    <span className="inline-flex gap-1" role="img" aria-label={`${score} out of 5 stars`}>
+        {[0, 1, 2, 3, 4].map((k) => {
+            const fill = Math.max(0, Math.min(1, score - k));
+            return (
+                <span key={k} className={`relative inline-block ${className}`}>
+                    <Star className="absolute inset-0 h-full w-full text-white/25" fill="currentColor" strokeWidth={0} />
+                    <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
+                        <Star className={`h-full ${className.split(' ').find((c) => c.startsWith('w-'))} text-amber-300`} fill="currentColor" strokeWidth={0} />
+                    </span>
+                </span>
+            );
+        })}
+    </span>
+);
+
 const Voices = () => {
-    const [i, setI] = useState(0);
-    const [paused, setPaused] = useState(false);
-    const n = VOICES.quotes.length;
-    useEffect(() => {
-        if (paused || reduceMotion()) return undefined;
-        const t = setInterval(() => setI((x) => (x + 1) % n), 7000);
-        return () => clearInterval(t);
-    }, [paused, n]);
-    const q = VOICES.quotes[i];
+    const row = useRef(null);
+    const nudge = (dir) => { const el = row.current; if (el) el.scrollBy({ left: dir * el.clientWidth * 0.9, behavior: 'smooth' }); };
     return (
-        <section className="border-y border-white/10 bg-rr-dark" data-voices onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-            <style>{'@keyframes eliteFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}'}</style>
-            <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 py-12 sm:px-8 md:grid-cols-[220px_1fr] md:gap-12 md:py-16">
-                <div className="flex items-baseline gap-3 md:block">
-                    <p className="text-5xl font-black leading-none tracking-tight text-rr-pink md:text-6xl">{VOICES.stat.big}</p>
-                    <p className="text-[11px] font-black uppercase leading-snug tracking-[0.18em] text-white/70 md:mt-3">{VOICES.stat.label}</p>
-                </div>
-                <figure aria-live="polite" className="min-h-[9rem] md:min-h-[7.5rem]">
-                    <blockquote key={i} className="animate-[eliteFade_.5s_ease]">
-                        <p className="text-xl font-bold leading-snug text-white sm:text-2xl">{'\u201c'}{q.text}{'\u201d'}</p>
-                    </blockquote>
-                    <figcaption className="mt-3 text-[11px] font-black uppercase tracking-[0.2em] text-white/50">{q.by}</figcaption>
-                    <div className="mt-5 flex gap-2" role="group" aria-label="Choose a quote">
-                        {VOICES.quotes.map((v, k) => (
-                            <button key={v.text} type="button" onClick={() => setI(k)} aria-label={`Quote ${k + 1} of ${n}`} aria-current={k === i}
-                                className={`h-1.5 rounded-full transition-all ${k === i ? 'w-8 bg-rr-pink' : 'w-3 bg-white/25 hover:bg-white/50'}`} />
-                        ))}
+        <section className="relative overflow-hidden bg-rr-dark py-16 sm:py-24" data-voices>
+            <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-0 h-[28rem] w-[28rem] rounded-full bg-rr-pink/25 blur-[120px]" />
+            <div aria-hidden="true" className="pointer-events-none absolute -right-40 bottom-0 h-[24rem] w-[24rem] rounded-full bg-blue-600/25 blur-[120px]" />
+            <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+                <div className="flex flex-wrap items-end justify-between gap-8">
+                    <div className="flex items-center gap-5 sm:gap-7">
+                        <p className="text-7xl font-black leading-none tracking-tighter text-white sm:text-8xl">{VOICES.stat.score}<span className="text-3xl text-white/50 sm:text-4xl">/5</span></p>
+                        <div>
+                            <Stars score={VOICES.stat.score} className="h-6 w-6 sm:h-7 sm:w-7" />
+                            <p className="mt-2 max-w-[15rem] text-xs font-black uppercase leading-snug tracking-[0.18em] text-white/75">{VOICES.stat.label}</p>
+                        </div>
                     </div>
-                </figure>
+                    <div className="flex items-center gap-4">
+                        <H2 className="!text-3xl sm:!text-4xl">{VOICES.title[0]} <span className="text-rr-pink">{VOICES.title[1]}</span></H2>
+                        <div className="hidden shrink-0 gap-2 md:flex">
+                            <button type="button" onClick={() => nudge(-1)} aria-label="Previous quotes" className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition hover:bg-rr-pink"><ChevronLeft className="h-5 w-5" /></button>
+                            <button type="button" onClick={() => nudge(1)} aria-label="More quotes" className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition hover:bg-rr-pink"><ChevronRight className="h-5 w-5" /></button>
+                        </div>
+                    </div>
+                </div>
+                <ul ref={row} className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 sm:scroll-px-8 [scrollbar-width:none] sm:-mx-8 sm:px-8 [&::-webkit-scrollbar]:hidden" aria-label="Quotes from 2026 players and parents">
+                    {VOICES.quotes.map((q) => {
+                        const parent = /parent/i.test(q.by);
+                        return (
+                            <li key={q.text} className="flex w-[85%] shrink-0 snap-start flex-col rounded-3xl bg-white p-6 shadow-2xl shadow-black/30 sm:w-[46%] sm:p-7 lg:w-[calc((100%-2rem)/3)]">
+                                <span aria-hidden="true" className="font-serif text-6xl font-black leading-[0.6] text-rr-pink">{'\u201c'}</span>
+                                <p className="mt-4 flex-1 text-lg font-bold leading-snug text-rr-dark">{q.text}</p>
+                                <div className="mt-6 flex items-center justify-between gap-3 border-t border-black/10 pt-4">
+                                    <span className={`rounded-full px-3 py-1 text-[11px] font-black uppercase tracking-widest text-white ${parent ? 'bg-blue-700' : 'bg-rr-pink'}`}>{parent ? 'Parent' : 'Player'}</span>
+                                    <span className="text-[11px] font-black uppercase tracking-widest text-rr-dark/50">Elite Program 2026</span>
+                                </div>
+                            </li>
+                        );
+                    })}
+                </ul>
+                <p className="mt-2 text-center text-[11px] font-black uppercase tracking-[0.2em] text-white/45 md:hidden">Swipe for more</p>
             </div>
         </section>
     );
@@ -248,21 +274,72 @@ const Coaches = () => (
     </section>
 );
 
-// The entry standard: who the program is for, and the benchmark to get in.
+// The entry standard (Andy, 9 Dec 2026: "clumpy, lumpy ... they skim read"): three facts, the three
+// venues as cards with their sessions as chips, then three steps to get in. The refund detail sits
+// behind a tap.
+const Chip = ({ children, muted = false }) => (
+    <span className={`inline-flex items-baseline gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold ${muted ? 'bg-white/5 text-white/60 ring-1 ring-white/10' : 'bg-white/10 text-white ring-1 ring-white/15'}`}>{children}</span>
+);
+const SessionChips = ({ list }) => list.map((d) => (
+    <Chip key={d.slug}>{d.label.replace(/ (night|afternoon)$/, '')}<span className="font-semibold text-white/55">{d.time || d.label.match(/(night|afternoon)$/)?.[0] || ''}</span></Chip>
+));
+const WEEKEND_DAYS = new Set(['sat', 'sun']);
+
 const Entry = () => (
     <section className="relative bg-rr-dark py-20 sm:py-28">
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
             <Eyebrow>{ENTRY.eyebrow}</Eyebrow>
             <H2 className="mt-4">{ENTRY.title[0]} <span className="text-rr-pink">{ENTRY.title[1]}</span></H2>
-            <dl className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2">
-                {ENTRY.points.map((p) => (
-                    <div key={p.k} className="border-t-2 border-rr-pink pt-4">
-                        <dt className="text-xs font-black uppercase tracking-widest text-rr-light-pink">{p.k}</dt>
-                        <dd className="mt-2 text-lg font-bold leading-snug text-white">{p.v}</dd>
+
+            <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-3" data-entry-facts>
+                {ENTRY.facts.map((f) => (
+                    <div key={f.label} className="bg-rr-dark p-6">
+                        <dd className="text-3xl font-black uppercase leading-none tracking-tight text-white sm:text-4xl">{f.big}</dd>
+                        <dt className="mt-2 text-xs font-black uppercase tracking-widest text-rr-light-pink">{f.label}</dt>
+                        {f.more && <p className="mt-2 text-xs font-medium leading-relaxed text-white/60">{f.more}</p>}
                     </div>
                 ))}
             </dl>
-            <p className="mt-8 max-w-3xl text-sm font-medium leading-relaxed text-white/70">{ENTRY.note}</p>
+
+            <h3 className="mt-14 text-xl font-black uppercase tracking-tight text-white">{ENTRY.venuesTitle}</h3>
+            <div className="mt-5 grid gap-4 md:grid-cols-3" data-entry-venues>
+                {VENUES.map((v) => {
+                    const nights = v.sessions.filter((d) => !WEEKEND_DAYS.has(d.slug));
+                    const weekends = v.sessions.filter((d) => WEEKEND_DAYS.has(d.slug));
+                    const timed = v.sessions.some((d) => d.time);
+                    return (
+                        <article key={v.slug} className="flex flex-col rounded-3xl bg-gradient-to-b from-white/[0.09] to-white/[0.03] p-6 ring-1 ring-white/10">
+                            <p className="text-[11px] font-black uppercase tracking-[0.25em] text-rr-pink">{v.region}</p>
+                            <h4 className="mt-1 text-2xl font-black uppercase leading-none tracking-tight text-white">{v.name}</h4>
+                            <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-white/60"><MapPin className="h-3.5 w-3.5" />{v.venue}</p>
+                            <p className="mt-5 text-[10px] font-black uppercase tracking-[0.2em] text-white/50">Weeknight</p>
+                            <div className="mt-2 flex flex-wrap gap-2"><SessionChips list={nights} /></div>
+                            <p className="mt-4 text-[10px] font-black uppercase tracking-[0.2em] text-white/50">Weekend</p>
+                            <div className="mt-2 flex flex-wrap gap-2">{weekends.length ? <SessionChips list={weekends} /> : <Chip muted>{ENTRY.weekendElsewhere[v.slug]}</Chip>}</div>
+                            {!timed && <p className="mt-auto pt-5 text-[11px] font-semibold text-white/45">{ENTRY.timesTbc}</p>}
+                        </article>
+                    );
+                })}
+            </div>
+            <p className="mt-4 max-w-3xl text-sm font-medium text-white/65">{PREFERENCE_RULE}</p>
+
+            <ol className="mt-14 grid gap-4 sm:grid-cols-3" data-entry-steps>
+                {ENTRY.steps.map((s, i) => (
+                    <li key={s.title} className="flex gap-4">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rr-pink text-sm font-black text-white">{i + 1}</span>
+                        <div>
+                            <p className="text-base font-black uppercase leading-tight text-white">{s.title}</p>
+                            <p className="mt-1 text-sm font-medium leading-relaxed text-white/65">{s.body}</p>
+                        </div>
+                    </li>
+                ))}
+            </ol>
+            <details className="group mt-8 max-w-3xl">
+                <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-black uppercase tracking-wider text-rr-light-pink [&::-webkit-details-marker]:hidden">
+                    {ENTRY.notYet}<ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="mt-3 text-sm font-medium leading-relaxed text-white/70">{ENTRY.note}</p>
+            </details>
             <SectionCta />
         </div>
     </section>
