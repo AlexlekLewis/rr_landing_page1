@@ -6,7 +6,7 @@
 //   POST → { slot_start, name, email, mobile, player_name?, player_age_band?, question?, consent_call }
 //          1. validate (src/lib/hpcCallBooking.js) and check the time is still free;
 //          2. save to hpc_call_bookings (the database also enforces 3 a day, never back to back);
-//          3. email the customer (time + .ics) and Andy (all their details);
+//          3. email the customer (time + .ics) and Andy (all their details), and text Andy;
 //          4. Meta Conversions API Lead (fire-and-forget);
 //          5. answer { ok: true, id, slot_start }.
 // Andy's Outlook diary entry is added from the row (calendar_added_at) by the Academy's
@@ -15,7 +15,8 @@
 // ============================================================
 import { validateCallBooking, availableDays, isAvailable, CALL_URL } from '../src/lib/hpcCallBooking.js';
 import { getSupabase, sendEmail } from './_lib/hpcInfoNight.js';
-import { buildCallCustomerEmail, buildCallAndyEmail, ANDY_EMAIL } from './_lib/hpcCallBooking.js';
+import { buildCallCustomerEmail, buildCallAndyEmail, ANDY_EMAIL, andyMobile, smsAndyBooked } from './_lib/hpcCallBooking.js';
+import { sendSms, twilioReady } from './_lib/privateCoachingSend.js';
 import { attributionColumns } from './hpc-info-night-register.js';
 import { sendMetaLead } from './_lib/metaCapi.js';
 
@@ -89,6 +90,13 @@ export default async function handler(req, res) {
         await sendEmail({ to: ANDY_EMAIL, replyTo: row.email, ...buildCallAndyEmail(row) });
         stamp.andy_notified_at = new Date().toISOString();
     } catch (e) { console.error(`hpc call ${row.id} Andy email failed:`, e.message); }
+    // Text Andy straight away (Andy, 11 Dec 2026: "text my mobile").
+    try {
+        const to = await andyMobile(sb);
+        if (!twilioReady()) stamp.andy_sms_error = 'twilio-not-set-up';
+        else if (!to) stamp.andy_sms_error = 'no-number';
+        else { await sendSms(to, smsAndyBooked(row)); stamp.andy_sms_at = new Date().toISOString(); }
+    } catch (e) { stamp.andy_sms_error = String(e.message).slice(0, 200); console.error(`hpc call ${row.id} Andy text failed:`, e.message); }
     if (Object.keys(stamp).length) await sb.from(TABLE).update(stamp).eq('id', row.id);
 
     try { await lead; } catch { /* never fails the request */ }

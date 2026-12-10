@@ -1,4 +1,4 @@
-/* global Buffer */
+/* global Buffer, process */
 // Emails for "Book a 15-minute call with Andy" (api/hpc-call-book.js).
 // The customer gets the time and an .ics. Andy gets every detail they gave, for his diary.
 import { buildCallIcs, fmtCallLong, fmtCallShort, CALL_MIN, CALLER } from '../../src/lib/hpcCallBooking.js';
@@ -111,4 +111,81 @@ export function buildCallAndyEmail(row) {
     });
     const text = [`Call booked: ${when}`, '', ...lines.map(([k, v]) => `${k}: ${v}`)].join('\n');
     return { subject, html, text };
+}
+
+// ---- Text alerts and the 10-minute reminders (Andy, 11 Dec 2026) -----------------------------
+// "Text my mobile" when someone requests a call, and "reminders for me and the person also
+// 10 mins before the call is due". Texts go through Twilio (api/_lib/privateCoachingSend.js);
+// emails always go too, so nobody misses it if Twilio isn't set up.
+// Andy's mobile is never in this public repo: env HPC_CALL_ALERT_MOBILE, or the row
+// key='andy' in academy_alert_contacts (service role only).
+export const REMINDER_MIN = 10;
+
+export async function andyMobile(sb, env = process.env) {
+    if (env.HPC_CALL_ALERT_MOBILE) return env.HPC_CALL_ALERT_MOBILE;
+    try {
+        const { data } = await sb.from('academy_alert_contacts').select('mobile').eq('key', 'andy').maybeSingle();
+        return data?.mobile || null;
+    } catch { return null; }
+}
+
+const cut = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+const timeOnly = (iso) => fmtCallShort(iso).split(' · ')[1];
+
+export const smsAndyBooked = (row) => cut(`New HPC call request: ${row.name}, ${fmtCallShort(row.slot_start).replace(' · ', ' ')}. Mobile ${fmtMobile(row.mobile)}.${row.question ? ` Q: ${row.question}` : ''}`, 300);
+export const smsAndyReminder = (row) => cut(`Call in ${REMINDER_MIN} min (${timeOnly(row.slot_start)}): ${row.name} ${fmtMobile(row.mobile)}${row.player_age_band ? `, player ${AGE_LABEL[row.player_age_band]}` : ''}.${row.question ? ` Q: ${row.question}` : ''}`, 300);
+export const smsCustomerReminder = (row) => `Hi ${firstName(row.name)}, Andy Crook from Rajasthan Royals Academy will call you at ${timeOnly(row.slot_start)} (in ${REMINDER_MIN} minutes) about the HPC Camp 2027. Can't talk now? Text us on ${SMS_DISPLAY}.`;
+
+export function buildCallReminderEmail(row) {
+    const subject = `In ${REMINDER_MIN} minutes: Andy calls you at ${timeOnly(row.slot_start)}`;
+    const html = shell({
+        kicker: 'HPC Camp 2027 · 15-minute call',
+        heading: `Andy calls you at ${timeOnly(row.slot_start)}`,
+        body: `
+          <p style="${P}">Hi ${esc(firstName(row.name))},</p>
+          <p style="${P}">A quick reminder: ${esc(CALLER.name)} will ring you on ${esc(fmtMobile(row.mobile))} in ${REMINDER_MIN} minutes.</p>
+          <p style="margin:24px 0 0;color:#555;font-size:14px">Can't talk now? Text us on ${esc(SMS_DISPLAY)} and we'll find another time.</p>`,
+    });
+    const text = `Hi ${firstName(row.name)},\n\nA quick reminder: ${CALLER.name} will ring you on ${fmtMobile(row.mobile)} in ${REMINDER_MIN} minutes.\n\nCan't talk now? Text us on ${SMS_DISPLAY}.`;
+    return { subject, html, text };
+}
+export function buildAndyReminderEmail(row) {
+    const e = buildCallAndyEmail(row);
+    return { ...e, subject: `Call in ${REMINDER_MIN} min: ${row.name} ${fmtMobile(row.mobile)}` };
+}
+
+// Due when the call starts in 3 to 12 minutes (the cron runs every 5 minutes) and no reminder went yet.
+export const reminderDue = (row, now = new Date()) => {
+    if (!row || row.status !== 'booked' || row.reminder_sent_at) return false;
+    const mins = (new Date(row.slot_start).getTime() - new Date(now).getTime()) / 60000;
+    return mins >= 3 && mins <= 12;
+};
+
+// One cron pass. Claims each row first (reminder_sent_at), so a reminder never goes twice.
+export async function runCallReminders(sb, { now = new Date(), env = process.env, sms, email } = {}) {
+    const from = new Date(new Date(now).getTime() + 3 * 60000).toISOString();
+    const to = new Date(new Date(now).getTime() + 12 * 60000).toISOString();
+    const { data, error } = await sb.from('hpc_call_bookings').select('*')
+        .eq('status', 'booked').is('reminder_sent_at', null).gte('slot_start', from).lte('slot_start', to);
+    if (error) throw new Error(error.message);
+    const andy = await andyMobile(sb, env);
+    const out = { due: 0, sent: [] };
+    for (const row of (data || []).filter((r) => reminderDue(r, now))) {
+        out.due += 1;
+        const { data: claimed } = await sb.from('hpc_call_bookings').update({ reminder_sent_at: new Date().toISOString() })
+            .eq('id', row.id).is('reminder_sent_at', null).select('id');
+        if (!claimed?.length) continue;
+        const log = [];
+        const attempt = async (label, fn) => { try { await fn(); log.push(`${label}:ok`); } catch (e) { log.push(`${label}:${String(e.message).slice(0, 80)}`); } };
+        if (sms) {
+            await attempt('sms-customer', () => sms(row.mobile, smsCustomerReminder(row)));
+            if (andy) await attempt('sms-andy', () => sms(andy, smsAndyReminder(row)));
+            else log.push('sms-andy:no-number');
+        } else log.push('sms:not-set-up');
+        await attempt('email-customer', () => email({ to: row.email, ...buildCallReminderEmail(row) }));
+        await attempt('email-andy', () => email({ to: ANDY_EMAIL, replyTo: row.email, ...buildAndyReminderEmail(row) }));
+        await sb.from('hpc_call_bookings').update({ reminder_log: log.join(' ') }).eq('id', row.id);
+        out.sent.push({ id: row.id, log });
+    }
+    return out;
 }
