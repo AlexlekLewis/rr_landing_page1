@@ -29,6 +29,8 @@ const ITKitOrder = ({ value, onChange, playerFirst, errors = {}, testMode = fals
     const [rows, setRows] = useState(() => initialRows(value?.lines));
     const [mode, setMode] = useState(value?.mode === 'now' ? 'now' : 'later');
     const [guide, setGuide] = useState(false);
+    // Optional extras (pants, fleece) fold away unless something is already ordered (Andy, 11 Dec 2026).
+    const [extras, setExtras] = useState(() => (value?.lines || []).some((l) => KIT_ITEMS.find((i) => i.key === l.key)?.optional));
     const price = (key) => (testMode ? 0 : KIT_PRICE[key]);
     const who = playerFirst || 'the player';
 
@@ -53,8 +55,8 @@ const ITKitOrder = ({ value, onChange, playerFirst, errors = {}, testMode = fals
     return (
         <div>
             <p className="text-sm text-rr-charcoal font-medium leading-relaxed mb-4">
-                Royals training kit is <b className="text-rr-dark">required for the tour</b>: players wear it every day. We recommend <b className="text-rr-dark">3 training shirts, 2 training shorts and a cap</b>
-                {' '}({money(testMode ? 0 : recommendedKitCents())}). Everyone pays the <b className="text-rr-pink">player price</b>. You can pay for it now or later, before the tour.
+                Kit is <b className="text-rr-dark">required on tour</b>. We recommend <b className="text-rr-dark">3 shirts, 2 shorts and a cap</b>
+                {' '}({money(testMode ? 0 : recommendedKitCents())}, <span className="text-rr-pink font-bold">player price</span> for everyone). Pay now or later.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6" role="radiogroup" aria-label="Training kit">
                 {[
@@ -81,10 +83,10 @@ const ITKitOrder = ({ value, onChange, playerFirst, errors = {}, testMode = fals
             </div>
 
             <ul className="space-y-3" data-kit-items>
-                {KIT_ITEMS.map((item) => (
+                {KIT_ITEMS.filter((item) => !item.optional || extras).map((item) => (
                     <li key={item.key} className={`rounded-2xl border p-4 ${ordered[item.key] > 0 ? 'border-rr-pink bg-rr-pink/5' : 'border-slate-200 bg-slate-50'}`} data-kit-item={item.key}>
                         <div className="flex gap-4">
-                            <img src={item.image} alt="" loading="lazy" className="w-20 h-20 sm:w-24 sm:h-24 object-contain rounded-xl bg-white border border-slate-100 shrink-0" />
+                            <img src={item.image} alt="" loading="lazy" className="w-16 h-16 sm:w-24 sm:h-24 object-contain rounded-xl bg-white border border-slate-100 shrink-0" />
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                                     <p className="font-black text-rr-dark leading-snug">{item.short}</p>
@@ -131,6 +133,12 @@ const ITKitOrder = ({ value, onChange, playerFirst, errors = {}, testMode = fals
                     </li>
                 ))}
             </ul>
+            {!extras && (
+                <button type="button" onClick={() => setExtras(true)} data-kit-extras
+                    className="mt-3 w-full inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-slate-200 hover:border-rr-pink text-sm font-bold text-rr-charcoal/80 hover:text-rr-pink px-4 py-3 transition-colors">
+                    <Plus className="w-4 h-4" /> Add training pants or a fleece (optional)
+                </button>
+            )}
 
             <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-5" data-kit-basket>
                 <p className="text-xs font-black text-rr-dark uppercase tracking-widest mb-3">Your kit order</p>

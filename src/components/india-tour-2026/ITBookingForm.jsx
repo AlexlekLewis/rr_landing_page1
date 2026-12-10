@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Ruler, Check, Loader2, Lock } from 'lucide-react';
+import { Ruler, Check, Loader2, Lock, ChevronDown, Pencil } from 'lucide-react';
 import DateOfBirthInput from '../DateOfBirthInput';
 import GovernanceConsents from '../shared/GovernanceConsents';
 import ITKitOrder from './ITKitOrder';
@@ -29,7 +29,6 @@ const ageOn = (dob, on) => {
 
 const label = 'block text-xs font-black text-rr-dark uppercase tracking-widest mb-2';
 const helper = 'text-xs text-rr-charcoal/60 font-medium mt-1';
-const heading = 'text-base font-black text-rr-dark uppercase tracking-widest mb-5 pb-3 border-b border-slate-100';
 const inputCls = (err) =>
     `w-full bg-slate-50 border ${err ? 'border-red-400' : 'border-slate-200'} rounded-xl px-4 py-3 text-rr-dark font-medium focus:outline-none focus:border-rr-pink focus:ring-2 focus:ring-rr-pink/20 transition-all text-sm placeholder-slate-400`;
 const Err = ({ children }) => (children ? <p role="alert" className="text-red-500 text-xs font-medium mt-1">{children}</p> : null);
@@ -72,6 +71,41 @@ const SizeSelect = ({ id, value, options, onChange, error, placeholder }) => (
     </select>
 );
 
+
+// The form unfolds one step at a time (Andy, 11 Dec 2026: "the form should just unfold, like book
+// here, order clothing here … world-class doesn't allow for people just to continually scroll").
+// One step open at a time; a finished step folds to a one-line summary with "Edit".
+// Steps stay mounted (hidden, not removed) so nothing typed is lost.
+const STEP_KEYS = {
+    player: ['player_name', 'player_dob', 'member'],
+    pay: ['plan'],
+    kit: ['kit'],
+    parent: ['parent_name', 'email', 'phone'],
+    agree: ['accept_terms', 'accept_player_code', 'accept_parent_code', 'accept_social_media', 'accept_tour_terms'],
+};
+const STEP_ORDER = ['player', 'pay', 'kit', 'parent', 'agree'];
+
+const Step = ({ id, n, title, summary, open, done, error, onOpen, children }) => (
+    <div id={`hpc-step-${id}`} className={`rounded-2xl border-2 transition-colors scroll-mt-24 ${open ? 'border-rr-pink/40 bg-white' : error ? 'border-red-300 bg-red-50/40' : 'border-slate-200 bg-white'}`} data-step={id} data-step-open={open}>
+        <button type="button" onClick={onOpen} aria-expanded={open} aria-controls={`hpc-step-${id}-body`}
+            className="w-full flex items-center gap-3 text-left px-4 sm:px-5 py-4">
+            <span className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-sm font-black ${done && !open ? 'bg-emerald-500 text-white' : open ? 'bg-rr-pink text-white' : error ? 'bg-red-500 text-white' : 'bg-slate-100 text-rr-dark'}`}>
+                {done && !open ? <Check className="w-4 h-4" strokeWidth={3} /> : n}
+            </span>
+            <span className="min-w-0 flex-1">
+                <span className="block text-sm font-black text-rr-dark uppercase tracking-widest">{title}</span>
+                {!open && (summary || error) && (
+                    <span className={`block mt-0.5 text-xs font-semibold truncate ${error ? 'text-red-600' : 'text-rr-charcoal/70'}`}>{error ? 'Needs your attention' : summary}</span>
+                )}
+            </span>
+            {!open && (done
+                ? <span className="inline-flex items-center gap-1 text-xs font-bold text-rr-pink"><Pencil className="w-3.5 h-3.5" /> Edit</span>
+                : <ChevronDown className="w-5 h-5 text-rr-charcoal/50" />)}
+        </button>
+        <div id={`hpc-step-${id}-body`} hidden={!open} className="px-4 sm:px-5 pb-5">{children}</div>
+    </div>
+);
+
 const EMPTY = { player_name: '', player_dob: '', player_club: '', medical_notes: '', parent_name: '', email: '', phone: '' };
 
 const ITBookingForm = ({ onTrack }) => {
@@ -89,6 +123,8 @@ const ITBookingForm = ({ onTrack }) => {
     const [errors, setErrors] = useState({});
     const [busy, setBusy] = useState(false);
     const [formError, setFormError] = useState('');
+    const [openStep, setOpenStep] = useState('player');
+    const [doneSteps, setDoneSteps] = useState({});
     const cancelled = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('cancelled') === '1';
     // Private $1 end-to-end test link: /tours?test=<key> (checked by the server).
     const testKey = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('test') || '' : '';
@@ -147,6 +183,35 @@ const ITBookingForm = ({ onTrack }) => {
         return e;
     };
 
+    // "Continue": check just this step, then fold it and open the next one.
+    const goTo = (id) => {
+        setOpenStep(id);
+        setTimeout(() => document.getElementById(`hpc-step-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    };
+    const next = (id) => {
+        const all = validate();
+        const mine = Object.fromEntries(Object.entries(all).filter(([k]) => STEP_KEYS[id].includes(k)));
+        setErrors((e) => ({ ...e, ...Object.fromEntries(STEP_KEYS[id].map((k) => [k, mine[k]])) }));
+        if (Object.keys(mine).length) {
+            // Which items stopped them at this step, for the report (no personal details).
+            track('form_blocked', { step: id, fields: Object.keys(mine).sort().join(',') });
+            setTimeout(() => document.querySelector(`#hpc-step-${id} [data-error="true"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
+            return;
+        }
+        setDoneSteps((d) => ({ ...d, [id]: true }));
+        track('step_done', { step: id });
+        const after = STEP_ORDER[STEP_ORDER.indexOf(id) + 1];
+        if (after) goTo(after);
+        else { setOpenStep(null); setTimeout(() => document.querySelector('[data-summary]')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); }
+    };
+    const stepError = (id) => STEP_KEYS[id].some((k) => errors[k]);
+    const continueBtn = (id, label = 'Continue') => (
+        <button type="button" onClick={() => next(id)} data-step-next={id}
+            className="mt-6 w-full inline-flex items-center justify-center gap-2 bg-rr-dark hover:bg-rr-pink text-white font-black uppercase tracking-widest text-sm px-6 py-3.5 rounded-full transition-colors">
+            {label}
+        </button>
+    );
+
     const submit = async (ev) => {
         ev.preventDefault();
         setFormError('');
@@ -158,9 +223,11 @@ const ITBookingForm = ({ onTrack }) => {
             // Say so beside the button too, then take them to the first thing to fix (consent
             // boxes show their message under the box, so jump to the box itself).
             setFormError('Please complete the items highlighted above.');
+            const firstStep = STEP_ORDER.find((st) => STEP_KEYS[st].some((k) => e[k]));
+            if (firstStep) setOpenStep(firstStep);
             setTimeout(() => {
                 const consentKey = Object.keys(e).find((k) => k.startsWith('accept_'));
-                const first = document.querySelector('[data-error="true"]')
+                const first = document.querySelector('[data-step-open="true"] [data-error="true"]')
                     || (consentKey && document.getElementById(consentKey === 'accept_tour_terms' ? 'consent-tour-terms' : `consent-${consentKey}`));
                 first?.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }, 50);
@@ -223,6 +290,19 @@ const ITBookingForm = ({ onTrack }) => {
     const firstName = f.player_name.trim().split(/\s+/)[0] || 'the player';
     const earlyEnds = new Date(EARLY_BIRD_ENDS).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', timeZone: 'Australia/Melbourne' });
 
+    const kitCount = (key) => (kit.lines || []).filter((l) => l.key === key).reduce((t, l) => t + l.qty, 0);
+    const summaries = {
+        player: f.player_name ? `${f.player_name}${age !== null ? `, ${age} on 27 March` : ''}${isMember ? ' · member price' : ''}` : '',
+        pay: plan ? `${plan.label} · ${money(plan.schedule[0].cents)} today` : '',
+        kit: lines.length ? `${kitCount('shirt')} shirts, ${kitCount('shorts')} shorts, ${kitCount('cap')} cap · ${money(kitCents)}` : (doneSteps.kit ? 'Pay for kit later' : ''),
+        parent: f.parent_name ? `${f.parent_name} · ${f.email}` : '',
+        agree: doneSteps.agree ? 'All agreed' : '',
+    };
+    const stepProps = (id, n, title) => ({
+        id, n, title, summary: summaries[id], open: openStep === id, done: !!doneSteps[id], error: stepError(id),
+        onOpen: () => (openStep === id ? setOpenStep(null) : goTo(id)),
+    });
+
     return (
         <section className="py-20 md:py-24 bg-rr-navy">
             <div className="max-w-3xl mx-auto px-6">
@@ -258,10 +338,9 @@ const ITBookingForm = ({ onTrack }) => {
                     </p>
                 )}
 
-                <form onSubmit={submit} onFocusCapture={onFirstTouch} onPointerDownCapture={onFirstTouch} noValidate className="bg-white rounded-2xl p-6 sm:p-8 md:p-10 space-y-10" data-booking-form>
-                    {/* 1. Player */}
-                    <div>
-                        <h3 className={heading}>The Player</h3>
+                <form onSubmit={submit} onFocusCapture={onFirstTouch} onPointerDownCapture={onFirstTouch} noValidate className="bg-white rounded-2xl p-3 sm:p-6 md:p-8 space-y-3" data-booking-form>
+                    {/* 1. Player (and member pricing) */}
+                    <Step {...stepProps('player', 1, 'The player')}>
                         <div className="space-y-4">
                             <Field id="hpc-player" title="Player’s full name" value={f.player_name} onChange={set('player_name')} error={errors.player_name} placeholder="First and last name" autoComplete="off" hint="Spelt exactly as in the player portal, so we can check member pricing." />
                             <div data-error={!!errors.player_dob}>
@@ -274,11 +353,10 @@ const ITBookingForm = ({ onTrack }) => {
                                 <Field id="hpc-medical" title="Medical or dietary needs" optional value={f.medical_notes} onChange={set('medical_notes')} placeholder="Allergies, conditions, medication" />
                             </div>
                         </div>
-                    </div>
 
-                    {/* 2. Member pricing */}
-                    <div data-error={!!errors.member}>
-                        <h3 className={heading}>Member Pricing</h3>
+                    {/* Member pricing */}
+                    <div data-error={!!errors.member} className="mt-6 pt-5 border-t border-slate-100">
+                        <p className={label}>Member pricing</p>
                         <label className="flex items-start gap-3 cursor-pointer">
                             <input type="checkbox" className="mt-1 w-5 h-5 accent-rr-pink shrink-0" checked={claimed} onChange={(e) => { setClaimed(e.target.checked); setErrors((x) => ({ ...x, member: undefined })); }} />
                             <span className="text-sm text-rr-charcoal font-medium leading-relaxed">
@@ -309,11 +387,13 @@ const ITBookingForm = ({ onTrack }) => {
                             </div>
                         )}
                     </div>
+                    {continueBtn('player')}
+                    </Step>
 
-                    {/* 3. How to pay */}
+                    {/* 2. How to pay */}
+                    <Step {...stepProps('pay', 2, 'How you’ll pay')}>
                     <div data-error={!!errors.plan}>
-                        <h3 className={heading}>How Would You Like To Pay?</h3>
-                        <p className="text-sm text-rr-charcoal font-medium -mt-2 mb-4">
+                        <p className="text-sm text-rr-charcoal font-medium mb-4">
                             {isMember ? <b className="text-rr-pink">Member prices applied ($500 off every option).</b> : <>Prices for players new to the Academy. <b className="text-rr-pink">Academy members pay $500 less</b>: tick Member pricing above.</>} Includes return flights, 14 nights at the centre, meals and coaching.
                             {tier === 'early' && ' Early Bird prices end 31 December 2026; from 1 January 2027, all prices go up by at least $500.'}
                         </p>
@@ -354,22 +434,23 @@ const ITBookingForm = ({ onTrack }) => {
                         </div>
                         <Err>{errors.plan}</Err>
                     </div>
+                    {continueBtn('pay')}
+                    </Step>
 
-                    {/* 4. Kit: a proper kit order (Andy, 2 Dec 2026) */}
-                    <div>
-                        <h3 className={heading}>Royals Training Kit</h3>
+                    {/* 3. Kit: a proper kit order (Andy, 2 Dec 2026), folded until they get there */}
+                    <Step {...stepProps('kit', 3, 'Royals training kit')}>
                         <ITKitOrder
                             value={kit}
-                            onChange={(k) => { setKit(k); setErrors((e) => ({ ...e, kit: undefined, kitMinimum: undefined })); }}
+                            onChange={(k) => { setKit(k); setErrors((e) => ({ ...e, kit: undefined })); }}
                             playerFirst={firstName === 'the player' ? '' : firstName}
                             errors={errors}
                             testMode={Boolean(testKey)}
                         />
-                    </div>
+                    {continueBtn('kit')}
+                    </Step>
 
-                    {/* 5. Parent */}
-                    <div>
-                        <h3 className={heading}>Parent Or Guardian</h3>
+                    {/* 4. Parent */}
+                    <Step {...stepProps('parent', 4, 'Parent or guardian')}>
                         <div className="space-y-4">
                             <Field id="hpc-parent" title="Full name" value={f.parent_name} onChange={set('parent_name')} error={errors.parent_name} autoComplete="name" />
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -378,10 +459,11 @@ const ITBookingForm = ({ onTrack }) => {
                             </div>
                             <p className={helper}>Players travel with Academy coaches; parents do not travel on the tour.</p>
                         </div>
-                    </div>
+                    {continueBtn('parent')}
+                    </Step>
 
-                    {/* 6. Agreements */}
-                    <div>
+                    {/* 5. Agreements */}
+                    <Step {...stepProps('agree', 5, 'Agreements')}>
                         <GovernanceConsents value={consents} onChange={setConsents} errors={errors} />
                         <div id="consent-tour-terms" data-error={!!errors.accept_tour_terms}>
                             <label className="flex items-start gap-3 cursor-pointer">
@@ -392,10 +474,11 @@ const ITBookingForm = ({ onTrack }) => {
                             </label>
                             <Err>{errors.accept_tour_terms}</Err>
                         </div>
-                    </div>
+                    {continueBtn('agree', 'Review and pay')}
+                    </Step>
 
-                    {/* 7. Summary + pay */}
-                    <div className="rounded-2xl bg-rr-dark text-white p-6 md:p-7" data-summary>
+                    {/* Summary + pay */}
+                    <div className="rounded-2xl bg-rr-dark text-white p-5 md:p-7 !mt-5" data-summary>
                         <p className="text-xs font-black uppercase tracking-[0.25em] text-rr-pink mb-4">Your booking</p>
                         {plan ? (
                             <ul className="space-y-2 text-sm font-medium">
