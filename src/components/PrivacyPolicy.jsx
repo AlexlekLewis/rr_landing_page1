@@ -38,7 +38,7 @@ const PrivacyPolicy = () => {
                     <ul className="list-disc pl-6 space-y-2 text-rr-dark/80 mb-4">
                     <li><strong>our website</strong>, rramelbourne.com, where families enquire, register and pay;</li>
                     <li><strong>the Player Portal</strong>, portal.rramelbourne.com, where players and coaches log in for sessions, attendance, check-ins and assessments; and</li>
-                    <li><strong>the DNA app</strong>, where players in some 2026 programs built a cricket profile and coaches assessed it. Since 9 December 2026 the DNA app is closed to players and coaches: only the Academy's Director can open it. We still hold the records made in it, and this policy covers them.</li>
+                    <li><strong>the DNA app</strong>, where players in some 2026 programs built a cricket profile and coaches assessed it. <strong>The DNA app is closed.</strong> Since 9 December 2026 no player, parent or coach can log in to it, and every player and coach login has been switched off. Only Whitewall Sport, which owns and is responsible for the records, can open them. We still hold the records made in the app, and this policy covers them. A player who used the app, or their parent or guardian, can still ask us for a copy of their records, or ask us to correct or delete them (section 13).</li>
                     </ul>
                     <p className="text-rr-dark/80 leading-relaxed mb-4">It explains what we collect, why, who sees it, where it goes, how software and artificial intelligence (AI) are used, and how to see, correct or delete what we hold.</p>
                     <p className="text-rr-dark/80 leading-relaxed mb-4"><strong>Privacy contact:</strong> email <a href="mailto:info@rramelbourne.com" className="text-rr-pink underline">info@rramelbourne.com</a> with "Privacy" in the subject line. We acknowledge within 5 business days and answer within 30 days.</p>
@@ -52,6 +52,7 @@ const PrivacyPolicy = () => {
                     <li>Your coaches and Academy staff see what their job needs. Other players do not see your results, notes, health details or contact details.</li>
                     <li>Software works out some scores and suggestions about your cricket. A coach makes the decision, not the software.</li>
                     <li>Coaches can use an AI writing tool to help draft your written feedback. Your coach is responsible for what it says.</li>
+                    <li>Academy staff use two AI tools, Claude and ChatGPT, in their daily work: to handle email, look up and update records, and write reports. Those tools read information about players when they do this. Section 7.3 explains it in full.</li>
                     <li>You, or your parent or guardian, can ask to see what we hold, fix it, or have it deleted. Email <a href="mailto:info@rramelbourne.com" className="text-rr-pink underline">info@rramelbourne.com</a>.</li>
                     <li>If something worries you, tell a coach you trust, or use "Report something" in the portal.</li>
                     </ul>
@@ -137,13 +138,29 @@ const PrivacyPolicy = () => {
                     </ul>
                     <p className="text-rr-dark/80 leading-relaxed mb-4">None of these uses health information. If you think any result in 7.1 or 7.2 is wrong, email <a href="mailto:info@rramelbourne.com" className="text-rr-pink underline">info@rramelbourne.com</a> and a person will review it.</p>
                     <h3 className="text-lg font-bold text-rr-navy mt-8 mb-3">7.3 The AI tools we use</h3>
-                    <p className="text-rr-dark/80 leading-relaxed mb-4">We use <strong>Claude</strong>, an AI system made by Anthropic, a company in the United States. What we send is processed on Anthropic's servers in the United States.</p>
+                    <p className="text-rr-dark/80 leading-relaxed mb-4">We use two AI tools. Both are made by companies in the United States, and what we send them is processed on their servers in the United States.</p>
+                    <ul className="list-disc pl-6 space-y-2 text-rr-dark/80 mb-4">
+                    <li><strong>Claude</strong>, made by Anthropic.</li>
+                    <li><strong>ChatGPT</strong>, made by OpenAI. This includes OpenAI's coding tool, Codex.</li>
+                    </ul>
+                    <p className="text-rr-dark/80 leading-relaxed mb-4">We use them in two ways.</p>
+                    <p className="text-rr-dark/80 leading-relaxed mb-4"><strong>1. Built into our apps (Claude only)</strong></p>
                     <ul className="list-disc pl-6 space-y-2 text-rr-dark/80 mb-4">
                     <li><strong>Assessment reports in the portal.</strong> A coach can press "Draft with AI". The player's name and the notes the coach has typed for that assessment are sent, and a draft report comes back for the coach to edit.</li>
-                    <li><strong>DNA profiles and batting reports in the DNA app.</strong> Before the app was closed, a coach could generate the written parts of a player's profile (summary, strengths, priorities and a development plan). The information listed in the table above was sent. Only the Director can do this now. The player's injury answers, journal entries and check-ins are not sent.</li>
-                    <li><strong>Administration.</strong> Academy staff use Claude to help build reports, check records and draft messages. In doing this, the tool can read records we hold.</li>
+                    <li><strong>DNA profiles and batting reports in the DNA app.</strong> Before the app was closed, a coach could generate the written parts of a player's profile (summary, strengths, priorities and a development plan). The information listed in the table above was sent. The player's injury answers, journal entries and check-ins were not sent. Now that the app is closed, only Whitewall Sport can do this.</li>
                     </ul>
-                    <p className="text-rr-dark/80 leading-relaxed mb-4">What AI does not do at the Academy: it does not select or grade players, it does not make decisions about health or welfare, and players do not chat with it. We do not use face recognition or voice recording.</p>
+                    <p className="text-rr-dark/80 leading-relaxed mb-4"><strong>2. Used by our staff to run the Academy (Claude and ChatGPT)</strong></p>
+                    <p className="text-rr-dark/80 leading-relaxed mb-4">The Academy's owner, managers and staff use Claude and ChatGPT as working assistants every day. This is a large part of how the Academy is run, so we set it out in full.</p>
+                    <ul className="list-disc pl-6 space-y-2 text-rr-dark/80 mb-4">
+                    <li><strong>Email.</strong> The tools read emails sent to the Academy, sort them, find earlier messages, draft replies and send emails when a staff member tells them to. That includes emails from parents and players, and whatever is written in them.</li>
+                    <li><strong>Records.</strong> The tools are connected to our databases, spreadsheets, payment records and files. They look up, check, compare and summarise records, and add or change records when a staff member tells them to.</li>
+                    <li><strong>Reports and documents.</strong> The tools build rosters, attendance and payment summaries, player lists, coaching documents, letters, posters and web pages.</li>
+                    <li><strong>Building our software.</strong> The tools write and test the code for our website, the Player Portal and the DNA app. To do that they can read the databases behind those services.</li>
+                    </ul>
+                    <p className="text-rr-dark/80 leading-relaxed mb-4"><strong>What information this involves.</strong> In this work the tools can read any of the kinds of information in section 3: names, dates of birth, contact details, cricket and coaching records, attendance, payments, and what players and parents have written to us. That sometimes includes health information, for example an injury mentioned in an email or a check-in. We do not give the tools tour passport details on purpose, but a tool that searches our email or files may come across them.</p>
+                    <p className="text-rr-dark/80 leading-relaxed mb-4"><strong>Who is in charge.</strong> A staff member starts each task, checks the result and is responsible for it. The tools do not act on their own schedule to make decisions about a player.</p>
+                    <p className="text-rr-dark/80 leading-relaxed mb-4"><strong>What AI does not do at the Academy.</strong> It does not select or grade players. It does not make decisions about health or welfare. Players do not chat with it. We do not use face recognition or voice recording. We do not sell personal information to AI companies or to anyone else.</p>
+                    <p className="text-rr-dark/80 leading-relaxed mb-4"><strong>Questions.</strong> If you want to know how AI was used with your information or your player's information, email <a href="mailto:info@rramelbourne.com" className="text-rr-pink underline">info@rramelbourne.com</a> and we will tell you.</p>
                     </section>
                     
                     <section>
@@ -168,7 +185,8 @@ const PrivacyPolicy = () => {
                     <tr><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Supabase</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Database for the Player Portal</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Sydney, Australia</td></tr>
                     <tr><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Supabase</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Database for the website and the DNA app</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">United States</td></tr>
                     <tr><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Vercel</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Runs the web pages of all three services</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Australia and United States</td></tr>
-                    <tr><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Anthropic</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">AI drafting (section 7.3)</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">United States</td></tr>
+                    <tr><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Anthropic (Claude)</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">AI drafting in our apps, and the AI system our staff use for email, records, reports and building software (section 7.3)</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">United States</td></tr>
+                    <tr><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">OpenAI (ChatGPT)</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">AI system our staff use for email, records, reports and building software (section 7.3)</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">United States</td></tr>
                     <tr><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Stripe</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Takes payments</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Australia and United States</td></tr>
                     <tr><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Resend</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Sends our emails</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">United States</td></tr>
                     <tr><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Google (Sheets) and Zapier</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">Hold copies of registrations so staff can manage rosters</td><td className="p-3 border-b border-gray-200 text-rr-dark/80 align-top">United States</td></tr>
@@ -228,7 +246,7 @@ const PrivacyPolicy = () => {
                     
                     <section>
                     <h2 className="text-2xl font-bold uppercase tracking-wide text-rr-navy mb-4">15. Changes to this policy</h2>
-                    <p className="text-rr-dark/80 leading-relaxed mb-4">We update this policy when what we do changes. The version number and date are at the top. Version 2.0 (10 December 2026) added the Player Portal and the DNA app's records, section 7 on software and AI, and section 9 on overseas handling.</p>
+                    <p className="text-rr-dark/80 leading-relaxed mb-4">We update this policy when what we do changes. The version number and date are at the top. Version 2.0 (10 December 2026) added the Player Portal and the DNA app's records, section 7 on software and AI (including how our staff use Claude and ChatGPT), and section 9 on overseas handling.</p>
                     </section>
                     
                 </div>
