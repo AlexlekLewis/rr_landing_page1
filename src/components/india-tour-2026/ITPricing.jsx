@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Plane, BedDouble, Utensils, Target } from 'lucide-react';
 import ITRegisterButton from './ITRegisterButton';
-import { plansFor, priceTier, money, headline, dueLabel, minimumKitCents, TERMS_ROUTE } from '../../lib/hpcCamp2027';
+import { plansFor, priceTier, money, headline, dueLabel, recommendedKitCents, TERMS_ROUTE } from '../../lib/hpcCamp2027';
 
 // ---------------------------------------------------------------------------
 // What it costs (Andy, 2 Dec 2026: "on mobile it's a jumble ... find a better way").
@@ -123,9 +123,9 @@ const ITPricing = () => {
                     </ul>
                     <div className="mt-6 pt-5 border-t border-slate-100 grid md:grid-cols-2 gap-4 text-sm">
                         <div>
-                            <p className="font-black text-rr-dark">Plus: Royals training kit <span className="text-rr-pink">(compulsory)</span></p>
+                            <p className="font-black text-rr-dark">Plus: Royals training kit <span className="text-rr-pink">(required, pay now or later)</span></p>
                             <p className="mt-1 text-rr-charcoal font-medium">
-                                At least 3 shirts, 2 shorts and a cap, ordered when you book. Minimum kit {money(minimumKitCents(false))}, or {money(minimumKitCents(true))} for members (player price).
+                                We recommend 3 shirts, 2 shorts and a cap: {money(recommendedKitCents())} at the player price, which everyone pays. Add it when you book, or pay for it later, before the tour.
                             </p>
                         </div>
                         <div>

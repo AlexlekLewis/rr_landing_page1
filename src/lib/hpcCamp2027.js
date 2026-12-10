@@ -9,9 +9,9 @@
 //   goes up $500 and "pay over time" is no longer offered (its first payment is 5 January).
 //   Nothing ever starts with an 8: the top price is $7,999.
 //
-// Kit is compulsory and charged with the booking: minimum 3 training shirts, 2 training
-// shorts and 1 cap, less anything the player already has. Members pay the player price
-// (api/_lib/uniformPricing.js), everyone else the shop price (academy-shop/shopConfig.js).
+// Kit (Andy, 10 Dec 2026): kit is required for the tour, but it does NOT have to be paid for
+// when booking: customers add it now or pay for it later, before the tour. Everyone pays the
+// player price (api/_lib/uniformPricing.js). 3 shirts, 2 shorts and a cap is RECOMMENDED.
 //
 // No refunds and no adjusting prices down (Andy). No caps on places are ever shown.
 // ============================================================
@@ -106,7 +106,9 @@ export const planFor = (id, opts) => plansFor(opts).find((p) => p.id === id) || 
 // proper kit order (same pattern as the Performance Squads kit order). Full Royals kit every day
 // is compulsory: the family confirms the player will have at least 3 shirts, 2 shorts and a cap,
 // counting what they already own, and orders whatever they need. Pants and the fleece are extras.
-export const KIT_MINIMUM = { shirt: 3, shorts: 2, cap: 1 };
+// Recommended (not required) kit for the tour. KIT_MINIMUM kept as the old name.
+export const RECOMMENDED_KIT = { shirt: 3, shorts: 2, cap: 1 };
+export const KIT_MINIMUM = RECOMMENDED_KIT;
 export const MAX_PER_LINE = 6;
 
 const labels = (sizes) => [...(sizes?.junior || []), ...(sizes?.senior || [])].map((s) => s.label);
@@ -129,13 +131,15 @@ export const KIT_PRICES = {
     member: { shirt: 2995, shorts: 3500, cap: 2500, pants: 3700, jacket: 4900 },
     standard: { shirt: 6295, shorts: 5495, cap: 3850, pants: 7695, jacket: 9695 },
 };
-export const minimumKitCents = (member) => {
-    const p = KIT_PRICES[member ? 'member' : 'standard'];
-    return KIT_MINIMUM.shirt * p.shirt + KIT_MINIMUM.shorts * p.shorts + KIT_MINIMUM.cap * p.cap;
-};
+// What every customer pays for kit: the player price, member or not (Andy, 10 Dec 2026).
+export const KIT_PRICE = KIT_PRICES.member;
+export const recommendedKitCents = () =>
+    RECOMMENDED_KIT.shirt * KIT_PRICE.shirt + RECOMMENDED_KIT.shorts * KIT_PRICE.shorts + RECOMMENDED_KIT.cap * KIT_PRICE.cap;
+// Kept for older imports; the member flag no longer changes the price.
+export const minimumKitCents = () => recommendedKitCents();
 
-// kit = { lines: [{ key, size, qty }], confirmMinimum: true }
-export const EMPTY_KIT = { lines: [], confirmMinimum: false };
+// kit = { lines: [{ key, size, qty }] }. No lines = kit sorted out later (allowed).
+export const EMPTY_KIT = { lines: [] };
 
 const cleanLines = (kit) => (Array.isArray(kit?.lines) ? kit.lines : []);
 
@@ -149,16 +153,14 @@ export const kitErrors = (kit) => {
         const sizeOk = item && (item.oneSize ? !l.size : sizeLabelsFor(item.key).includes(l.size));
         if (!item || !qtyOk || !sizeOk) { e.kit = 'Please check your kit order: choose a size and quantity for each item.'; break; }
     }
-    if (kit?.confirmMinimum !== true) {
-        e.kitMinimum = 'Please confirm the player will have at least 3 training shirts, 2 training shorts and a cap.';
-    }
     return e;
 };
 
 // What the family is buying: [{ key, name, qty, size, unitCents, totalCents }], same size merged.
-export const kitLines = (kit, member) => {
+// The second argument (member) is ignored: everyone pays the player price.
+export const kitLines = (kit) => {
     if (Object.keys(kitErrors(kit)).length) return [];
-    const p = KIT_PRICES[member ? 'member' : 'standard'];
+    const p = KIT_PRICE;
     const merged = new Map();
     for (const l of cleanLines(kit)) {
         const id = `${l.key}|${l.size || ''}`;
@@ -181,7 +183,7 @@ export const orderedCounts = (kit) => {
 export const kitSummary = (lines) =>
     lines.length
         ? lines.map((l) => `${l.qty} × ${kitItem(l.key)?.short.toLowerCase() || l.key}${l.size ? ` (size ${l.size})` : ''}`).join(', ')
-        : 'No kit ordered (already has the minimum kit)';
+        : 'Kit to be paid later, before the tour';
 
 // ---- Names (member check) ------------------------------------------------------
 // Case, extra spaces, apostrophes and hyphens never count against a family; spelling does.

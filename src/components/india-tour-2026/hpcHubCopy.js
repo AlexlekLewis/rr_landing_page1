@@ -117,7 +117,7 @@ export function faq(now = new Date()) {
             id: 'not-included',
             q: 'What isn’t included?',
             a: [
-                `Royals training kit (compulsory): at least 3 training shirts, 2 shorts and a cap, bought with your booking, less anything you already have. Full kit is ${kitFull(KIT_PRICES.member)} for members and ${kitFull(KIT_PRICES.standard)} for everyone else.`,
+                `Royals training kit (required): we recommend 3 training shirts, 2 shorts and a cap, ${kitFull(KIT_PRICES.member)} at the player price, which everyone pays. Add it when you book, or pay for it later, before the tour.`,
                 'Travel insurance that covers playing cricket (compulsory).',
                 'A passport valid for at least 6 months after you return, and an Indian visa.',
                 'Whites, spikes and your own cricket gear. Optional day tours are paid extras, confirmed closer to the time.',

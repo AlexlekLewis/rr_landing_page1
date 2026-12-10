@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { Ruler, Plus, X, Check } from 'lucide-react';
+import { Ruler, Plus, X, Check, Clock, ShoppingBag } from 'lucide-react';
 import UniformSizeGuideModal from '../power-game/UniformSizeGuideModal';
-import { KIT_ITEMS, KIT_PRICES, MAX_PER_LINE, money } from '../../lib/hpcCamp2027';
+import { KIT_ITEMS, KIT_PRICE, MAX_PER_LINE, money, recommendedKitCents } from '../../lib/hpcCamp2027';
 
-// HPC Camp 2027 kit order (Andy, 2 Dec 2026): a proper kit order. Each item is a card with its
-// photo and price, and "How many?" + size dropdowns, like the Performance Squads kit order. Full
-// Royals kit every day is compulsory: the family confirms the player will have at least 3 shirts,
-// 2 shorts and a cap (counting what they already own). Pants and the fleece are optional extras.
+// HPC Camp 2027 kit (Andy, 10 Dec 2026): kit is required for the tour but can be paid later,
+// and everyone pays the player price. 3 shirts, 2 shorts and a cap is recommended. The
+// customer chooses "Pay for kit later" (the default: nothing to pay for kit today) or "Add kit now", which opens the kit
+// order (photo, price, "How many?" + size), pre-filled with the recommended amounts.
 // The prices shown are display only: the server charges from src/lib/hpcCamp2027.js.
 //
-// value = { lines: [{ key, size, qty }], confirmMinimum }   onChange(value)
+// value = { lines: [{ key, size, qty }], mode: 'later' | 'now' }   onChange(value)
 
 const groupsOf = (sizes) => [
     ['Junior sizes', (sizes?.junior || []).map((s) => s.label)],
@@ -22,23 +22,24 @@ const selectCls = (err) =>
 // rows per item: [{ size, qty }]; one empty row to start, so "How many?" is right there.
 const initialRows = (lines) => Object.fromEntries(KIT_ITEMS.map((i) => {
     const mine = (lines || []).filter((l) => l.key === i.key).map((l) => ({ size: l.size || '', qty: l.qty }));
-    return [i.key, mine.length ? mine : [{ size: '', qty: 0 }]];
+    return [i.key, mine.length ? mine : [{ size: '', qty: i.min || 0 }]];
 }));
 
-const ITKitOrder = ({ value, onChange, member, playerFirst, errors = {}, testMode = false }) => {
+const ITKitOrder = ({ value, onChange, playerFirst, errors = {}, testMode = false }) => {
     const [rows, setRows] = useState(() => initialRows(value?.lines));
+    const [mode, setMode] = useState(value?.mode === 'now' ? 'now' : 'later');
     const [guide, setGuide] = useState(false);
-    const price = (key) => (testMode ? 0 : KIT_PRICES[member ? 'member' : 'standard'][key]);
+    const price = (key) => (testMode ? 0 : KIT_PRICE[key]);
     const who = playerFirst || 'the player';
 
-    // Every row with a quantity becomes an order line.
+    // "Add kit now": every row with a quantity becomes an order line. "Later": no kit today.
     useEffect(() => {
-        const lines = KIT_ITEMS.flatMap((i) => rows[i.key]
+        const lines = mode !== 'now' ? [] : KIT_ITEMS.flatMap((i) => rows[i.key]
             .filter((r) => r.qty > 0)
             .map((r) => ({ key: i.key, qty: r.qty, ...(i.oneSize ? {} : { size: r.size }) })));
-        onChange({ lines, confirmMinimum: value?.confirmMinimum === true });
+        onChange({ lines, mode });
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [rows]);
+    }, [rows, mode]);
 
     const setRow = (key, n, patch) => setRows((r) => ({ ...r, [key]: r[key].map((row, i) => (i === n ? { ...row, ...patch } : row)) }));
     const addRow = (key) => setRows((r) => ({ ...r, [key]: [...r[key], { size: '', qty: 1 }] }));
@@ -51,23 +52,27 @@ const ITKitOrder = ({ value, onChange, member, playerFirst, errors = {}, testMod
 
     return (
         <div>
-            <div className="rounded-2xl bg-rr-dark text-white p-5 md:p-6 mb-6">
-                <p className="text-xs font-black uppercase tracking-[0.25em] text-rr-pink">Compulsory · Full Royals kit every day</p>
-                <p className="mt-2 text-sm text-white/85 font-medium leading-relaxed">
-                    Every player needs at least <b className="text-white">3 training shirts, 2 training shorts and a cap</b>. Order what {who} needs below
-                    {member ? ' at the player price.' : ' (members pay the player price).'} Kit is handed out before the tour.
-                </p>
-                <ul className="mt-4 grid grid-cols-3 gap-2 text-center">
-                    {KIT_ITEMS.filter((i) => i.min).map((i) => (
-                        <li key={i.key} className={`rounded-xl px-2 py-2.5 ${ordered[i.key] >= i.min ? 'bg-emerald-500/20 border border-emerald-400/40' : 'bg-white/10 border border-white/15'}`}>
-                            <span className="block text-lg font-black tabular-nums">{ordered[i.key]} <span className="text-white/50 text-sm">/ {i.min}</span></span>
-                            <span className="block text-[11px] font-bold uppercase tracking-widest text-white/70">{i.short.replace('Training ', '')}</span>
-                        </li>
-                    ))}
-                </ul>
-                <p className="mt-2 text-[11px] text-white/55 font-medium">Ordering with this booking. Already own some? Order the rest.</p>
+            <p className="text-sm text-rr-charcoal font-medium leading-relaxed mb-4">
+                Royals training kit is <b className="text-rr-dark">required for the tour</b>: players wear it every day. We recommend <b className="text-rr-dark">3 training shirts, 2 training shorts and a cap</b>
+                {' '}({money(testMode ? 0 : recommendedKitCents())}). Everyone pays the <b className="text-rr-pink">player price</b>. You can pay for it now or later, before the tour.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6" role="radiogroup" aria-label="Training kit">
+                {[
+                    ['later', <Clock className="w-4 h-4 text-rr-pink" />, 'Pay for kit later', 'Nothing to pay for kit today. We’ll send you a link to order it before the tour, at the same player price.'],
+                    ['now', <ShoppingBag className="w-4 h-4 text-rr-pink" />, 'Add kit now', `Choose sizes now and ${who === 'the player' ? 'it’s' : `${who}’s kit is`} ready before the tour.`],
+                ].map(([m, icon, title, sub]) => (
+                    <button key={m} type="button" role="radio" aria-checked={mode === m} data-kit-mode={m} onClick={() => setMode(m)}
+                        className={`text-left rounded-xl border-2 p-4 transition-all ${mode === m ? 'border-rr-pink bg-rr-pink/5' : 'border-slate-200 bg-slate-50 hover:border-rr-pink/60'}`}>
+                        <span className="flex items-center gap-2 text-sm font-black text-rr-dark uppercase tracking-wide">
+                            {icon}{title}
+                            {mode === m && <Check className="w-4 h-4 text-rr-pink ml-auto" strokeWidth={3} />}
+                        </span>
+                        <span className="block text-xs text-rr-charcoal/75 font-medium mt-1.5 leading-relaxed">{sub}</span>
+                    </button>
+                ))}
             </div>
 
+            {mode === 'now' && (<>
             <div className="flex items-center justify-between mb-3">
                 <p className="text-xs font-black text-rr-dark uppercase tracking-widest">Choose your kit</p>
                 <button type="button" onClick={() => setGuide(true)} className="inline-flex items-center gap-1.5 text-xs font-bold text-rr-pink hover:underline">
@@ -87,9 +92,9 @@ const ITKitOrder = ({ value, onChange, member, playerFirst, errors = {}, testMod
                                 </div>
                                 <p className="text-xs font-bold mt-0.5">
                                     {item.min
-                                        ? <span className="text-rr-pink uppercase tracking-widest">Minimum {item.min}</span>
+                                        ? <span className="text-rr-pink uppercase tracking-widest">Recommended {item.min}</span>
                                         : <span className="text-rr-charcoal/60 uppercase tracking-widest">Optional extra</span>}
-                                    {!testMode && <span className="text-rr-charcoal/50 font-medium normal-case tracking-normal"> · {member ? 'player price' : `members ${money(KIT_PRICES.member[item.key])}`}</span>}
+                                    {!testMode && <span className="text-rr-charcoal/50 font-medium normal-case tracking-normal"> · player price</span>}
                                 </p>
 
                             </div>
@@ -140,21 +145,12 @@ const ITKitOrder = ({ value, onChange, member, playerFirst, errors = {}, testMod
                         <li className="flex justify-between gap-4 pt-2 mt-2 border-t border-slate-200 font-black text-rr-dark"><span>Kit total, paid today</span><span className="tabular-nums">{money(total)}</span></li>
                     </ul>
                 ) : (
-                    <p className="text-sm text-rr-charcoal/70 font-medium">Nothing added yet.</p>
+                    <p className="text-sm text-rr-charcoal/70 font-medium">Nothing added yet. Set a quantity above, or choose “Pay for kit later”.</p>
                 )}
 
-                <label className="mt-4 flex items-start gap-3 cursor-pointer" data-error={!!errors.kitMinimum}>
-                    <input type="checkbox" className="sr-only" checked={value?.confirmMinimum === true} onChange={(e) => onChange({ lines: value?.lines || [], confirmMinimum: e.target.checked })} />
-                    <span aria-hidden="true" className={`mt-0.5 w-5 h-5 rounded shrink-0 border-2 flex items-center justify-center ${value?.confirmMinimum ? 'bg-rr-pink border-rr-pink' : errors.kitMinimum ? 'border-red-400' : 'border-slate-300'}`}>
-                        {value?.confirmMinimum && <Check className="w-3 h-3 text-white" strokeWidth={3} />}
-                    </span>
-                    <span className="text-sm text-rr-charcoal font-medium leading-relaxed">
-                        With this order and any kit {who === 'the player' ? 'they' : who} already {who === 'the player' ? 'own' : 'owns'}, {who} will have <b>at least 3 training shirts, 2 training shorts and a cap</b> for the tour.
-                    </span>
-                </label>
-                {errors.kitMinimum && <p role="alert" className="text-red-500 text-xs font-medium mt-1 ml-8">{errors.kitMinimum}</p>}
                 {errors.kit && <p role="alert" className="text-red-500 text-xs font-medium mt-2">{errors.kit}</p>}
             </div>
+            </>)}
             <UniformSizeGuideModal open={guide} onClose={() => setGuide(false)} />
         </div>
     );

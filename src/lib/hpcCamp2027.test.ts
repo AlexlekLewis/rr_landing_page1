@@ -2,7 +2,7 @@
 // would be charged something we have not agreed to.
 import { describe, it, expect } from 'vitest';
 import {
-    plansFor, priceTier, kitLines, kitErrors, kitTotalCents, nameKey, money, PRICE_TABLE,
+    plansFor, priceTier, kitLines, kitErrors, kitTotalCents, recommendedKitCents, nameKey, money, PRICE_TABLE,
 } from './hpcCamp2027.js';
 
 const DEC = new Date('2026-12-10T00:00:00Z');
@@ -76,25 +76,27 @@ describe('payment schedules', () => {
     });
 });
 
-describe('compulsory kit', () => {
-    const minimum = { lines: [{ key: 'shirt', size: '28', qty: 3 }, { key: 'shorts', size: 'S', qty: 2 }, { key: 'cap', qty: 1 }], confirmMinimum: true };
-    it('minimum kit: $184.85 for members, $337.25 for everyone else', () => {
-        expect(kitTotalCents(kitLines(minimum, true))).toBe(18485);
-        expect(kitTotalCents(kitLines(minimum, false))).toBe(33725);
+describe('kit (Andy, 10 Dec 2026: optional, player price for everyone)', () => {
+    const recommended = { lines: [{ key: 'shirt', size: '28', qty: 3 }, { key: 'shorts', size: 'S', qty: 2 }, { key: 'cap', qty: 1 }] };
+    it('recommended kit is $184.85 for everyone, member or not', () => {
+        expect(kitTotalCents(kitLines(recommended, true))).toBe(18485);
+        expect(kitTotalCents(kitLines(recommended, false))).toBe(18485);
+        expect(recommendedKitCents()).toBe(18485);
     });
-    it('families order how many they need, any sizes, plus optional extras', () => {
-        const k = { lines: [{ key: 'shirt', size: '28', qty: 1 }, { key: 'shirt', size: '28', qty: 1 }, { key: 'shirt', size: 'S (38)', qty: 1 }, { key: 'jacket', size: 'M', qty: 1 }], confirmMinimum: true };
-        expect(kitLines(k, true).map((l) => [l.key, l.size, l.qty, l.totalCents])).toEqual([
+    it('customers order how many they want, any sizes, plus optional extras', () => {
+        const k = { lines: [{ key: 'shirt', size: '28', qty: 1 }, { key: 'shirt', size: '28', qty: 1 }, { key: 'shirt', size: 'S (38)', qty: 1 }, { key: 'jacket', size: 'M', qty: 1 }] };
+        expect(kitLines(k).map((l) => [l.key, l.size, l.qty, l.totalCents])).toEqual([
             ['shirt', '28', 2, 5990], ['shirt', 'S (38)', 1, 2995], ['jacket', 'M', 1, 4900],
         ]);
     });
-    it('cannot be skipped: the minimum must be confirmed, and every line needs a size', () => {
-        expect(Object.keys(kitErrors({}))).toEqual(['kitMinimum']);
-        expect(kitErrors({ lines: [], confirmMinimum: true })).toEqual({}); // already owns the full kit
-        expect(kitErrors({ lines: [{ key: 'shirt', qty: 2 }], confirmMinimum: true }).kit).toBeTruthy();
-        expect(kitErrors({ lines: [{ key: 'shirt', size: '28', qty: 9 }], confirmMinimum: true }).kit).toBeTruthy();
-        expect(kitErrors({ lines: [{ key: 'socks', size: 'M', qty: 1 }], confirmMinimum: true }).kit).toBeTruthy();
-        expect(kitLines({ lines: minimum.lines, confirmMinimum: false }, true)).toEqual([]);
+    it('can be left for later, but any line ordered needs a size and a sensible quantity', () => {
+        expect(kitErrors({})).toEqual({});
+        expect(kitErrors({ lines: [], mode: 'later' })).toEqual({});
+        expect(kitLines({})).toEqual([]);
+        expect(kitErrors({ lines: [{ key: 'shirt', qty: 2 }] }).kit).toBeTruthy();
+        expect(kitErrors({ lines: [{ key: 'shirt', size: '28', qty: 9 }] }).kit).toBeTruthy();
+        expect(kitErrors({ lines: [{ key: 'socks', size: 'M', qty: 1 }] }).kit).toBeTruthy();
+        expect(kitLines({ lines: [{ key: 'shirt', qty: 2 }] })).toEqual([]);
     });
 });
 

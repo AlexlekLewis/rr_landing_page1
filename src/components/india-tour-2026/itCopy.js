@@ -187,8 +187,8 @@ const HOME_COPY = {
     },
 };
 
-// Andy, 1 Dec 2026: kit is NOT in the tour price, but full Royals kit every day is
-// compulsory. Players also bring whites, spikes and their own insurance.
+// Andy, 1 Dec 2026: kit is NOT in the tour price; Royals kit is worn every day (recommended
+// amounts, player price for everyone, buy now or before the tour: Andy, 10 Dec 2026). Players also bring whites, spikes and their own insurance.
 const PACKING_COPY = {
     eyebrow: 'Before You Go',
     heading: 'What To',
@@ -197,7 +197,7 @@ const PACKING_COPY = {
     groups: [
         {
             title: 'Royals Academy kit',
-            note: 'Worn every day of the tour. Not included in the tour price: order what you need when you book (Academy members pay the player price).',
+            note: 'Required, and worn every day of the tour. Not included in the tour price. Everyone pays the player price: add it when you book, or pay for it later, before the tour.',
             items: ['3 training shirts', '2 pairs of training shorts', '1 Royals Academy cap'],
         },
         {
