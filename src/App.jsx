@@ -104,6 +104,8 @@ const ITSuccess = React.lazy(() => import('./components/india-tour-2026/ITSucces
 const ITTerms = React.lazy(() => import('./components/india-tour-2026/ITTerms'));
 // HPC Camp 2027 free parent info nights (Zoom), Meta ads land here. Sessions: src/lib/hpcInfoNight.js.
 const ITInfoNight = React.lazy(() => import('./components/india-tour-2026/ITInfoNightPage'));
+// "Book a 15-minute call with Andy" (Andy, 10 Dec 2026). Slots: src/lib/hpcCallBooking.js.
+const ITCall = React.lazy(() => import('./components/india-tour-2026/ITCallPage'));
 const PremiumCoaching = React.lazy(() => import('./components/premium-coaching/PremiumCoaching'));
 const PremiumCoachingSuccess = React.lazy(() => import('./components/premium-coaching/PremiumCoachingSuccess'));
 const PremiumCoachingPartner = React.lazy(() => import('./components/premium-coaching/PremiumCoachingPartner'));
@@ -395,6 +397,7 @@ function App() {
         <Route path="/tours/success" element={<React.Suspense fallback={<div className="min-h-screen bg-rr-dark" />}><ITSuccess /></React.Suspense>} />
         <Route path="/tours/terms" element={<React.Suspense fallback={<div className="min-h-screen bg-white" />}><ITTerms /></React.Suspense>} />
         <Route path="/tours/info-night" element={<React.Suspense fallback={<div className="min-h-screen bg-rr-dark" />}><ITInfoNight /></React.Suspense>} />
+        <Route path="/tours/call" element={<React.Suspense fallback={<div className="min-h-screen bg-rr-dark" />}><ITCall /></React.Suspense>} />
         {/* /tours is the one page for the HPC Camp (Andy, 2 Dec 2026). /hpc and /hpc-camp are short
             links to it (also redirected in vercel.json); query and hash carry across. */}
         <Route path="/hpc" element={<Navigate to={{ pathname: '/tours', search: window.location.search, hash: window.location.hash }} replace />} />
