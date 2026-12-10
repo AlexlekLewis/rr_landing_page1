@@ -112,7 +112,7 @@ export function buildStripeSession({ booking, plan, kit, base, attribution = {} 
         price_data: {
             currency: 'aud',
             unit_amount: l.unitCents,
-            product_data: { name: `${l.name}${booking.is_member ? ' (player price)' : ''}`, description: l.size ? `Size ${l.size} · for ${booking.player_name}` : `For ${booking.player_name}` },
+            product_data: { name: `${l.name} (player price)`, description: l.size ? `Size ${l.size} · for ${booking.player_name}` : `For ${booking.player_name}` },
         },
     }));
     const later = plan.schedule.slice(1);

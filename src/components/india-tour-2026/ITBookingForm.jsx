@@ -12,10 +12,10 @@ import {
 } from '../../lib/hpcCamp2027';
 
 // HPC Camp 2027 booking (Andy, 2 Dec 2026: "start selling"). One form, one payment:
-//   player → member check → how to pay → compulsory kit → parent → agreements → summary → Stripe.
+//   player → member check → how to pay (smallest first) → kit (optional) → parent → agreements → summary → Stripe.
 // The browser only SHOWS prices; api/hpc-camp-book.js decides and charges them (same rules,
-// src/lib/hpcCamp2027.js). Governance boxes per CLAUDE.md; kit per Andy (compulsory, 3 shirts,
-// 2 shorts, 1 cap, less what they own). No caps on places shown, ever.
+// src/lib/hpcCamp2027.js). Governance boxes per CLAUDE.md; kit per Andy 10 Dec 2026 (optional,
+// player price for everyone, 3 shirts, 2 shorts, 1 cap recommended). No caps on places shown, ever.
 
 const MIN_AGE = 12;
 const TOUR_START = '2027-03-27';
@@ -79,7 +79,7 @@ const SizeSelect = ({ id, value, options, onChange, error, placeholder }) => (
 const STEP_KEYS = {
     player: ['player_name', 'player_dob', 'member'],
     pay: ['plan'],
-    kit: ['kit', 'kitMinimum'],
+    kit: ['kit'],
     parent: ['parent_name', 'email', 'phone'],
     agree: ['accept_terms', 'accept_player_code', 'accept_parent_code', 'accept_social_media', 'accept_tour_terms'],
 };
@@ -134,13 +134,17 @@ const ITBookingForm = ({ onTrack }) => {
     // Test link: show exactly what the server charges (pay in full, $1, kit $0).
     const standardPlans = useMemo(() => plansFor({ member: false }), []);
     const memberPlans = useMemo(() => plansFor({ member: true }), []);
+    // Smallest payment today first, so the deposit is the first thing people see (Andy, 10 Dec 2026).
     const plans = useMemo(() => {
-        const all = plansFor({ member: isMember });
+        const all = plansFor({ member: isMember }).sort((a, b) => a.schedule[0].cents - b.schedule[0].cents);
         if (!testKey) return all;
         return all.filter((p) => p.id === 'full').map((p) => ({ ...p, label: `${p.label} (TEST)`, totalCents: 100, schedule: [{ due: null, cents: 100 }] }));
     }, [isMember, testKey]);
     const plan = plans.find((p) => p.id === planId) || null;
-    const lines = kitLines(kit, isMember).map((l) => (testKey ? { ...l, unitCents: 0, totalCents: 0 } : l));
+    // The smallest amount that secures a place today, and when the next payment is.
+    const lowest = plans[0] || null;
+    const lowestNext = lowest?.schedule[1]?.due ? dueLabel(lowest.schedule[1].due) : null;
+    const lines = kitLines(kit).map((l) => (testKey ? { ...l, unitCents: 0, totalCents: 0 } : l));
     const kitCents = kitTotalCents(lines);
     const age = ageOn(f.player_dob, TOUR_START);
 
@@ -189,6 +193,8 @@ const ITBookingForm = ({ onTrack }) => {
         const mine = Object.fromEntries(Object.entries(all).filter(([k]) => STEP_KEYS[id].includes(k)));
         setErrors((e) => ({ ...e, ...Object.fromEntries(STEP_KEYS[id].map((k) => [k, mine[k]])) }));
         if (Object.keys(mine).length) {
+            // Which items stopped them at this step, for the report (no personal details).
+            track('form_blocked', { step: id, fields: Object.keys(mine).sort().join(',') });
             setTimeout(() => document.querySelector(`#hpc-step-${id} [data-error="true"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
             return;
         }
@@ -212,6 +218,8 @@ const ITBookingForm = ({ onTrack }) => {
         const e = validate();
         setErrors(e);
         if (Object.keys(e).length) {
+            // Which items stopped them, for the report (no personal details).
+            track('form_blocked', { fields: Object.keys(e).sort().join(',') });
             // Say so beside the button too, then take them to the first thing to fix (consent
             // boxes show their message under the box, so jump to the box itself).
             setFormError('Please complete the items highlighted above.');
@@ -286,7 +294,7 @@ const ITBookingForm = ({ onTrack }) => {
     const summaries = {
         player: f.player_name ? `${f.player_name}${age !== null ? `, ${age} on 27 March` : ''}${isMember ? ' · member price' : ''}` : '',
         pay: plan ? `${plan.label} · ${money(plan.schedule[0].cents)} today` : '',
-        kit: lines.length ? `${kitCount('shirt')} shirts, ${kitCount('shorts')} shorts, ${kitCount('cap')} cap · ${money(kitCents)}` : (kit.confirmMinimum ? 'Already has the kit' : ''),
+        kit: lines.length ? `${kitCount('shirt')} shirts, ${kitCount('shorts')} shorts, ${kitCount('cap')} cap · ${money(kitCents)}` : (doneSteps.kit ? 'Pay for kit later' : ''),
         parent: f.parent_name ? `${f.parent_name} · ${f.email}` : '',
         agree: doneSteps.agree ? 'All agreed' : '',
     };
@@ -311,6 +319,12 @@ const ITBookingForm = ({ onTrack }) => {
                     <p className="text-white/70 font-medium leading-relaxed">
                         27 March – 10 April 2027 at the Rajasthan Royals High Performance Centre, Nagpur. Book in a few minutes and pay securely with Stripe.
                     </p>
+                    {lowest && !testKey && (
+                        <p className="mt-5 inline-block rounded-2xl bg-white/10 border border-white/20 px-5 py-3 text-white font-bold" data-secure-from>
+                            Secure the place today with <span className="text-rr-pink">{money(lowest.schedule[0].cents)}</span>
+                            {lowestNext ? <span className="block text-sm text-white/70 font-medium">Nothing more to pay until {lowestNext}.</span> : null}
+                        </p>
+                    )}
                 </div>
 
                 {testKey && (
@@ -427,8 +441,7 @@ const ITBookingForm = ({ onTrack }) => {
                     <Step {...stepProps('kit', 3, 'Royals training kit')}>
                         <ITKitOrder
                             value={kit}
-                            onChange={(k) => { setKit(k); setErrors((e) => ({ ...e, kit: undefined, kitMinimum: undefined })); }}
-                            member={isMember}
+                            onChange={(k) => { setKit(k); setErrors((e) => ({ ...e, kit: undefined })); }}
                             playerFirst={firstName === 'the player' ? '' : firstName}
                             errors={errors}
                             testMode={Boolean(testKey)}
@@ -456,7 +469,7 @@ const ITBookingForm = ({ onTrack }) => {
                             <label className="flex items-start gap-3 cursor-pointer">
                                 <input type="checkbox" className="mt-0.5 w-5 h-5 accent-rr-pink shrink-0" checked={tourTerms} onChange={(e) => { setTourTerms(e.target.checked); setErrors((x) => ({ ...x, accept_tour_terms: undefined })); }} />
                                 <span className="text-sm text-rr-charcoal font-medium leading-relaxed">
-                                    I agree to the <a href={TERMS_ROUTE} target="_blank" rel="noopener noreferrer" className="text-rr-pink hover:underline font-bold">tour terms and conditions</a>, including that payments are non-refundable (except where the law requires), the price is fixed when I book, kit and travel insurance covering cricket are compulsory, and later payments are taken from my card on the dates shown.
+                                    I agree to the <a href={TERMS_ROUTE} target="_blank" rel="noopener noreferrer" className="text-rr-pink hover:underline font-bold">tour terms and conditions</a>, including that payments are non-refundable (except where the law requires), the price is fixed when I book, travel insurance covering cricket is compulsory, and later payments are taken from my card on the dates shown.
                                 </span>
                             </label>
                             <Err>{errors.accept_tour_terms}</Err>
@@ -470,7 +483,9 @@ const ITBookingForm = ({ onTrack }) => {
                         {plan ? (
                             <ul className="space-y-2 text-sm font-medium">
                                 <li className="flex justify-between gap-4"><span>Tour, {plan.label.toLowerCase()}{isMember ? ' (member)' : ''}</span><span className="tabular-nums">{money(plan.totalCents)}</span></li>
-                                {lines.length > 0 && <li className="flex justify-between gap-4"><span>Royals training kit</span><span className="tabular-nums">{money(kitCents)}</span></li>}
+                                {lines.length > 0
+                                    ? <li className="flex justify-between gap-4"><span>Royals training kit (player price)</span><span className="tabular-nums">{money(kitCents)}</span></li>
+                                    : <li className="flex justify-between gap-4 text-white/70"><span>Royals training kit</span><span>Pay later, before the tour</span></li>}
                                 <li className="flex justify-between gap-4 pt-3 mt-1 border-t border-white/15 text-lg font-black"><span>Pay today</span><span className="tabular-nums" data-due-today>{money(plan.schedule[0].cents + kitCents)}</span></li>
                                 {plan.schedule.slice(1).map((s) => (
                                     <li key={s.due} className="flex justify-between gap-4 text-white/70"><span>{dueLabel(s.due)}</span><span className="tabular-nums">{money(s.cents)}</span></li>
