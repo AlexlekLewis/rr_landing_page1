@@ -35,7 +35,7 @@ const FONT = "Montserrat,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export { POSTAL };
-export function build(issue, { preview = false } = {}) {
+export function build(issue, { preview = false, assetBase = null, highlightTbc = false, unsubscribeUrl = null } = {}) {
   const link = (href, slot) => {
     const url = new URL(href, SITE);
     if (url.hostname.endsWith('rramelbourne.com')) {
@@ -47,7 +47,7 @@ export function build(issue, { preview = false } = {}) {
     return esc(url.toString());
   };
   const img = (src) => {
-    if (!preview) return esc(new URL(src, SITE).toString());
+    if (!preview) return esc(assetBase ? assetBase + src : new URL(src, SITE).toString());
     const file = join(ROOT, 'public', src);
     if (!existsSync(file)) return esc(new URL(src, SITE).toString());
     const mime = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' }[extname(file).toLowerCase()];
@@ -182,7 +182,7 @@ ${i.layout === 'cover' && i.ps ? `<p class="t-muted" style="margin:16px 0 0;font
     &nbsp;·&nbsp;<a href="${link('/news', 'footer-news')}" style="color:#FFFFFF;font-weight:700;text-decoration:none;display:inline-block;padding:10px 2px;">News</a>
   </p>
   <p style="margin:0 0 10px;font-family:${FONT};font-size:12px;line-height:18px;color:#A9ADBD;">You’re receiving this because you registered for, enquired about or bought from a Rajasthan Royals Academy Melbourne program.</p>
-  <p style="margin:0 0 10px;font-family:${FONT};font-size:12px;line-height:18px;color:#A9ADBD;"><a href="${UNSUBSCRIBE}" style="color:#FFFFFF;text-decoration:underline;display:inline-block;padding:10px 2px;">Unsubscribe</a> &nbsp;·&nbsp; <a href="${link('/privacy-policy', 'footer-privacy')}" style="color:#FFFFFF;text-decoration:underline;display:inline-block;padding:10px 2px;">Privacy policy</a></p>
+  <p style="margin:0 0 10px;font-family:${FONT};font-size:12px;line-height:18px;color:#A9ADBD;"><a href="${unsubscribeUrl || UNSUBSCRIBE}" style="color:#FFFFFF;text-decoration:underline;display:inline-block;padding:10px 2px;">Unsubscribe</a> &nbsp;·&nbsp; <a href="${link('/privacy-policy', 'footer-privacy')}" style="color:#FFFFFF;text-decoration:underline;display:inline-block;padding:10px 2px;">Privacy policy</a></p>
   <p style="margin:0;font-family:${FONT};font-size:12px;line-height:18px;color:#7F8496;">${esc(POSTAL)}</p>
 </td></tr>`;
 
@@ -311,7 +311,7 @@ ${footer}
 </body>
 </html>`;
   const out = html.replace(/\n\s*\n/g, '\n');
-  return preview ? out.replace(/\[TBC:[^\]]*\]/g, (m) => `<mark style="background:#FFE27A;color:#1B1B27;padding:0 3px;border-radius:3px;">${m}</mark>`) : out;
+  return (preview || highlightTbc) ? out.replace(/\[TBC:[^\]]*\]/g, (m) => `<mark style="background:#FFE27A;color:#1B1B27;padding:0 3px;border-radius:3px;">${m}</mark>`) : out;
 }
 
 export function buildText(i) {
