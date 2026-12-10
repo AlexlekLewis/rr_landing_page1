@@ -35,6 +35,7 @@ const ITInfoNightPage = () => {
     // Hidden while the hero button is showing, while the form is on screen, and after a sign-up.
     const [barOn, setBarOn] = useState(false);
     const [signedUp, setSignedUp] = useState(false);
+    const [coverOpen, setCoverOpen] = useState(false); // phones: the list folds behind a tap
     useEffect(() => {
         const hero = document.querySelector('[data-cta="hero-save-place"]');
         const form = document.getElementById('register');
@@ -124,7 +125,12 @@ const ITInfoNightPage = () => {
                         <div id="cover" className="order-2 lg:order-1 lg:sticky lg:top-28">
                             <p className="text-xs font-bold text-rr-pink uppercase tracking-[0.3em] mb-2">In 45 minutes</p>
                             <h2 className="text-3xl md:text-4xl font-black text-rr-dark uppercase tracking-tight leading-none mb-5">What we’ll <span className="text-rr-pink">cover</span></h2>
-                            <ul className="space-y-3">
+                            <button type="button" onClick={() => setCoverOpen((o) => !o)} aria-expanded={coverOpen} aria-controls="cover-list" data-cta="cover-toggle"
+                                className="lg:hidden w-full flex items-center justify-between rounded-2xl bg-white border border-slate-200 px-5 py-4 text-left font-black text-rr-dark">
+                                <span>{coverOpen ? 'Hide the list' : `See all ${COVER.length} topics`}</span>
+                                <span className={`text-rr-pink text-xl leading-none transition-transform ${coverOpen ? 'rotate-45' : ''}`} aria-hidden="true">+</span>
+                            </button>
+                            <ul id="cover-list" className={`space-y-3 ${coverOpen ? 'mt-4' : 'hidden'} lg:mt-0 lg:block`}>
                                 {COVER.map((c) => (
                                     <li key={c} className="flex gap-3 text-[15px] md:text-base text-rr-charcoal font-medium leading-snug">
                                         <span className="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-rr-pink/10 text-rr-pink flex items-center justify-center text-xs font-black">✓</span>
@@ -133,7 +139,7 @@ const ITInfoNightPage = () => {
                                 ))}
                             </ul>
                             <div className="mt-7"><ITBookNowCard cta="info-night-secure-place" /></div>
-                            <div className="mt-4"><ITCallLink cta="info-night-call-link" /></div>
+                            <div className={`mt-4 ${signedUp ? '' : 'hidden lg:block'}`}><ITCallLink cta="info-night-call-link" /></div>
                         </div>
                         <div id="register" className="order-1 lg:order-2 scroll-mt-24">
                             <h2 className="sr-only">Save your place</h2>

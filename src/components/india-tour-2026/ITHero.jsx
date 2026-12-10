@@ -21,10 +21,21 @@ const TeamTalk = ({ sizes, alt = '', className, ...rest }) => (
         />
     </picture>
 );
-import { CAMP_PDF, TOUR_STATUS, REGISTRATIONS_CLOSE_AT } from './itCopy';
+import { CAMP_PDF, TOUR_STATUS, REGISTRATIONS_CLOSE_AT, TOUR_DATES } from './itCopy';
 import ITCountdown from './ITCountdown';
 import ITHeroFilm from './ITHeroFilm';
 import { upcomingSessions } from '../../lib/hpcInfoNights';
+import { plansFor, money } from '../../lib/hpcCamp2027';
+import { callBookingOpen, CALL_ROUTE } from '../../lib/hpcCallBooking';
+
+// The smallest amount that secures a place today ($1,000 deposit until 31 Dec; from 1 Jan the
+// 50% option). Worked out from the same plans the form uses, so the hero never goes stale.
+const securesFrom = () => {
+    try {
+        const firsts = [false, true].flatMap((member) => plansFor({ member }).map((p) => p.schedule[0].cents));
+        return firsts.length ? Math.min(...firsts) : null;
+    } catch { return null; }
+};
 
 const scrollToRegister = () =>
     document.getElementById('register')?.scrollIntoView({ behavior: 'smooth' });
@@ -36,6 +47,7 @@ const ITHero = ({ copy }) => {
     // The clock slot shows a countdown, or the closed notice. With no deadline
     // and the page open (a standing EOI) there is nothing to show, so no gap either.
     const showClock = closed || Boolean(REGISTRATIONS_CLOSE_AT);
+    const from = securesFrom();
 
     // Ordered as a flex column so the price band can jump ABOVE the intro
     // paragraph on phones. On a 375x812 screen the prices otherwise land right
@@ -63,7 +75,7 @@ const ITHero = ({ copy }) => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, ease: 'easeOut' }}
-                    className="order-1 group self-start text-left mb-6 md:mb-8 rounded-2xl bg-rr-pink hover:bg-rr-light-pink px-5 py-4 md:px-7 md:py-5 shadow-[0_0_40px_rgba(229,6,149,0.35)] transition-colors"
+                    className="order-1 hidden md:block group self-start text-left mb-6 md:mb-8 rounded-2xl bg-rr-pink hover:bg-rr-light-pink px-5 py-4 md:px-7 md:py-5 shadow-[0_0_40px_rgba(229,6,149,0.35)] transition-colors"
                 >
                     <span className="flex items-center gap-2 text-[11px] md:text-xs font-black text-white/80 uppercase tracking-[0.25em]">
                         <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
@@ -106,18 +118,21 @@ const ITHero = ({ copy }) => {
                     {c.dateline}
                 </span>
             </motion.div>
+            <p className="order-3 md:hidden mt-2 pl-[52px] text-sm text-white/75 font-bold" data-hero-dates>
+                {TOUR_DATES}
+            </p>
 
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
-                className="order-4 lg:hidden mt-7 mb-2"
+                className="order-5 lg:hidden mt-7 mb-2"
             >
                 {/* Below the desktop layout the film follows the screen's shape (Andy, 7 Dec 2026): portrait
                     screens (phones) get the 9:16 film, landscape screens (a phone turned sideways, a tablet
                     on its side, a narrow laptop window) get the 16:9 film. Only the one showing ever loads:
                     both are preload="none". Desktop (lg and up) always has the 16:9 film on the right. */}
-                <ITHeroFilm variant="tall" className="landscape:hidden w-[72%] max-w-[300px]" />
+                <ITHeroFilm variant="tall" className="landscape:hidden w-[62%] max-w-[260px]" />
                 <ITHeroFilm variant="wide" className="hidden landscape:block w-full max-w-2xl" />
             </motion.div>
 
@@ -150,9 +165,15 @@ const ITHero = ({ copy }) => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: 'easeOut', delay: 0.4 }}
-                className="order-7 mt-7 md:mt-8 self-start w-full"
+                className="order-4 md:order-7 mt-6 md:mt-8 self-start w-full"
             >
-                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                {/* Andy, 11 Dec 2026: what it takes to secure a place, on the first phone screen. */}
+                {!closed && from && (
+                    <p className="mb-3 text-sm md:text-base text-white font-bold" data-hero-from>
+                        Secure your place from <span className="text-rr-pink">{money(from)}</span> today.
+                    </p>
+                )}
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 md:gap-4">
                     {!closed && <button
                         onClick={scrollToRegister}
                         data-cta="hero-register"
@@ -174,6 +195,13 @@ const ITHero = ({ copy }) => {
                         <span className="w-2 h-2 rounded-full bg-rr-pink" aria-hidden="true" />
                         Free online info night
                     </button>}
+                    {!closed && callBookingOpen() && <a
+                        href={CALL_ROUTE}
+                        data-cta="hero-call"
+                        className="inline-flex items-center justify-center gap-2 text-white/85 hover:text-white text-sm font-bold underline decoration-rr-pink decoration-2 underline-offset-4 py-1 sm:px-2"
+                    >
+                        Or book a 15-minute call with Andy
+                    </a>}
 
                     {/* The official camp document. Size is stated up front — it is a big
                         file and a parent on mobile data deserves the warning. Hidden while
@@ -206,7 +234,7 @@ const ITHero = ({ copy }) => {
     // and on desktop two framed photos beside them telling the story: the team
     // talk on the ground with the Royals coaches, and lunch in the Royals Cafe.
     return (
-        <section className="relative min-h-screen flex items-center overflow-hidden bg-rr-dark">
+        <section className="relative md:min-h-screen flex items-center overflow-hidden bg-rr-dark">
             <TeamTalk
                 sizes="100vw"
                 aria-hidden="true"
@@ -217,7 +245,7 @@ const ITHero = ({ copy }) => {
             <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-rr-pink/8 rounded-full blur-[120px] pointer-events-none" />
             <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-rr-blue/8 rounded-full blur-[120px] pointer-events-none" />
 
-            <div className="relative z-20 container mx-auto px-6 pt-28 md:pt-32 pb-20 max-w-6xl lg:grid lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:items-center">
+            <div className="relative z-20 container mx-auto px-6 pt-24 md:pt-32 pb-12 md:pb-20 max-w-6xl lg:grid lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:items-center">
                 {content}
 
                 <motion.div
