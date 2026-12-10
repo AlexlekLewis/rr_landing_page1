@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Video, MessageCircle } from 'lucide-react';
 import { SIGNUP_ROUTE, SIGNUPS_OPEN, HOSTS, upcomingSessions, sessionLabel } from '../../lib/hpcInfoNights';
 import { SMS_NUMBER } from '../../lib/academyContact';
+import ITCallLink from './ITCallLink';
 
 // "Not ready to book? Join a free online info night" — straight after the booking form, so
 // anyone who isn't ready yet has an easy next step (Andy, 2 Dec 2026).
@@ -24,6 +25,7 @@ const ITInfoNight = () => {
                         <p className="mt-5 text-white/80 font-medium leading-relaxed">
                             A live Zoom session with {HOSTS}. The daily program, the coaches, safety and supervision, prices and payment plans, and your questions answered. Players and parents welcome.
                         </p>
+                        <div className="mt-6"><ITCallLink cta="tours-call-link" dark /></div>
                     </div>
                     <div className="bg-white/10 border border-white/15 rounded-2xl p-5 md:p-6">
                         <p className="text-xs font-black uppercase tracking-widest text-white/70 mb-3">Choose a night</p>

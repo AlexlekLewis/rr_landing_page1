@@ -1,0 +1,114 @@
+/* global Buffer */
+// Emails for "Book a 15-minute call with Andy" (api/hpc-call-book.js).
+// The customer gets the time and an .ics. Andy gets every detail they gave, for his diary.
+import { buildCallIcs, fmtCallLong, fmtCallShort, CALL_MIN, CALLER } from '../../src/lib/hpcCallBooking.js';
+import { SMS_DISPLAY, INFO_EMAIL } from '../../src/lib/academyContact.js';
+
+export const ANDY_EMAIL = 'andy.crook@whitewallsport.com';
+const TOURS_URL = 'https://rramelbourne.com/tours';
+const INFO_NIGHT_URL = 'https://rramelbourne.com/tours/info-night';
+const CAMP_LINE = 'Rajasthan Royals High Performance Centre Camp · Nagpur · 27 March – 10 April 2027';
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const firstName = (name) => String(name || '').trim().split(/\s+/)[0] || 'there';
+const fmtMobile = (m) => String(m || '').replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3');
+const P = 'margin:0 0 16px;color:#555;font-size:15px;line-height:1.6';
+
+const button = (href, label) => `
+          <table cellpadding="0" cellspacing="0" style="margin:0 0 20px"><tr><td style="border-radius:999px;background:#E11F8F">
+            <a href="${esc(href)}" style="display:inline-block;padding:16px 32px;color:#fff;font-size:16px;font-weight:800;text-decoration:none;letter-spacing:.5px">${esc(label)}</a>
+          </td></tr></table>`;
+
+const shell = ({ kicker, heading, body }) => `<!DOCTYPE html>
+<html><body style="margin:0;background:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f7;padding:32px 16px">
+    <tr><td align="center">
+      <table width="100%" style="max-width:560px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.06)">
+        <tr><td style="padding:32px;background:linear-gradient(135deg,#E11F8F,#1226AA);text-align:center">
+          <img src="https://rramelbourne.com/assets/Logo_White_Transparent.png" alt="Rajasthan Royals Academy Melbourne" width="96" style="display:inline-block;width:96px;height:auto;margin:0 0 12px" />
+          <p style="margin:0;color:rgba(255,255,255,.85);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase">${esc(kicker)}</p>
+          <h1 style="margin:8px 0 0;color:#fff;font-size:26px;font-weight:900;letter-spacing:-0.5px">${esc(heading)}</h1>
+        </td></tr>
+        <tr><td style="padding:32px">${body}</td></tr>
+        <tr><td style="padding:24px 32px;background:#0a0a14;text-align:center">
+          <p style="margin:0 0 6px;color:rgba(255,255,255,.7);font-size:12px">${esc(CAMP_LINE)}</p>
+          <p style="margin:0;color:rgba(255,255,255,.5);font-size:11px">© Rajasthan Royals Academy Melbourne · <a href="${TOURS_URL}" style="color:rgba(255,255,255,.7)">rramelbourne.com/tours</a></p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body></html>`;
+
+export function buildCallCustomerEmail(row, { now = new Date() } = {}) {
+    const when = fmtCallLong(row.slot_start);
+    const subject = `Booked: your call with Andy, ${fmtCallShort(row.slot_start).replace(' · ', ', ')}`;
+    const ics = buildCallIcs({ uid: row.id, slot_start: row.slot_start, mobile: fmtMobile(row.mobile), now });
+    const html = shell({
+        kicker: 'HPC Camp 2027 · 15-minute call',
+        heading: 'Your call is booked',
+        body: `
+          <p style="${P}">Hi ${esc(firstName(row.name))},</p>
+          <p style="${P}">Thanks for booking a call. ${esc(CALLER.name)}, ${esc(CALLER.role)}, will ring you then.</p>
+          <div style="background:#f7f7fa;border-radius:12px;padding:16px 18px;margin:0 0 20px">
+            <p style="margin:0;color:#0a0a14;font-size:17px;font-weight:800">${esc(when)}</p>
+            <p style="margin:6px 0 0;color:#555;font-size:14px">${CALL_MIN} minutes · Andy calls you on ${esc(fmtMobile(row.mobile))}</p>
+          </div>
+          <p style="${P}">The calendar file attached adds it to your phone. Bring any questions about the camp: the program, the coaches, safety and supervision, prices and payment plans.</p>
+          <p style="${P}">Ready before then? You can secure your place now, or come to a free online info night.</p>
+          ${button(`${TOURS_URL}#register`, 'Secure your place')}
+          <p style="margin:0 0 16px;font-size:14px"><a href="${INFO_NIGHT_URL}" style="color:#E11F8F;font-weight:700;text-decoration:none">Join a free info night →</a></p>
+          <p style="margin:24px 0 0;color:#555;font-size:14px">Need to change the time? Text us on ${esc(SMS_DISPLAY)} or reply to this email (${esc(INFO_EMAIL)}).</p>`,
+    });
+    const text = [
+        `Hi ${firstName(row.name)},`,
+        '',
+        `Thanks for booking a call. ${CALLER.name}, ${CALLER.role}, will ring you then.`,
+        '',
+        when,
+        `${CALL_MIN} minutes. Andy calls you on ${fmtMobile(row.mobile)}.`,
+        '',
+        `Secure your place: ${TOURS_URL}#register`,
+        `Free info night: ${INFO_NIGHT_URL}`,
+        '',
+        `Need to change the time? Text us on ${SMS_DISPLAY} or reply to this email (${INFO_EMAIL}).`,
+        '',
+        'Rajasthan Royals Academy Melbourne',
+        CAMP_LINE,
+    ].join('\n');
+    return {
+        subject, html, text,
+        attachments: [{ filename: 'call-with-andy.ics', content: Buffer.from(ics, 'utf8').toString('base64') }],
+    };
+}
+
+const AGE_LABEL = { '12-14': '12–14', '15-17': '15–17', '18-24': '18–24' };
+export const callDetailLines = (row) => [
+    ['Name', row.name],
+    ['Mobile', fmtMobile(row.mobile)],
+    ['Email', row.email],
+    ['Player', row.player_name],
+    ['Player’s age', AGE_LABEL[row.player_age_band]],
+    ['Their question', row.question],
+    ['Came from', [row.utm_source, row.utm_medium, row.utm_content].filter(Boolean).join(' / ') || null],
+].filter(([, v]) => v);
+
+export function buildCallAndyEmail(row) {
+    const when = fmtCallLong(row.slot_start);
+    const lines = callDetailLines(row);
+    const subject = `Call booked: ${row.name}, ${fmtCallShort(row.slot_start).replace(' · ', ', ')}`;
+    const html = shell({
+        kicker: 'HPC Camp 2027 · call booking',
+        heading: `Call ${firstName(row.name)}`,
+        body: `
+          <div style="background:#f7f7fa;border-radius:12px;padding:16px 18px;margin:0 0 20px">
+            <p style="margin:0;color:#0a0a14;font-size:17px;font-weight:800">${esc(when)}</p>
+            <p style="margin:6px 0 0;color:#555;font-size:14px">${CALL_MIN} minutes · you call them</p>
+          </div>
+          <table cellpadding="0" cellspacing="0" style="width:100%;font-size:15px;color:#333">
+            ${lines.map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#888;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:6px 0;font-weight:600">${k === 'Mobile' ? `<a href="tel:${esc(row.mobile)}" style="color:#E11F8F;text-decoration:none">${esc(v)}</a>` : esc(v)}</td></tr>`).join('')}
+          </table>
+          <p style="margin:20px 0 0;color:#888;font-size:13px">They ticked: happy for Andy to call. Reply to this email to write to them.</p>`,
+    });
+    const text = [`Call booked: ${when}`, '', ...lines.map(([k, v]) => `${k}: ${v}`)].join('\n');
+    return { subject, html, text };
+}
