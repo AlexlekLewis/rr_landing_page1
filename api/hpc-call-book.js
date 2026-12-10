@@ -16,7 +16,7 @@
 import { validateCallBooking, availableDays, isAvailable, CALL_URL } from '../src/lib/hpcCallBooking.js';
 import { getSupabase, sendEmail } from './_lib/hpcInfoNight.js';
 import { buildCallCustomerEmail, buildCallAndyEmail, ANDY_EMAIL, andyMobile, smsAndyBooked } from './_lib/hpcCallBooking.js';
-import { sendSms, twilioReady } from './_lib/privateCoachingSend.js';
+import { sendText, smsReady } from './_lib/sms.js';
 import { attributionColumns } from './hpc-info-night-register.js';
 import { sendMetaLead } from './_lib/metaCapi.js';
 
@@ -93,9 +93,9 @@ export default async function handler(req, res) {
     // Text Andy straight away (Andy, 11 Dec 2026: "text my mobile").
     try {
         const to = await andyMobile(sb);
-        if (!twilioReady()) stamp.andy_sms_error = 'twilio-not-set-up';
+        if (!smsReady()) stamp.andy_sms_error = 'sms-not-set-up';
         else if (!to) stamp.andy_sms_error = 'no-number';
-        else { await sendSms(to, smsAndyBooked(row)); stamp.andy_sms_at = new Date().toISOString(); }
+        else { await sendText(to, smsAndyBooked(row)); stamp.andy_sms_at = new Date().toISOString(); }
     } catch (e) { stamp.andy_sms_error = String(e.message).slice(0, 200); console.error(`hpc call ${row.id} Andy text failed:`, e.message); }
     if (Object.keys(stamp).length) await sb.from(TABLE).update(stamp).eq('id', row.id);
 

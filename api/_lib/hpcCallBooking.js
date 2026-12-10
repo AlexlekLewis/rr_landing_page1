@@ -115,8 +115,8 @@ export function buildCallAndyEmail(row) {
 
 // ---- Text alerts and the 10-minute reminders (Andy, 11 Dec 2026) -----------------------------
 // "Text my mobile" when someone requests a call, and "reminders for me and the person also
-// 10 mins before the call is due". Texts go through Twilio (api/_lib/privateCoachingSend.js);
-// emails always go too, so nobody misses it if Twilio isn't set up.
+// 10 mins before the call is due". Texts go through Sinch, or Twilio (api/_lib/sms.js);
+// emails always go too, so nobody misses it if texts aren't set up.
 // Andy's mobile is never in this public repo: env HPC_CALL_ALERT_MOBILE, or the row
 // key='andy' in academy_alert_contacts (service role only).
 export const REMINDER_MIN = 10;
