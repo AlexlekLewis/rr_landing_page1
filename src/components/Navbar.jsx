@@ -156,6 +156,8 @@ const Navbar = ({ variant = 'lp1', onRegisterClick, ctaLabelOverride, ctaTargetO
     };
 
     const handleNavClick = (id) => {
+        // Pages with folded sections (e.g. /tours "Everything about the camp") open the one asked for.
+        try { window.dispatchEvent(new CustomEvent('rr:open-section', { detail: id })); } catch { /* old browsers */ }
         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
         setMobileMenuOpen(false);
     };

@@ -28,6 +28,8 @@ const initialRows = (lines) => Object.fromEntries(KIT_ITEMS.map((i) => {
 const ITKitOrder = ({ value, onChange, member, playerFirst, errors = {}, testMode = false }) => {
     const [rows, setRows] = useState(() => initialRows(value?.lines));
     const [guide, setGuide] = useState(false);
+    // Optional extras (pants, fleece) fold away unless something is already ordered (Andy, 11 Dec 2026).
+    const [extras, setExtras] = useState(() => (value?.lines || []).some((l) => KIT_ITEMS.find((i) => i.key === l.key)?.optional));
     const price = (key) => (testMode ? 0 : KIT_PRICES[member ? 'member' : 'standard'][key]);
     const who = playerFirst || 'the player';
 
@@ -51,13 +53,12 @@ const ITKitOrder = ({ value, onChange, member, playerFirst, errors = {}, testMod
 
     return (
         <div>
-            <div className="rounded-2xl bg-rr-dark text-white p-5 md:p-6 mb-6">
-                <p className="text-xs font-black uppercase tracking-[0.25em] text-rr-pink">Compulsory · Full Royals kit every day</p>
-                <p className="mt-2 text-sm text-white/85 font-medium leading-relaxed">
-                    Every player needs at least <b className="text-white">3 training shirts, 2 training shorts and a cap</b>. Order what {who} needs below
-                    {member ? ' at the player price.' : ' (members pay the player price).'} Kit is handed out before the tour.
+            <div className="rounded-2xl bg-rr-dark text-white p-4 md:p-6 mb-5">
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-rr-pink">Compulsory · full kit every day</p>
+                <p className="mt-1.5 text-sm text-white/85 font-medium leading-snug">
+                    At least <b className="text-white">3 shirts, 2 shorts and a cap</b>. Already own some? Order the rest{member ? ' (player price applied)' : ''}.
                 </p>
-                <ul className="mt-4 grid grid-cols-3 gap-2 text-center">
+                <ul className="mt-3 grid grid-cols-3 gap-2 text-center">
                     {KIT_ITEMS.filter((i) => i.min).map((i) => (
                         <li key={i.key} className={`rounded-xl px-2 py-2.5 ${ordered[i.key] >= i.min ? 'bg-emerald-500/20 border border-emerald-400/40' : 'bg-white/10 border border-white/15'}`}>
                             <span className="block text-lg font-black tabular-nums">{ordered[i.key]} <span className="text-white/50 text-sm">/ {i.min}</span></span>
@@ -65,7 +66,6 @@ const ITKitOrder = ({ value, onChange, member, playerFirst, errors = {}, testMod
                         </li>
                     ))}
                 </ul>
-                <p className="mt-2 text-[11px] text-white/55 font-medium">Ordering with this booking. Already own some? Order the rest.</p>
             </div>
 
             <div className="flex items-center justify-between mb-3">
@@ -76,10 +76,10 @@ const ITKitOrder = ({ value, onChange, member, playerFirst, errors = {}, testMod
             </div>
 
             <ul className="space-y-3" data-kit-items>
-                {KIT_ITEMS.map((item) => (
+                {KIT_ITEMS.filter((item) => !item.optional || extras).map((item) => (
                     <li key={item.key} className={`rounded-2xl border p-4 ${ordered[item.key] > 0 ? 'border-rr-pink bg-rr-pink/5' : 'border-slate-200 bg-slate-50'}`} data-kit-item={item.key}>
                         <div className="flex gap-4">
-                            <img src={item.image} alt="" loading="lazy" className="w-20 h-20 sm:w-24 sm:h-24 object-contain rounded-xl bg-white border border-slate-100 shrink-0" />
+                            <img src={item.image} alt="" loading="lazy" className="w-16 h-16 sm:w-24 sm:h-24 object-contain rounded-xl bg-white border border-slate-100 shrink-0" />
                             <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                                     <p className="font-black text-rr-dark leading-snug">{item.short}</p>
@@ -126,6 +126,12 @@ const ITKitOrder = ({ value, onChange, member, playerFirst, errors = {}, testMod
                     </li>
                 ))}
             </ul>
+            {!extras && (
+                <button type="button" onClick={() => setExtras(true)} data-kit-extras
+                    className="mt-3 w-full inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-slate-200 hover:border-rr-pink text-sm font-bold text-rr-charcoal/80 hover:text-rr-pink px-4 py-3 transition-colors">
+                    <Plus className="w-4 h-4" /> Add training pants or a fleece (optional)
+                </button>
+            )}
 
             <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-5" data-kit-basket>
                 <p className="text-xs font-black text-rr-dark uppercase tracking-widest mb-3">Your kit order</p>
