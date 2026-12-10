@@ -6,6 +6,7 @@ import Navbar from '../Navbar';
 import Footer from '../Footer';
 import ITInfoNightForm from './ITInfoNightForm';
 import ITBookNowCard from './ITBookNowCard';
+import ITCallLink from './ITCallLink';
 import { COVER, openSessions, fmtSessionLabel } from '../../lib/hpcInfoNight';
 import heroTeamTalk from '../../assets/india-tour-2026/hero-team-talk.webp';
 import heroTeamTalkSm from '../../assets/india-tour-2026/hero-team-talk-sm.webp';
@@ -132,10 +133,12 @@ const ITInfoNightPage = () => {
                                 ))}
                             </ul>
                             <div className="mt-7"><ITBookNowCard cta="info-night-secure-place" /></div>
+                            <div className="mt-4"><ITCallLink cta="info-night-call-link" /></div>
                         </div>
                         <div id="register" className="order-1 lg:order-2 scroll-mt-24">
                             <h2 className="sr-only">Save your place</h2>
                             <ITInfoNightForm onTrack={trackEvent} onDone={() => setSignedUp(true)} />
+                            {!signedUp && <div className="mt-4"><ITCallLink cta="info-night-form-call-link" /></div>}
                         </div>
                     </div>
                 </section>
