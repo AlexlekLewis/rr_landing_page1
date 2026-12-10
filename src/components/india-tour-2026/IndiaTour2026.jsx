@@ -4,17 +4,10 @@ import Navbar from '../Navbar';
 import Footer from '../Footer';
 import PartnerStack from '../power-game/PartnerStack';
 import ITHero from './ITHero';
-import ITQuestions from './ITQuestions';
-import ITVideos from './ITVideos';
 import ITInside from './ITInside';
-import ITQuote from './ITQuote';
-import ITWhatToBring from './ITWhatToBring';
-import ITHomeOfRoyals from './ITHomeOfRoyals';
-import ITSeptember2026 from './ITSeptember2026';
-import ITCoaching from './ITCoaching';
-import ITPricing from './ITPricing';
 import ITBookingForm from './ITBookingForm';
 import ITInfoNight from './ITInfoNight';
+import ITMoreAbout from './ITMoreAbout';
 import ITReadingToggle from './ITReadingToggle';
 import { getCopy, useReadingMode } from './itCopy';
 
@@ -38,6 +31,7 @@ const IndiaTour2026 = () => {
     // loads, so wait a moment before scrolling.
     useEffect(() => {
         const id = window.location.hash.replace('#', '');
+        // #questions, #pricing, #coaching etc. are opened and scrolled to by ITMoreAbout.
         if (!['register', 'info-night', 'questions', 'pricing', 'coaching'].includes(id)) return undefined;
         const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 400);
         return () => clearTimeout(t);
@@ -71,16 +65,9 @@ const IndiaTour2026 = () => {
                 <div id="inside"><ITInside copy={copy} /></div>
                 <div id="register"><ITBookingForm onTrack={trackEvent} /></div>
                 <div id="info-night"><ITInfoNight /></div>
-                {/* Andy, 2 Dec 2026: /tours is the one page; questions & answers and "Ask us anything" live here. */}
-                <div id="questions" className="scroll-mt-24"><ITQuestions onTrack={trackEvent} /></div>
-                <div id="september-2026"><ITSeptember2026 copy={copy} /></div>
-                <div id="home-of-the-royals"><ITHomeOfRoyals copy={copy} /></div>
-                <ITQuote quote={copy.quotes.iplStars} tone="light" />
-                <div id="videos"><ITVideos copy={copy} /></div>
-                <div id="coaching"><ITCoaching copy={copy} /></div>
-                <div id="what-to-bring"><ITWhatToBring copy={copy} /></div>
-                <ITQuote quote={copy.quotes.changeYourGame} />
-                <div id="pricing"><ITPricing copy={copy} /></div>
+                {/* Andy, 11 Dec 2026: no endless scrolling. Questions, prices, coaching, the centre,
+                    September 2026, videos and what to bring are one short list; each row opens. */}
+                <ITMoreAbout copy={copy} onTrack={trackEvent} />
             </main>
             {/* Andy, 1 Dec 2026: acknowledge the operator, quietly. */}
             <p className="bg-white py-5 px-6 text-center text-xs text-rr-charcoal/60 font-medium" data-operator>
