@@ -21,6 +21,11 @@ email, SMS or data flow, check it against:
 - **Australian Consumer Law:** GST-inclusive prices, no misleading claims, refunds as the
   published Terms say.
 
+- **Academy accounts only:** Andy, Dec 2026: anything for the Academy (files, sheets, contact lists,
+  Klaviyo, exports) lives in the Academy's own accounts: the Google account
+  rracademyaustralia@gmail.com and @rramelbourne.com addresses. Never in Whitewall Sport accounts
+  (whitewallsport.com, Whitewall OneDrive/Drive), which belong to a separate business.
+
 If a request would break one of these, don't build it as asked: say which rule and offer the
 compliant version. When it's unclear, ask Andy and suggest legal review. The members agent's
 working checklist is in `.claude/skills/rra-members/SKILL.md` section 0.
