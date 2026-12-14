@@ -126,7 +126,7 @@ coaches. Never move it to Whitewall Sport systems and never share it.
 - Rules live in the database: `v_rra_newsletter_contacts` (eligible contacts: existing
   relationship, opt-outs, under-16 own addresses and staff/test addresses removed; 16-17s only
   when a parent is on the list) and `v_rra_newsletter_optouts`.
-- A daily scheduled task (5:47am Melbourne) appends new contacts from the view and new Stripe
+- A daily scheduled task (8:57am Melbourne, summary to Andy by 9am) appends new contacts from the view and new Stripe
   payers, moves opt-outs to "Opted out", and logs the run. It only adds; hand-added rows stay.
 - Scouted players who never replied to an invitation are NOT on it (no relationship under the
   Spam Act). Business/partner contacts are in a separate private sheet,
