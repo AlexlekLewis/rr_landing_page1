@@ -1,0 +1,5 @@
+-- Applied to production on 14 Dec 2026 via the Supabase connector (migration name
+-- rra_newsletter_contacts_view). Source of truth for the newsletter master list rules:
+-- see the views v_rra_newsletter_contacts and v_rra_newsletter_optouts in the database
+-- (pg_get_viewdef) and .claude/skills/rra-members/SKILL.md "Newsletter master list".
+-- Kept here as a record; the full definitions are in the live database.

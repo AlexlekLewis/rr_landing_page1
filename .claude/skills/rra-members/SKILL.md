@@ -115,6 +115,23 @@ or by email (`rra_email_key(email) = any(m.emails)`). Payments: `program_registr
 - Where players live: `suburb` (free text: normalise with `initcap(lower(btrim()))`).
 - Flag data problems you see (unpaid but attending, orphan payments, unconfirmed term dates).
 
+### Newsletter master list (Andy, 14 Dec 2026)
+
+The one list for newsletters and Klaviyo is the PRIVATE Google Sheet "RRA Newsletter Master List
+(PRIVATE)" in the Academy's own Google account (rracademyaustralia@gmail.com), id
+`1Vc4cww-NOt4_1texDPgKytdwR8jQHYK8bNb4pq2KlUA`. Tabs: "Master list" (who may be emailed),
+"Opted out" (never email; always check before adding anyone), "Sync log". Built from website
+forms, Stripe payers, Andy's and Alex's inboxes, the Academy Google Drive sheets, and staff and
+coaches. Never move it to Whitewall Sport systems and never share it.
+- Rules live in the database: `v_rra_newsletter_contacts` (eligible contacts: existing
+  relationship, opt-outs, under-16 own addresses and staff/test addresses removed; 16-17s only
+  when a parent is on the list) and `v_rra_newsletter_optouts`.
+- A daily scheduled task (5:47am Melbourne) appends new contacts from the view and new Stripe
+  payers, moves opt-outs to "Opted out", and logs the run. It only adds; hand-added rows stay.
+- Scouted players who never replied to an invitation are NOT on it (no relationship under the
+  Spam Act). Business/partner contacts are in a separate private sheet,
+  "RRA Business & Partner Contacts (PRIVATE, 14 Dec 2026)".
+
 ### Address lookup: answer in under a minute
 
 Andy: "If I ask for an address, find it. It should never take you that long." Do these in
