@@ -351,6 +351,7 @@ function App() {
             DRAFT until Andy approves. The closed 2026 Power Game page stays at /PGP2026, and
             /elite-royals/success still serves 2026 Power Game payments. */}
         <Route path="/elite-royals" element={<React.Suspense fallback={<div className="min-h-screen bg-rr-navy" />}><EliteProgram /></React.Suspense>} />
+        <Route path="/elite-royals/call" element={<React.Suspense fallback={<div className="min-h-screen bg-rr-dark" />}><ITCall program="elite" /></React.Suspense>} />
         <Route path="/elite-royals/confirmed" element={<React.Suspense fallback={<div className="min-h-screen bg-rr-dark" />}><EliteSuccess /></React.Suspense>} />
         <Route path="/t20-elite" element={<Navigate to="/elite-royals" replace />} />
         <Route path="/PGP2026" element={<PowerGame />} />

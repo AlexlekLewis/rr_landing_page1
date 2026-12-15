@@ -11,6 +11,11 @@ import { SMS_NUMBER, SMS_DISPLAY } from '../../lib/academyContact';
 import useMember from './useMember';
 import Tbc from './ui';
 import PromoCarousel from './PromoCarousel';
+import ITCallLink from '../india-tour-2026/ITCallLink';
+
+// "Secure now or book a call" (Andy, 16 Dec 2026): a free 15-minute call with Andy, from
+// Andy's one call diary (3 a day, shared with the camp). Hidden when no call days are left.
+const CALL_HREF = '/elite-royals/call';
 import HomeNews from '../news/HomeNews';
 import HomeMedia from '../home-page/HomeMedia';
 import { LEADERS, TEAM } from '../home-v2/homeV2Data';
@@ -65,7 +70,7 @@ const OfferBadge = ({ dark = false }) => (offerLive() ? (
 // Shown while the instalment plan is open (it closes with bookings, 12 April 2027).
 const depositOpen = () => Boolean(planFor('instalments'));
 const DepositStamp = () => (depositOpen() ? (
-    <button type="button" data-cta data-deposit-stamp onClick={toForm} aria-label={`Secure your spot for $${DEPOSIT}`}
+    <button type="button" data-cta="deposit-stamp" data-deposit-stamp onClick={toForm} aria-label={`Secure your spot for $${DEPOSIT}`}
         className="absolute right-3 top-3 z-10 flex h-24 w-24 rotate-[-8deg] flex-col items-center justify-center rounded-full bg-rr-pink text-center text-white shadow-[0_10px_30px_rgba(0,0,0,.35)] ring-4 ring-white transition-transform hover:rotate-0 hover:scale-105 sm:right-8 sm:top-8 sm:h-36 sm:w-36">
         <span className="text-[9px] font-black uppercase leading-tight tracking-wide sm:text-xs">Secure<br />your spot</span>
         <span className="text-3xl font-black leading-none sm:text-5xl">${DEPOSIT}</span>
@@ -608,6 +613,7 @@ const Price = () => {
                     <b className="text-white/85">Who is a member?</b> {MEMBER_DEFINITION} Member early bird {centsMoney(MEMBER_PRICE * 100)} until {OFFER.deadlineLabel}; then {centsMoney(PRICE * 100)}.
                 </p>
                 <Btn cta="offer-register" className="mt-7 w-full">{CTA}</Btn>
+                <ITCallLink href={CALL_HREF} cta="elite-call-offer" dark className="mt-4" />
             </div>
         </div>
     </section>
@@ -649,6 +655,7 @@ const Final = () => (
                 {offerLive() && <> {OFFER.badge} until {OFFER.deadlineLabel}.<Tbc /></>}
             </p>
             <Btn cta="final-register" className="mt-9">{CTA}</Btn>
+            <ITCallLink href={CALL_HREF} cta="elite-call-final" dark className="mx-auto mt-5 max-w-md text-left" />
             <p className="mt-12 text-lg font-bold text-white">&ldquo;{FINAL.signoff}&rdquo;</p>
             <p className="mt-2 text-xs font-black uppercase tracking-widest text-rr-light-pink">{FINAL.signoffBy}</p>
         </div>

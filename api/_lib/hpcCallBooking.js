@@ -1,13 +1,19 @@
 /* global Buffer, process */
 // Emails for "Book a 15-minute call with Andy" (api/hpc-call-book.js).
 // The customer gets the time and an .ics. Andy gets every detail they gave, for his diary.
-import { buildCallIcs, fmtCallLong, fmtCallShort, CALL_MIN, CALLER } from '../../src/lib/hpcCallBooking.js';
+import { buildCallIcs, fmtCallLong, fmtCallShort, CALL_MIN, CALLER, programOf } from '../../src/lib/hpcCallBooking.js';
 import { SMS_DISPLAY, INFO_EMAIL } from '../../src/lib/academyContact.js';
 
 export const ANDY_EMAIL = 'andy.crook@whitewallsport.com';
 const TOURS_URL = 'https://rramelbourne.com/tours';
 const INFO_NIGHT_URL = 'https://rramelbourne.com/tours/info-night';
 const CAMP_LINE = 'Rajasthan Royals High Performance Centre Camp · Nagpur · 27 March – 10 April 2027';
+// Elite Program 2027 calls (Andy, 16 Dec 2026) share the diary; only the words differ.
+const SITE = 'https://rramelbourne.com';
+const ELITE_LINE = 'Elite Program 2027 · 12 weeks from Tuesday 13 April 2027 · Ravenhall · Mickleham · Hallam';
+const isElite = (row) => row?.program === 'elite';
+const footLine = (row) => (isElite(row) ? ELITE_LINE : CAMP_LINE);
+const kickerOf = (row, what) => `${programOf(row?.program).name} · ${what}`;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const firstName = (name) => String(name || '').trim().split(/\s+/)[0] || 'there';
@@ -19,7 +25,7 @@ const button = (href, label) => `
             <a href="${esc(href)}" style="display:inline-block;padding:16px 32px;color:#fff;font-size:16px;font-weight:800;text-decoration:none;letter-spacing:.5px">${esc(label)}</a>
           </td></tr></table>`;
 
-const shell = ({ kicker, heading, body }) => `<!DOCTYPE html>
+const shell = ({ kicker, heading, body, row }) => `<!DOCTYPE html>
 <html><body style="margin:0;background:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f7;padding:32px 16px">
     <tr><td align="center">
@@ -31,8 +37,8 @@ const shell = ({ kicker, heading, body }) => `<!DOCTYPE html>
         </td></tr>
         <tr><td style="padding:32px">${body}</td></tr>
         <tr><td style="padding:24px 32px;background:#0a0a14;text-align:center">
-          <p style="margin:0 0 6px;color:rgba(255,255,255,.7);font-size:12px">${esc(CAMP_LINE)}</p>
-          <p style="margin:0;color:rgba(255,255,255,.5);font-size:11px">© Rajasthan Royals Academy Melbourne · <a href="${TOURS_URL}" style="color:rgba(255,255,255,.7)">rramelbourne.com/tours</a></p>
+          <p style="margin:0 0 6px;color:rgba(255,255,255,.7);font-size:12px">${esc(footLine(row))}</p>
+          <p style="margin:0;color:rgba(255,255,255,.5);font-size:11px">© Rajasthan Royals Academy Melbourne · <a href="${SITE}${programOf(row?.program).page}" style="color:rgba(255,255,255,.7)">rramelbourne.com${programOf(row?.program).page}</a></p>
         </td></tr>
       </table>
     </td></tr>
@@ -42,9 +48,12 @@ const shell = ({ kicker, heading, body }) => `<!DOCTYPE html>
 export function buildCallCustomerEmail(row, { now = new Date() } = {}) {
     const when = fmtCallLong(row.slot_start);
     const subject = `Booked: your call with Andy, ${fmtCallShort(row.slot_start).replace(' · ', ', ')}`;
-    const ics = buildCallIcs({ uid: row.id, slot_start: row.slot_start, mobile: fmtMobile(row.mobile), now });
+    const ics = buildCallIcs({ uid: row.id, slot_start: row.slot_start, mobile: fmtMobile(row.mobile), now, program: row.program });
+    const elite = isElite(row);
+    const secureUrl = `${SITE}${programOf(row.program).secure}`;
     const html = shell({
-        kicker: 'HPC Camp 2027 · 15-minute call',
+        row,
+        kicker: kickerOf(row, '15-minute call'),
         heading: 'Your call is booked',
         body: `
           <p style="${P}">Hi ${esc(firstName(row.name))},</p>
@@ -53,10 +62,12 @@ export function buildCallCustomerEmail(row, { now = new Date() } = {}) {
             <p style="margin:0;color:#0a0a14;font-size:17px;font-weight:800">${esc(when)}</p>
             <p style="margin:6px 0 0;color:#555;font-size:14px">${CALL_MIN} minutes · Andy calls you on ${esc(fmtMobile(row.mobile))}</p>
           </div>
-          <p style="${P}">The calendar file attached adds it to your phone. Bring any questions about the camp: the program, the coaches, safety and supervision, prices and payment plans.</p>
+          ${elite ? `<p style="${P}">The calendar file attached adds it to your phone. Bring any questions about the Elite Program: the coaching, the venues and session times, the playing standard, prices and payment plans.</p>
+          <p style="${P}">Ready before then? Secure your spot for $499 and pay the rest monthly up to June. The early bird price of $2,995 ends at midnight on 31 December.</p>
+          ${button(secureUrl, 'Secure your spot for $499')}` : `<p style="${P}">The calendar file attached adds it to your phone. Bring any questions about the camp: the program, the coaches, safety and supervision, prices and payment plans.</p>
           <p style="${P}">Ready before then? You can secure your place now, or come to a free online info night.</p>
           ${button(`${TOURS_URL}#register`, 'Secure your place')}
-          <p style="margin:0 0 16px;font-size:14px"><a href="${INFO_NIGHT_URL}" style="color:#E11F8F;font-weight:700;text-decoration:none">Join a free info night →</a></p>
+          <p style="margin:0 0 16px;font-size:14px"><a href="${INFO_NIGHT_URL}" style="color:#E11F8F;font-weight:700;text-decoration:none">Join a free info night →</a></p>`}
           <p style="margin:24px 0 0;color:#555;font-size:14px">Need to change the time? Text us on ${esc(SMS_DISPLAY)} or reply to this email (${esc(INFO_EMAIL)}).</p>`,
     });
     const text = [
@@ -67,13 +78,12 @@ export function buildCallCustomerEmail(row, { now = new Date() } = {}) {
         when,
         `${CALL_MIN} minutes. Andy calls you on ${fmtMobile(row.mobile)}.`,
         '',
-        `Secure your place: ${TOURS_URL}#register`,
-        `Free info night: ${INFO_NIGHT_URL}`,
+        ...(elite ? [`Secure your spot for $499: ${secureUrl}`] : [`Secure your place: ${TOURS_URL}#register`, `Free info night: ${INFO_NIGHT_URL}`]),
         '',
         `Need to change the time? Text us on ${SMS_DISPLAY} or reply to this email (${INFO_EMAIL}).`,
         '',
         'Rajasthan Royals Academy Melbourne',
-        CAMP_LINE,
+        footLine(row),
     ].join('\n');
     return {
         subject, html, text,
@@ -81,8 +91,9 @@ export function buildCallCustomerEmail(row, { now = new Date() } = {}) {
     };
 }
 
-const AGE_LABEL = { '12-14': '12–14', '15-17': '15–17', '18-24': '18–24' };
+const AGE_LABEL = { '10-11': '10–11', '12-14': '12–14', '15-17': '15–17', '18-24': '18–24', '18-25': '18–25' };
 export const callDetailLines = (row) => [
+    ['About', programOf(row.program).name],
     ['Name', row.name],
     ['Mobile', fmtMobile(row.mobile)],
     ['Email', row.email],
@@ -95,9 +106,10 @@ export const callDetailLines = (row) => [
 export function buildCallAndyEmail(row) {
     const when = fmtCallLong(row.slot_start);
     const lines = callDetailLines(row);
-    const subject = `Call booked: ${row.name}, ${fmtCallShort(row.slot_start).replace(' · ', ', ')}`;
+    const subject = `${isElite(row) ? 'Elite call' : 'Call'} booked: ${row.name}, ${fmtCallShort(row.slot_start).replace(' · ', ', ')}`;
     const html = shell({
-        kicker: 'HPC Camp 2027 · call booking',
+        row,
+        kicker: kickerOf(row, 'call booking'),
         heading: `Call ${firstName(row.name)}`,
         body: `
           <div style="background:#f7f7fa;border-radius:12px;padding:16px 18px;margin:0 0 20px">
@@ -132,14 +144,15 @@ export async function andyMobile(sb, env = process.env) {
 const cut = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 const timeOnly = (iso) => fmtCallShort(iso).split(' · ')[1];
 
-export const smsAndyBooked = (row) => cut(`New HPC call request: ${row.name}, ${fmtCallShort(row.slot_start).replace(' · ', ' ')}. Mobile ${fmtMobile(row.mobile)}.${row.question ? ` Q: ${row.question}` : ''}`, 300);
-export const smsAndyReminder = (row) => cut(`Call in ${REMINDER_MIN} min (${timeOnly(row.slot_start)}): ${row.name} ${fmtMobile(row.mobile)}${row.player_age_band ? `, player ${AGE_LABEL[row.player_age_band]}` : ''}.${row.question ? ` Q: ${row.question}` : ''}`, 300);
-export const smsCustomerReminder = (row) => `Hi ${firstName(row.name)}, Andy Crook from Rajasthan Royals Academy will call you at ${timeOnly(row.slot_start)} (in ${REMINDER_MIN} minutes) about the HPC Camp 2027. Can't talk now? Text us on ${SMS_DISPLAY}.`;
+export const smsAndyBooked = (row) => cut(`New ${isElite(row) ? 'Elite' : 'HPC'} call request: ${row.name}, ${fmtCallShort(row.slot_start).replace(' · ', ' ')}. Mobile ${fmtMobile(row.mobile)}.${row.question ? ` Q: ${row.question}` : ''}`, 300);
+export const smsAndyReminder = (row) => cut(`${isElite(row) ? 'Elite call' : 'Call'} in ${REMINDER_MIN} min (${timeOnly(row.slot_start)}): ${row.name} ${fmtMobile(row.mobile)}${row.player_age_band ? `, player ${AGE_LABEL[row.player_age_band]}` : ''}.${row.question ? ` Q: ${row.question}` : ''}`, 300);
+export const smsCustomerReminder = (row) => `Hi ${firstName(row.name)}, Andy Crook from Rajasthan Royals Academy will call you at ${timeOnly(row.slot_start)} (in ${REMINDER_MIN} minutes) about the ${programOf(row.program).name}. Can't talk now? Text us on ${SMS_DISPLAY}.`;
 
 export function buildCallReminderEmail(row) {
     const subject = `In ${REMINDER_MIN} minutes: Andy calls you at ${timeOnly(row.slot_start)}`;
     const html = shell({
-        kicker: 'HPC Camp 2027 · 15-minute call',
+        row,
+        kicker: kickerOf(row, '15-minute call'),
         heading: `Andy calls you at ${timeOnly(row.slot_start)}`,
         body: `
           <p style="${P}">Hi ${esc(firstName(row.name))},</p>
