@@ -131,7 +131,7 @@ export const PROMO_SLIDES = [
         key: 'environment', tab: 'Royals environment', kicker: 'Inside the 12-week program · Individualised sessions',
         title: ['This is the', 'Royals environment.'], accent: 1,
         line: 'Individualised sessions, measuring improvement and movement analysis, coached the Royals way.',
-        img: '/assets/elite-program/hero-alex-coaching.webp', alt: 'Head coach Alex Lewis coaching Elite Program players at a session', pos: '30% 30%', layout: 'split',
+        img: '/assets/elite-program/hero-alex-front.webp', alt: 'Head coach Alex Lewis coaching Elite Program players at a session', pos: '30% 30%', layout: 'split',
     },
 ];
 
