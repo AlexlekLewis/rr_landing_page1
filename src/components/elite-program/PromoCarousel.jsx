@@ -10,7 +10,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-const PromoCarousel = ({ slides, renderCta, renderBadge }) => {
+const PromoCarousel = ({ slides, renderCta, renderBadge, renderStamp }) => {
     const n = slides.length;
     const all = [slides[n - 1], ...slides, slides[0]]; // clones at both ends for the loop
     const trackRef = useRef(null);
@@ -81,6 +81,7 @@ const PromoCarousel = ({ slides, renderCta, renderBadge }) => {
                     : s.layout === 'bottom'
                     ? 'linear-gradient(0deg, rgba(0,18,51,.97) 0%, rgba(0,18,51,.88) 45%, rgba(0,18,51,.35) 66%, rgba(0,18,51,0) 82%)'
                     : 'linear-gradient(90deg, rgba(0,18,51,.94) 0%, rgba(0,18,51,.72) 40%, rgba(0,18,51,0) 72%)' }} />
+                {renderStamp && !clone && <div {...(!isActive ? { inert: '' } : {})}>{renderStamp(s)}</div>}
                 <div className={`relative flex flex-col gap-3 p-5 sm:absolute sm:bottom-0 sm:left-0 ${s.layout === 'bottom' ? 'sm:max-w-[78%]' : s.layout === 'split' ? 'sm:max-w-[46%]' : s.wide ? 'sm:max-w-[66%]' : 'sm:max-w-[56%]'} sm:p-12`}>
                     <span className={`text-[11px] font-black uppercase tracking-[0.25em] ${s.layout === 'bottom' ? 'text-white' : 'text-rr-light-pink'}`}>{s.kicker}</span>
                     <Heading className={`text-[30px] font-black uppercase leading-[0.92] tracking-tight ${s.layout === 'split' ? 'sm:text-[clamp(28px,3vw,44px)]' : 'sm:text-[clamp(34px,4.2vw,64px)]'}`}>
