@@ -10,7 +10,7 @@
 //    hat, a free shirt, and free shorts."
 //
 //   Pay in full:  $2,995 today, plus a free cap, training shirt and training shorts.
-//   Instalments:  $1,000 deposit today, then the rest of $2,995 + INSTALMENT_EXTRA in equal
+//   Instalments:  $500 deposit today (Andy, 15 Dec 2026; was $1,000), then the rest of $2,995 + INSTALMENT_EXTRA in equal
 //                 monthly payments on the 1st of each month, last one 1 June 2027.
 //                 Training shirt rule (CLAUDE.md) applies: $29.95 if they don't have one.
 //
@@ -47,7 +47,10 @@ export const MEMBER_LABEL = 'Member early bird';
 export const MEMBER_DEFINITION = 'A Royals Academy member is a player who is enrolled in, or has previously taken part in, a paid Rajasthan Royals Academy Melbourne program: the Elite Program, Power Game, Performance Squads, Junior Royals, Spin Club, a holiday program or private coaching. The member price is for that player only. We check the program named at sign-up; if we can’t confirm it, we’ll contact you before the program starts.';
 export const memberRateLive = (member, now = new Date()) => Boolean(member) && earlyBirdLive(now);
 export const priceFor = (member, now = new Date()) => (memberRateLive(member, now) ? MEMBER_PRICE : PRICE);
-export const DEPOSIT = 1000;
+// DEPOSIT (Andy, 15 Dec 2026: "secure your spot for as little as $500 ... a cool thing that we
+// do ... put around so we can actually promote it"). Was $1,000.
+export const DEPOSIT = 500;
+export const DEPOSIT_PROMO = 'Secure your spot for $500';
 export const INSTALMENT_EXTRA = 150; // default until Andy sets it (see above)
 export const TRAINING_SHIRT_CENTS = 2995; // UNIFORM_CATALOG.shirt, api/_lib/uniformPricing.js
 
@@ -92,8 +95,9 @@ const laterDates = (now) => INSTALMENT_DATES.filter((d) => t(d) - new Date(now).
 
 // The plans a family can choose right now, each with its full schedule (cents).
 // schedule[0] is "today"; later entries carry the ISO time Stripe charges them. The equal
-// monthly amount is rounded down to the cent and any leftover cents go on the deposit, so the
-// total is exact.
+// monthly amount (a Stripe subscription, so every month is the same) is rounded UP to the cent
+// and the deposit takes the difference, so the total is exact and the deposit is never more
+// than $500 (we advertise "for $500"): e.g. $499.96 today, then 6 x $440.84.
 export const plansFor = (now = new Date(), { member = false } = {}) => {
     if (!isOpen(now)) return [];
     const memberRate = memberRateLive(member, now);
@@ -103,8 +107,8 @@ export const plansFor = (now = new Date(), { member = false } = {}) => {
     if (dates.length) {
         const totalCents = cents(price + INSTALMENT_EXTRA);
         const rest = totalCents - cents(DEPOSIT);
-        const each = Math.floor(rest / dates.length);
-        const deposit = cents(DEPOSIT) + (rest - each * dates.length);
+        const each = Math.ceil(rest / dates.length);
+        const deposit = totalCents - each * dates.length;
         plans.push({
             id: 'instalments', label: PLAN_LABELS.instalments, totalCents,
             schedule: [{ due: null, cents: deposit }, ...dates.map((due) => ({ due, cents: each }))],
