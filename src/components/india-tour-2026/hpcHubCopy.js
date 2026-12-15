@@ -36,7 +36,7 @@ export const COVER_FALLBACK = 'We’ll cover this at the Info Night, or ask us b
 // Info night hosts, titles as on the Coaches page (same as ITInfoNightPage).
 export const HOSTS = [
     { name: 'Andy Crook', role: 'Academy Director', img: '/assets/coaches/andy-crook-leader-v3.jpg' },
-    { name: 'Alex Lewis', role: 'Director of Cricket · Academy Head Coach', img: '/assets/coaches/alex-lewis.jpg' },
+    { name: 'Alex Lewis', role: 'Director of Cricket · Academy Head Coach', img: '/assets/coaches/alex-lewis-v2.jpg' },
 ];
 
 export const VIDEO = {
