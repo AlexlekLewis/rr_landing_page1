@@ -405,7 +405,7 @@ const ITBookingForm = ({ onTrack }) => {
                                     <button key={p.id} type="button" role="radio" aria-checked={on} onClick={() => { setPlanId(p.id); setErrors((x) => ({ ...x, plan: undefined })); }} data-plan={p.id}
                                         className={`w-full text-left rounded-xl border-2 p-5 transition-all ${on ? 'border-rr-pink bg-rr-pink/5' : `${errors.plan ? 'border-red-300' : 'border-slate-200'} bg-slate-50 hover:border-rr-pink/60`}`}>
                                         <span className="block text-sm font-black text-rr-dark uppercase tracking-wide">{p.label}</span>
-                                        {/* $500 deposit (Andy, 16 Dec 2026). */}
+                                        {/* $499 deposit (Andy, 16 Dec 2026). */}
                                         {p.id === 'instalments' && !testKey && (
                                             <span className="mt-1 inline-block rounded-full bg-rr-pink text-white text-[10px] font-black uppercase tracking-[0.15em] px-2.5 py-1" data-deposit-tag>
                                                 Secure your spot for {money(p.schedule[0].cents)}{p.tier === 'early' ? ' · keeps the Early Bird price' : ''}
