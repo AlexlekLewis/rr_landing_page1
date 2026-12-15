@@ -5,7 +5,7 @@ import { PromoLoop } from './HpcFilm';
 import { HEADLINE, BOOK_HREF, HUB_ROUTE } from './hpcHubCopy';
 import { openSessions, fmtSessionLabel } from '../../lib/hpcInfoNight';
 import { withSource } from '../../lib/hpcQuestion';
-import { TOUR_DATES_LABEL, priceTier } from '../../lib/hpcCamp2027';
+import { TOUR_DATES_LABEL, priceTier, DEPOSIT } from '../../lib/hpcCamp2027';
 
 // ---------------------------------------------------------------------------
 // HPC Camp 2027 banner: a self-contained card any page can drop in (built for the home page,
@@ -63,7 +63,7 @@ const HpcFunnelBanner = ({ source, className = '' }) => {
                             </Link>
                             <Link to={bookHref} data-cta={`hpc-banner-secure${tag}`}
                                 className="inline-flex items-center justify-center bg-white/10 hover:bg-white hover:text-rr-dark border border-white/30 text-white font-black uppercase tracking-wider text-xs sm:text-sm px-4 sm:px-6 py-3 sm:py-3.5 rounded-full transition-colors">
-                                Secure your place
+                                {priceTier() === 'early' ? `Secure your spot for $${DEPOSIT}` : 'Secure your place'}
                             </Link>
                         </div>
                     </div>

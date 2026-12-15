@@ -146,7 +146,7 @@ export function buildStripeSession({ booking, plan, kit, base, attribution = {} 
         ...params,
         mode: 'subscription',
         line_items: [
-            { quantity: 1, price_data: { currency: 'aud', unit_amount: plan.schedule[0].cents, product_data: { name: `${PROGRAM_NAME}: first payment`, description: `${TOUR_DATES_LABEL} · ${booking.player_name} · ${PLAN_LABELS[plan.id]}` } } },
+            { quantity: 1, price_data: { currency: 'aud', unit_amount: plan.schedule[0].cents, product_data: { name: `${PROGRAM_NAME}: ${plan.id === 'instalments' ? 'deposit (secures the spot)' : 'first payment'}`, description: `${TOUR_DATES_LABEL} · ${booking.player_name} · ${PLAN_LABELS[plan.id]}` } } },
             ...kitItems,
             { quantity: 1, price_data: { currency: 'aud', unit_amount: each, recurring: { interval: 'month' }, product_data: { name: `${PROGRAM_NAME}: ${later.length === 1 ? 'balance' : 'instalment'}` } } },
         ],
@@ -267,6 +267,7 @@ export async function sendHpcConfirmation(row) {
   <p style="margin:0">${esc(row.kit_summary || 'Already has the full kit')}${row.kit_cents ? ` (${money(row.kit_cents)}, paid today)` : ''}</p>
   <p style="margin:18px 0 6px"><b>What happens next</b></p>
   <ul style="padding-left:18px;margin:0">
+    ${row.plan === 'instalments' ? "<li>Andy will give you a call to welcome you and talk you through the payments.</li>" : ''}
     <li>We'll be in touch about passports, visas and travel details.</li>
     <li>Arrange travel insurance that covers cricket (compulsory).</li>
     <li>Kit is handed out before the tour.</li>

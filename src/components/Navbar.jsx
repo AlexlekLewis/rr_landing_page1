@@ -4,6 +4,7 @@ import { Menu, X, ChevronDown } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import Button from './Button';
 import { ROUTE as ELITE_ROUTE, earlyBirdLive } from '../lib/eliteProgram2027';
+import { priceTier as hpcPriceTier, DEPOSIT as HPC_DEPOSIT } from '../lib/hpcCamp2027';
 import { PROGRAM_ROW as LP_JR_DAY_ROW, LP_JR_DAY_ROUTE, lpJrDayOpen } from './lower-plenty-junior-royals-day/lpJrDayPromo';
 
 const LP1_NAV = [
@@ -97,7 +98,7 @@ export const PROGRAMS_DROPDOWN = [
     { label: 'Performance Squads', route: '/performance-squads', badge: 'Register Your Interest', badgeColor: 'bg-green-500' },
     { label: 'Private Coaching', route: '/private-coaching', badge: 'Enquire now · all four centres', badgeColor: 'bg-green-500' },
     // Closed but real — it belongs here rather than in the home-page modal.
-    { label: 'Rajasthan Royals High Performance Centre Camp · India', route: '/tours', badge: 'Now Booking · Early Bird', badgeColor: 'bg-green-500' },
+    { label: 'Rajasthan Royals High Performance Centre Camp · India', route: '/tours', badge: hpcPriceTier() === 'early' ? `Early Bird · secure for $${HPC_DEPOSIT}` : 'Now Booking', badgeColor: 'bg-green-500' },
 ];
 
 // navLinksOverride replaces the variant's section links (e.g. /junior-royals).
