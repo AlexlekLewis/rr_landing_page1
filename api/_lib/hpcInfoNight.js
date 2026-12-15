@@ -215,8 +215,8 @@ export const nextSessionUrl = (s) =>
 
 export function buildFollowupEmail({ reg, session, recordingUrl = null, now = new Date() }) {
     const early = isEarlyBird(now);
-    // $500 deposit (Andy, 16 Dec 2026): secure the spot and the Early Bird price for $500.
-    const earlyLine = 'Secure your spot for as little as $500 and lock in the Early Bird price. Early Bird prices end 11:59pm, 31 December 2026 (Melbourne time). From 1 January 2027 every price goes up $500.';
+    // $499 deposit (Andy, 16 Dec 2026): secure the spot and the Early Bird price for $499.
+    const earlyLine = 'Secure your spot for as little as $499 and lock in the Early Bird price. Early Bird prices end 11:59pm, 31 December 2026 (Melbourne time). From 1 January 2027 every price goes up $500.';
     if (reg.attended === true) {
         const subject = `Thanks for coming: ${TITLE}`;
         const html = shell({

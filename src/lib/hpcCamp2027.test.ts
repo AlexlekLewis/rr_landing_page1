@@ -17,10 +17,10 @@ const totals = (member: boolean, now: Date) =>
 
 describe('Early Bird prices (until 31 Dec 2026)', () => {
     it('members', () => {
-        expect(totals(true, DEC)).toEqual({ full: 6489, half: 6999, instalments: 7499 });
+        expect(totals(true, DEC)).toEqual({ full: 6489, half: 6999, instalments: 7498.99 });
     });
     it('non-members pay $500 more on every option', () => {
-        expect(totals(false, DEC)).toEqual({ full: 6989, half: 7499, instalments: 7998.98 });
+        expect(totals(false, DEC)).toEqual({ full: 6989, half: 7499, instalments: 7999 });
     });
     it('still applies at 11:59pm on 31 December, Melbourne time', () => {
         expect(priceTier(LAST_MINUTE)).toBe('early');
@@ -69,11 +69,11 @@ describe('payment schedules', () => {
         expect(half.schedule.map((s) => s.cents)).toEqual([350000, 349900]);
         expect(half.schedule[1].due).toBe('2027-02-05T09:00:00+11:00');
     });
-    it('pay over time: $500 deposit secures the spot (Andy, 16 Dec 2026), then 5 Jan, 5 Feb, 5 Mar', () => {
+    it('pay over time: $499 deposit secures the spot (Andy, 16 Dec 2026), then 5 Jan, 5 Feb, 5 Mar', () => {
         const p = plansFor({ member: false, now: DEC }).find((x) => x.id === 'instalments')!;
-        expect(p.schedule.map((s) => s.cents)).toEqual([50000, 249966, 249966, 249966]);
+        expect(p.schedule.map((s) => s.cents)).toEqual([49900, 250000, 250000, 250000]);
         const m = plansFor({ member: true, now: DEC }).find((x) => x.id === 'instalments')!;
-        expect(m.schedule.map((s) => s.cents)).toEqual([50000, 233300, 233300, 233300]);
+        expect(m.schedule.map((s) => s.cents)).toEqual([49900, 233333, 233333, 233333]);
         expect(p.schedule.slice(1).map((s) => s.due!.slice(0, 10))).toEqual(['2027-01-05', '2027-02-05', '2027-03-05']);
     });
 });

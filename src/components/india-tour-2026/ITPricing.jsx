@@ -54,7 +54,7 @@ const ITPricing = () => {
                     <p className="mt-4 text-base md:text-lg text-rr-charcoal font-medium">
                         Flights, 14 nights at the centre, meals and coaching.
                     </p>
-                    {/* $500 deposit (Andy, 16 Dec 2026): "early bird offer plus … secure your spot for as little as $500". */}
+                    {/* $499 deposit (Andy, 16 Dec 2026): "early bird offer plus … secure your spot for as little as $499". */}
                     {hasDeposit && (
                         <p className="mt-4 inline-block rounded-2xl bg-rr-dark text-white px-5 py-3 text-sm md:text-base font-bold" data-deposit-line>
                             Secure your spot for as little as <span className="text-rr-pink">{money(DEPOSIT * 100)}</span> today
