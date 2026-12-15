@@ -49,6 +49,33 @@ const IMG = '/assets/news';
 
 export const NEWS_STORIES = [
     {
+        slug: 'weekly-wrap-7-13-december',
+        sites: ['rra-melbourne'],
+        brand: 'Weekly Wrap',
+        type: 'article',
+        publishedAt: '2026-12-15',
+        title: 'Talekar’s 88 and 80 and Gandhi’s 5/3 headline the Weekly Wrap',
+        excerpt:
+            'Rituja Talekar made 88 and 80 in the Under-19 Female National Championships finals, Ranen Gandhi took 5/3 from two overs and Gurbir Singh took eight wickets in two days.',
+        heroImage: `${IMG}/weekly-wrap-7-13-dec-header.jpg`,
+        heroAlt: 'Weekly Wrap, 7 to 13 December: our top performers',
+        gallery: [
+            { src: `${IMG}/weekly-wrap-7-13-dec-top-knocks.jpg`, alt: 'Top knocks, 7 to 13 December' },
+            { src: `${IMG}/weekly-wrap-7-13-dec-more-knocks.jpg`, alt: 'More knocks' },
+            { src: `${IMG}/weekly-wrap-7-13-dec-top-spells.jpg`, alt: 'Top spells, 7 to 13 December' },
+        ],
+        body: paragraphs(
+            'Rituja Talekar’s 88 and 80 for Western Australia and Ranen Gandhi’s 5/3 led the way as players from our T20 Elite Program, Power Game Pre-Season and Performance Squads made their mark in club and representative cricket from 7 to 13 December.',
+            'Talekar hit 10 fours in her 88 off 92 balls as Western Australia beat Queensland by 14 runs in the first round of finals at the Under-19 Female National Championships. She followed it with 80 off 107 against New South Wales Metro, who reached Western Australia’s 282 with two wickets in hand.',
+            'Gandhi took 5/3 from two overs as Parkdale’s Under-18s beat Beaumaris by 16 runs, after making 16 with the bat. He also made 46 not out off 39 balls for Vic Metro in an Under-17 practice match against Vic Country that finished in a tie.',
+            'Gurbir Singh took eight wickets in two days for St Kilda’s 2nd XI in Premier Cricket T20s: 4/25 from three overs in a nine-wicket win over Kingston Hawthorn, then 4/17 from four overs as St Kilda beat Melbourne University by six wickets.',
+            'Mubasheeruddin Jamal Mohammed made 57 off 50 balls, with two sixes, as Truganina’s 1st XI beat Mambourin by 28 runs, and took 4/24 from 3.4 overs as Carlton’s 2nd XI beat Essendon by 10 wickets.',
+            'Sahasra Pulibandla hit 68 not out off 25 balls, with seven fours and four sixes, as Mt Waverley’s Under-18 girls beat St Kilda by 140 runs. Harsh Sinha made 64 off 103 for Williamstown Colts against Flemington, Siddhant Goel 53 not out off 34 in the Under-18 game between Parkdale United and Old Haileyburians, and Joshua Richardson 46 not out off 37 as Richmond’s 4th XI beat Camberwell Magpies by eight wickets.',
+            'Yamun Yadev made 43 for Eastern Rebels’ Grade 4B side and 35 for Narre North, both in wins. Dulin Gunawardhana hit 37 not out off 21 in Essendon Under-12s’ seven-wicket win and 34 not out for Greenvale, Aadhya Patel made 37 and took 2/14 for Greenvale Kangaroos’ women, Saisha Hans hit 36 off 22 in Edinburgh’s 29-run win, Dheer Chaudhari made 34 in Donvale Sunday 3rd XI’s three-wicket win, and Riaan Pasuleti hit 31 not out off 12 balls for CUCC Kings’ Under-14s.',
+            'With the ball, Shaan Loganathan took 4/27 from four overs for Dandenong’s 2nd XI against Prahran. Naman Sharma took 3/9 and made 37 not out as Epping won a T20 against Macleod by seven wickets, Raj Khatusuria took 3/20 as Richmond Academy beat Emmanuel South Oakleigh by six wickets, and Jaskaran Ghotra took 3/28 and made 30 in Richmond 3rd XI’s 27-run win over Camberwell Magpies.',
+        ),
+    },
+    {
         // Andy approved for both sites, 9 Dec 2026 ("YES"). Video: Andy's approved v2g "Pathways" cut
         // (Video Studio). Never describe a relationship between the Academy and the Paarl Royals:
         // Mitch was scouted from the Academy and given an opportunity.
