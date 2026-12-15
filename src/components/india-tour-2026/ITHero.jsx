@@ -202,7 +202,7 @@ const ITHero = ({ copy }) => {
                         className="inline-flex items-center justify-center gap-2 text-white border border-white/35 hover:border-rr-pink rounded-full px-6 py-4 font-bold uppercase tracking-widest text-sm transition-colors w-full sm:w-auto"
                     >
                         <Phone className="w-4 h-4 text-rr-pink" aria-hidden="true" />
-                        Book a free call with Andy
+                        Free call with Andy
                     </a>}
 
                     {/* The official camp document. Size is stated up front — it is a big
