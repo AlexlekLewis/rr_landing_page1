@@ -98,7 +98,7 @@ export const NEWS_STORIES = [
         gallery: [
             { src: `${IMG}/mitch-clark-with-sid-lahiri.jpg`, alt: 'Mitch Clark with Sid Lahiri at the Academy' },
             { src: `${IMG}/mitch-clark-nets.jpg`, alt: 'Mitch Clark bowling in the Academy nets' },
-            { src: `${IMG}/mitch-clark-academy.jpg`, alt: 'Mitch Clark at Academy training' },
+            { src: `${IMG}/mitch-clark-academy-43.jpg`, alt: 'Mitch Clark at Academy training' },
         ],
         body: paragraphs(
             'Rajasthan Royals Academy Melbourne would like to congratulate Mitch Clark on being selected as a training partner for the Paarl Royals in the SA20.',
