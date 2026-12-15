@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Plane, BedDouble, Utensils, Target } from 'lucide-react';
 import ITRegisterButton from './ITRegisterButton';
-import { plansFor, priceTier, money, headline, dueLabel, recommendedKitCents, TERMS_ROUTE } from '../../lib/hpcCamp2027';
+import { plansFor, priceTier, money, headline, dueLabel, recommendedKitCents, TERMS_ROUTE, DEPOSIT } from '../../lib/hpcCamp2027';
 
 // ---------------------------------------------------------------------------
 // What it costs (Andy, 2 Dec 2026: "on mobile it's a jumble ... find a better way").
@@ -29,7 +29,7 @@ const whenRows = (p, m) => {
     return rows;
 };
 
-const TAGS = { full: 'Best value', half: 'Popular', instalments: 'Lowest today' };
+const TAGS = { full: 'Best value', half: 'Popular', instalments: `Secure your spot · ${money(DEPOSIT * 100)}` };
 const NAMES = { full: 'Pay in full', half: '50% now, 50% later', instalments: 'Pay over time' };
 
 const ITPricing = () => {
@@ -37,6 +37,7 @@ const ITPricing = () => {
     if (tier === 'closed') return null;
     const std = plansFor({ member: false });
     const mem = plansFor({ member: true });
+    const hasDeposit = std.some((p) => p.id === 'instalments');
 
     return (
         <section className="py-16 md:py-24 bg-slate-50" data-pricing>
@@ -53,6 +54,13 @@ const ITPricing = () => {
                     <p className="mt-4 text-base md:text-lg text-rr-charcoal font-medium">
                         Flights, 14 nights at the centre, meals and coaching.
                     </p>
+                    {/* $499 deposit (Andy, 16 Dec 2026): "early bird offer plus … secure your spot for as little as $499". */}
+                    {hasDeposit && (
+                        <p className="mt-4 inline-block rounded-2xl bg-rr-dark text-white px-5 py-3 text-sm md:text-base font-bold" data-deposit-line>
+                            Secure your spot for as little as <span className="text-rr-pink">{money(DEPOSIT * 100)}</span> today
+                            <span className="block text-xs md:text-sm text-white/75 font-medium">Locks in the Early Bird price. The rest comes off your card on 5 January, 5 February and 5 March.</span>
+                        </p>
+                    )}
                 </div>
 
                 {/* Two prices, always both visible (Andy, 2 Dec 2026). */}
@@ -79,6 +87,7 @@ const ITPricing = () => {
                                     <span className={`inline-block text-[10px] font-black uppercase tracking-[0.2em] px-2.5 py-1 rounded-full ${best ? 'bg-rr-pink text-white' : 'bg-slate-100 text-rr-charcoal'}`}>{TAGS[p.id]}</span>
                                     <h3 className="mt-2.5 text-lg font-black uppercase tracking-tight">{NAMES[p.id]}</h3>
                                     {p.id === 'full' && <p className="text-[11px] text-white/70 font-medium mt-0.5">Save $1,010 vs paying over time</p>}
+                                    {p.id === 'instalments' && <p className="text-[11px] text-rr-charcoal/70 font-medium mt-0.5">{money(DEPOSIT * 100)} today secures the spot and the Early Bird price</p>}
                                 </div>
                                 <div className="grid grid-cols-2">
                                     <div className="px-5 py-4 bg-slate-50">
@@ -140,7 +149,7 @@ const ITPricing = () => {
                 </div>
 
                 <div className="mt-8 flex flex-col items-center gap-3 text-center">
-                    <ITRegisterButton label="Book Now" id="pricing-book" />
+                    <ITRegisterButton label={hasDeposit ? `Secure my spot for ${money(DEPOSIT * 100)}` : 'Book Now'} id="pricing-book" />
                     <p className="text-xs text-rr-charcoal/75 font-medium">
                         <Link to={TERMS_ROUTE} className="text-rr-pink font-bold hover:underline">Terms and conditions apply.</Link> Payments are non-refundable except where the law requires. Optional day tours are extra.
                     </p>

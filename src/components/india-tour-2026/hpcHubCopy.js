@@ -129,7 +129,7 @@ export function faq(now = new Date()) {
             q: 'How much does it cost?',
             a: price
                 ? [
-                    `From ${price.from} for Academy members paying in full${early ? ' at the Early Bird price' : ''}. Everyone else from ${price.everyoneElse}. Members save $500 on every option.`,
+                    `From ${price.from} for Academy members paying in full${early ? ' at the Early Bird price' : ''}. Everyone else from ${price.everyoneElse}. Members save $500 on every option.${early ? ` Secure your spot for as little as ${money(DEPOSIT * 100)} today and keep the Early Bird price.` : ''}`,
                     'Members are players who have been in the T20 Elite Program or Power Game Pre-Season, or who are currently paid-up Performance Squads members.',
                 ]
                 : ['Bookings for this camp have closed.'],

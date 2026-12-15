@@ -7,6 +7,11 @@
 //   Squads, checked by the server against our records) pay $500 less than everyone else.
 //   Early Bird until 11:59pm 31 December 2026 (Melbourne). From 1 January 2027 every price
 //   goes up $500 and "pay over time" is no longer offered (its first payment is 5 January).
+//
+// $499 DEPOSIT (Andy, 16 Dec 2026): "secure your spot for as little as $499". Pay over time
+// now starts with a $499 deposit (was $1,000); the total is unchanged, the rest comes off the
+// card automatically on 5 Jan, 5 Feb and 5 Mar 2027. Paying it before 31 Dec locks in the
+// Early Bird price. Andy still calls each deposit family as a courtesy.
 //   Nothing ever starts with an 8: the top price is $7,999.
 //
 // Kit (Andy, 10 Dec 2026): kit is required for the tour, but it does NOT have to be paid for
@@ -40,7 +45,7 @@ export const DUE = {
 export const MEMBER_PREMIUM = 500; // non-members pay this much more, on every option
 // From 1 January 2027. Publicly worded as "at least $500" (Andy, 2 Dec 2026), so it can go higher.
 export const PRICE_RISE = 500;
-export const DEPOSIT = 1000; // pay over time
+export const DEPOSIT = 499; // pay over time: 'secure your spot for $499' (Andy, 16 Dec 2026)
 
 // Early Bird member prices (dollars). Everything else is derived from these.
 const BASE = { full: 6489, half: 6999, instalments: 7499 };
@@ -90,7 +95,9 @@ export const plansFor = ({ member, now = new Date() }) => {
 
     if (tier === 'early') {
         const total = tourPrice('instalments', member, tier);
-        const each = Math.round(((total - DEPOSIT) * 100) / 3); // whole cents; members: $2,166.33
+        // Rounded DOWN to the cent so a family never pays more than the advertised price
+        // (non-members: 3 × $2,500, exactly $7,999; members: 3 × $2,333.33, a cent under $7,499).
+        const each = Math.floor(((total - DEPOSIT) * 100) / 3); // members: $2,333 exactly
         plans.push({
             id: 'instalments', label: PLAN_LABELS.instalments, tier, totalCents: cents(DEPOSIT) + 3 * each,
             schedule: [{ due: null, cents: cents(DEPOSIT) }, { due: DUE.jan5, cents: each }, { due: DUE.feb5, cents: each }, { due: DUE.mar5, cents: each }],
@@ -202,8 +209,8 @@ export const money = (c) => {
     return `$${v.toLocaleString('en-AU', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
 };
 
-// Headline price, to the dollar (member pay-over-time is $7,498.99: $6,499 doesn't split
-// into three equal cent amounts, so families pay a cent less than the advertised $7,499).
+// Headline price, to the dollar (member pay-over-time is $7,498.99: the $7,000 left after the $499 deposit doesn’t
+// split into three equal cent amounts, so members pay 1 cent less than the advertised $7,499).
 export const headline = (c) => money(Math.round(c / 100) * 100);
 
 export const dueLabel = (iso) =>

@@ -69,9 +69,9 @@ describe('Stripe checkout', () => {
         expect(s.mode).toBe('subscription');
         const oneOff = s.line_items.filter((l) => !l.price_data.recurring);
         const recurring = s.line_items.filter((l) => l.price_data.recurring);
-        expect(oneOff[0].price_data.unit_amount).toBe(100000);
+        expect(oneOff[0].price_data.unit_amount).toBe(49900); // $499 secures the spot
         expect(recurring).toHaveLength(1);
-        expect(recurring[0].price_data.unit_amount).toBe(233300);
+        expect(recurring[0].price_data.unit_amount).toBe(250000);
         expect(new Date(s.subscription_data.trial_end * 1000).toISOString()).toBe('2027-01-04T22:00:00.000Z'); // 9am 5 Jan, Melbourne
         expect(s.subscription_data.metadata).toMatchObject({ source: 'hpc-camp-2027', payments: '3', last_due: '2027-03-05T09:00:00+11:00' });
     });

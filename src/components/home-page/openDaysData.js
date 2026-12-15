@@ -31,7 +31,7 @@
 // fires on arrival at the destination. Every line has to make sense to someone
 // who has never heard of us — say what the thing is, who it's for, and what
 // the next step is.
-import { ROUTE as ELITE_ROUTE, earlyBirdLive } from '../../lib/eliteProgram2027';
+import { ROUTE as ELITE_ROUTE, earlyBirdLive, DEPOSIT, plansFor } from '../../lib/eliteProgram2027';
 import { ANNOUNCEMENT as LP_JR_DAY_ANNOUNCEMENT, lpJrDayOpen } from '../lower-plenty-junior-royals-day/lpJrDayPromo';
 import { ANNOUNCEMENT as POWER_LEAGUE_ANNOUNCEMENT, powerLeagueOpen } from '../power-league/plPromo';
 
@@ -47,6 +47,9 @@ const POWER_LEAGUE_NOV = {
     tag: 'Performance Squad T20 matches · Sun 15 Nov',
     tickerOnly: true,
 };
+
+// The Elite deposit plan is on offer until bookings close (eliteProgram2027.js).
+const depositLive = () => plansFor(new Date()).some((p) => p.id === 'instalments');
 
 export const ANNOUNCEMENTS = [
     ...(Date.now() < POWER_LEAGUE_NOV_ENDS ? [POWER_LEAGUE_NOV] : []),
@@ -64,7 +67,8 @@ export const ANNOUNCEMENTS = [
         // Early bird ends 31 Dec 2026; the tag drops the early bird by itself after that.
         key: 'elite-program-2027',
         name: 'Elite Program 2027',
-        tag: earlyBirdLive() ? 'Players 10 to 25 · 12 weeks from 13 April · early bird until 31 Dec' : 'Players 10 to 25 · 12 weeks from Tue 13 April 2027',
+        // Leads with the deposit offer while it runs (Andy, 15 Dec 2026); figures from eliteProgram2027.js.
+        tag: [depositLive() && `Secure your spot for $${DEPOSIT.toLocaleString('en-AU')}`, 'Players 10 to 25 · 12 weeks from 13 April', earlyBirdLive() && 'early bird until 31 Dec'].filter(Boolean).join(' · '),
         detail: 'Ravenhall, Mickleham & Hallam · 2027 at the 2026 price of $2,995 until 31 Dec · Royals Academy members $2,599',
         href: ELITE_ROUTE,
         badge: 'Secure your place',
