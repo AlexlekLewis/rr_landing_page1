@@ -40,8 +40,9 @@ const Chips = ({ options, value, onToggle, multi, label }) => (
     </div>
 );
 
-const RegisterInterest = ({ source = 'home', centre = '', compact = false }) => {
-    const [programs, setPrograms] = useState([]);
+// `preset`: programs already ticked, e.g. ['Junior Royals'] on the Junior Royals 2027 section.
+const RegisterInterest = ({ source = 'home', centre = '', compact = false, preset = [] }) => {
+    const [programs, setPrograms] = useState(preset.filter((p) => PROGRAMS.includes(p)));
     const [f, setF] = useState({ name: '', email: '', phone: '', suburb: '', centre: CENTRES.includes(centre) ? centre : '', age: '', newsletter: false });
     // Optional extras stay folded away unless a centre is already known (Andy, 9 Dec 2026: "visible but not too big").
     const [more, setMore] = useState(CENTRES.includes(centre));
