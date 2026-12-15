@@ -9,7 +9,7 @@ const coaches = [
         location: 'All Centres',
         bio: 'For over 22 years, hundreds of young cricketers have had their careers heavily and positively influenced by his coaching, tactical and player management skills.',
         fullBio: 'For over 22 years, hundreds of young cricketers have had their careers heavily and positively influenced by his coaching, tactical and player management skills. Current premier cricket senior assistant coach, bowling coach and Academy director.',
-        img: '/assets/coaches/alex-lewis.jpg',
+        img: '/assets/coaches/alex-lewis-v2.jpg',
         imgPosition: 'object-center',
     },
     {

@@ -20,7 +20,7 @@ const PCAlex = () => {
                     >
                         <div className="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-sm border border-slate-200">
                             <img
-                                src="/assets/coaches/alex-lewis.jpg"
+                                src="/assets/coaches/alex-lewis-v2.jpg"
                                 alt="Alex Lewis — Academy Head Coach, Mickleham"
                                 className="absolute inset-0 w-full h-full object-cover object-center"
                             />
