@@ -8,7 +8,7 @@ import { VENUES, LOCATIONS_ROUTE } from '../locations/venues';
 import { PROGRAMS as FOOTER_PROGRAMS, ACADEMY as FOOTER_ACADEMY, COMPANY as FOOTER_COMPANY } from '../Footer';
 import { useStories, storyPath } from '../news/news';
 import { useWeekendWrap } from '../news/weekendWrap';
-import { WELCOME_SLIDE, PROGRAM_SLIDES, LEADERS, TEAM, ROYALS_WAY, STORE } from './homeV2Data';
+import { WELCOME_SLIDE, PROGRAM_SLIDES, LEADERS, TEAM, ROYALS_WAY, STORE, ELITE_DEPOSIT_SLIDE, ELITE_DEPOSIT_LIVE } from './homeV2Data';
 
 // The home page sections in the rajasthanroyals.com layout (Andy's mock-up, 16 Nov 2026).
 // Markup and class names follow the mock-up; styles are in homeV2.css (all under .rrh).
@@ -153,7 +153,10 @@ export const WhatsOn = () => {
 
 /* ── Banner carousel: centred slide, neighbours peeking, every 5 s, loops ─ */
 export const Banner = ({ onRegister }) => {
-    const slides = [{ welcome: true }, ...PROGRAM_SLIDES];
+    // While the Elite deposit offer runs its slide leads the banner (Andy, 15 Dec 2026).
+    const slides = ELITE_DEPOSIT_LIVE()
+        ? [ELITE_DEPOSIT_SLIDE, { welcome: true }, ...PROGRAM_SLIDES.filter((x) => x.href !== ELITE_DEPOSIT_SLIDE.href)]
+        : [{ welcome: true }, ...PROGRAM_SLIDES];
     const n = slides.length;
     const all = [slides[n - 1], ...slides, slides[0]]; // clones at both ends for the loop
     const trackRef = useRef(null);
@@ -242,10 +245,12 @@ export const Banner = ({ onRegister }) => {
                 <img className="bg" src={s.src} alt={clone ? '' : s.alt} style={s.position ? { objectPosition: s.position } : undefined} />
                 <div className="scrim" />
                 <div className="copy">
-                    <span className="kicker">Choose a current program</span>
+                    <span className="kicker">{s.stamp ? 'Now booking' : 'Choose a current program'}</span>
+                    {s.stamp && <span className="stamp"><b>{s.stamp}</b><i>{s.stampSub}</i></span>}
                     <h2>{s.title}</h2>
                     <p className="line">{s.line}</p>
-                    <div className="ctas"><Link className="btn" to={s.href} {...tab} data-cta={`home-banner-${s.href.slice(1)}`}>{s.cta || 'View Program'}</Link></div>
+                    <div className="ctas"><Link className="btn" to={s.href} {...tab} data-cta={s.ctaId || `home-banner-${s.href.slice(1)}`}>{s.cta || 'View Program'}</Link></div>
+                    {s.fine && <small className="fine">{s.fine}</small>}
                 </div>
             </article>
         );
