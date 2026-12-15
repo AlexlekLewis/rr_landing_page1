@@ -91,9 +91,12 @@ export const HERO = {
 // clearly ... the good bits of this program"). Words are the film's. First slide = the <h1>.
 export const PROMO_SLIDES = [
     {
-        key: 'program', tab: 'Elite Program', h1: true, wide: true, kicker: 'Rajasthan Royals Academy Melbourne',
-        title: ['Welcome to the', 'Elite Program', '2027.'], accent: 1,
-        line: 'Built for how the game is played now: batters who clear the rope and score all around the ground, bowlers who execute to a plan, and fielders who change games. This isn\u2019t just a coaching session. This is the Royals environment.',
+        // Opens with T20 (Andy, 15 Dec 2026: "T20 has changed the world of cricket, and the skills
+        // demanded of a player in T20 and all formats. This is the program that gives you both ...
+        // a potential entry point into the system, and the skills to build your game").
+        key: 'program', tab: 'Elite Program', h1: true, wide: true, kicker: 'Elite Program 2027 \u00b7 Rajasthan Royals Academy Melbourne',
+        title: ['T20 changed', 'the game.'], accent: 1,
+        line: 'The skills it demands now win in every format. The Elite Program gives you both: the skills to build your game, and a pathway to the next level.',
         facts: 'Starts Tuesday 13 April 2027 · 12 weeks · Ravenhall · Mickleham · Hallam',
         img: '/assets/elite-program/squad-huddle.webp', alt: 'The Elite Program squad and coaches in a huddle, arms around each other', pos: '50% 25%', layout: 'split',
     },
