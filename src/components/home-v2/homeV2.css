@@ -620,3 +620,10 @@
 .rrh .ri-legal{margin-top:-4px;font-size:11.5px}
 @media (max-width:860px){.rrh .ri{grid-template-columns:1fr;gap:14px;padding:20px 16px}.rrh .ri-ticks{display:none}.rrh .ri-copy p{margin-bottom:0}}
 @media (max-width:480px){.rrh .ri .nl-row{grid-template-columns:1fr;gap:8px}.rrh .ri-form{padding:12px}.rrh .ri-chip{min-height:34px;font-size:12.5px;padding:0 10px}}
+
+/* Elite deposit stamp on the lead banner slide (Andy, 15 Dec 2026) */
+.rrh .slide .stamp{align-self:flex-start;display:inline-flex;align-items:baseline;gap:10px;padding:8px 14px 8px 12px;border-radius:6px;background:var(--pink);color:var(--white);box-shadow:0 10px 26px rgba(229,6,149,.35);transform:rotate(-2deg)}
+.rrh .slide .stamp b{font-size:clamp(30px,3.4vw,46px);font-weight:800;line-height:1}
+.rrh .slide .stamp i{font-style:normal;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.rrh .slide .fine{font-size:12px;line-height:1.4;color:rgba(255,255,255,.75)}
+@media (max-width:640px){.rrh .slide .stamp b{font-size:30px}.rrh .slide .stamp i{font-size:11.5px}}
