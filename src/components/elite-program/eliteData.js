@@ -119,7 +119,7 @@ export const PROMO_SLIDES = [
         key: 'fielding', tab: 'Fielding impact', kicker: 'Inside the 12-week program · Fielding impact',
         title: ['Fielding', 'impact.'], accent: 1,
         line: '\u201cThe number one thing is you\u2019ve got to be an outstanding fielder.\u201d Siddhartha Lahiri, Rajasthan Royals.',
-        img: '/assets/elite-program/hero-fielding-dive.webp', alt: 'Fielder diving full stretch, eyes on the ball, to take it just above the mat', pos: '45% 60%', layout: 'split',
+        img: '/assets/elite-program/hero-fielding-stretch.webp', alt: 'Fielder at full stretch, eyes on the ball, taking it just above the mat', pos: '38% 55%', layout: 'split',
     },
     {
         key: 'match-centre', tab: 'Match Centre', kicker: 'Inside the 12-week program · Match Centre · Matchups',
@@ -366,7 +366,7 @@ export const HIGHLIGHTS = [
     photo('hero-spin-release.webp', 'Hide the ball. Execute.', 'Bowler releasing the ball in the nets'),
     clip('speed', 'Pace, bowled to a plan'),
     clip('spin', 'Spin, bowled to a plan'),
-    photo('hero-fielding-dive.webp', 'Fielding impact', 'Fielder diving full length to take the ball on the mat'),
+    photo('hero-fielding-stretch.webp', 'Fielding impact', 'Fielder at full stretch, taking the ball just above the mat'),
     clip('coaching', 'Individualised coaching'),
     clip('footwork', 'Movement and footwork'),
     photo('hero-power-swing.webp', 'Clear the rope', 'Batter mid power swing in the nets'),
