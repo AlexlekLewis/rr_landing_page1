@@ -56,3 +56,29 @@ Source paths are relative to the session scratchpad. "PL" means Power League, 15
   - `mgd/power.mov` and `mitch_power.MOV` are helmeted batting.
   - `t20/src/speedgun.mov` is a broken link, but the same clip exists as `speed.mov`.
 - **The 1600 px floor:** the 1080p Power League crops are 1600x900, the widest crops that still exclude the identifiable people. For a full-bleed banner wider than 1600 px, use the 4K indoor frames (#2, #3, #9) or the `_ungraded` full frames (1920x1080).
+
+---
+
+## Mitch + Sid Lahiri (newsletter hero follow-up)
+
+**Source.** All four frames are real, untouched frames from `t20/src/IMG_5605.MOV`. This is an iPhone 4K clip at 2160x3840 portrait, BT.709 SDR. The current site photo (`public/assets/news/mitch-clark-with-sid-lahiri.jpg` on `main`) is from this clip at about 8.6–8.7 s.
+
+**Scan.** I scanned the whole clip at 4 fps, then every frame from 7.9 s to 9.9 s. Each frame was scored on Laplacian sharpness of Sid's face and of Mitch's face.
+
+**Crops.** The graded files are 2160x1440 landscape crops (y 700–2140 of the portrait frame), head to chest for both men. They carry the light v5 indoor grade, saved as JPEG q95, 4:4:4, sRGB. Each `_ungraded` partner is the full 2160x3840 frame with no grade and no crop. There is no retouching, blurring or AI.
+
+**Limits of the clip (read before choosing).**
+- **Sid never faces the camera.** For the whole clip he is seen from behind or in rear three-quarter view. The most you get is his ear, glasses arm and lens edge, cheek and beard line. From 9.5 s on he is fully side-on or from behind. To show Sid's face, we need a different photo or clip.
+- **The middle junior can't be cropped out.** A junior in navy RRA kit stands between Sid and Mitch. His head sits at about x 1000–1300, y 1340–1540 of the full frame, level with Sid's chin. He stays in frame in any landscape head-to-chest crop that holds both men. He looks at the lens from about frame 11 (8.38 s) to frame 30 (9.1 s). Before that he faces camera-left.
+- **A second junior** is partly visible behind Mitch's right shoulder, at the right edge (x about 1950–2160). Around 8.6–8.8 s he also glances toward the lens.
+
+| Rank | File | Frame / time | Sid | Mitch | Middle junior (between them) | Second junior (behind Mitch, right edge) |
+|---|---|---|---|---|---|---|
+| 1 (top pick) | `mitch-sid-01.jpg` | f19 @ 8.71 s | Sharpest useful view (Lap 294): rear three-quarter, glasses lens edge, hand-at-chin listening gesture | Sharp enough (Lap 40), mouth closed, natural expression | Centre background, behind and between them; **looking at the lens** | Partly visible at the right edge, turned toward the camera |
+| 2 | `mitch-sid-02.jpg` | f18 @ 8.67 s | Lap 291, almost the same as #1 | Lap 64 (sharpest Mitch), mouth slightly open | Centre background; **looking at the lens** | Right edge, toward the camera |
+| 3 | `mitch-sid-03.jpg` | f17 @ 8.63 s | Lap 340: the most cheek and lens on show, so the most of Sid's face | Lap 61, mouth open mid-word (less flattering) | Centre background; **looking at the lens** | Right edge, looking toward the camera / camera-left |
+| 4 | `mitch-sid-04.jpg` | f10 @ 8.34 s | Head cut by the left edge; least of Sid (Lap 226) | Soft (Lap 26), mouth closed | Centre background; **looking away, to camera-left** | Only body and shoulder visible; face not identifiable |
+
+**Recommendation.** For the most of Sid, use #1 (or #3 if Mitch's open mouth is acceptable). It is the only frame that meets the "no junior looking at the lens" rule, but it gives up nearly all of Sid's face. No frame in this clip satisfies all three priorities together.
+
+Contact sheet: `mitch-sid-contact.jpg`.
