@@ -94,10 +94,12 @@ export const earlyBirdLive = (now = new Date()) => new Date(now).getTime() <= t(
 const laterDates = (now) => INSTALMENT_DATES.filter((d) => t(d) - new Date(now).getTime() > 3 * 24 * 60 * 60 * 1000);
 
 // The plans a family can choose right now, each with its full schedule (cents).
-// schedule[0] is "today"; later entries carry the ISO time Stripe charges them. The equal
-// monthly amount (a Stripe subscription, so every month is the same) is rounded UP to the cent
-// and the deposit takes the difference, so the total is exact and the deposit is never more
-// than $500 (we advertise "for $500"): e.g. $499.96 today, then 6 x $440.84.
+// schedule[0] is "today"; later entries carry the ISO time Stripe charges them. The deposit is
+// exactly $500 (we advertise "for $500"; Andy, 15 Dec 2026, wanted every surface to match the
+// charge). The monthly amount is rounded down to the cent and the leftover cents (at most 5) go
+// on the FIRST monthly payment, so the total is exact: e.g. $500 today, $440.85 on 1 Jan, then
+// 5 x $440.83. Stripe: the subscription is the base amount; the webhook adds the leftover cents
+// to its first invoice (api/_lib/eliteProgram.js, first_extra_cents).
 export const plansFor = (now = new Date(), { member = false } = {}) => {
     if (!isOpen(now)) return [];
     const memberRate = memberRateLive(member, now);
@@ -107,11 +109,12 @@ export const plansFor = (now = new Date(), { member = false } = {}) => {
     if (dates.length) {
         const totalCents = cents(price + INSTALMENT_EXTRA);
         const rest = totalCents - cents(DEPOSIT);
-        const each = Math.ceil(rest / dates.length);
-        const deposit = totalCents - each * dates.length;
+        const each = Math.floor(rest / dates.length);
+        const first = each + (rest - each * dates.length);
+        const deposit = cents(DEPOSIT);
         plans.push({
             id: 'instalments', label: PLAN_LABELS.instalments, totalCents,
-            schedule: [{ due: null, cents: deposit }, ...dates.map((due) => ({ due, cents: each }))],
+            schedule: [{ due: null, cents: deposit }, ...dates.map((due, i) => ({ due, cents: i === 0 ? first : each }))],
             freeKit: false, memberRate,
         });
     }
@@ -133,9 +136,13 @@ export const shortDue = (iso) =>
 export const instalmentLine = (plan) => {
     const later = plan.schedule.slice(1);
     if (!later.length) return '';
-    return later.length === 1
-        ? `then ${money(later[0].cents)} on ${dueLabel(later[0].due)}`
-        : `then ${later.length} monthly payments of ${money(later[0].cents)}, ${shortDue(later[0].due)} to ${shortDue(later[later.length - 1].due)}`;
+    if (later.length === 1) return `then ${money(later[0].cents)} on ${dueLabel(later[0].due)}`;
+    const last = later[later.length - 1];
+    const range = `${shortDue(later[0].due)} to ${shortDue(last.due)}`;
+    // Leftover cents sit on the first payment: "then 6 monthly payments of $440.83 (the first $440.85), 1 Jan to 1 Jun"
+    return later[0].cents === last.cents
+        ? `then ${later.length} monthly payments of ${money(last.cents)}, ${range}`
+        : `then ${later.length} monthly payments of ${money(last.cents)} (the first ${money(later[0].cents)}), ${range}`;
 };
 
 // Participants choose any of the three venues (Andy, 4 Dec 2026: "a person can select any venue

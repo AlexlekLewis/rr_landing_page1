@@ -15,15 +15,16 @@ describe('Elite Program 2027 plans (Andy, 4 Dec 2026)', () => {
         expect(full.freeKit).toBe(true);
     });
 
-    it('instalments: $500 deposit (never more), then equal monthly payments, last one 1 June 2027, totals exact', () => {
+    it('instalments: exactly $500 deposit, then equal monthly payments, last one 1 June 2027, totals exact', () => {
         for (const now of ['2026-12-05', '2026-12-30', '2027-02-10', '2027-04-10']) {
             const p = planFor('instalments', new Date(`${now}T00:00:00Z`))!;
             expect(p.totalCents).toBe((PRICE + INSTALMENT_EXTRA) * 100);
             expect(sum(p)).toBe(p.totalCents);
-            expect(p.schedule[0].cents).toBeLessThanOrEqual(DEPOSIT * 100);
-            expect(p.schedule[0].cents).toBeGreaterThan(DEPOSIT * 100 - p.schedule.length);
+            expect(p.schedule[0].cents).toBe(DEPOSIT * 100);
             const later = p.schedule.slice(1);
-            expect(new Set(later.map((s) => s.cents)).size).toBe(1);
+            expect(new Set(later.slice(1).map((s) => s.cents)).size).toBeLessThanOrEqual(1);
+            expect(later[0].cents - later[later.length - 1].cents).toBeGreaterThanOrEqual(0);
+            expect(later[0].cents - later[later.length - 1].cents).toBeLessThan(later.length);
             expect(later[later.length - 1].due).toBe(INSTALMENT_DATES[INSTALMENT_DATES.length - 1]);
         }
         expect(planFor('instalments', new Date('2026-12-05T00:00:00Z'))!.schedule).toHaveLength(7); // deposit + Jan..Jun
@@ -119,9 +120,10 @@ describe('Elite Program 2027 server checks', () => {
             plan, kitLines: [{ name: 'Royals Academy training shirt', size: '28', cents: 2995 }], base: 'https://rramelbourne.com',
         });
         expect(s.mode).toBe('subscription');
-        expect(s.line_items.map((l) => l.price_data.unit_amount)).toEqual([49996, 2995, 44084]);
+        expect(s.line_items.map((l) => l.price_data.unit_amount)).toEqual([50000, 2995, 44083]);
         expect(s.subscription_data.trial_end).toBe(Math.floor(new Date('2027-01-01T09:00:00+11:00').getTime() / 1000));
         expect(s.subscription_data.metadata.last_due).toBe('2027-06-01T09:00:00+10:00');
+        expect(s.subscription_data.metadata.first_extra_cents).toBe('2'); // $440.85 on 1 Jan, then 5 x $440.83
         expect(s.success_url).toContain('/elite-royals/confirmed?session_id={CHECKOUT_SESSION_ID}&b=b1');
     });
 
