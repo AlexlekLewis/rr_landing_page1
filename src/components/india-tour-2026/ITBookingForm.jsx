@@ -112,6 +112,7 @@ const ITBookingForm = ({ onTrack }) => {
     // For the daily report: who starts the form, and who presses pay (api/hpc-camp-daily-report.js).
     const started = useRef(false);
     const track = (type, data) => { try { onTrack?.(type, { form: 'hpc-camp-2027', ...data }); } catch { /* never blocks */ } };
+    // Counted when someone goes into a field, not when a thumb scrolls past the form on a phone.
     const onFirstTouch = () => { if (!started.current) { started.current = true; track('form_start'); } };
     const [f, setF] = useState(EMPTY);
     const [kit, setKit] = useState(EMPTY_KIT);
@@ -338,13 +339,13 @@ const ITBookingForm = ({ onTrack }) => {
                     </p>
                 )}
 
-                <form onSubmit={submit} onFocusCapture={onFirstTouch} onPointerDownCapture={onFirstTouch} noValidate className="bg-white rounded-2xl p-3 sm:p-6 md:p-8 space-y-3" data-booking-form>
+                <form onSubmit={submit} onFocusCapture={onFirstTouch} noValidate className="bg-white rounded-2xl p-3 sm:p-6 md:p-8 space-y-3" data-booking-form>
                     {/* 1. Player (and member pricing) */}
                     <Step {...stepProps('player', 1, 'The player')}>
                         <div className="space-y-4">
                             <Field id="hpc-player" title="Player’s full name" value={f.player_name} onChange={set('player_name')} error={errors.player_name} placeholder="First and last name" autoComplete="off" hint="Spelt exactly as in the player portal, so we can check member pricing." />
                             <div data-error={!!errors.player_dob}>
-                                <DateOfBirthInput value={f.player_dob} onChange={set('player_dob')} required />
+                                <DateOfBirthInput value={f.player_dob} onChange={set('player_dob')} required maxYear={new Date(TOUR_START).getFullYear() - MIN_AGE} />
                                 {age !== null && age >= MIN_AGE && <p className={helper}>{age} on 27 March 2027.</p>}
                                 <Err>{errors.player_dob}</Err>
                             </div>

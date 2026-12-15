@@ -80,11 +80,27 @@ const StoryPage = () => {
                                         <span className="font-black text-rr-dark">From {story.source.name}.</span> {story.source.note}
                                     </p>
                                 )}
-                                {story.cta && (
+                                {story.cta ? (
                                     <a href={story.cta.href} data-cta={`news-story-cta-${story.id}`}
                                         className="mt-8 inline-flex items-center gap-2 bg-rr-pink hover:bg-rr-light-pink text-white font-black uppercase tracking-widest text-xs md:text-sm rounded-full px-6 py-3.5 transition-colors">
                                         {story.cta.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
                                     </a>
+                                ) : (
+                                    // Readers finish the stories but had nowhere to go next (daily report, 15 Dec 2026).
+                                    <div className="mt-8 rounded-2xl bg-rr-dark px-6 py-6 text-white" data-story-next>
+                                        <p className="text-lg font-black uppercase tracking-tight">Train the Royals way</p>
+                                        <p className="mt-1 text-sm text-white/75">Junior coaching, squads, private coaching and tours, across Melbourne.</p>
+                                        <div className="mt-4 flex flex-col sm:flex-row gap-3">
+                                            <a href="/programs" data-cta="news-story-programs"
+                                                className="inline-flex items-center justify-center gap-2 bg-rr-pink hover:bg-rr-light-pink text-white font-black uppercase tracking-widest text-xs md:text-sm rounded-full px-6 py-3.5 transition-colors">
+                                                See our programs <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                                            </a>
+                                            <a href="/tours" data-cta="news-story-tours"
+                                                className="inline-flex items-center justify-center gap-2 border border-white/35 hover:border-rr-pink text-white font-black uppercase tracking-widest text-xs md:text-sm rounded-full px-6 py-3.5 transition-colors">
+                                                Camp in India 2027
+                                            </a>
+                                        </div>
+                                    </div>
                                 )}
                                 <div className="mt-10 border-t border-slate-200 pt-6">
                                     <p className="mb-3 text-[11px] font-black uppercase tracking-[0.16em] text-rr-charcoal/60">Share this story</p>

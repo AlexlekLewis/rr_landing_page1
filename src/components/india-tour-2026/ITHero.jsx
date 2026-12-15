@@ -1,3 +1,4 @@
+import { Phone } from 'lucide-react';
 import React from 'react';
 import { motion } from 'framer-motion';
 import heroTeamTalk from '../../assets/india-tour-2026/hero-team-talk.webp';
@@ -198,9 +199,10 @@ const ITHero = ({ copy }) => {
                     {!closed && callBookingOpen() && <a
                         href={CALL_ROUTE}
                         data-cta="hero-call"
-                        className="inline-flex items-center justify-center gap-2 text-white/85 hover:text-white text-sm font-bold underline decoration-rr-pink decoration-2 underline-offset-4 py-1 sm:px-2"
+                        className="inline-flex items-center justify-center gap-2 text-white border border-white/35 hover:border-rr-pink rounded-full px-6 py-4 font-bold uppercase tracking-widest text-sm transition-colors w-full sm:w-auto"
                     >
-                        Or book a 15-minute call with Andy
+                        <Phone className="w-4 h-4 text-rr-pink" aria-hidden="true" />
+                        Book a free call with Andy
                     </a>}
 
                     {/* The official camp document. Size is stated up front — it is a big

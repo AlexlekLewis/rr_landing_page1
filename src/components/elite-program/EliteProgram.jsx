@@ -41,8 +41,9 @@ const LION = '/assets/rr-rampant-lion-white.png';
 
 const toForm = () => document.getElementById('register-pay')?.scrollIntoView({ behavior: 'smooth' });
 
-const Btn = ({ children, className = '', ...p }) => (
-    <button type="button" data-cta onClick={toForm} {...p}
+// Each button names itself for the click report (a bare data-cta logged as "true").
+const Btn = ({ children, className = '', cta = 'register', ...p }) => (
+    <button type="button" data-cta={cta} onClick={toForm} {...p}
         className={`inline-flex items-center justify-center rounded-full bg-rr-pink px-8 py-4 text-sm font-black uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-rr-pink ${className}`}>
         {children}
     </button>
@@ -68,7 +69,7 @@ const EarlyBirdBar = () => {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 py-3 text-center">
             <span className="rounded bg-amber-300 px-2 py-0.5 text-[11px] font-black uppercase tracking-widest text-rr-dark">{member ? MEMBER_LABEL : OFFER.badge}</span>
             <span className="text-sm font-bold text-white">{member ? `${centsMoney(MEMBER_PRICE * 100)} for Royals Academy members until ${OFFER.deadlineLabel}. Then ${centsMoney(PRICE * 100)}.` : `2027 at 2026 prices until ${OFFER.deadlineLabel}.`}<Tbc /></span>
-            <button type="button" data-cta onClick={toForm} className="text-sm font-black uppercase tracking-widest text-rr-light-pink underline underline-offset-4 hover:text-white">{CTA}</button>
+            <button type="button" data-cta="early-bird-bar" onClick={toForm} className="text-sm font-black uppercase tracking-widest text-rr-light-pink underline underline-offset-4 hover:text-white">{CTA}</button>
         </div>
     </div>
     ) : null;
@@ -77,7 +78,7 @@ const EarlyBirdBar = () => {
 // The call to action that closes every section.
 const SectionCta = ({ className = '', center = false }) => (
     <div className={`mt-12 flex flex-wrap items-center gap-4 ${center ? 'justify-center' : ''} ${className}`}>
-        <Btn>{CTA}</Btn>
+        <Btn cta="section-register">{CTA}</Btn>
         <OfferBadge />
     </div>
 );
@@ -86,7 +87,7 @@ const SectionCta = ({ className = '', center = false }) => (
 const Hero = () => (
     <div className="pt-20 md:pt-28">
         <EarlyBirdBar />
-        <PromoCarousel slides={PROMO_SLIDES} renderCta={() => <Btn>{CTA}</Btn>} renderBadge={() => <OfferBadge />} />
+        <PromoCarousel slides={PROMO_SLIDES} renderCta={() => <Btn cta="promo-register">{CTA}</Btn>} renderBadge={() => <OfferBadge />} />
     </div>
 );
 
@@ -592,7 +593,7 @@ const Price = () => {
                 <p className="mt-3 text-xs font-medium leading-relaxed text-white/70" data-member-definition>
                     <b className="text-white/85">Who is a member?</b> {MEMBER_DEFINITION} Member early bird {centsMoney(MEMBER_PRICE * 100)} until {OFFER.deadlineLabel}; then {centsMoney(PRICE * 100)}.
                 </p>
-                <Btn className="mt-7 w-full">{CTA}</Btn>
+                <Btn cta="offer-register" className="mt-7 w-full">{CTA}</Btn>
             </div>
         </div>
     </section>
@@ -633,7 +634,7 @@ const Final = () => (
                 {PROGRAM.start}. {PROGRAM.weeks} weeks.
                 {offerLive() && <> {OFFER.badge} until {OFFER.deadlineLabel}.<Tbc /></>}
             </p>
-            <Btn className="mt-9">{CTA}</Btn>
+            <Btn cta="final-register" className="mt-9">{CTA}</Btn>
             <p className="mt-12 text-lg font-bold text-white">&ldquo;{FINAL.signoff}&rdquo;</p>
             <p className="mt-2 text-xs font-black uppercase tracking-widest text-rr-light-pink">{FINAL.signoffBy}</p>
         </div>
