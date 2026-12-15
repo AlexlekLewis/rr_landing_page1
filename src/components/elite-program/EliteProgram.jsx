@@ -59,7 +59,7 @@ const OfferBadge = ({ dark = false }) => (offerLive() ? (
     </span>
 ) : null);
 
-// $500 SECURES YOUR SPOT (Andy, 15 Dec 2026: "if people see $500 ... that's gold"). A stamp on
+// $499 SECURES YOUR SPOT (Andy, 15 Dec 2026: "if people see $500 ... that's gold"). A stamp on
 // every hero slide, every button (the bar's included), and the instalment plan below.
 // Shown while the instalment plan is open (it closes with bookings, 12 April 2027).
 const depositOpen = () => Boolean(planFor('instalments'));
@@ -563,7 +563,7 @@ const Price = () => {
                 {offerLive() ? (
                     <>
                         <H2 className="mt-4">{OFFER.headline[0]} <span className="text-rr-pink">{OFFER.headline[1]}</span></H2>
-                        <p className="mt-5 max-w-md text-base font-semibold leading-relaxed text-white/90">{memberLive ? `${MEMBER_LABEL}: ${centsMoney(MEMBER_PRICE * 100)} for current and previous Royals Academy participants, then ${centsMoney(PRICE * 100)}. Secure your spot for $500 today and pay the rest monthly up to June, or pay in full and get a free cap, training shirt and shorts.` : OFFER.body}</p>
+                        <p className="mt-5 max-w-md text-base font-semibold leading-relaxed text-white/90">{memberLive ? `${MEMBER_LABEL}: ${centsMoney(MEMBER_PRICE * 100)} for current and previous Royals Academy participants, then ${centsMoney(PRICE * 100)}. Secure your spot for $499 today and pay the rest monthly up to June, or pay in full and get a free cap, training shirt and shorts.` : OFFER.body}</p>
                         <p className="mt-4 text-sm font-black uppercase tracking-widest text-white">{memberLive ? MEMBER_LABEL : 'Early bird offer'} ends {OFFER.deadlineLabel}</p>
                     </>
                 ) : <H2 className="mt-4">One price. Everything in it.</H2>}

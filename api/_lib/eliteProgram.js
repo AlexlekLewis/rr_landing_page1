@@ -85,7 +85,7 @@ export function buildStripeSession({ booking, plan, kitLines, base, attribution 
     // Later payments: a monthly subscription that starts (trial ends) on the first instalment
     // date and is ended by the webhook straight after the last one (cancel_at).
     // The subscription charges the base amount; leftover cents on the first payment are added
-    // to its first invoice by the webhook (first_extra_cents), so the deposit stays exactly $500.
+    // to its first invoice by the webhook (first_extra_cents), so the deposit stays exactly $499.
     const each = later[later.length - 1].cents;
     const firstExtra = later[0].cents - each;
     return {
@@ -135,7 +135,7 @@ export async function handleElitePaid(sb, stripe, session) {
             });
         }
         // Leftover cents (at most 5) go on the first monthly payment, so the deposit is exactly
-        // $500 and the total exact. Added once: the flag stops a webhook retry adding it twice.
+        // $499 and the total exact. Added once: the flag stops a webhook retry adding it twice.
         const extra = Number(sub.metadata?.first_extra_cents || 0);
         if (extra > 0 && !sub.metadata?.first_extra_added) {
             await stripe.invoiceItems.create({

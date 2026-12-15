@@ -52,7 +52,7 @@ export const PROGRAM = {
 
 // Every button on the page (Andy, 15 Dec 2026: "secure your spot for as little as $500 ... that's gold").
 // Was 'Secure your place now', the film's end card; the film itself is unchanged.
-export const CTA = 'Secure your spot for $500';
+export const CTA = 'Secure your spot for $499';
 
 // Venues: only ones Andy has confirmed may be listed publicly.
 
@@ -66,7 +66,7 @@ export const OFFER = {
     live: true,
     badge: 'Early bird offer',
     headline: ['2026 set the standard.', '2027 will be our biggest program yet.'],
-    body: 'Secure your spot for $500 today and pay the rest monthly up to June. Or pay in full and get a free cap, training shirt and shorts. Early bird offer: the 2026 price of $2,995, held for 2027.',
+    body: 'Secure your spot for $499 today and pay the rest monthly up to June. Or pay in full and get a free cap, training shirt and shorts. Early bird offer: the 2026 price of $2,995, held for 2027.',
     deadline: '2026-12-31T23:59:00+11:00', // EARLY_BIRD_ENDS in src/lib/eliteProgram2027.js
     deadlineLabel: 'midnight, Thursday 31 December 2026',
     deadlineShort: '31 Dec',
@@ -411,7 +411,7 @@ export const FAQS = [
     { q: 'How much is it, and what is the early bird offer?', a: 'The early bird offer holds the 2026 price of $2,995 incl. GST for the 2027 program. Pay in full and the participant also gets a free Royals Academy cap, training shirt and training shorts.' },
     { q: 'Is there a price for Royals Academy members?', a: 'Yes. Current and previous Royals Academy participants pay the member early bird price of $2,599 incl. GST ($54.15 an hour) until midnight on Thursday 31 December 2026, then $2,995. Book through the members’ link we sent you, or text us and we’ll send it. A member is a player who is enrolled in, or has previously taken part in, a paid Royals Academy program (the Elite Program, Power Game, Performance Squads, Junior Royals, Spin Club, a holiday program or private coaching). The member price is for that player only. At sign-up you tell us which program they did, and we check it.' },
     { q: 'What does it work out to per hour?', a: 'The program is 12 weeks of 4 hours of coaching a week: 48 hours. At $2,995 that is $62.40 an hour, and $54.15 an hour at the member early bird price.' },
-    { q: 'Can I secure a spot for $500?', a: 'Yes. Pay a $500 deposit today, then the rest in equal monthly payments on the 1st of each month, with the last one on 1 June 2027. Paying by instalments costs $150 more ($3,145 incl. GST in total). The payments come off the card you book with, automatically, and stop after the last one.' },
+    { q: 'Can I secure a spot for $499?', a: 'Yes. Pay a $499 deposit today, then the rest in equal monthly payments on the 1st of each month, with the last one on 1 June 2027. Paying by instalments costs $150 more ($3,145 incl. GST in total). The payments come off the card you book with, automatically, and stop after the last one.' },
     { q: 'Who is the Elite Program for?', a: 'Participants aged 10 to 25 who meet the program’s playing standard and want to become modern all-format players. Participants 18 and over book for themselves; under 18, a parent or guardian books.' },
     { q: 'What is the playing standard?', a: 'The minimum playing standard is VMCU / Country representative cricket or higher, or senior club cricket at Premier, Sub-District or association 2nd XI level and up. At sign-up each participant nominates where they have played, and our coaching team reviews every participant against this benchmark. If a participant isn’t yet at this standard, we reserve the right to recommend a more suitable Royals program, or, if they’d prefer not to continue, to refund the program fee less a $50 administration fee.' },
     { q: 'Where and when is it?', a: 'The program runs for 12 weeks from Tuesday 13 April 2027. Each week is one weeknight and one weekend session. In the West, at M9 Sports Centre in Ravenhall, sessions run on Monday and Wednesday nights, Saturdays and Sundays. At Mickleham Indoor Sports Centre they run on Tuesday and Thursday nights, with the weekend session at Ravenhall or Hallam. At Elite Cricket Centre in Hallam they run on Tuesday and Thursday nights from 5:30 to 9:30pm, and Saturday and Sunday afternoons from 2 to 6pm. When you book, choose your preferred weeknight and weekend session. Preferences are subject to final availability: the RRA Melbourne team will endeavour to give you your preferred time, and we will confirm your sessions before the program starts.' },
