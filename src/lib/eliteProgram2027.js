@@ -10,7 +10,7 @@
 //    hat, a free shirt, and free shorts."
 //
 //   Pay in full:  $2,995 today, plus a free cap, training shirt and training shorts.
-//   Instalments:  $500 deposit today (Andy, 15 Dec 2026; was $1,000), then the rest of $2,995 + INSTALMENT_EXTRA in equal
+//   Instalments:  $499 deposit today (Andy, 15 Dec 2026; was $1,000), then the rest of $2,995 + INSTALMENT_EXTRA in equal
 //                 monthly payments on the 1st of each month, last one 1 June 2027.
 //                 Training shirt rule (CLAUDE.md) applies: $29.95 if they don't have one.
 //
@@ -47,10 +47,10 @@ export const MEMBER_LABEL = 'Member early bird';
 export const MEMBER_DEFINITION = 'A Royals Academy member is a player who is enrolled in, or has previously taken part in, a paid Rajasthan Royals Academy Melbourne program: the Elite Program, Power Game, Performance Squads, Junior Royals, Spin Club, a holiday program or private coaching. The member price is for that player only. We check the program named at sign-up; if we can’t confirm it, we’ll contact you before the program starts.';
 export const memberRateLive = (member, now = new Date()) => Boolean(member) && earlyBirdLive(now);
 export const priceFor = (member, now = new Date()) => (memberRateLive(member, now) ? MEMBER_PRICE : PRICE);
-// DEPOSIT (Andy, 15 Dec 2026: "secure your spot for as little as $500 ... a cool thing that we
+// DEPOSIT (Andy, 15 Dec 2026: "secure your spot for as little as $499 ... a cool thing that we
 // do ... put around so we can actually promote it"). Was $1,000.
-export const DEPOSIT = 500;
-export const DEPOSIT_PROMO = 'Secure your spot for $500';
+export const DEPOSIT = 499; // Andy, 15 Dec 2026: "I wanted $499" (briefly $500; same as the HPC camp)
+export const DEPOSIT_PROMO = 'Secure your spot for $499';
 export const INSTALMENT_EXTRA = 150; // default until Andy sets it (see above)
 export const TRAINING_SHIRT_CENTS = 2995; // UNIFORM_CATALOG.shirt, api/_lib/uniformPricing.js
 
@@ -95,10 +95,10 @@ const laterDates = (now) => INSTALMENT_DATES.filter((d) => t(d) - new Date(now).
 
 // The plans a family can choose right now, each with its full schedule (cents).
 // schedule[0] is "today"; later entries carry the ISO time Stripe charges them. The deposit is
-// exactly $500 (we advertise "for $500"; Andy, 15 Dec 2026, wanted every surface to match the
+// exactly $499 (we advertise "for $499"; Andy, 15 Dec 2026, wanted every surface to match the
 // charge). The monthly amount is rounded down to the cent and the leftover cents (at most 5) go
-// on the FIRST monthly payment, so the total is exact: e.g. $500 today, $440.85 on 1 Jan, then
-// 5 x $440.83. Stripe: the subscription is the base amount; the webhook adds the leftover cents
+// on the FIRST monthly payment, so the total is exact: e.g. a booking in
+// January: $499 today, then 5 x $529.20. (In December it divides evenly: $499, then 6 x $441.) Stripe: the subscription is the base amount; the webhook adds the leftover cents
 // to its first invoice (api/_lib/eliteProgram.js, first_extra_cents).
 export const plansFor = (now = new Date(), { member = false } = {}) => {
     if (!isOpen(now)) return [];
