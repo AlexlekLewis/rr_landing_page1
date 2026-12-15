@@ -6,8 +6,8 @@ import Navbar from '../Navbar';
 import Footer from '../Footer';
 import { getAttribution } from '../../lib/attribution';
 import { track as pixel } from '../../lib/metaPixel';
-import { validateCallBooking, fmtCallLong, CALL_MAX, CALLER } from '../../lib/hpcCallBooking';
-import { AGE_BANDS, openSessions, fmtSessionLabel } from '../../lib/hpcInfoNight';
+import { validateCallBooking, fmtCallLong, CALL_MAX, CALLER, programOf } from '../../lib/hpcCallBooking';
+import { openSessions, fmtSessionLabel } from '../../lib/hpcInfoNight';
 import { SMS_NUMBER, SMS_DISPLAY } from '../../lib/academyContact';
 
 // /tours/call: "Book a 15-minute call with Andy" (Andy, 10 Dec 2026).
@@ -33,9 +33,13 @@ const Field = ({ id, title, value, onChange, error, optional, ...rest }) => (
 
 const EMPTY = { slot_start: '', name: '', email: '', mobile: '', player_name: '', player_age_band: '', question: '', consent_call: false, website: '' };
 
-const ITCallPage = () => {
-    const { trackEvent } = usePageAnalytics('/tours/call', { sections: ['hero', 'book', 'join'] });
-    const nextNight = openSessions()[0];
+// program 'elite' = /elite-royals/call (Andy, 16 Dec 2026: "secure now or book a call"). Same
+// times and the same 3-a-day diary as the camp calls; only the words and buttons change.
+const ITCallPage = ({ program = 'hpc' }) => {
+    const pr = programOf(program);
+    const elite = pr.key === 'elite';
+    const { trackEvent } = usePageAnalytics(pr.route, { sections: ['hero', 'book', 'join'] });
+    const nextNight = elite ? null : openSessions()[0];
     const [days, setDays] = useState(null);
     const [loadErr, setLoadErr] = useState('');
     const [dayIdx, setDayIdx] = useState(0);
@@ -83,7 +87,7 @@ const ITCallPage = () => {
             return;
         }
         setBusy(true);
-        trackEvent('form_submit', { form: 'hpc-call', slot: f.slot_start });
+        trackEvent('form_submit', { form: `${pr.key}-call`, slot: f.slot_start });
         try {
             const a = getAttribution();
             const r = await fetch('/api/hpc-call-book', {
@@ -91,6 +95,7 @@ const ITCallPage = () => {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     ...f,
+                    program: pr.key,
                     page_referrer: document.referrer || null,
                     attribution: { utm_source: a.utm_source, utm_medium: a.utm_medium, utm_campaign: a.utm_campaign, utm_content: a.utm_content, utm_term: a.utm_term, fbclid: a.fbclid, fbc: a.fbc, fbp: a.fbp },
                 }),
@@ -112,7 +117,7 @@ const ITCallPage = () => {
             }
             if (!leadSent.current) {
                 leadSent.current = true;
-                pixel('Lead', { content_name: 'HPC Camp 2027 call with Andy', content_category: 'hpc-call' }, { eventID: `call-${j.id}` });
+                pixel('Lead', { content_name: `${pr.name} call with Andy`, content_category: `${pr.key}-call` }, { eventID: `call-${j.id}` });
             }
             setDone({ id: j.id, slot_start: j.slot_start });
             setBusy(false);
@@ -125,7 +130,9 @@ const ITCallPage = () => {
 
     return (
         <div className="min-h-screen bg-white text-rr-dark font-sans flex flex-col selection:bg-rr-pink selection:text-white relative">
-            <Navbar variant="india-tour" navLinksOverride={[]} ctaLabelOverride="FREE INFO NIGHT" ctaTargetOverride="join" />
+            {elite
+                ? <Navbar variant="performance-squads" navLinksOverride={[]} ctaLabelOverride="SECURE YOUR SPOT" ctaTargetOverride="join" />
+                : <Navbar variant="india-tour" navLinksOverride={[]} ctaLabelOverride="FREE INFO NIGHT" ctaTargetOverride="join" />}
             <main className="flex-1 w-full overflow-hidden pb-28 md:pb-0">
                 {/* Hero */}
                 <section id="hero" className="relative overflow-hidden bg-rr-dark">
@@ -149,7 +156,7 @@ const ITCallPage = () => {
                             <img src="/assets/coaches/andy-crook-leader-v3.jpg" alt={CALLER.name} width="64" height="64"
                                 className="w-16 h-16 rounded-full object-cover object-top border-2 border-rr-pink/70 shrink-0" />
                             <p className="text-[15px] md:text-lg text-white/85 font-medium leading-snug">
-                                Pick a time and <span className="text-white font-black">{CALLER.name}</span>, {CALLER.role}, will call you for 15 minutes about the Rajasthan Royals High Performance Centre Camp 2027.
+                                Pick a time and <span className="text-white font-black">{CALLER.name}</span>, {CALLER.role}, will call you for 15 minutes about {pr.about}.
                             </p>
                         </motion.div>
                     </div>
@@ -183,7 +190,7 @@ const ITCallPage = () => {
                                         {days && !anyFree && (
                                             <div className="mt-5 rounded-2xl bg-slate-50 border border-slate-200 p-5 text-center">
                                                 <p className="font-black text-rr-dark">All call times are taken for now.</p>
-                                                <p className="mt-1 text-sm text-rr-charcoal/80 font-medium">Text us on <a href={`sms:${SMS_NUMBER}`} className="text-rr-pink font-bold">{SMS_DISPLAY}</a> and we’ll find you a time, or join a free info night below.</p>
+                                                <p className="mt-1 text-sm text-rr-charcoal/80 font-medium">Text us on <a href={`sms:${SMS_NUMBER}`} className="text-rr-pink font-bold">{SMS_DISPLAY}</a> and we’ll find you a time{elite ? '.' : ', or join a free info night below.'}</p>
                                             </div>
                                         )}
 
@@ -244,7 +251,7 @@ const ITCallPage = () => {
                                                     <div>
                                                         <p className={label}>Player’s age <Optional /></p>
                                                         <div className="grid grid-cols-3 gap-2">
-                                                            {AGE_BANDS.map((a) => {
+                                                            {pr.ageBands.map((a) => {
                                                                 const on = f.player_age_band === a.value;
                                                                 return (
                                                                     <button key={a.value} type="button" aria-pressed={on} onClick={() => set('player_age_band')(on ? '' : a.value)}
@@ -267,11 +274,11 @@ const ITCallPage = () => {
                                                     <div data-error={!!errors.consent_call} className="pt-2">
                                                         <label className="flex items-start gap-3 cursor-pointer">
                                                             <input type="checkbox" className="mt-0.5 w-5 h-5 accent-rr-pink shrink-0" checked={f.consent_call} onChange={(e) => set('consent_call')(e.target.checked)} />
-                                                            <span className="text-sm text-rr-charcoal font-medium leading-relaxed">I’m happy for Andy to call me at this time, and to receive emails about the camp. <span className="text-rr-pink">*</span></span>
+                                                            <span className="text-sm text-rr-charcoal font-medium leading-relaxed">I’m happy for Andy to call me at this time, and to receive emails about {elite ? 'the Elite Program' : 'the camp'}. <span className="text-rr-pink">*</span></span>
                                                         </label>
                                                         <Err>{errors.consent_call}</Err>
                                                         <p className="text-xs text-rr-charcoal/60 font-medium mt-2 leading-relaxed">
-                                                            We use your details only to arrange your call and send you information about the camp. See our{' '}
+                                                            We use your details only to arrange your call and send you information about {elite ? 'the Elite Program' : 'the camp'}. See our{' '}
                                                             <a href="/privacy-policy" target="_blank" rel="noreferrer" className="text-rr-pink font-bold hover:underline">Privacy Policy</a>.
                                                         </p>
                                                     </div>
@@ -307,29 +314,36 @@ const ITCallPage = () => {
                                 <span className="mt-4 inline-flex items-center gap-2 bg-rr-pink text-white font-black uppercase tracking-widest text-xs px-5 py-3 rounded-full">Save my free place →</span>
                             </a>
                         )}
-                        <a href="/tours#register" data-cta="call-page-secure-place"
-                            className="group rounded-3xl border-2 border-slate-200 hover:border-rr-pink p-6 transition-colors">
+                        <a href={pr.secure} data-cta="call-page-secure-place"
+                            className={`group rounded-3xl border-2 border-slate-200 hover:border-rr-pink p-6 transition-colors ${elite ? 'sm:col-span-2' : ''}`}>
                             <p className="text-[11px] font-black text-rr-pink uppercase tracking-[0.25em]">Ready now?</p>
-                            <p className="mt-2 text-xl font-black text-rr-dark uppercase tracking-tight leading-tight">Secure your place</p>
-                            <p className="mt-2 text-sm text-rr-charcoal/80 font-medium">Nagpur, 27 March – 10 April 2027. Payment plans available.</p>
+                            <p className="mt-2 text-xl font-black text-rr-dark uppercase tracking-tight leading-tight">{elite ? 'Secure your spot for $499' : 'Secure your place'}</p>
+                            <p className="mt-2 text-sm text-rr-charcoal/80 font-medium">{elite ? 'Early bird: the 2026 price of $2,995, held for 2027, until midnight 31 December. Pay the rest monthly up to June.' : 'Nagpur, 27 March – 10 April 2027. Payment plans available.'}</p>
                             <span className="mt-4 inline-flex items-center gap-2 border-2 border-rr-dark text-rr-dark font-black uppercase tracking-widest text-xs px-5 py-3 rounded-full group-hover:border-rr-pink group-hover:text-rr-pink transition-colors">Book now →</span>
                         </a>
                         <p className="sm:col-span-2 text-center text-sm text-rr-charcoal/70 font-medium flex items-center justify-center gap-2">
                             <MessageSquare className="w-4 h-4 text-rr-pink" /> Rather text? <a href={`sms:${SMS_NUMBER}`} className="text-rr-pink font-bold">{SMS_DISPLAY}</a>
                         </p>
-                        <a href="/tours" className="sm:col-span-2 inline-flex items-center justify-center gap-2 text-sm font-bold text-rr-charcoal/70 hover:text-rr-pink"><ArrowLeft className="w-4 h-4" /> See the camp</a>
+                        <a href={pr.page} className="sm:col-span-2 inline-flex items-center justify-center gap-2 text-sm font-bold text-rr-charcoal/70 hover:text-rr-pink"><ArrowLeft className="w-4 h-4" /> {elite ? 'See the Elite Program' : 'See the camp'}</a>
                     </div>
                 </section>
             </main>
-            <p className="bg-white py-5 px-6 text-center text-xs text-rr-charcoal/60 font-medium">Tour operated by Whitewall Sport Tours.</p>
+            {!elite && <p className="bg-white py-5 px-6 text-center text-xs text-rr-charcoal/60 font-medium">Tour operated by Whitewall Sport Tours.</p>}
 
             {/* Phones: join buttons always on screen */}
+            {elite ? (
+            <div className="md:hidden fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 bg-rr-dark/95 backdrop-blur border-t border-white/10" data-call-sticky>
+                <a href={pr.secure} data-cta="call-sticky-secure"
+                    className="block text-center bg-rr-pink active:bg-rr-light-pink text-white font-black uppercase tracking-wider text-[13px] px-3 py-3.5 rounded-full">Secure your spot for $499</a>
+            </div>
+            ) : (
             <div className="md:hidden fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 bg-rr-dark/95 backdrop-blur border-t border-white/10 grid grid-cols-2 gap-2" data-call-sticky>
                 <a href="/tours/info-night#register" data-cta="call-sticky-info-night"
                     className="text-center bg-rr-pink active:bg-rr-light-pink text-white font-black uppercase tracking-wider text-[12px] px-3 py-3.5 rounded-full">Free info night</a>
                 <a href="/tours#register" data-cta="call-sticky-secure"
                     className="text-center bg-white text-rr-dark font-black uppercase tracking-wider text-[12px] px-3 py-3.5 rounded-full">Secure my place</a>
             </div>
+            )}
             <Footer />
         </div>
     );
