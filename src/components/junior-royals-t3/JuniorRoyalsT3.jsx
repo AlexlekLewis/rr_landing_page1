@@ -3,6 +3,7 @@ import Navbar from '../Navbar';
 import Footer from '../Footer';
 import PartnerStack from '../power-game/PartnerStack';
 import JRT3Hero from './JRT3Hero';
+import JR2027Interest from './JR2027Interest';
 import JRBenefits from './JRBenefits';
 import JRGallery from './JRGallery';
 import JRVideos from './JRVideos';
@@ -16,7 +17,7 @@ import { JR_T4 } from './jrTerm4Data';
 
 // 8 Nov 2026 (Andy): benefits first, less on the page. About the Program and the app
 // section are gone; the benefits say it in six short cards.
-const SECTIONS = ['hero', 'photos', 'videos', 'benefits', 'royals-way', 'locations', 'coaches', 'registration-form'];
+const SECTIONS = ['interest-2027', 'hero', 'photos', 'videos', 'benefits', 'royals-way', 'locations', 'coaches', 'registration-form'];
 // The nav's section links (the variant's own links still serve the archived Term 2 page).
 const NAV = [
     { label: 'PHOTOS', id: 'photos' },
@@ -35,6 +36,8 @@ const JuniorRoyalsT3 = () => {
         <div className="min-h-screen bg-white text-rr-dark font-sans flex flex-col selection:bg-rr-pink selection:text-white relative">
             <Navbar variant="junior-royals" navLinksOverride={NAV} ctaLabelOverride={JR_T4.ctaLabel.toUpperCase()} />
             <main className="flex-1 w-full overflow-hidden">
+                {/* Junior Royals 2027: register your interest (Andy, 15 Dec 2026) */}
+                <JR2027Interest />
                 <div id="hero"><JRT3Hero /></div>
                 <div id="photos"><JRGallery /></div>
                 <div id="videos"><JRVideos /></div>
