@@ -47,7 +47,7 @@ export const MEMBER_LABEL = 'Member early bird';
 export const MEMBER_DEFINITION = 'A Royals Academy member is a player who is enrolled in, or has previously taken part in, a paid Rajasthan Royals Academy Melbourne program: the Elite Program, Power Game, Performance Squads, Junior Royals, Spin Club, a holiday program or private coaching. The member price is for that player only. We check the program named at sign-up; if we can’t confirm it, we’ll contact you before the program starts.';
 export const memberRateLive = (member, now = new Date()) => Boolean(member) && earlyBirdLive(now);
 export const priceFor = (member, now = new Date()) => (memberRateLive(member, now) ? MEMBER_PRICE : PRICE);
-// DEPOSIT (Andy, 15 Dec 2026: "secure your spot for as little as $499 ... a cool thing that we
+// DEPOSIT (Andy, 15 Dec 2026: "secure your spot for as little as $500 ... a cool thing that we
 // do ... put around so we can actually promote it"). Was $1,000.
 export const DEPOSIT = 499; // Andy, 15 Dec 2026: "I wanted $499" (briefly $500; same as the HPC camp)
 export const DEPOSIT_PROMO = 'Secure your spot for $499';

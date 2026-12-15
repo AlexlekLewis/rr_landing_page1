@@ -50,7 +50,7 @@ export const PROGRAM = {
     city: 'Ravenhall · Mickleham · Hallam',
 };
 
-// Every button on the page (Andy, 15 Dec 2026: "secure your spot for as little as $499 ... that's gold").
+// Every button on the page (Andy, 15 Dec 2026: "secure your spot for as little as $500 ... that's gold").
 // Was 'Secure your place now', the film's end card; the film itself is unchanged.
 export const CTA = 'Secure your spot for $499';
 

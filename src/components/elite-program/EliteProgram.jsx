@@ -59,7 +59,7 @@ const OfferBadge = ({ dark = false }) => (offerLive() ? (
     </span>
 ) : null);
 
-// $499 SECURES YOUR SPOT (Andy, 15 Dec 2026: "if people see $499 ... that's gold"). A stamp on
+// $499 SECURES YOUR SPOT (Andy, 15 Dec 2026: "if people see $500 ... that's gold"). A stamp on
 // every hero slide, every button (the bar's included), and the instalment plan below.
 // Shown while the instalment plan is open (it closes with bookings, 12 April 2027).
 const depositOpen = () => Boolean(planFor('instalments'));
