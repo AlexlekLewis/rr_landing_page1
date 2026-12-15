@@ -1,3 +1,4 @@
+/* global process */
 // ============================================================
 // Vercel Cron — email every new coaching lead to Andy (Andy, 14 Nov 2026:
 // "send any coaching applications to andy.crook@whitewallsport.com").
@@ -7,12 +8,16 @@
 //   coaches_day_registrations            (/coaches-day form)
 // sends one plain table email per lead via Resend, then stamps notified_at.
 // A failed send leaves notified_at NULL, so the next run retries it.
+// Applications also go to Alex Lewis to get in touch (Andy, 15 Dec 2026: "as soon as somebody
+// applies for a coaching role, that needs to be automatically sent to alex.lewis@rramelbourne.com
+// and noting that there's a new application for him to get in touch").
 // Env: SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, RESEND_FROM_EMAIL (optional),
 //      CRON_SECRET, COACH_ALERT_TO (optional, comma-separated; default below).
 // ============================================================
 import { createClient } from '@supabase/supabase-js';
 
 const DEFAULT_TO = 'andy.crook@whitewallsport.com';
+export const ALEX_ALERT_TO = 'alex.lewis@rramelbourne.com';
 const FROM_DEFAULT = 'Royals Melbourne Academy <onboarding@resend.dev>';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -34,6 +39,8 @@ const SOURCES = [
         table: 'coaching_opportunities_applications',
         label: 'Coaching application (/careers)',
         name: (r) => r.full_name,
+        alsoTo: [ALEX_ALERT_TO],
+        note: (r) => `Alex, new coaching application from ${r.full_name}. Please get in touch with them${r.phone ? ` on ${r.phone}` : ''}.`,
         rows: (r) => [
             ['Name', r.full_name], ['Phone', r.phone], ['Email', r.email], ['Suburb', r.suburb], ['Age', r.age],
             ['Role(s)', roles(r.role_interest)], ['Stream', r.preferred_tier], ['Engagement', list(r.engagement_types)],
@@ -76,15 +83,16 @@ const html = (src, r) => {
     return `<div style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:640px">
 <p style="margin:0 0 4px;font-size:12px;color:#E11F8F;font-weight:700;text-transform:uppercase;letter-spacing:.1em">${esc(src.label)}</p>
 <p style="margin:0 0 14px;font-size:13px;color:#666">Received ${esc(melb(r.created_at))}</p>
+${src.note ? `<p style="margin:0 0 14px;padding:10px 14px;background:#FFF4D6;border-radius:8px;font-size:15px"><b>${esc(src.note(r))}</b></p>` : ''}
 <table style="border-collapse:collapse">${body}</table>
 <p style="margin:16px 0 0;font-size:12px;color:#999">Sent automatically by rramelbourne.com.</p></div>`;
 };
 
-async function send({ to, subject, htmlBody }) {
+async function send({ to, subject, htmlBody, replyTo }) {
     const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: process.env.RESEND_FROM_EMAIL || FROM_DEFAULT, to, subject, html: htmlBody }),
+        body: JSON.stringify({ from: process.env.RESEND_FROM_EMAIL || FROM_DEFAULT, to, subject, html: htmlBody, reply_to: replyTo || undefined }),
     });
     if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
 }
@@ -105,7 +113,8 @@ export default async function handler(req, res) {
         if (error) { out.errors.push(`${src.table}: ${error.message}`); continue; }
         for (const r of data || []) {
             try {
-                await send({ to, subject: `New coach lead: ${src.name(r) || 'unnamed'} (${src.label})`, htmlBody: html(src, r) });
+                const recipients = [...new Set([...to, ...(src.alsoTo || [])])];
+                await send({ to: recipients, subject: `New coach lead: ${src.name(r) || 'unnamed'} (${src.label})`, htmlBody: html(src, r), replyTo: r.email || undefined });
                 await sb.from(src.table).update({ notified_at: new Date().toISOString() }).eq('id', r.id);
                 out.sent += 1;
             } catch (e) {
