@@ -84,7 +84,10 @@ export function buildStripeSession({ booking, plan, kitLines, base, attribution 
     }
     // Later payments: a monthly subscription that starts (trial ends) on the first instalment
     // date and is ended by the webhook straight after the last one (cancel_at).
-    const each = later[0].cents;
+    // The subscription charges the base amount; leftover cents on the first payment are added
+    // to its first invoice by the webhook (first_extra_cents), so the deposit stays exactly $500.
+    const each = later[later.length - 1].cents;
+    const firstExtra = later[0].cents - each;
     return {
         ...params,
         mode: 'subscription',
@@ -96,7 +99,7 @@ export function buildStripeSession({ booking, plan, kitLines, base, attribution 
         subscription_data: {
             trial_end: toUnix(later[0].due),
             description: `${PROGRAM_NAME} · ${name} · ${later.map((x) => `${money(x.cents)} on ${dueLabel(x.due)}`).join(', ')}`,
-            metadata: { ...metadata, last_due: later[later.length - 1].due, payments: String(later.length) },
+            metadata: { ...metadata, last_due: later[later.length - 1].due, payments: String(later.length), first_extra_cents: String(firstExtra) },
         },
         payment_method_collection: 'always',
         // Later payments come off this card automatically, so no buy-now-pay-later methods here.
@@ -105,7 +108,7 @@ export function buildStripeSession({ booking, plan, kitLines, base, attribution 
             submit: {
                 message:
                     `Today you pay the ${money(plan.schedule[0].cents)} deposit${kitLines.some((l) => l.cents) ? ' plus the training shirt' : ''}. Then ` +
-                    `${later.length === 1 ? 'one payment' : `${later.length} payments only`} of ${money(each)}, taken from this card at 9am on ` +
+                    `${later.length === 1 ? 'one payment' : `${later.length} payments only`} of ${money(each)}${firstExtra ? ` (the first ${money(later[0].cents)})` : ''}, taken from this card at 9am on ` +
                     `${later.map((x) => dueLabel(x.due)).join(', ')}. Nothing after that.`,
             },
         },
@@ -130,6 +133,19 @@ export async function handleElitePaid(sb, stripe, session) {
                 cancel_at: toUnix(lastDue) + 24 * 60 * 60,
                 proration_behavior: 'none',
             });
+        }
+        // Leftover cents (at most 5) go on the first monthly payment, so the deposit is exactly
+        // $500 and the total exact. Added once: the flag stops a webhook retry adding it twice.
+        const extra = Number(sub.metadata?.first_extra_cents || 0);
+        if (extra > 0 && !sub.metadata?.first_extra_added) {
+            await stripe.invoiceItems.create({
+                customer: typeof sub.customer === 'string' ? sub.customer : sub.customer?.id,
+                subscription: subscriptionId,
+                amount: extra,
+                currency: 'aud',
+                description: `${PROGRAM_NAME}: rounding on the first monthly instalment`,
+            });
+            await stripe.subscriptions.update(subscriptionId, { metadata: { first_extra_added: '1' } });
         }
     }
 
