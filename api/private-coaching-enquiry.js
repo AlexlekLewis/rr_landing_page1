@@ -88,14 +88,21 @@ export default async function handler(req, res) {
     const inbox = academyInbox();
     const coachEmail = coach?.notify_email !== false && coach?.email ? [coach.email] : [];
     let notified = false;
+    let emailed = false;
     try {
         await sendEmail({ to: coachEmail.length ? coachEmail : inbox, cc: coachEmail.length ? inbox.filter((x) => !coachEmail.includes(x)) : [], subject: alert.subject, html: alert.html, replyTo: q.email });
         notified = true;
+        emailed = true;
     } catch (e) { console.error('enquiry email failed', e.message); }
     if (coach?.notify_sms !== false && coach?.mobile && twilioReady()) {
         try { await sendSms(coach.mobile, alert.sms); notified = true; } catch (e) { console.error('enquiry sms failed', e.message); }
     }
-    if (notified) await sb.from('private_coaching_enquiries').update({ coach_notified_at: new Date().toISOString() }).eq('id', saved.id);
+    // coach_emailed_at = it reached the coach's own inbox. If not (no email on file yet),
+    // api/private-coaching-followup.js sends it as soon as one is added.
+    if (notified) {
+        const now = new Date().toISOString();
+        await sb.from('private_coaching_enquiries').update({ coach_notified_at: now, ...(coachEmail.length && emailed ? { coach_emailed_at: now } : {}) }).eq('id', saved.id);
+    }
 
     return res.status(200).json({
         ok: true,
