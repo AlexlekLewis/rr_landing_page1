@@ -6,7 +6,7 @@ import PartnerStack from '../power-game/PartnerStack';
 import StickyCTA from '../performance-squads/StickyCTA';
 import usePageAnalytics from '../../hooks/usePageAnalytics';
 import EliteForm from './EliteForm';
-import { plansFor, instalmentLine, INSTALMENT_EXTRA, money as centsMoney, MEMBER_LABEL, MEMBER_DEFINITION, MEMBER_PRICE, PRICE, COACHING_HOURS, perHour, VENUES, PREFERENCE_RULE } from '../../lib/eliteProgram2027';
+import { plansFor, planFor, instalmentLine, INSTALMENT_EXTRA, DEPOSIT, money as centsMoney, MEMBER_LABEL, MEMBER_DEFINITION, MEMBER_PRICE, PRICE, COACHING_HOURS, perHour, VENUES, PREFERENCE_RULE } from '../../lib/eliteProgram2027';
 import { SMS_NUMBER, SMS_DISPLAY } from '../../lib/academyContact';
 import useMember from './useMember';
 import Tbc from './ui';
@@ -59,6 +59,19 @@ const OfferBadge = ({ dark = false }) => (offerLive() ? (
     </span>
 ) : null);
 
+// $499 SECURES YOUR SPOT (Andy, 15 Dec 2026: "if people see $500 ... that's gold"). A stamp on
+// every hero slide, every button (the bar's included), and the instalment plan below.
+// Shown while the instalment plan is open (it closes with bookings, 12 April 2027).
+const depositOpen = () => Boolean(planFor('instalments'));
+const DepositStamp = () => (depositOpen() ? (
+    <button type="button" data-cta data-deposit-stamp onClick={toForm} aria-label={`Secure your spot for $${DEPOSIT}`}
+        className="absolute right-3 top-3 z-10 flex h-24 w-24 rotate-[-8deg] flex-col items-center justify-center rounded-full bg-rr-pink text-center text-white shadow-[0_10px_30px_rgba(0,0,0,.35)] ring-4 ring-white transition-transform hover:rotate-0 hover:scale-105 sm:right-8 sm:top-8 sm:h-36 sm:w-36">
+        <span className="text-[9px] font-black uppercase leading-tight tracking-wide sm:text-xs">Secure<br />your spot</span>
+        <span className="text-3xl font-black leading-none sm:text-5xl">${DEPOSIT}</span>
+        <span className="mt-0.5 text-[8px] font-bold uppercase leading-tight tracking-wide text-white/90 sm:text-[10px]">Rest monthly<br />to June</span>
+    </button>
+) : null);
+
 // Thin bar under the navigation: the early bird offer and the button, always first.
 // Members' link (?member=…, Andy 9 Dec 2026): the bar shows the member early bird instead.
 const EarlyBirdBar = () => {
@@ -86,7 +99,7 @@ const SectionCta = ({ className = '', center = false }) => (
 const Hero = () => (
     <div className="pt-20 md:pt-28">
         <EarlyBirdBar />
-        <PromoCarousel slides={PROMO_SLIDES} renderCta={() => <Btn>{CTA}</Btn>} renderBadge={() => <OfferBadge />} />
+        <PromoCarousel slides={PROMO_SLIDES} renderCta={() => <Btn>{CTA}</Btn>} renderBadge={() => <OfferBadge />} renderStamp={() => <DepositStamp />} />
     </div>
 );
 
@@ -550,7 +563,7 @@ const Price = () => {
                 {offerLive() ? (
                     <>
                         <H2 className="mt-4">{OFFER.headline[0]} <span className="text-rr-pink">{OFFER.headline[1]}</span></H2>
-                        <p className="mt-5 max-w-md text-base font-semibold leading-relaxed text-white/90">{memberLive ? `${MEMBER_LABEL}: ${centsMoney(MEMBER_PRICE * 100)} for current and previous Royals Academy participants, then ${centsMoney(PRICE * 100)}. Pay in full and get a free cap, training shirt and shorts, or pay a $1,000 deposit and the rest monthly up to June.` : OFFER.body}</p>
+                        <p className="mt-5 max-w-md text-base font-semibold leading-relaxed text-white/90">{memberLive ? `${MEMBER_LABEL}: ${centsMoney(MEMBER_PRICE * 100)} for current and previous Royals Academy participants, then ${centsMoney(PRICE * 100)}. Secure your spot for $499 today and pay the rest monthly up to June, or pay in full and get a free cap, training shirt and shorts.` : OFFER.body}</p>
                         <p className="mt-4 text-sm font-black uppercase tracking-widest text-white">{memberLive ? MEMBER_LABEL : 'Early bird offer'} ends {OFFER.deadlineLabel}</p>
                     </>
                 ) : <H2 className="mt-4">One price. Everything in it.</H2>}
@@ -571,7 +584,8 @@ const Price = () => {
                 )}
                 <div className="mt-6 space-y-3 border-t border-white/15 pt-6">
                     {plansFor(undefined, { member }).map((p) => (
-                        <div key={p.id} className={`rounded-2xl px-4 py-3 ${p.id === 'full' ? 'bg-rr-pink/20 ring-1 ring-rr-pink' : 'bg-white/10'}`}>
+                        <div key={p.id} className={`rounded-2xl px-4 py-3 ${p.id === 'full' ? 'bg-rr-pink/20 ring-1 ring-rr-pink' : 'bg-white/10 ring-2 ring-amber-300'}`} data-plan={p.id}>
+                            {p.id !== 'full' && <p className="mb-1 text-xs font-black uppercase tracking-widest text-amber-300">Secure your spot for ${DEPOSIT}</p>}
                             <p className="flex items-baseline justify-between gap-3 text-sm font-black uppercase tracking-wider text-white">{p.label}<span className="tabular-nums">{centsMoney(p.totalCents)}</span></p>
                             <p className="mt-1 text-xs font-semibold text-white/85">
                                 {p.id === 'full'

@@ -322,7 +322,7 @@ const ITBookingForm = ({ onTrack }) => {
                     {lowest && !testKey && (
                         <p className="mt-5 inline-block rounded-2xl bg-white/10 border border-white/20 px-5 py-3 text-white font-bold" data-secure-from>
                             Secure the place today with <span className="text-rr-pink">{money(lowest.schedule[0].cents)}</span>
-                            {lowestNext ? <span className="block text-sm text-white/70 font-medium">Nothing more to pay until {lowestNext}.</span> : null}
+                            {lowestNext ? <span className="block text-sm text-white/70 font-medium">Nothing more to pay until {lowestNext}.{tier === 'early' && lowest.id === 'instalments' ? ' Locks in the Early Bird price.' : ''}</span> : null}
                         </p>
                     )}
                 </div>
@@ -394,7 +394,7 @@ const ITBookingForm = ({ onTrack }) => {
                     <Step {...stepProps('pay', 2, 'How you’ll pay')}>
                     <div data-error={!!errors.plan}>
                         <p className="text-sm text-rr-charcoal font-medium mb-4">
-                            {isMember ? <b className="text-rr-pink">Member prices applied ($500 off every option).</b> : <>Prices for players new to the Academy. <b className="text-rr-pink">Academy members pay $500 less</b>: tick Member pricing above.</>} Includes return flights, 14 nights at the centre, meals and coaching.
+                            {isMember ? <b className="text-rr-pink">Member prices applied ($500 off every option).</b> : <>Prices for players new to the Academy. <b className="text-rr-pink">Academy members pay $500 less</b>: tick Member pricing above.</>} Includes return flights, 13 nights at the centre, meals and coaching.
                             {tier === 'early' && ' Early Bird prices end 31 December 2026; from 1 January 2027, all prices go up by at least $500.'}
                         </p>
                         <div className="space-y-3" role="radiogroup" aria-label="Payment options">
@@ -405,6 +405,12 @@ const ITBookingForm = ({ onTrack }) => {
                                     <button key={p.id} type="button" role="radio" aria-checked={on} onClick={() => { setPlanId(p.id); setErrors((x) => ({ ...x, plan: undefined })); }} data-plan={p.id}
                                         className={`w-full text-left rounded-xl border-2 p-5 transition-all ${on ? 'border-rr-pink bg-rr-pink/5' : `${errors.plan ? 'border-red-300' : 'border-slate-200'} bg-slate-50 hover:border-rr-pink/60`}`}>
                                         <span className="block text-sm font-black text-rr-dark uppercase tracking-wide">{p.label}</span>
+                                        {/* $499 deposit (Andy, 16 Dec 2026). */}
+                                        {p.id === 'instalments' && !testKey && (
+                                            <span className="mt-1 inline-block rounded-full bg-rr-pink text-white text-[10px] font-black uppercase tracking-[0.15em] px-2.5 py-1" data-deposit-tag>
+                                                Secure your spot for {money(p.schedule[0].cents)}{p.tier === 'early' ? ' · keeps the Early Bird price' : ''}
+                                            </span>
+                                        )}
                                         {testKey ? (
                                             <span className="block mt-1 text-xl font-black text-rr-dark tabular-nums">{headline(p.totalCents)}</span>
                                         ) : (

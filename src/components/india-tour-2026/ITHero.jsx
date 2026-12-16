@@ -25,11 +25,11 @@ import { CAMP_PDF, TOUR_STATUS, REGISTRATIONS_CLOSE_AT, TOUR_DATES } from './itC
 import ITCountdown from './ITCountdown';
 import ITHeroFilm from './ITHeroFilm';
 import { upcomingSessions } from '../../lib/hpcInfoNights';
-import { plansFor, money } from '../../lib/hpcCamp2027';
+import { plansFor, money, priceTier } from '../../lib/hpcCamp2027';
 import { callBookingOpen, CALL_ROUTE } from '../../lib/hpcCallBooking';
 
-// The smallest amount that secures a place today ($1,000 deposit until 31 Dec; from 1 Jan the
-// 50% option). Worked out from the same plans the form uses, so the hero never goes stale.
+// The smallest amount that secures a place today ($499 deposit until 31 Dec, Andy 16 Dec 2026;
+// from 1 Jan the 50% option). Worked out from the same plans the form uses, so the hero never goes stale.
 const securesFrom = () => {
     try {
         const firsts = [false, true].flatMap((member) => plansFor({ member }).map((p) => p.schedule[0].cents));
@@ -170,7 +170,8 @@ const ITHero = ({ copy }) => {
                 {/* Andy, 11 Dec 2026: what it takes to secure a place, on the first phone screen. */}
                 {!closed && from && (
                     <p className="mb-3 text-sm md:text-base text-white font-bold" data-hero-from>
-                        Secure your place from <span className="text-rr-pink">{money(from)}</span> today.
+                        {priceTier() === 'early' ? 'Early Bird: secure your spot for as little as ' : 'Secure your place from '}
+                        <span className="text-rr-pink">{money(from)}</span> today.
                     </p>
                 )}
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3 md:gap-4">

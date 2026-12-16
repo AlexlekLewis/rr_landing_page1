@@ -19,6 +19,15 @@ import { PROGRAMS as HERO_PROGRAMS } from '../home-page/HomeHero';
 import { coaches as LEADERS_TOP } from '../home-page/HomeCoaches';
 import { DIRECTOR } from '../coaches/coachData';
 import { PRODUCTS } from '../academy-shop/shopConfig';
+import { DEPOSIT, PRICE, INSTALMENT_EXTRA, ROUTE as ELITE_ROUTE, plansFor } from '../../lib/eliteProgram2027';
+
+// ELITE DEPOSIT OFFER as the lead message at the top of the home page (Andy, 15 Dec 2026, via the Elite
+// Program session: "if people see $500 ... that needs to be almost like the hero thing at the top of the
+// main page"). Every figure comes from lib/eliteProgram2027.js, so the slide always matches checkout.
+// It shows only while the deposit plan is on offer: plansFor() has no 'instalments' plan once bookings
+// close (12 Apr 2027), and the home page goes back to the welcome slide first by itself.
+const money = (n) => `$${Number(n).toLocaleString('en-AU')}`;
+export const ELITE_DEPOSIT_LIVE = () => plansFor(new Date()).some((p) => p.id === 'instalments');
 
 // The banner: the welcome slide, then one slide per program currently on the hero list.
 // Photos are chosen per program page; a program without one here uses the welcome photo.
@@ -66,6 +75,19 @@ export const PROGRAM_SLIDES = [
         ...(SLIDE_PHOTO[p.route] || { src: WELCOME_SLIDE.src, alt: '' }),
     })),
 ];
+
+// The Elite slide that leads the banner while the deposit offer runs (see ELITE_DEPOSIT_LIVE above).
+export const ELITE_DEPOSIT_SLIDE = {
+    title: 'Elite Program 2027',
+    stamp: money(DEPOSIT),
+    stampSub: 'secures your spot',
+    line: `Ages 10 to 25 · 12 weeks from 13 April 2027 · ${money(DEPOSIT)} today, the rest monthly to June`,
+    fine: `Program ${money(PRICE)} paid in full, or ${money(PRICE + INSTALMENT_EXTRA)} on the monthly plan.`,
+    href: ELITE_ROUTE,
+    cta: 'Secure Your Spot',
+    ctaId: 'home-banner-elite-deposit',
+    ...SLIDE_PHOTO[ELITE_ROUTE],
+};
 
 // Leadership carousel: Sid and Andy (as on the home page), then Alex Lewis.
 export const LEADERS = [

@@ -10,7 +10,7 @@
 //    hat, a free shirt, and free shorts."
 //
 //   Pay in full:  $2,995 today, plus a free cap, training shirt and training shorts.
-//   Instalments:  $1,000 deposit today, then the rest of $2,995 + INSTALMENT_EXTRA in equal
+//   Instalments:  $499 deposit today (Andy, 15 Dec 2026; was $1,000), then the rest of $2,995 + INSTALMENT_EXTRA in equal
 //                 monthly payments on the 1st of each month, last one 1 June 2027.
 //                 Training shirt rule (CLAUDE.md) applies: $29.95 if they don't have one.
 //
@@ -47,7 +47,10 @@ export const MEMBER_LABEL = 'Member early bird';
 export const MEMBER_DEFINITION = 'A Royals Academy member is a player who is enrolled in, or has previously taken part in, a paid Rajasthan Royals Academy Melbourne program: the Elite Program, Power Game, Performance Squads, Junior Royals, Spin Club, a holiday program or private coaching. The member price is for that player only. We check the program named at sign-up; if we can’t confirm it, we’ll contact you before the program starts.';
 export const memberRateLive = (member, now = new Date()) => Boolean(member) && earlyBirdLive(now);
 export const priceFor = (member, now = new Date()) => (memberRateLive(member, now) ? MEMBER_PRICE : PRICE);
-export const DEPOSIT = 1000;
+// DEPOSIT (Andy, 15 Dec 2026: "secure your spot for as little as $500 ... a cool thing that we
+// do ... put around so we can actually promote it"). Was $1,000.
+export const DEPOSIT = 499; // Andy, 15 Dec 2026: "I wanted $499" (briefly $500; same as the HPC camp)
+export const DEPOSIT_PROMO = 'Secure your spot for $499';
 export const INSTALMENT_EXTRA = 150; // default until Andy sets it (see above)
 export const TRAINING_SHIRT_CENTS = 2995; // UNIFORM_CATALOG.shirt, api/_lib/uniformPricing.js
 
@@ -91,9 +94,12 @@ export const earlyBirdLive = (now = new Date()) => new Date(now).getTime() <= t(
 const laterDates = (now) => INSTALMENT_DATES.filter((d) => t(d) - new Date(now).getTime() > 3 * 24 * 60 * 60 * 1000);
 
 // The plans a family can choose right now, each with its full schedule (cents).
-// schedule[0] is "today"; later entries carry the ISO time Stripe charges them. The equal
-// monthly amount is rounded down to the cent and any leftover cents go on the deposit, so the
-// total is exact.
+// schedule[0] is "today"; later entries carry the ISO time Stripe charges them. The deposit is
+// exactly $499 (we advertise "for $499"; Andy, 15 Dec 2026, wanted every surface to match the
+// charge). The monthly amount is rounded down to the cent and the leftover cents (at most 5) go
+// on the FIRST monthly payment, so the total is exact: e.g. a booking in
+// January: $499 today, then 5 x $529.20. (In December it divides evenly: $499, then 6 x $441.) Stripe: the subscription is the base amount; the webhook adds the leftover cents
+// to its first invoice (api/_lib/eliteProgram.js, first_extra_cents).
 export const plansFor = (now = new Date(), { member = false } = {}) => {
     if (!isOpen(now)) return [];
     const memberRate = memberRateLive(member, now);
@@ -104,10 +110,11 @@ export const plansFor = (now = new Date(), { member = false } = {}) => {
         const totalCents = cents(price + INSTALMENT_EXTRA);
         const rest = totalCents - cents(DEPOSIT);
         const each = Math.floor(rest / dates.length);
-        const deposit = cents(DEPOSIT) + (rest - each * dates.length);
+        const first = each + (rest - each * dates.length);
+        const deposit = cents(DEPOSIT);
         plans.push({
             id: 'instalments', label: PLAN_LABELS.instalments, totalCents,
-            schedule: [{ due: null, cents: deposit }, ...dates.map((due) => ({ due, cents: each }))],
+            schedule: [{ due: null, cents: deposit }, ...dates.map((due, i) => ({ due, cents: i === 0 ? first : each }))],
             freeKit: false, memberRate,
         });
     }
@@ -129,9 +136,13 @@ export const shortDue = (iso) =>
 export const instalmentLine = (plan) => {
     const later = plan.schedule.slice(1);
     if (!later.length) return '';
-    return later.length === 1
-        ? `then ${money(later[0].cents)} on ${dueLabel(later[0].due)}`
-        : `then ${later.length} monthly payments of ${money(later[0].cents)}, ${shortDue(later[0].due)} to ${shortDue(later[later.length - 1].due)}`;
+    if (later.length === 1) return `then ${money(later[0].cents)} on ${dueLabel(later[0].due)}`;
+    const last = later[later.length - 1];
+    const range = `${shortDue(later[0].due)} to ${shortDue(last.due)}`;
+    // Leftover cents sit on the first payment: "then 6 monthly payments of $440.83 (the first $440.85), 1 Jan to 1 Jun"
+    return later[0].cents === last.cents
+        ? `then ${later.length} monthly payments of ${money(last.cents)}, ${range}`
+        : `then ${later.length} monthly payments of ${money(last.cents)} (the first ${money(later[0].cents)}), ${range}`;
 };
 
 // Participants choose any of the three venues (Andy, 4 Dec 2026: "a person can select any venue
