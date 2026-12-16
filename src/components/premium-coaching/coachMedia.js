@@ -17,9 +17,12 @@ const ALEX = '/assets/coaches/alex-thornhill';
 const clashes = (arr) => arr.reduce((n, m, i) => n + (i > 0 && m.group && m.group === arr[i - 1].group ? 1 : 0), 0);
 export const mixMedia = (photos, videos) => {
     const out = [...photos];
+    // gap = how many photos come before this video; never two videos in the same gap
+    let prev = 0;
     videos.forEach((v, k) => {
-        const at = Math.round(((k + 1) * photos.length) / (videos.length + 1)) + k;
-        out.splice(at, 0, v);
+        const gap = Math.min(photos.length, Math.max(Math.round(((k + 1) * photos.length) / (videos.length + 1)), prev + 1));
+        prev = gap;
+        out.splice(gap + k, 0, v);
     });
     for (let pass = 0; pass < out.length * out.length && clashes(out) > 0; pass += 1) {
         const i = out.findIndex((m, k) => k > 0 && m.group && m.group === out[k - 1].group);
@@ -57,6 +60,7 @@ const ALEX_VIDEOS = [
     { src: `${ALEX}/alex-thornhill-1.mp4`, poster: `${ALEX}/alex-thornhill-1.jpg`, title: 'Hands on', alt: 'Alex Thornhill one-to-one, hands-on, fixing a batter’s back leg and bat path', caption: `One-to-one: fixing the back leg and bat path.`, group: 'net1' },
     { src: `${ALEX}/bat-tracking.mp4`, poster: `${ALEX}/bat-tracking-poster.jpg`, title: 'Bat tracking', alt: 'Alex Thornhill reading bat-tracking data on a tablet, then talking it through with padded-up batters', caption: `Bat-tracking on the tablet, then straight to the batters.`, group: 'ecc-tablet' },
     { src: `${ALEX}/alex-thornhill-3.mp4`, poster: `${ALEX}/alex-thornhill-3.jpg`, title: 'Way more power', alt: 'Alex Thornhill giving a batter high-energy feedback and a glove bump', caption: `“Way more power, good work.”`, group: 'drill' },
+    { src: `${ALEX}/alex-thornhill-crease.mp4`, poster: `${ALEX}/alex-thornhill-crease.jpg`, title: 'Use your whole crease', alt: 'Alex Thornhill in the nets at Cranbourne, showing a junior batter how to use the depth and width of the crease against spin', caption: `Playing spin: use your whole crease.`, group: 'crease' },
     { src: `${ALEX}/alex-thornhill-6.mp4`, poster: `${ALEX}/alex-thornhill-6.jpg`, title: 'Asking, not telling', alt: 'Alex Thornhill at the bowling machines, questioning a batter about the shot', caption: `At the bowling machines: asking, not telling.`, group: 'machine' },
     { src: `${ALEX}/alex-thornhill-4.mp4`, poster: `${ALEX}/alex-thornhill-4.jpg`, title: 'With Sid Lahiri', alt: 'Alex Thornhill with Siddhartha Lahiri of the Rajasthan Royals, talking technique, ending with a handshake', caption: `Talking technique with the Royals’ Siddhartha Lahiri.`, group: 'sid-2' },
     { src: `${ALEX}/alex-thornhill-2.mp4`, poster: `${ALEX}/alex-thornhill-2.jpg`, title: 'Smaller stride', alt: 'Alex Thornhill demonstrating to a group: smaller stride, full face, then roll it round', caption: `“Smaller stride, full face, and then we roll it round.”`, group: 'net1' },
