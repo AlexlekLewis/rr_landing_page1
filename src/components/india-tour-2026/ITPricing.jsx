@@ -13,7 +13,7 @@ import { plansFor, priceTier, money, headline, dueLabel, recommendedKitCents, TE
 
 const INCLUDED = [
     { icon: Plane, text: 'Return flights' },
-    { icon: BedDouble, text: '14 nights at the centre' },
+    { icon: BedDouble, text: '13 nights at the centre' },
     { icon: Utensils, text: 'Meals' },
     { icon: Target, text: 'Daily coaching' },
 ];
@@ -52,7 +52,7 @@ const ITPricing = () => {
                         Everything included. <span className="text-rr-pink">Members save $500.</span>
                     </h2>
                     <p className="mt-4 text-base md:text-lg text-rr-charcoal font-medium">
-                        Flights, 14 nights at the centre, meals and coaching.
+                        Flights, 13 nights at the centre, meals and coaching.
                     </p>
                     {/* $499 deposit (Andy, 16 Dec 2026): "early bird offer plus … secure your spot for as little as $499". */}
                     {hasDeposit && (

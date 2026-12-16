@@ -61,7 +61,7 @@ export const COVER = [
     'The centre and a day in the life',
     'The Royals coaches',
     'Safety and supervision: players travel and stay with Academy coaches the whole time',
-    'What’s included: flights, 14 nights, meals, coaching',
+    'What’s included: flights, 13 nights, meals, coaching',
     'Prices and payment plans. Early Bird ends 31 December',
     'How to book',
 ];

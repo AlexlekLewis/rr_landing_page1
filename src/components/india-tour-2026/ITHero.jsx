@@ -28,7 +28,7 @@ import { upcomingSessions } from '../../lib/hpcInfoNights';
 import { plansFor, money, priceTier } from '../../lib/hpcCamp2027';
 import { callBookingOpen, CALL_ROUTE } from '../../lib/hpcCallBooking';
 
-// The smallest amount that secures a place today ($500 deposit until 31 Dec, Andy 16 Dec 2026;
+// The smallest amount that secures a place today ($499 deposit until 31 Dec, Andy 16 Dec 2026;
 // from 1 Jan the 50% option). Worked out from the same plans the form uses, so the hero never goes stale.
 const securesFrom = () => {
     try {
