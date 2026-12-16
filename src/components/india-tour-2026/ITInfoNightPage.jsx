@@ -16,7 +16,7 @@ import heroTeamTalkSmJpg from '../../assets/india-tour-2026/hero-team-talk-sm.jp
 // sessions as the hosts in the marketing"). Titles as on the Coaches page.
 const HOSTS = [
     { name: 'Andy Crook', role: 'Academy Director', img: '/assets/coaches/andy-crook-leader-v3.jpg' },
-    { name: 'Alex Lewis', role: 'Director of Cricket · Academy Head Coach', img: '/assets/coaches/alex-lewis.jpg' },
+    { name: 'Alex Lewis', role: 'Director of Cricket · Academy Head Coach', img: '/assets/coaches/alex-lewis-v2.jpg' },
 ];
 
 // /tours/info-night: free info nights for the Rajasthan Royals HPC Camp 2027

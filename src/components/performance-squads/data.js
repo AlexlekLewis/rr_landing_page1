@@ -328,7 +328,7 @@ export const SQUAD_COACHES = [
     {
         name: 'Alex Lewis',
         role: 'Head Coach — North Melbourne',
-        img: '/assets/coaches/alex-lewis.jpg',
+        img: '/assets/coaches/alex-lewis-v2.jpg',
         credential: 'Academy Head Coach',
         bio: 'Academy Head Coach and the man leading the North Melbourne Performance Squad out of Mickleham. Alex sets the technical and competitive standard across the Academy, and works with players on building a game that stands up under pressure — not just in the nets, but in the middle.',
     },

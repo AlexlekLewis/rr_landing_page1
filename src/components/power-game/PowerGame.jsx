@@ -450,7 +450,7 @@ const SHADOW_HTML = `<style>@import url('https://fonts.googleapis.com/css2?famil
         <div style="padding:15px;"><div style="font-weight:900; font-size:15px;">Andy Crook</div><div style="font-size:11.5px; color:var(--pink); font-weight:700; margin:3px 0 8px;">Director of Cricket — T20 &amp; Power Hitting</div><p style="font-size:12px; color:var(--slate); line-height:1.5; font-weight:500;">Former South Australian Redback (debut at 17), Lancashire and Northamptonshire player, and part of Australia's 2025 T20 Masters World Cup-winning squad. He was in county grounds when T20 was born and has built his coaching around it ever since.</p></div>
       </div>
       <div class="card" style="padding:0; overflow:hidden;">
-        <img src="/assets/coaches/alex-lewis.jpg" alt="Alex Lewis" style="width:100%; aspect-ratio:3/4; object-fit:cover;">
+        <img src="/assets/coaches/alex-lewis-v2.jpg" alt="Alex Lewis" style="width:100%; aspect-ratio:3/4; object-fit:cover;">
         <div style="padding:15px;"><div style="font-weight:900; font-size:15px;">Alex Lewis</div><div style="font-size:11.5px; color:var(--pink); font-weight:700; margin:3px 0 8px;">Rajasthan Royals Academy — Head Coach</div><p style="font-size:12px; color:var(--slate); line-height:1.5; font-weight:500;">Over 20 years coaching cricketers through representative pathways. A current premier-cricket senior assistant and bowling coach who coaches the individual’s game, not a template — building sharper athletes and tougher competitors.</p></div>
       </div>
     </div>

@@ -17,7 +17,7 @@ const leadershipCoaches = [
     {
         name: "Alex Lewis",
         role: "Rajasthan Royals Academy Melbourne Elite Program Head Coach",
-        image: "/assets/coaches/alex-lewis.jpg",
+        image: "/assets/coaches/alex-lewis-v2.jpg",
         bio: "Over 20 years coaching cricketers through representative pathways. Alex coaches the individual’s game, not a template — building better cricketers, sharper athletes and tougher competitors. Current premier cricket senior assistant coach, bowling coach and Academy director.",
     },
 ];
