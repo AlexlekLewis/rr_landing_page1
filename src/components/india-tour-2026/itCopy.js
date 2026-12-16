@@ -29,11 +29,11 @@ import { useEffect, useState } from 'react';
 // applications.tour_interest: keep the ids stable once families have registered
 // against them, because staff filter on them.
 // The dates (Andy, 1 Dec 2026): arrive 27 March 2027, depart 10 April 2027.
-// 14 nights, 15 days, during the IPL season. The page calls it "two weeks".
+// 13 nights, during the IPL season (subject to flights). The page calls it "two weeks".
 export const TOUR_ARRIVE = '27 March 2027';
 export const TOUR_DEPART = '10 April 2027';
 export const TOUR_DATES = '27 March \u2013 10 April 2027';
-export const TOUR_NIGHTS = 14;
+export const TOUR_NIGHTS = 13;
 
 // Andy, 1 Dec 2026: players must be at least 12 when the tour starts, and parents
 // cannot travel. The form refuses a player under 12 on TOUR_START_ISO.

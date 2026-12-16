@@ -105,7 +105,7 @@ describe.each(["simple", "standard"] as const)("%s copy", (level) => {
 
   it("uses the real tour dates and invents no others (Andy, 1 Dec 2026)", () => {
     expect(copy.hero.dateline).not.toMatch(/to be announced/i);
-    expect(copy.hero.tourLength).toBe("Two weeks \u00b7 14 nights");
+    expect(copy.hero.tourLength).toBe("Two weeks \u00b7 13 nights");
     expect(copy.hero.comingSoonLabel).toBe("27 March \u2013 10 April 2027");
     // The only day-of-month dates in the copy are arrival (27 March), departure (10 April)
     // the Early Bird deadline (31 December 2026) and the price rise (1 January).

@@ -394,7 +394,7 @@ const ITBookingForm = ({ onTrack }) => {
                     <Step {...stepProps('pay', 2, 'How you’ll pay')}>
                     <div data-error={!!errors.plan}>
                         <p className="text-sm text-rr-charcoal font-medium mb-4">
-                            {isMember ? <b className="text-rr-pink">Member prices applied ($500 off every option).</b> : <>Prices for players new to the Academy. <b className="text-rr-pink">Academy members pay $500 less</b>: tick Member pricing above.</>} Includes return flights, 14 nights at the centre, meals and coaching.
+                            {isMember ? <b className="text-rr-pink">Member prices applied ($500 off every option).</b> : <>Prices for players new to the Academy. <b className="text-rr-pink">Academy members pay $500 less</b>: tick Member pricing above.</>} Includes return flights, 13 nights at the centre, meals and coaching.
                             {tier === 'early' && ' Early Bird prices end 31 December 2026; from 1 January 2027, all prices go up by at least $500.'}
                         </p>
                         <div className="space-y-3" role="radiogroup" aria-label="Payment options">

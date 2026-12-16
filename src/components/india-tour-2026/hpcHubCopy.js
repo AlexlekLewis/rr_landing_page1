@@ -109,7 +109,7 @@ export function faq(now = new Date()) {
             id: 'included',
             q: 'What’s included?',
             a: [
-                'Return flights, 14 nights at the Rajasthan Royals High Performance Centre in Nagpur, meals, and daily coaching and training at the centre. Everything is on site: you live, eat, train and recover inside the centre.',
+                'Return flights, 13 nights at the Rajasthan Royals High Performance Centre in Nagpur, meals, and daily coaching and training at the centre. Everything is on site: you live, eat, train and recover inside the centre.',
             ],
             source: 'ITTerms.jsx (What’s included); ITPricing.jsx INCLUDED; itCopy.js HOME_COPY',
         },
