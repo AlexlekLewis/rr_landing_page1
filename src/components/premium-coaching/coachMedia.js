@@ -74,6 +74,7 @@ export const COACH_MEDIA = {
 export const COACH_FILM = {
     'alex-thornhill': { src: `${ALEX}/alex-thornhill-coaching-film.mp4`, poster: `${ALEX}/alex-thornhill-coaching-film.jpg`, title: 'Watch Alex coach', line: '30 seconds in the lane with Alex, in his own words.' },
     'jinang-shah': { src: '/assets/coaches/jinang-shah/jinang-shah-coaching-film.mp4', poster: '/assets/coaches/jinang-shah/jinang-shah-coaching-film.jpg', title: 'Watch Jinang coach', line: 'Jinang in the lanes with our Junior Royals and holiday programs, in his own words.' },
+    'siddhartha-banerjee': { src: '/assets/coaches/siddhartha-banerjee/siddhartha-banerjee-coaching-film.mp4', poster: '/assets/coaches/siddhartha-banerjee/siddhartha-banerjee-coaching-film.jpg', title: 'Watch Sid coach', line: '30 seconds in the lane with Sid, in his own words.' },
 };
 
 export const coachMediaFor = (slug) => COACH_MEDIA[slug] || [];
