@@ -11,8 +11,8 @@ import { AGE_BANDS, openSessions, fmtSessionLabel } from '../../lib/hpcInfoNight
 import { SMS_NUMBER, SMS_DISPLAY } from '../../lib/academyContact';
 
 // /tours/call: "Book a 15-minute call with Andy" (Andy, 10 Dec 2026).
-// The customer only sees the times that are free (11–12 and 1–2, 3 calls a day, never back to
-// back: src/lib/hpcCallBooking.js). Their details go to Andy's diary, not on the page.
+// The customer only sees the times that are free (weekdays, times clear in Andy's diary, 3 calls a day,
+// never back to back: src/lib/hpcCallBooking.js). Their details go to Andy's diary, not on the page.
 // Andy: "make it really easy for them to click to join" — the info night and "secure your
 // place" buttons stay on screen the whole way through.
 
