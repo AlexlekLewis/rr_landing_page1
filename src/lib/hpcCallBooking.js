@@ -46,13 +46,25 @@ export const MIN_GAP_MIN = 15; // never back to back
 export const NOTICE_MIN = 120; // a slot closes 2 hours before it starts
 export const CALLER = { name: 'Andy Crook', role: 'Academy Director' };
 
-// Weekdays only, Melbourne dates and times. December is daylight time (UTC+11).
+// Weekdays only, Melbourne dates and times. December and January are daylight time (UTC+11).
 // Times checked against Andy's Outlook calendar on Fri 18 Dec 2026 (11:40am).
 export const CALL_SCHEDULE = {
-    '2026-12-18': ['14:00', '14:45', '15:30'], // Fri afternoon (Toby's 11:00 call counts towards the 3)
+    '2026-12-18': ['14:00', '14:45', '15:30'], // Fri afternoon (an 11:00 call booked direct counts towards the 3)
     '2026-12-21': ['09:30', '11:45', '16:00', '16:45'], // Mon: Spartan 9:30–11 (added 19 Dec), lunch 12:30–2:30, ops meeting 2:30–3:30
     '2026-12-22': ['08:30', '09:15', '12:00', '12:45', '15:30', '16:15'], // Tue: meetings 10:30–11:30 and 2–3
     '2026-12-23': ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00'], // Wed: clear
+    // Andy, 19 Dec 2026: "Allow people to book from Jan 4 onwards too on weekdays under the same rules".
+    // Checked against his Outlook calendar on Sat 19 Dec 2026. Lunch 12–1 kept free.
+    '2027-01-04': ['09:00', '10:00', '11:00', '13:00', '16:00'], // Mon: ops meeting 2:30–3:30
+    '2027-01-05': ['08:30', '09:15', '11:30', '13:00', '14:00', '15:00'], // Tue: Zoom 10–11, cricket from 4
+    '2027-01-06': ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00'], // Wed: clear
+    '2027-01-07': ['08:30', '09:15', '11:00', '13:00', '14:00', '15:00'], // Thu: call 10–10:30, cricket from 4
+    '2027-01-08': ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00'], // Fri: clear
+    '2027-01-11': ['09:00', '10:00', '11:00', '13:00', '16:00'], // Mon: ops meeting 2:30–3:30
+    '2027-01-12': ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00'], // Tue: cricket from 4
+    '2027-01-13': ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00'], // Wed: clear (Info Night is 8pm)
+    '2027-01-14': ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00'], // Thu: cricket from 4
+    '2027-01-15': ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00'], // Fri: clear
 };
 export const CALL_DAYS = Object.keys(CALL_SCHEDULE);
 const OFFSET = '+11:00';
@@ -72,7 +84,8 @@ export function availableDays({ taken = [], booked = taken, now = new Date() } =
     const takenMs = taken.map(ms);
     const bookedMs = booked.map(ms);
     const nowMs = ms(now);
-    return CALL_DAYS.map((day) => {
+    const today = melbDay(nowMs);
+    return CALL_DAYS.filter((day) => day >= today).map((day) => { // past days drop off the picker
         const daySlots = ALL_SLOTS.filter((s) => s.day === day);
         const countToday = bookedMs.filter((t) => melbDay(t) === day).length;
         const slots = countToday >= MAX_PER_DAY ? [] : daySlots
