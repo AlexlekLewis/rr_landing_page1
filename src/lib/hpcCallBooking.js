@@ -32,7 +32,7 @@ export const CALLER = { name: 'Andy Crook', role: 'Academy Director' };
 // Times checked against Andy's Outlook calendar on Fri 18 Dec 2026 (11:40am).
 export const CALL_SCHEDULE = {
     '2026-12-18': ['14:00', '14:45', '15:30'], // Fri afternoon (Toby's 11:00 call counts towards the 3)
-    '2026-12-21': ['09:30', '10:15', '11:00', '11:45', '16:00', '16:45'], // Mon: lunch 12:30–2:30, ops meeting 2:30–3:30
+    '2026-12-21': ['09:30', '11:45', '16:00', '16:45'], // Mon: Spartan 9:30–11 (added 19 Dec), lunch 12:30–2:30, ops meeting 2:30–3:30
     '2026-12-22': ['08:30', '09:15', '12:00', '12:45', '15:30', '16:15'], // Tue: meetings 10:30–11:30 and 2–3
     '2026-12-23': ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00'], // Wed: clear
 };
