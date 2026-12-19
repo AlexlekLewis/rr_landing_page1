@@ -13,7 +13,7 @@ export const DIRECTOR = {
     role: 'Director of Cricket · Academy Head Coach',
     centre: 'Mickleham Indoor Sports Centre',
     region: 'All Centres · Northern Melbourne',
-    img: '/assets/coaches/alex-lewis.jpg',
+    img: '/assets/coaches/alex-lewis-v2.jpg',
     imgPosition: 'object-center',
     tagline:
         'Alex leads the Academy’s program development, talent identification and the running of both centres, and is Head Coach at the Mickleham centre. His focus is giving young players a safe place to chase their growth, without the fear of failure or judgement.',

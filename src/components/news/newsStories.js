@@ -49,6 +49,33 @@ const IMG = '/assets/news';
 
 export const NEWS_STORIES = [
     {
+        // Andy approved 16 Dec 2026 ("publish it"). Same story as Power Cricket.
+        slug: 'vikalp-tiwari-ipl-auction-royals-development',
+        sites: ['rra-melbourne'],
+        brand: 'Royals Academy',
+        type: 'article',
+        publishedAt: '2026-12-16',
+        title: 'Royals back a 17-year-old at the IPL auction, and our players saw him train in Nagpur',
+        excerpt:
+            'Rajasthan Royals made 17-year-old Vikalp Tiwari the youngest buy of the IPL 2027 auction. Our touring group watched him train at the Royals\' High Performance Centre in Nagpur in September.',
+        heroImage: `${IMG}/india-tour-warm-up-hpc-wide.jpg`,
+        heroAlt: 'Rajasthan Royals Academy Melbourne players warming up in front of the Rajasthan Royals High Performance Centre in Nagpur',
+        gallery: [
+            { src: `${IMG}/india-tour-sid-lahiri-nets.jpg`, alt: 'Sid Lahiri running a net session on turf in Nagpur' },
+            { src: `${IMG}/india-tour-faiz-fazal-one-on-one.jpg`, alt: 'Faiz Fazal working one-on-one with a Rajasthan Royals Academy Melbourne batter in the nets' },
+            { src: `${IMG}/india-tour-centre-wicket.jpg`, alt: 'A Rajasthan Royals Academy Melbourne batter on strike during centre-wicket practice on turf' },
+        ],
+        body: paragraphs(
+            'Rajasthan Royals signed 17-year-old Vikalp Tiwari at the IPL 2027 auction in Goa on 16 December, making the Chhattisgarh all-rounder the youngest player bought at the auction. The Royals paid ₹2.6 crore, almost nine times his ₹30 lakh base price, to beat Lucknow Super Giants and Punjab Kings to his signature.',
+            'Our players have already seen him up close. Tiwari was training at the Rajasthan Royals High Performance Centre in Nagpur in September, at the same time as our first touring group, and Sid Lahiri, Head of International Player Development at the Rajasthan Royals, was hugely impressed with him.',
+            'Tiwari, born in September 2009, captained Chhattisgarh in the 2026 Syed Mushtaq Ali Trophy and hit a 17-ball half-century on debut. At 16 he scored a List A century against Sikkim. He was the Royals’ first purchase of the auction.',
+            'His signing shows how the Royals find and back young talent, and it is the development system our players trained inside for a week in Nagpur. They worked on turf under Faiz Fazal, Siddharth Trivedi, resident coach Somi Bhinder and Sid Lahiri, in the same centre where the Royals prepare their own young players.',
+            'The pathway is opening for our own players too. This month fast bowler Mitch Clark was selected as a training partner for the Paarl Royals in the SA20, from players put forward in the Academy’s scouting report following the 2026 Elite Program.',
+            'Our next tour runs from 27 March to 10 April 2027, during the IPL season.',
+        ),
+        cta: { label: 'See the 2027 tour', href: '/tours' },
+    },
+    {
         slug: 'weekly-wrap-7-13-december',
         sites: ['rra-melbourne'],
         brand: 'Weekly Wrap',

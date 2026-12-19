@@ -1,7 +1,7 @@
 import { EARLY_BIRD_ENDS, BOOKINGS_CLOSE, DEPOSIT } from './hpcCamp2027';
 
 // Wording for the Info Night "Don't want to wait?" box (src/components/india-tour-2026/ITBookNowCard.jsx).
-// Before Early Bird ends it leads with the $500 deposit (Andy, 16 Dec 2026) (Early Bird only, see hpcHubCopy.js);
+// Before Early Bird ends it leads with the $499 deposit (Andy, 16 Dec 2026) (Early Bird only, see hpcHubCopy.js);
 // after that a plain "book now"; once bookings close, nothing.
 export const bookNowCopy = (now = new Date()) => {
     if (now >= new Date(BOOKINGS_CLOSE)) return null;

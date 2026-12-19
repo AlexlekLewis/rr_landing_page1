@@ -3,12 +3,16 @@ import { ALL_SLOTS, CALL_DAYS, availableDays, isAvailable, validateCallBooking, 
 
 const before = new Date('2026-12-10T00:00:00Z');
 
-describe('call slots (Andy, 10 Dec 2026)', () => {
-    it('only 11–12 and 1–2 Melbourne time, weekdays next week', () => {
-        expect(CALL_DAYS).toEqual(['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18']);
-        const times = new Set(ALL_SLOTS.map((s) => fmtCallLong(s.iso).match(/at (.*) \(/)![1]));
-        expect([...times]).toEqual(['11:00am', '11:30am', '1:00pm', '1:30pm']);
-        for (const s of ALL_SLOTS) expect(new Date(s.iso).getUTCDay()).toBeGreaterThanOrEqual(1);
+describe('call slots (Andy, 18 Dec 2026)', () => {
+    it('Fri afternoon and Mon–Wed next week, 8:30am–5pm, never a weekend', () => {
+        expect(CALL_DAYS).toEqual(['2026-12-18', '2026-12-21', '2026-12-22', '2026-12-23']);
+        for (const s of ALL_SLOTS) {
+            const melb = new Date(new Date(s.iso).getTime() + 11 * 3600000);
+            expect([0, 6]).not.toContain(melb.getUTCDay());
+            const mins = melb.getUTCHours() * 60 + melb.getUTCMinutes();
+            expect(mins).toBeGreaterThanOrEqual(8 * 60 + 30);
+            expect(mins + 15).toBeLessThanOrEqual(17 * 60);
+        }
     });
     it('slots in a day never touch: at least 15 minutes between calls', () => {
         for (const d of CALL_DAYS) {
@@ -16,39 +20,53 @@ describe('call slots (Andy, 10 Dec 2026)', () => {
             for (let i = 1; i < t.length; i++) expect(t[i] - t[i - 1]).toBeGreaterThanOrEqual(30 * 60000);
         }
     });
-    it('4 options a day, closing once 3 are booked', () => {
-        const d = '2026-12-15';
-        expect(availableDays({ now: before }).find((x) => x.day === d)!.slots).toHaveLength(4);
-        const booked = [slotIso(d, '11:00'), slotIso(d, '13:00')];
-        expect(availableDays({ taken: booked, now: before }).find((x) => x.day === d)!.slots.map((s) => s.time)).toEqual(['11:30am', '1:30pm']);
-        const three = [...booked, slotIso(d, '11:30')];
+    it('never offers a time during Andy\'s meetings', () => {
+        const busy = [['2026-12-21', '09:45', '11:00'], ['2026-12-21', '12:30', '15:30'], ['2026-12-22', '10:30', '11:30'], ['2026-12-22', '14:00', '15:00']];
+        for (const [d, a, b] of busy) {
+            const from = new Date(slotIso(d, a)).getTime(); const to = new Date(slotIso(d, b)).getTime();
+            for (const s of ALL_SLOTS) {
+                const t = new Date(s.iso).getTime();
+                expect(t + 15 * 60000 <= from || t >= to).toBe(true);
+            }
+        }
+    });
+    it('closes a day once 3 are booked, counting any call that day', () => {
+        const d = '2026-12-23';
+        expect(availableDays({ now: before }).find((x) => x.day === d)!.slots).toHaveLength(7);
+        const booked = [slotIso(d, '09:00'), slotIso(d, '13:00')];
+        expect(availableDays({ taken: booked, now: before }).find((x) => x.day === d)!.slots.map((s) => s.time))
+            .toEqual(['10:00am', '11:00am', '2:00pm', '3:00pm', '4:00pm']);
+        const three = [...booked, slotIso(d, '15:00')];
         expect(availableDays({ taken: three, now: before }).find((x) => x.day === d)!.slots).toEqual([]);
-        expect(availableDays({ taken: three, now: before }).find((x) => x.day === '2026-12-16')!.slots).toHaveLength(4);
+        expect(availableDays({ taken: three, now: before }).find((x) => x.day === '2026-12-22')!.slots).toHaveLength(6);
+        // Friday: Toby's 11:00 call (outside the afternoon list) still counts
+        const fri = [slotIso('2026-12-18', '11:00'), slotIso('2026-12-18', '14:00'), slotIso('2026-12-18', '15:30')];
+        expect(availableDays({ taken: fri, now: before }).find((x) => x.day === '2026-12-18')!.slots).toEqual([]);
     });
     it('a blocked slot hides that time but does not count towards the 3', () => {
-        const d = '2026-12-16';
-        const taken = [slotIso(d, '11:00'), slotIso(d, '11:30'), slotIso(d, '13:00')];
-        const days = availableDays({ taken, booked: [slotIso(d, '11:00')], now: before });
-        expect(days.find((x) => x.day === d)!.slots.map((s) => s.time)).toEqual(['1:30pm']);
+        const d = '2026-12-21';
+        const taken = [slotIso(d, '09:30'), slotIso(d, '11:45')];
+        const days = availableDays({ taken, booked: [slotIso(d, '09:30')], now: before });
+        expect(days.find((x) => x.day === d)!.slots.map((s) => s.time)).toEqual(['4:00pm', '4:45pm']);
     });
     it('closes a time 2 hours before it starts, and the links hide after the last day', () => {
-        const now = new Date(new Date(slotIso('2026-12-14', '11:00')).getTime() - 60 * 60000);
-        expect(isAvailable(slotIso('2026-12-14', '11:00'), { now })).toBe(false);
-        expect(isAvailable(slotIso('2026-12-14', '13:00'), { now })).toBe(true);
+        const now = new Date('2026-12-18T00:40:00Z'); // 11:40am Fri
+        expect(isAvailable(slotIso('2026-12-18', '14:00'), { now })).toBe(true);
+        expect(isAvailable(slotIso('2026-12-18', '14:00'), { now: new Date('2026-12-18T01:30:00Z') })).toBe(false);
         expect(callBookingOpen(before)).toBe(true);
-        expect(callBookingOpen(new Date('2026-12-19T00:00:00Z'))).toBe(false);
+        expect(callBookingOpen(new Date('2026-12-24T00:00:00Z'))).toBe(false);
     });
 });
 
 describe('validateCallBooking', () => {
-    const ok = { slot_start: slotIso('2026-12-17', '13:30'), name: 'Sam Lee', email: 'Sam@Example.com ', mobile: '+61 412 345 678', consent_call: true };
+    const ok = { slot_start: slotIso('2026-12-23', '13:00'), name: 'Sam Lee', email: 'Sam@Example.com ', mobile: '+61 412 345 678', consent_call: true };
     it('accepts the minimum and cleans it', () => {
         const { errors, clean } = validateCallBooking(ok);
         expect(errors).toEqual({});
-        expect(clean).toMatchObject({ email: 'sam@example.com', mobile: '0412345678', slot_day: '2026-12-17', player_age_band: null, question: null });
+        expect(clean).toMatchObject({ email: 'sam@example.com', mobile: '0412345678', slot_day: '2026-12-23', player_age_band: null, question: null });
     });
     it('needs a real slot, name, email, mobile and consent', () => {
-        const { errors } = validateCallBooking({ slot_start: '2026-12-17T05:00:00.000Z' });
+        const { errors } = validateCallBooking({ slot_start: '2026-12-23T05:10:00.000Z' });
         expect(Object.keys(errors).sort()).toEqual(['consent_call', 'email', 'mobile', 'name', 'slot_start']);
     });
     it('drops unknown age bands', () => {
@@ -57,8 +75,8 @@ describe('validateCallBooking', () => {
     });
     it('the customer calendar file says Andy calls them', () => {
         const ics = buildCallIcs({ uid: 'x', slot_start: ok.slot_start, mobile: '0412 345 678', now: before });
-        expect(ics).toContain('DTSTART:20261217T023000Z');
-        expect(ics).toContain('DTEND:20261217T024500Z');
+        expect(ics).toContain('DTSTART:20261223T020000Z');
+        expect(ics).toContain('DTEND:20261223T021500Z');
         expect(ics).toContain('will call you on 0412 345 678');
     });
 });

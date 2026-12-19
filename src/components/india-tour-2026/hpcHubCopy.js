@@ -36,7 +36,7 @@ export const COVER_FALLBACK = 'We’ll cover this at the Info Night, or ask us b
 // Info night hosts, titles as on the Coaches page (same as ITInfoNightPage).
 export const HOSTS = [
     { name: 'Andy Crook', role: 'Academy Director', img: '/assets/coaches/andy-crook-leader-v3.jpg' },
-    { name: 'Alex Lewis', role: 'Director of Cricket · Academy Head Coach', img: '/assets/coaches/alex-lewis.jpg' },
+    { name: 'Alex Lewis', role: 'Director of Cricket · Academy Head Coach', img: '/assets/coaches/alex-lewis-v2.jpg' },
 ];
 
 export const VIDEO = {
@@ -109,7 +109,7 @@ export function faq(now = new Date()) {
             id: 'included',
             q: 'What’s included?',
             a: [
-                'Return flights, 14 nights at the Rajasthan Royals High Performance Centre in Nagpur, meals, and daily coaching and training at the centre. Everything is on site: you live, eat, train and recover inside the centre.',
+                'Return flights, 13 nights at the Rajasthan Royals High Performance Centre in Nagpur, meals, and daily coaching and training at the centre. Everything is on site: you live, eat, train and recover inside the centre.',
             ],
             source: 'ITTerms.jsx (What’s included); ITPricing.jsx INCLUDED; itCopy.js HOME_COPY',
         },

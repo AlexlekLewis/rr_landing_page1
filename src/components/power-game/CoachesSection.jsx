@@ -21,7 +21,7 @@ const leadership = [
     {
         name: "Alex Lewis",
         role: "Rajasthan Royals Academy — Head Coach",
-        image: "/assets/coaches/alex-lewis.jpg",
+        image: "/assets/coaches/alex-lewis-v2.jpg",
         bio: "Over 20 years coaching cricketers through representative pathways. A current premier-cricket senior assistant and bowling coach who coaches the individual’s game, not a template — building sharper athletes and tougher competitors.",
     },
 ];
