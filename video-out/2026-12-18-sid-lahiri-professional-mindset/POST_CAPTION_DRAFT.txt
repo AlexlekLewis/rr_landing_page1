@@ -4,7 +4,7 @@ Film approved by Andy, 18 Dec 2026. Caption below still needs Andy's OK before p
 Files
 - Instagram Reels / Facebook Reels / Stories: RRA_Sid-Lahiri_Professional-Mindset_9x16.mp4 (cover: _cover_9x16.jpg)
 - WhatsApp: RRA_Sid-Lahiri_Professional-Mindset_WhatsApp.mp4 (9 MB)
-Length 0:59. Sound on, -14 LUFS. Captions burned in, so it also works with the sound off.
+Length 0:59 (58.7 s). Sound on, -14 LUFS. Captions burned in, so it also works with the sound off.
 End card: Sid Lahiri, Head of Global Academies, Head of International Player Development, Rajasthan Royals, rramelbourne.com,
 plus the credit "Vaibhav Suryavanshi footage courtesy of Rajasthan Royals".
 
@@ -32,10 +32,11 @@ NOTES
 - Footage: Vaibhav Suryavanshi clip from a Rajasthan Royals Instagram reel (screen recording; Instagram icons cropped out, only moments with no on-screen words used).
   Sid's Melbourne visit, Oct 2026: Mickleham Indoor Sports Centre, 5 Oct (pink polo; IMG_5600, 5602, 5605, 5608, 5609)
   and Elite Cricket Centre, Cranbourne North, 4 Oct (navy polo; IMG_5587).
-  Mitch Clark: "Mitch Clark speed" (indoor) and PL15Nov_MVI_1629 (Power League, 15 Nov).
+  Mitch Clark: PL15Nov_MVI_1629 (Power League, 15 Nov) and "Mitch Clark speed" (indoor).
 - Mitch wording follows the site rule: never describe a relationship between the Academy and the Paarl Royals.
   Mitch was scouted from the Academy and selected as a training partner.
 - Juniors: no names; no shot of an adult's hands on a child (the moment in IMG_5601 where Sid positions a boy is not used).
-- Real footage only: trims, crops, one freeze frame (Sid and Mitch, under the Mitch card). Nothing generated.
-- Music: same instrumental bed as the coach films, ducked under speech.
+- Real footage only: trims and crops. No freeze frames, nothing generated.
+- Music: custom instrumental score made for this film (piano, strings, tabla), ducked smoothly under Sid's voice.
+  It drops back under "That's a professional mindset" and lands a final hit on the end card, then rings out.
 - Not yet made: landscape / 4:5 versions for Sid's page and the Instagram feed.
