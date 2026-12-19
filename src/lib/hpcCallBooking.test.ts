@@ -21,7 +21,7 @@ describe('call slots (Andy, 18 Dec 2026)', () => {
         }
     });
     it('never offers a time during Andy\'s meetings', () => {
-        const busy = [['2026-12-21', '12:30', '15:30'], ['2026-12-22', '10:30', '11:30'], ['2026-12-22', '14:00', '15:00']];
+        const busy = [['2026-12-21', '09:45', '11:00'], ['2026-12-21', '12:30', '15:30'], ['2026-12-22', '10:30', '11:30'], ['2026-12-22', '14:00', '15:00']];
         for (const [d, a, b] of busy) {
             const from = new Date(slotIso(d, a)).getTime(); const to = new Date(slotIso(d, b)).getTime();
             for (const s of ALL_SLOTS) {
@@ -45,9 +45,9 @@ describe('call slots (Andy, 18 Dec 2026)', () => {
     });
     it('a blocked slot hides that time but does not count towards the 3', () => {
         const d = '2026-12-21';
-        const taken = [slotIso(d, '09:30'), slotIso(d, '10:15'), slotIso(d, '11:00')];
+        const taken = [slotIso(d, '09:30'), slotIso(d, '11:45')];
         const days = availableDays({ taken, booked: [slotIso(d, '09:30')], now: before });
-        expect(days.find((x) => x.day === d)!.slots.map((s) => s.time)).toEqual(['11:45am', '4:00pm', '4:45pm']);
+        expect(days.find((x) => x.day === d)!.slots.map((s) => s.time)).toEqual(['4:00pm', '4:45pm']);
     });
     it('closes a time 2 hours before it starts, and the links hide after the last day', () => {
         const now = new Date('2026-12-18T00:40:00Z'); // 11:40am Fri
