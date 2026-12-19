@@ -5,7 +5,9 @@ const before = new Date('2026-12-10T00:00:00Z');
 
 describe('call slots (Andy, 18 Dec 2026)', () => {
     it('Fri afternoon and Mon–Wed next week, 8:30am–5pm, never a weekend', () => {
-        expect(CALL_DAYS).toEqual(['2026-12-18', '2026-12-21', '2026-12-22', '2026-12-23']);
+        expect(CALL_DAYS.slice(0, 4)).toEqual(['2026-12-18', '2026-12-21', '2026-12-22', '2026-12-23']);
+        expect(CALL_DAYS.slice(4)).toEqual(['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08',
+            '2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14', '2027-01-15']);
         for (const s of ALL_SLOTS) {
             const melb = new Date(new Date(s.iso).getTime() + 11 * 3600000);
             expect([0, 6]).not.toContain(melb.getUTCDay());
@@ -21,7 +23,9 @@ describe('call slots (Andy, 18 Dec 2026)', () => {
         }
     });
     it('never offers a time during Andy\'s meetings', () => {
-        const busy = [['2026-12-21', '09:45', '11:00'], ['2026-12-21', '12:30', '15:30'], ['2026-12-22', '10:30', '11:30'], ['2026-12-22', '14:00', '15:00']];
+        const busy = [['2027-01-04', '14:30', '15:30'], ['2027-01-05', '10:00', '11:00'], ['2027-01-05', '16:00', '21:00'],
+            ['2027-01-07', '10:00', '10:30'], ['2027-01-07', '16:00', '21:00'], ['2027-01-11', '14:30', '15:30'],
+            ['2027-01-12', '16:00', '21:00'], ['2027-01-14', '16:00', '21:00'], ['2026-12-21', '09:45', '11:00'], ['2026-12-21', '12:30', '15:30'], ['2026-12-22', '10:30', '11:30'], ['2026-12-22', '14:00', '15:00']];
         for (const [d, a, b] of busy) {
             const from = new Date(slotIso(d, a)).getTime(); const to = new Date(slotIso(d, b)).getTime();
             for (const s of ALL_SLOTS) {
@@ -39,7 +43,7 @@ describe('call slots (Andy, 18 Dec 2026)', () => {
         const three = [...booked, slotIso(d, '15:00')];
         expect(availableDays({ taken: three, now: before }).find((x) => x.day === d)!.slots).toEqual([]);
         expect(availableDays({ taken: three, now: before }).find((x) => x.day === '2026-12-22')!.slots).toHaveLength(6);
-        // Friday: Toby's 11:00 call (outside the afternoon list) still counts
+        // Friday: an 11:00 call booked direct (outside the afternoon list) still counts
         const fri = [slotIso('2026-12-18', '11:00'), slotIso('2026-12-18', '14:00'), slotIso('2026-12-18', '15:30')];
         expect(availableDays({ taken: fri, now: before }).find((x) => x.day === '2026-12-18')!.slots).toEqual([]);
     });
@@ -54,7 +58,13 @@ describe('call slots (Andy, 18 Dec 2026)', () => {
         expect(isAvailable(slotIso('2026-12-18', '14:00'), { now })).toBe(true);
         expect(isAvailable(slotIso('2026-12-18', '14:00'), { now: new Date('2026-12-18T01:30:00Z') })).toBe(false);
         expect(callBookingOpen(before)).toBe(true);
-        expect(callBookingOpen(new Date('2026-12-24T00:00:00Z'))).toBe(false);
+        expect(callBookingOpen(new Date('2026-12-24T00:00:00Z'))).toBe(true); // January is open
+        expect(callBookingOpen(new Date('2027-01-16T00:00:00Z'))).toBe(false);
+    });
+    it('past days drop off the picker', () => {
+        const days = availableDays({ now: new Date('2026-12-20T00:00:00Z') }).map((d) => d.day);
+        expect(days[0]).toBe('2026-12-21');
+        expect(days).toContain('2027-01-04');
     });
 });
 
