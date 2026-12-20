@@ -49,6 +49,33 @@ const IMG = '/assets/news';
 
 export const NEWS_STORIES = [
     {
+        slug: 'weekly-wrap-14-20-december',
+        sites: ['rra-melbourne'],
+        brand: 'Weekly Wrap',
+        type: 'article',
+        publishedAt: '2026-12-21',
+        title: 'Sharma’s 81 not out and Shah’s 5/45 headline the Weekly Wrap',
+        excerpt:
+            'Naman Sharma made 81 not out in Premier Cricket, Jinang Shah took 5/45 for Bacchus Marsh’s 1st XI and Joshua Richardson hit 74 and 55 in a big week for our program players.',
+        heroImage: `${IMG}/weekly-wrap-14-20-dec-header.jpg`,
+        heroAlt: 'Weekly Wrap, 14 to 20 December: our top performers',
+        gallery: [
+            { src: `${IMG}/weekly-wrap-14-20-dec-top-knocks.jpg`, alt: 'Top knocks, 14 to 20 December' },
+            { src: `${IMG}/weekly-wrap-14-20-dec-more-knocks.jpg`, alt: 'More knocks' },
+            { src: `${IMG}/weekly-wrap-14-20-dec-top-spells.jpg`, alt: 'Top spells, 14 to 20 December' },
+        ],
+        body: paragraphs(
+            'Naman Sharma’s unbeaten 81 and Jinang Shah’s 5/45 led the way as players from our T20 Elite Program, Power Game Pre-Season and Performance Squads made their mark in club cricket from 14 to 20 December.',
+            'Sharma batted through to 81 not out off 112 balls as Melbourne University’s 2nd XI beat Fitzroy Doncaster by seven wickets in Premier Cricket. Shah took 5/45 from 10 overs as Bacchus Marsh’s 1st XI beat Darley by four wickets.',
+            'Joshua Richardson hit 74 off 43 balls, with seven fours and four sixes, in a senior T20 between South Camberwell and Deepdene, then made 55 as Richmond’s 3rd XI beat Ringwood by seven wickets. Ranen Gandhi top-scored for Ringwood in the same game with 61.',
+            'Aadhya Patel hit 70 not out off 25 balls, with 11 fours and two sixes, as West Point Titans’ Under-16 girls beat Caroline Springs by seven wickets. Dhruva Bezawada made 64 not out off 58 for Donvale’s 2nd XI against Noble Park.',
+            'Anuki Dassanayake made 57 and took 3/14 for Dandenong against Prahran in women’s Premier 1sts, a game Prahran won by three wickets. Mubasheeruddin Jamal Mohammed hit 54 not out and took 3/15 as Truganina’s Under-17s won by 52 runs.',
+            'Sahasra Pulibandla made 52 not out for North Balwyn’s Under-16s, Kabir Thapar hit two unbeaten 51s, for Williamstown Colts’ Under-15s and Brunswick’s 3rd XI, and Aarnav Porwal made 51 not out off 26 balls for Kew’s Under-16s.',
+            'Aviraj Singh Sandhu hit 50 not out off 20 balls in Seaford Under-12s’ 166-run win, Viraaj Singh Sanger made 50 not out as Melton South Royals’ Under-13s won by 18 runs, Reyansh Reddy Manthena 50 not out in Williamstown Colts Under-15s’ 100-run win, and Zaeem Hossain 50 for Craigieburn. Elliott Lindsay (48 not out), Dulin Gunawardhana (44 off 18), Vikhyath Kolipaka (44 not out) and Ryan Setia (44 not out for Coburg’s 2nd XI) all went close.',
+            'With the ball, Riyan Prajapati took 4/8 from seven overs as Heatherton won by 117 runs, and Upraj Kaura took 4/24 in Donnybrook Under-18s’ 17-run win. Tanish Billa took 3/7 as Ivanhoe Saints’ Under-16s won by nine wickets, Shivang Kotnala took 3/16 and three catches in Moorabbin’s T20 win over Port Melbourne, and Ojas Taneja took 3/28 as Brighton’s Under-18s beat Hampton by 10 wickets.',
+        ),
+    },
+    {
         // Andy approved 16 Dec 2026 ("publish it"). Same story as Power Cricket.
         slug: 'vikalp-tiwari-ipl-auction-royals-development',
         sites: ['rra-melbourne'],
