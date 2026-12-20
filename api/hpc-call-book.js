@@ -38,9 +38,9 @@ export default async function handler(req, res) {
 
     if (req.method === 'GET') {
         try {
-            // Only today onwards, at most 5 days (the page shows 5 day buttons).
+            // Every released day from today on (Andy, 19 Dec: book from 4 Jan too). The day buttons wrap, 5 to a row.
             const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Melbourne' });
-            const days = availableDays({ ...(await loadTaken(sb)), now: new Date() }).filter((d) => d.day >= today).slice(0, 5);
+            const days = availableDays({ ...(await loadTaken(sb)), now: new Date() }).filter((d) => d.day >= today);
             res.setHeader('Cache-Control', 'no-store');
             return res.status(200).json({ days });
         } catch (e) {
