@@ -18,7 +18,25 @@
 // To add days, add them to CALL_SCHEDULE (weekdays only). If Andy's diary fills a time later,
 // insert a row with status 'blocked' for it: that hides the time without counting towards the 3.
 // ============================================================
-import { EMAIL_RE, normMobile, fmtTime, fmtDayShort, fmtDayLong, AGE_BANDS } from './hpcInfoNight.js';
+import { EMAIL_RE, normMobile, fmtTime, fmtDayShort, fmtDayLong } from './hpcInfoNight.js';
+
+// ELITE (Andy, 16 Dec 2026: "secure now or book a call ... I've allowed for 3 calls a day"):
+// the Elite Program 2027 has its own call page (/elite-royals/call) but shares Andy's one
+// diary: the same times, the same 3-a-day cap and never back to back, whichever program the
+// caller asks about. `program` is saved with the booking ('hpc' or 'elite').
+export const CALL_PROGRAMS = {
+    hpc: {
+        key: 'hpc', name: 'HPC Camp 2027', about: 'the Rajasthan Royals High Performance Centre Camp 2027',
+        route: '/tours/call', secure: '/tours#register', page: '/tours',
+        ageBands: [{ value: '12-14', label: '12–14' }, { value: '15-17', label: '15–17' }, { value: '18-24', label: '18–24' }],
+    },
+    elite: {
+        key: 'elite', name: 'Elite Program 2027', about: 'the Elite Program 2027',
+        route: '/elite-royals/call', secure: '/elite-royals#register', page: '/elite-royals',
+        ageBands: [{ value: '10-11', label: '10–11' }, { value: '12-14', label: '12–14' }, { value: '15-17', label: '15–17' }, { value: '18-25', label: '18–25' }],
+    },
+};
+export const programOf = (key) => CALL_PROGRAMS[key] || CALL_PROGRAMS.hpc;
 
 export const CALL_ROUTE = '/tours/call';
 export const CALL_URL = `https://rramelbourne.com${CALL_ROUTE}`;
@@ -100,6 +118,7 @@ export function validateCallBooking(body = {}) {
     const mobile = normMobile(body.mobile);
     if (!mobile) errors.mobile = 'Please enter an Australian mobile, e.g. 0412 345 678.';
     if (body.consent_call !== true) errors.consent_call = 'Please tick so Andy can call you.';
+    const program = programOf(body.program);
     const age = str(body.player_age_band, 20);
     const clean = {
         slot_start,
@@ -108,9 +127,10 @@ export function validateCallBooking(body = {}) {
         email,
         mobile,
         player_name: str(body.player_name, CALL_MAX.player_name) || null,
-        player_age_band: AGE_BANDS.some((a) => a.value === age) ? age : null,
+        player_age_band: program.ageBands.some((a) => a.value === age) ? age : null,
         question: str(body.question, CALL_MAX.question) || null,
         consent_call: body.consent_call === true,
+        program: program.key,
     };
     return { errors, clean };
 }
@@ -118,7 +138,8 @@ export function validateCallBooking(body = {}) {
 // ---- Calendar file for the customer ----------------------------------------------------------
 const icsDate = (d) => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 const icsText = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
-export function buildCallIcs({ uid, slot_start, mobile, now = new Date() }) {
+export function buildCallIcs({ uid, slot_start, mobile, now = new Date(), program = 'hpc' }) {
+    const pr = programOf(program);
     const end = new Date(ms(slot_start) + CALL_MIN * 60000);
     const lines = [
         'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Rajasthan Royals Academy Melbourne//HPC Call//EN', 'METHOD:PUBLISH',
@@ -127,8 +148,8 @@ export function buildCallIcs({ uid, slot_start, mobile, now = new Date() }) {
         `DTSTAMP:${icsDate(now)}`,
         `DTSTART:${icsDate(slot_start)}`,
         `DTEND:${icsDate(end)}`,
-        `SUMMARY:${icsText('Call with Andy Crook: HPC Camp 2027')}`,
-        `DESCRIPTION:${icsText(`Andy Crook, Academy Director, will call you on ${mobile}. 15 minutes about the Rajasthan Royals High Performance Centre Camp 2027. Need to change it? Email info@rramelbourne.com.`)}`,
+        `SUMMARY:${icsText(`Call with Andy Crook: ${pr.name}`)}`,
+        `DESCRIPTION:${icsText(`Andy Crook, Academy Director, will call you on ${mobile}. 15 minutes about ${pr.about}. Need to change it? Email info@rramelbourne.com.`)}`,
         'LOCATION:Phone call',
         'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT15M', `DESCRIPTION:${icsText('Andy calls you in 15 minutes')}`, 'END:VALARM',
         'END:VEVENT', 'END:VCALENDAR',
