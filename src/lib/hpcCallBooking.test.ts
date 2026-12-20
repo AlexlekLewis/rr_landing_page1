@@ -65,6 +65,7 @@ describe('call slots (Andy, 18 Dec 2026)', () => {
         const days = availableDays({ now: new Date('2026-12-20T00:00:00Z') }).map((d) => d.day);
         expect(days[0]).toBe('2026-12-21');
         expect(days).toContain('2027-01-04');
+        expect(days).toContain('2027-01-15'); // every released day, not just the next 5
     });
 });
 
