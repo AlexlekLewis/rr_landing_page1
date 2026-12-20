@@ -1,6 +1,7 @@
 /* global process */
 // ============================================================
-// /api/hpc-call-book: "Book a 15-minute call with Andy" (rramelbourne.com/tours/call).
+// /api/hpc-call-book: "Book a 15-minute call with Andy" (rramelbourne.com/tours/call, and
+// /elite-royals/call with program: 'elite'; one diary for both, Andy 16 Dec 2026).
 //   GET  → { days: [{ day, label, labelLong, slots: [{ iso, time }] }] }
 //          Only the times a customer can pick. Nothing about who booked or why a time is gone.
 //   POST → { slot_start, name, email, mobile, player_name?, player_age_band?, question?, consent_call }
@@ -13,7 +14,7 @@
 // Microsoft 365 connection; the email to Andy is the immediate copy.
 // Env: SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, META_CAPI_ACCESS_TOKEN (optional).
 // ============================================================
-import { validateCallBooking, availableDays, isAvailable, CALL_URL } from '../src/lib/hpcCallBooking.js';
+import { validateCallBooking, availableDays, isAvailable, programOf } from '../src/lib/hpcCallBooking.js';
 import { getSupabase, sendEmail } from './_lib/hpcInfoNight.js';
 import { buildCallCustomerEmail, buildCallAndyEmail, ANDY_EMAIL, andyMobile, smsAndyBooked } from './_lib/hpcCallBooking.js';
 import { sendText, smsReady } from './_lib/sms.js';
@@ -37,6 +38,8 @@ export default async function handler(req, res) {
 
     if (req.method === 'GET') {
         try {
+            // Every released day from today on (Andy, 19 Dec: book from 4 Jan too); availableDays drops
+            // past days itself. No cap on how many: the day buttons wrap, 5 to a row.
             const days = availableDays({ ...(await loadTaken(sb)), now: new Date() });
             res.setHeader('Cache-Control', 'no-store');
             return res.status(200).json({ days });
@@ -77,8 +80,8 @@ export default async function handler(req, res) {
     const lead = sendMetaLead({
         eventId: `call-${row.id}`,
         person: { email: row.email, phone: row.mobile, name: row.name, fbc: row.fbc, fbp: row.fbp, ip: row.client_ip, userAgent: row.user_agent },
-        sourceUrl: CALL_URL,
-        contentName: 'HPC Camp 2027 call with Andy',
+        sourceUrl: `https://rramelbourne.com${programOf(row.program).route}`,
+        contentName: `${programOf(row.program).name} call with Andy`,
     }).catch(() => null);
 
     const stamp = {};

@@ -11,6 +11,12 @@ import { SMS_NUMBER, SMS_DISPLAY } from '../../lib/academyContact';
 import useMember from './useMember';
 import Tbc from './ui';
 import PromoCarousel from './PromoCarousel';
+import ITCallLink from '../india-tour-2026/ITCallLink';
+import { callBookingOpen } from '../../lib/hpcCallBooking';
+
+// "Secure now or book a call" (Andy, 16 Dec 2026): a free 15-minute call with Andy, from
+// Andy's one call diary (3 a day, shared with the camp). Hidden when no call days are left.
+const CALL_HREF = '/elite-royals/call';
 import HomeNews from '../news/HomeNews';
 import HomeMedia from '../home-page/HomeMedia';
 import { LEADERS, TEAM } from '../home-v2/homeV2Data';
@@ -41,8 +47,9 @@ const LION = '/assets/rr-rampant-lion-white.png';
 
 const toForm = () => document.getElementById('register-pay')?.scrollIntoView({ behavior: 'smooth' });
 
-const Btn = ({ children, className = '', ...p }) => (
-    <button type="button" data-cta onClick={toForm} {...p}
+// Each button names itself for the click report (a bare data-cta logged as "true").
+const Btn = ({ children, className = '', cta = 'register', ...p }) => (
+    <button type="button" data-cta={cta} onClick={toForm} {...p}
         className={`inline-flex items-center justify-center rounded-full bg-rr-pink px-8 py-4 text-sm font-black uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-rr-pink ${className}`}>
         {children}
     </button>
@@ -64,7 +71,7 @@ const OfferBadge = ({ dark = false }) => (offerLive() ? (
 // Shown while the instalment plan is open (it closes with bookings, 12 April 2027).
 const depositOpen = () => Boolean(planFor('instalments'));
 const DepositStamp = () => (depositOpen() ? (
-    <button type="button" data-cta data-deposit-stamp onClick={toForm} aria-label={`Secure your spot for $${DEPOSIT}`}
+    <button type="button" data-cta="deposit-stamp" data-deposit-stamp onClick={toForm} aria-label={`Secure your spot for $${DEPOSIT}`}
         className="absolute right-3 top-3 z-10 flex h-24 w-24 rotate-[-8deg] flex-col items-center justify-center rounded-full bg-rr-pink text-center text-white shadow-[0_10px_30px_rgba(0,0,0,.35)] ring-4 ring-white transition-transform hover:rotate-0 hover:scale-105 sm:right-8 sm:top-8 sm:h-36 sm:w-36">
         <span className="text-[9px] font-black uppercase leading-tight tracking-wide sm:text-xs">Secure<br />your spot</span>
         <span className="text-3xl font-black leading-none sm:text-5xl">${DEPOSIT}</span>
@@ -74,23 +81,40 @@ const DepositStamp = () => (depositOpen() ? (
 
 // Thin bar under the navigation: the early bird offer and the button, always first.
 // Members' link (?member=…, Andy 9 Dec 2026): the bar shows the member early bird instead.
+// Andy, 20 Dec 2026 (Elite ads: 1,003 clicks in 3 days, 0 bookings, 3% read to the end): the
+// first screen now says what it is, the full price and both next steps, so nobody has to
+// scroll to find them. The total on the payment plan sits next to the $499 (consumer law:
+// when part of a price is shown, the total must be too).
 const EarlyBirdBar = () => {
     const { member } = useMember();
-    return offerLive() ? (
-    <div className="relative z-10 border-b-2 border-rr-pink bg-rr-navy" data-member-bar={member || undefined}>
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 py-3 text-center">
-            <span className="rounded bg-amber-300 px-2 py-0.5 text-[11px] font-black uppercase tracking-widest text-rr-dark">{member ? MEMBER_LABEL : OFFER.badge}</span>
-            <span className="text-sm font-bold text-white">{member ? `${centsMoney(MEMBER_PRICE * 100)} for Royals Academy members until ${OFFER.deadlineLabel}. Then ${centsMoney(PRICE * 100)}.` : `2027 at 2026 prices until ${OFFER.deadlineLabel}.`}<Tbc /></span>
-            <button type="button" data-cta onClick={toForm} className="text-sm font-black uppercase tracking-widest text-rr-light-pink underline underline-offset-4 hover:text-white">{CTA}</button>
+    if (!offerLive()) return null;
+    const full = member ? MEMBER_PRICE : PRICE;
+    return (
+    <div className="relative z-10 border-b-2 border-rr-pink bg-rr-navy" data-member-bar={member || undefined} data-quick-start>
+        <div className="mx-auto max-w-3xl px-5 py-4 text-center">
+            <p className="flex flex-wrap items-center justify-center gap-2">
+                <span className="rounded bg-amber-300 px-2 py-0.5 text-[11px] font-black uppercase tracking-widest text-rr-dark">{member ? MEMBER_LABEL : OFFER.badge}</span>
+                <span className="text-xs font-bold uppercase tracking-widest text-white/80">ends {OFFER.deadlineShort}</span>
+            </p>
+            <p className="mt-2 text-base font-black leading-snug text-white sm:text-lg">Elite Program 2027 · 12 weeks from Tuesday 13 April · ages 10 to 25</p>
+            <p className="mt-1 text-sm font-medium leading-snug text-white/85">
+                {centsMoney(full * 100)} paid in full, with a free cap, training shirt and shorts. Or secure your spot for {centsMoney(DEPOSIT * 100)} and pay the rest monthly to June ({centsMoney((full + INSTALMENT_EXTRA) * 100)} in total).{member ? ` Then ${centsMoney(PRICE * 100)} from 1 January.` : ''}<Tbc />
+            </p>
+            <div className="mt-3 flex flex-col items-stretch justify-center gap-2 sm:flex-row sm:items-center">
+                <button type="button" data-cta="quick-start-secure" onClick={toForm} className="rounded-full bg-rr-pink px-6 py-3 text-sm font-black uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-rr-pink">Secure your spot for {centsMoney(DEPOSIT * 100)}</button>
+                {callBookingOpen() && (
+                    <a href={CALL_HREF} data-cta="quick-start-call" className="rounded-full border-2 border-white/70 px-6 py-[10px] text-sm font-black uppercase tracking-widest text-white transition-colors hover:border-white hover:bg-white hover:text-rr-navy">Free 15-min call with Andy</a>
+                )}
+            </div>
         </div>
     </div>
-    ) : null;
+    );
 };
 
 // The call to action that closes every section.
 const SectionCta = ({ className = '', center = false }) => (
     <div className={`mt-12 flex flex-wrap items-center gap-4 ${center ? 'justify-center' : ''} ${className}`}>
-        <Btn>{CTA}</Btn>
+        <Btn cta="section-register">{CTA}</Btn>
         <OfferBadge />
     </div>
 );
@@ -99,7 +123,7 @@ const SectionCta = ({ className = '', center = false }) => (
 const Hero = () => (
     <div className="pt-20 md:pt-28">
         <EarlyBirdBar />
-        <PromoCarousel slides={PROMO_SLIDES} renderCta={() => <Btn>{CTA}</Btn>} renderBadge={() => <OfferBadge />} renderStamp={() => <DepositStamp />} />
+        <PromoCarousel slides={PROMO_SLIDES} renderCta={() => <Btn cta="promo-register">{CTA}</Btn>} renderBadge={() => <OfferBadge />} renderStamp={() => <DepositStamp />} />
     </div>
 );
 
@@ -606,7 +630,8 @@ const Price = () => {
                 <p className="mt-3 text-xs font-medium leading-relaxed text-white/70" data-member-definition>
                     <b className="text-white/85">Who is a member?</b> {MEMBER_DEFINITION} Member early bird {centsMoney(MEMBER_PRICE * 100)} until {OFFER.deadlineLabel}; then {centsMoney(PRICE * 100)}.
                 </p>
-                <Btn className="mt-7 w-full">{CTA}</Btn>
+                <Btn cta="offer-register" className="mt-7 w-full">{CTA}</Btn>
+                <ITCallLink href={CALL_HREF} cta="elite-call-offer" dark className="mt-4" />
             </div>
         </div>
     </section>
@@ -647,7 +672,8 @@ const Final = () => (
                 {PROGRAM.start}. {PROGRAM.weeks} weeks.
                 {offerLive() && <> {OFFER.badge} until {OFFER.deadlineLabel}.<Tbc /></>}
             </p>
-            <Btn className="mt-9">{CTA}</Btn>
+            <Btn cta="final-register" className="mt-9">{CTA}</Btn>
+            <ITCallLink href={CALL_HREF} cta="elite-call-final" dark className="mx-auto mt-5 max-w-md text-left" />
             <p className="mt-12 text-lg font-bold text-white">&ldquo;{FINAL.signoff}&rdquo;</p>
             <p className="mt-2 text-xs font-black uppercase tracking-widest text-rr-light-pink">{FINAL.signoffBy}</p>
         </div>
