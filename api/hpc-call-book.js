@@ -38,9 +38,9 @@ export default async function handler(req, res) {
 
     if (req.method === 'GET') {
         try {
-            // Every released day from today on (Andy, 19 Dec: book from 4 Jan too). The day buttons wrap, 5 to a row.
-            const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Melbourne' });
-            const days = availableDays({ ...(await loadTaken(sb)), now: new Date() }).filter((d) => d.day >= today);
+            // Every released day from today on (Andy, 19 Dec: book from 4 Jan too); availableDays drops
+            // past days itself. No cap on how many: the day buttons wrap, 5 to a row.
+            const days = availableDays({ ...(await loadTaken(sb)), now: new Date() });
             res.setHeader('Cache-Control', 'no-store');
             return res.status(200).json({ days });
         } catch (e) {
