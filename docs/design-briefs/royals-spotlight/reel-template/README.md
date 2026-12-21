@@ -5,7 +5,9 @@ pink/blue rim light, film grain, and Playfair / Anton / Inter type with gold kic
 
 Story: the beam finds the player, then the name, the key moment ball by ball (each wicket gets a silence beat, a flash,
 a camera shake and the crowd), the stamp, the figures, "And she wasn't done.", the second act (here, the chase with the
-real scoreboard), and the end card (player back in the spotlight, wordmark, Academy logo, rramelbourne.com).
+real scoreboard), and the end card (player back in the spotlight, the italic "Royals Spotlight" title over "Congratulations", and the
+Academy Melbourne crest as the sign-off with rramelbourne.com). The crest (`assets/Logo_White_Transparent.png`, the only
+logo) sits top right, about 180px tall at 1080 wide, from the open until the end card. "Royals Spotlight" is a title, not a logo.
 
 ## Rules
 - Real photo only. The cut-out is moved and lit, never animated, retouched or generated. Juniors: no AI picture of them.
