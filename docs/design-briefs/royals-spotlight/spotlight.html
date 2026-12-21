@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:Play;font-style:italic;font-weight:700;src:url(fonts/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:Play;font-style:italic;font-weight:900;src:url(fonts/playfair-display-latin-900-italic.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+:root{--pink:#E11F8F;--lpink:#F29AC9;--gold:#F4D9A6;--ink:#04060D}
+*{margin:0;box-sizing:border-box}
+body{width:var(--w);height:var(--h);background:var(--ink);overflow:hidden;position:relative;font-family:Inter;color:#fff}
+/* stage */
+.stage{position:absolute;inset:0;background:
+ radial-gradient(ellipse 60% 9% at var(--sx) var(--floor), rgba(255,226,240,.55), rgba(225,31,143,.25) 45%, transparent 75%),
+ radial-gradient(ellipse 80% 70% at var(--sx) 30%, rgba(26,28,70,.9), transparent 70%),
+ linear-gradient(180deg,#070A1C,#04060D 70%)}
+.beam{position:absolute;left:calc(var(--sx) - var(--bw)/2);top:-5%;width:var(--bw);height:calc(var(--floor) + 5%);
+ background:linear-gradient(180deg,rgba(255,240,248,.38),rgba(255,214,236,.16) 55%,rgba(225,31,143,.10));
+ clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);filter:blur(14px);mix-blend-mode:screen}
+.haze{position:absolute;inset:0;background:radial-gradient(circle at var(--sx) 0%,rgba(255,255,255,.22),transparent 28%);mix-blend-mode:screen}
+.ghost{position:absolute;font-family:Anton;color:transparent;-webkit-text-stroke:2px rgba(242,154,201,.2);
+ white-space:nowrap;line-height:.8;letter-spacing:2px;z-index:1}
+.player{position:absolute;z-index:2;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 99%);filter:drop-shadow(0 0 2px rgba(255,255,255,.6)) drop-shadow(-8px 0 22px rgba(225,31,143,.42)) drop-shadow(12px 0 24px rgba(90,110,255,.28)) brightness(1.06) contrast(1.05)}
+.grain{position:absolute;inset:0;z-index:5;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.vign{position:absolute;inset:0;z-index:4;background:radial-gradient(ellipse at var(--sx) 45%,transparent 45%,rgba(0,0,0,.75) 100%)}
+.mark{position:absolute;z-index:6;line-height:.82}
+.mark .r{font-family:Inter;font-weight:800;letter-spacing:.55em;font-size:calc(var(--u)*1.25);color:var(--lpink);display:block;margin-left:.2em}
+.mark .s{font-family:Play;font-style:italic;font-weight:900;font-size:calc(var(--u)*5.2);color:#fff;letter-spacing:-.02em;
+ text-shadow:0 0 30px rgba(225,31,143,.55)}
+.mark .s i{font-style:italic;color:var(--pink)}
+.star{display:inline-block;width:.32em;height:.32em;background:var(--gold);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);vertical-align:.9em;margin-left:.06em;filter:drop-shadow(0 0 10px #fff)}
+.name{position:absolute;z-index:6;font-family:Anton;line-height:.86;text-transform:uppercase;letter-spacing:.01em}
+.name .f{display:block;color:#fff;font-size:calc(var(--u)*6.4)}
+.name .l{display:block;color:var(--pink);font-size:calc(var(--u)*6.4);text-shadow:0 0 34px rgba(225,31,143,.6)}
+.feat{position:absolute;z-index:6}.feat span{white-space:nowrap}.feat.right .rule{margin-left:auto}
+.feat .k{font-family:Play;font-style:italic;font-weight:700;color:var(--gold);font-size:calc(var(--u)*1.9);display:block;margin-bottom:calc(var(--u)*.2)}
+.feat .v{font-family:Anton;font-size:calc(var(--u)*4.6);line-height:.9;display:block}
+.feat .d{font-family:Inter;font-weight:600;font-size:calc(var(--u)*1.05);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.75);display:block;margin-top:calc(var(--u)*.45)}
+.rule{display:block;width:calc(var(--u)*3);height:2px;background:linear-gradient(90deg,var(--pink),transparent);margin:calc(var(--u)*.9) 0}
+.foot{position:absolute;z-index:6;display:flex;align-items:center;gap:calc(var(--u)*.9);font-family:Inter;font-weight:600;font-size:calc(var(--u)*.95);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.foot img{height:calc(var(--u)*4.2)}
+.foot span{white-space:nowrap}.foot b{display:block;color:#fff;font-weight:800}
+</style></head><body>
+<div class="stage"></div><div class="beam"></div><div class="haze"></div>
+<div class="ghost" id="ghost">HAT-TRICK</div>
+<img class="player" id="player" src="cutout.png">
+<div class="vign"></div><div class="grain"></div>
+<div class="mark" id="mark"><span class="r">ROYALS</span><span class="s">Spotlight<span class="star"></span></span></div>
+<div class="name" id="name"><span class="f">Sharvi</span><span class="l">Bellur</span></div>
+<div class="feat" id="f1"><span class="k">the hat-trick</span><span class="v">3/22</span><span class="d">Last three balls</span>
+<span class="rule"></span><span class="k">then, with the bat</span><span class="v">39*</span><span class="d">Off 51 · Prahran win</span></div>
+<div class="foot" id="foot"><img src="academy-logo.png"><span><b>Prahran Women’s 3rd XI v Melbourne</b>Saturday 13 December 2026</span></div>
+<script>
+const L={
+ tile:{w:1080,h:1350,u:22,sx:'64%',floor:'93%',bw:'860px',
+  player:[420,150,null,1190],ghost:[0,690,250],mark:[60,62],name:[60,950],f1:[60,400],foot:[60,1235]},
+ story:{w:1080,h:1920,u:23,sx:'64%',floor:'82%',bw:'960px',
+  player:[400,360,null,1330],ghost:[0,1080,250],mark:[70,120],name:[70,1430],f1:[70,620],foot:[70,1790]},
+ hero:{w:1600,h:900,u:19,sx:'50%',floor:'96%',bw:'760px',
+  player:[595,40,null,870],ghost:[0,300,250],mark:[70,70],name:[70,600],f1:[80,250,'right'],foot:[980,795]},
+};
+const fmt=new URLSearchParams(location.search).get('fmt')||'tile',c=L[fmt],R=document.documentElement.style;
+R.setProperty('--w',c.w+'px');R.setProperty('--h',c.h+'px');R.setProperty('--u',c.u+'px');R.setProperty('--sx',c.sx);R.setProperty('--floor',c.floor);R.setProperty('--bw',c.bw);
+const pos=(id,[x,y,al])=>{const e=document.getElementById(id);if(al==='right'){e.style.right=x+'px';e.style.textAlign='right';e.classList.add('right')}else e.style.left=x+'px';e.style.top=y+'px'};
+const p=document.getElementById('player');p.style.left=c.player[0]+'px';p.style.top=c.player[1]+'px';p.style.height=c.player[3]+'px';
+const g=document.getElementById('ghost');g.style.left=0;g.style.width='100%';g.style.textAlign='center';g.style.top=c.ghost[1]+'px';g.style.fontSize=c.ghost[2]+'px';
+['mark','name','f1','foot'].forEach(k=>pos(k,c[k]));
+</script></body></html>
