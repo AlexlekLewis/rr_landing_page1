@@ -68,7 +68,7 @@ export const NEWS_STORIES = [
         ],
         // video: the Royals Spotlight reel goes here when the Video Studio Agent delivers it (old v1 reel retired).
         body: paragraphs(
-            'Sharvi Bellur had a day to remember on Saturday 13 December, taking a hat-trick and then batting through to 39 not out as Prahran’s Women’s 3rd XI beat Melbourne in Victorian Premier Cricket.',
+            'Sharvi Bellur had a day to remember on Sunday 13 December, taking a hat-trick and then batting through to 39 not out as Prahran’s Women’s 3rd XI beat Melbourne in Victorian Premier Cricket.',
             'Melbourne were 4/129 going into the last over of their innings, with their top scorer well set. Sharvi had her caught for 55 with the fourth ball of the over, bowled the next batter first ball, and had the one after that caught first ball as well: three wickets in three balls to end the innings. Melbourne finished on 7/137 from 31 overs, and Sharvi finished with 3/22 from her six overs.',
             'Prahran needed 132 to win, and Sharvi was there at the finish. She made 39 not out off 51 balls as Prahran reached 5/132 in 30.2 overs.',
             'Sharvi is part of our Power Game Pre-Season program at Williamstown, and was named in RRA North Melbourne’s junior side for the Power League’s double-header at Montmorency in November.',
