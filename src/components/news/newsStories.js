@@ -49,11 +49,11 @@ const IMG = '/assets/news';
 
 export const NEWS_STORIES = [
     {
-        // A ROYALS PERFORMANCE: new series (Andy, 21 Dec 2026) celebrating a standout day by one of our
+        // ROYALS SPOTLIGHT (was "A Royals Performance"): series (Andy, 21 Dec 2026) celebrating a standout day by one of our
         // program players. Log of every one: Power_Cricket content/royals-performances/LOG.md.
         slug: 'royals-performance-sharvi-bellur-hat-trick',
         sites: ['rra-melbourne'],
-        brand: 'A Royals Performance',
+        brand: 'Royals Spotlight',
         type: 'article',
         publishedAt: '2026-12-21',
         title: 'A hat-trick to finish, 39 not out to win it: Sharvi Bellur’s day at Prahran',
@@ -69,7 +69,7 @@ export const NEWS_STORIES = [
             src: `${IMG}/royals-performance-sharvi-bellur-reel.mp4`,
             poster: `${IMG}/royals-performance-sharvi-bellur-reel-poster.jpg`,
             title: 'The last over, ball by ball',
-            caption: 'A Royals Performance',
+            caption: 'Royals Spotlight',
             vertical: true, // 9:16 reel
         },
         body: paragraphs(
@@ -77,7 +77,7 @@ export const NEWS_STORIES = [
             'Melbourne were 4/129 going into the last over of their innings, with their top scorer well set. Sharvi had her caught for 55 with the fourth ball of the over, bowled the next batter first ball, and had the one after that caught first ball as well: three wickets in three balls to end the innings. Melbourne finished on 7/137 from 31 overs, and Sharvi finished with 3/22 from her six overs.',
             'Prahran needed 132 to win, and Sharvi was there at the finish. She made 39 not out off 51 balls as Prahran reached 5/132 in 30.2 overs.',
             'Sharvi is part of our Power Game Pre-Season program at Williamstown, and was named in RRA North Melbourne’s junior side for the Power League’s double-header at Montmorency in November.',
-            'A Royals Performance is our new series celebrating the standout days our players have in their own cricket: hat-tricks, big scores, rep call-ups and personal milestones. Seen one we should know about? Email info@rramelbourne.com.',
+            'Royals Spotlight is our new series celebrating the standout days our players have in their own cricket: hat-tricks, big scores, rep call-ups and personal milestones. Seen one we should know about? Email info@rramelbourne.com.',
         ),
     },
     {
