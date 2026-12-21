@@ -1,0 +1,25 @@
+# Royals Spotlight: reel template (9:16 + 4:5)
+
+The motion version of the Royals Spotlight look (`../spotlight.html`): a dark stage, one beam, the player cut out with a
+pink/blue rim light, film grain, and Playfair / Anton / Inter type with gold kickers and no boxes.
+
+Story: the beam finds the player, then the name, the key moment ball by ball (each wicket gets a silence beat, a flash,
+a camera shake and the crowd), the stamp, the figures, "And she wasn't done.", the second act (here, the chase with the
+real scoreboard), and the end card (player back in the spotlight, wordmark, Academy logo, rramelbourne.com).
+
+## Rules
+- Real photo only. The cut-out is moved and lit, never animated, retouched or generated. Juniors: no AI picture of them.
+- No opposition names: hide them on any scoreboard with `chase.proof.clip` (a polygon) on the unedited crop.
+- Commentary is facts only, no invented quotes, and the script needs Andy's approval before any voice is made.
+- Audio is mastered to -14 LUFS.
+
+## Make one
+1. Cut out the player locally (rembg `isnet-general-use`, so the photo never goes to an outside service) and put it in `photos/`.
+2. Copy `data/sharvi-bellur.json` and edit it: text, ball times, `scn` (scene times) and `vo` (line, start time).
+3. Commentary: one mp3 per `vo` id in `vo/<slug>/` (ElevenLabs, voice "Monika Sogam - Live Cricket Commentator",
+   `eleven_multilingual_v2`, stability 0.3, style 0.6). Check names are said right.
+4. `node render.mjs data/<slug>.json 916` and `node render.mjs data/<slug>.json 45`.
+5. `python3 build.py data/<slug>.json 916 music/spot_a.mp3 out_9x16.mp4 vo/<slug>` (and again with `45`).
+   Leave out the VO folder for a preview with music and sound only.
+
+Music: `music/spot_a.mp3` (ElevenLabs music, composition plan). Sound effects: `sfx/` (ElevenLabs sound effects).

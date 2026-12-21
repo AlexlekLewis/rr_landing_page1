@@ -1,0 +1,194 @@
+{
+  "slug": "2026-12-13-sharvi-bellur",
+  "series": "Royals Spotlight",
+  "date": "Saturday 13 December 2026",
+  "match": "Prahran v Melbourne \u00b7 Victorian Premier Cricket",
+  "player": {
+    "first": "Sharvi",
+    "last": "Bellur",
+    "team": "Prahran Women's 3rd XI",
+    "program": "Power Game Pre-Season \u00b7 Williamstown"
+  },
+  "photo": {
+    "src": "photos/sharvi-portrait.jpg",
+    "cutout": "photos/sharvi-cutout-2x.png",
+    "bg": "photos/sharvi-bg.jpg",
+    "w": 1508,
+    "h": 3060,
+    "face": [
+      0.44,
+      0.17
+    ]
+  },
+  "setup": {
+    "kicker": "The last over",
+    "sub": "Melbourne 4/129"
+  },
+  "balls": [
+    {
+      "t": 9.8,
+      "over": "30.3",
+      "mark": "\u2022",
+      "big": "Dot ball",
+      "sfx": "tick"
+    },
+    {
+      "t": 11.0,
+      "over": "30.4",
+      "mark": "W",
+      "big": "Caught!",
+      "note": "Top scorer gone for 55",
+      "sfx": "catch"
+    },
+    {
+      "t": 14.3,
+      "over": "30.5",
+      "mark": "W",
+      "big": "Bowled!",
+      "sfx": "stumps"
+    },
+    {
+      "t": 15.9,
+      "over": "30.6",
+      "mark": "W",
+      "big": "Caught!",
+      "sfx": "catch"
+    }
+  ],
+  "stamp": {
+    "t": 16.9,
+    "text": "Hat-trick",
+    "sub": "The last three balls of the innings"
+  },
+  "figures": {
+    "t": 18.7,
+    "kicker": "the hat-trick",
+    "big": "3/22",
+    "small": "Bowling \u00b7 3 for 22 off 6 overs"
+  },
+  "turn": {
+    "t": 20.7,
+    "text": "And she wasn't done."
+  },
+  "chase": {
+    "t": 22.5,
+    "kicker": "then, with the bat",
+    "big": "39*",
+    "small": "Not out \u00b7 off 51 balls",
+    "proof": {
+      "src": "photos/sharvi-score-top.jpg",
+      "w": 694,
+      "h": 206,
+      "clip": [
+        [
+          0,
+          0
+        ],
+        [
+          694,
+          0
+        ],
+        [
+          694,
+          206
+        ],
+        [
+          270,
+          206
+        ],
+        [
+          270,
+          166
+        ],
+        [
+          0,
+          166
+        ]
+      ]
+    },
+    "result": "Prahran win",
+    "resultSub": "Target 132 reached in 30.2 overs"
+  },
+  "end": {
+    "t": 26.5,
+    "line": "Congratulations, Sharvi"
+  },
+  "T": 30.4,
+  "vo": [
+    {
+      "id": "vo1",
+      "t": 6.15,
+      "text": "Last over. Melbourne, four down."
+    },
+    {
+      "id": "vo2",
+      "t": 8.7,
+      "text": "Bellur to bowl."
+    },
+    {
+      "id": "vo3",
+      "t": 9.9,
+      "text": "Dot ball."
+    },
+    {
+      "id": "vo4",
+      "t": 10.85,
+      "text": "Caught! Their top scorer's gone for fifty-five!"
+    },
+    {
+      "id": "vo5",
+      "t": 14.4,
+      "text": "Bowled her!"
+    },
+    {
+      "id": "vo6",
+      "t": 16.0,
+      "text": "Caught! That's a hat-trick!"
+    },
+    {
+      "id": "vo7",
+      "t": 18.9,
+      "text": "Three for twenty-two."
+    },
+    {
+      "id": "vo8",
+      "t": 20.9,
+      "text": "And she wasn't done."
+    },
+    {
+      "id": "vo9",
+      "t": 22.75,
+      "text": "Thirty-nine not out. And Prahran win!"
+    }
+  ],
+  "scn": {
+    "open": [
+      0,
+      3.4
+    ],
+    "name": [
+      3.4,
+      6.0
+    ],
+    "over": [
+      6.0,
+      18.7
+    ],
+    "figures": [
+      18.7,
+      20.7
+    ],
+    "turn": [
+      20.7,
+      22.5
+    ],
+    "chase": [
+      22.5,
+      26.5
+    ],
+    "end": [
+      26.5,
+      30.4
+    ]
+  }
+}
