@@ -1,0 +1,163 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Royals Spotlight</title>
+<!-- Royals Spotlight template. Open as spotlight.html?f=<frame>&d=<data file name without .js>
+     Frames: feed (4:5, also carousel cover), moment, chase, numbers (carousel 4:5), story (9:16), hero (16:9 web).
+     Render every frame with: node render.cjs <data name>  -> ../<data name>/ -->
+<style>
+@font-face{font-family:M;font-weight:600;src:url(assets/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(assets/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:900;src:url(assets/montserrat-latin-900-normal.woff2)}
+:root{--pink:#E11F8F;--navy:#001D48;--blue:#1226AA;--deep:#000E26}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333}
+.f{position:relative;overflow:hidden;font-family:M,sans-serif;color:#fff;background:var(--deep)}
+.feed,.moment,.chase,.numbers{width:1080px;height:1350px}.story{width:1080px;height:1920px}.hero{width:1600px;height:900px}
+/* the stage: dark house, coloured wash at the floor */
+.stage{position:absolute;inset:0;background:
+ radial-gradient(120% 60% at 50% 110%,rgba(225,31,143,.55) 0,rgba(18,38,170,.35) 45%,rgba(0,14,38,0) 75%),
+ linear-gradient(180deg,#000A1E 0%,#001D48 55%,#0B1F7A 100%)}
+/* light beams from the rig */
+.beam{position:absolute;top:-6%;height:118%;transform-origin:50% 0;mix-blend-mode:screen;filter:blur(12px);
+ background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.14) 30%,rgba(233,107,176,.10) 70%,rgba(255,255,255,0) 100%);
+ clip-path:polygon(47% 0,53% 0,100% 100%,0 100%)}
+.lamp{position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 30px 12px rgba(255,255,255,.55),0 0 90px 30px rgba(233,107,176,.35)}
+.pool{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(225,31,143,.75),rgba(225,31,143,.25) 55%,rgba(225,31,143,0));filter:blur(4px)}
+.haze{position:absolute;inset:0;background:radial-gradient(60% 30% at 30% 30%,rgba(255,255,255,.05),transparent),radial-gradient(50% 25% at 75% 60%,rgba(255,255,255,.04),transparent)}
+.lion{position:absolute;opacity:.14}
+/* the player, lit */
+.ph{position:absolute;background-repeat:no-repeat;background-size:cover;filter:saturate(1.25) contrast(1.08) brightness(1.04)}
+.spot{position:absolute;inset:0;pointer-events:none}
+.logo{position:absolute;left:64px;top:64px;width:96px}
+.crest{position:absolute;width:72px}
+.chip{display:inline-block;font-weight:800;font-size:24px;letter-spacing:.08em;text-transform:uppercase;padding:12px 18px;border-radius:4px;background:var(--pink);white-space:nowrap}
+.chip.n{background:var(--navy)}
+.lock{display:block}
+.name{display:inline-block;font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.02em}
+.name em,.h em{font-style:normal;color:var(--pink)}
+.h{font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.02em}
+.sub{font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.meta{font-weight:600;color:rgba(255,255,255,.88)}
+.foot{position:absolute;left:0;right:0;bottom:0;height:100px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 64px}
+.foot b{font-weight:900;font-size:38px}.foot span{font-weight:800;font-size:22px;letter-spacing:.14em}
+.stat .big{font-weight:900;color:var(--pink);line-height:.9;letter-spacing:-.02em}
+.stat .u{font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.stat .l{font-weight:800;text-transform:uppercase;letter-spacing:.24em;color:rgba(255,255,255,.7)}
+.rule{height:4px;background:var(--pink)}
+/* the over */
+.balls{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.ball{text-align:center}
+.ball .c{margin:0 auto;width:190px;height:190px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:110px;border:4px solid rgba(255,255,255,.35);color:rgba(255,255,255,.7)}
+.ball.w .c{background:radial-gradient(circle at 50% 35%,#F04BA8,#E11F8F 55%,#B0126E);border-color:#fff;color:#fff;box-shadow:0 0 60px 10px rgba(225,31,143,.55)}
+.ball .n{margin-top:26px;font-weight:900;font-size:34px}
+.ball .t{margin-top:8px;font-weight:600;font-size:24px;line-height:1.3;color:rgba(255,255,255,.85)}
+.card{background:rgba(0,29,72,.72);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:28px 34px}
+.card .e{font-weight:800;font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:#E96BB0}
+.card .big{font-weight:900;font-size:84px;line-height:1;margin-top:10px;letter-spacing:-.02em}
+.card .d{font-weight:600;font-size:28px;margin-top:10px;color:rgba(255,255,255,.88)}
+</style></head><body>
+<div id="root"></div>
+<script>
+const q=new URLSearchParams(location.search),F=q.get('f')||'feed',D=q.get('d')||'sharvi-bellur';
+const s=document.createElement('script');s.src='data/'+D+'.js';s.onload=()=>build(window.SPOT);document.head.appendChild(s);
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// a lighting rig: [x%, angle deg, width px] per beam, lamp at the top
+function rig(beams,lampY=-8){return beams.map(([x,a,w,h])=>`<div class="beam" style="left:calc(${x}% - ${w/2}px);width:${w}px;transform:rotate(${a}deg)${h?`;height:${h}px;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 100%)`:''}"></div><div class="lamp" style="left:calc(${x}% - 13px);top:${lampY}px"></div>`).join('')}
+// lit photo: feathered into the dark, with a spotlight falloff around the player
+function lit(S,box,spot){const [l,t,w,h]=box;return `<div class="ph" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px;background-image:url(${S.photo});background-position:${S.photoPos};${S.size?`background-size:${S.size};`:''}
+ -webkit-mask-image:radial-gradient(${spot.rx}% ${spot.ry}% at ${spot.x}% ${spot.y}%,#000 55%,rgba(0,0,0,.6) 75%,transparent 100%)"></div>`}
+const name=(S,size)=>`<div class="name" style="font-size:${size}px">${esc(S.first)}<br><em>${esc(S.last)}</em></div>`;
+const foot=()=>`<div class="foot"><b>HALLA BOL!</b><span>RRAMELBOURNE.COM</span></div>`;
+const lion=(st)=>`<img class="lion" src="assets/lion-rampant-white.png" style="${st}">`;
+const fitName=()=>{document.querySelectorAll('[data-fit]').forEach(e=>{const max=+e.dataset.fit;let fs=parseFloat(e.style.fontSize);while(e.scrollWidth>max&&fs>40){fs-=4;e.style.fontSize=fs+'px'}})};
+function build(S){let h='';
+if(F=='feed'){h=`<div class="f feed"><div class="stage"></div><div class="haze"></div>
+ ${lit(S,[300,0,780,1250],{x:50,y:34,rx:62,ry:70})}
+ ${rig([[64,0,900,330],[10,-5,300]])}
+ <div class="pool" style="left:420px;top:1150px;width:620px;height:120px"></div>
+ <div class="spot" style="background:radial-gradient(40% 44% at 62% 32%,rgba(0,10,30,0) 40%,rgba(0,10,30,.86) 100%)"></div>
+ <div class="spot" style="background:linear-gradient(90deg,rgba(0,10,30,.92) 0%,rgba(0,10,30,.55) 32%,rgba(0,10,30,0) 55%),linear-gradient(0deg,rgba(0,14,38,.96) 0%,rgba(0,14,38,.82) 34%,rgba(0,14,38,0) 62%)"></div>
+ <img class="logo" src="assets/rra-melbourne-white.svg">
+ <div style="position:absolute;right:64px;top:64px"><span class="chip">${esc(S.date)}</span></div>
+ <div style="position:absolute;left:64px;bottom:150px;width:880px">
+  <img class="lock" src="assets/royals-spotlight-horizontal-dark.svg" style="width:440px;margin-bottom:34px">
+  <div data-fit="880" class="name" style="font-size:168px">${esc(S.first)}<br><em>${esc(S.last)}</em></div>
+  <div class="sub" style="font-size:40px;margin-top:26px">${esc(S.feat)} <span style="color:var(--pink)">·</span> ${esc(S.featLine)}</div>
+  <div class="meta" style="font-size:28px;margin-top:14px">${esc(S.match)} · ${esc(S.result)}</div>
+ </div>
+ <img class="crest" src="assets/rra-academy-white.png" style="right:64px;bottom:150px">
+ ${foot()}</div>`}
+if(F=='story'){h=`<div class="f story"><div class="stage"></div><div class="haze"></div>
+ ${lit({...S,photoPos:S.storyPos||'50% 40px',size:'880px auto'},[0,0,1080,1920],{x:50,y:30,rx:46,ry:34})}
+ ${rig([[52,0,1000,420],[6,-6,280],[94,6,280]])}
+ <div class="pool" style="left:140px;top:1500px;width:800px;height:150px"></div>
+ <div class="spot" style="background:linear-gradient(180deg,#000A1E 0,#000A1E 40px,rgba(0,10,30,0) 230px)"></div>
+ <div class="spot" style="background:radial-gradient(46% 30% at 50% 28%,rgba(0,10,30,0) 40%,rgba(0,10,30,.88) 100%)"></div>
+ <div class="spot" style="background:linear-gradient(0deg,rgba(0,14,38,.97) 0%,rgba(0,14,38,.88) 40%,rgba(0,14,38,0) 64%)"></div>
+ <img class="logo" src="assets/rra-melbourne-white.svg" style="top:242px;width:130px">
+ <div style="position:absolute;right:64px;top:250px"><span class="chip">${esc(S.date)}</span></div>
+ <div style="position:absolute;left:64px;right:64px;bottom:250px">
+  <img class="lock" src="assets/royals-spotlight-horizontal-dark.svg" style="width:440px;margin-bottom:30px">
+  <div data-fit="952" class="name" style="font-size:176px">${esc(S.first)}<br><em>${esc(S.last)}</em></div>
+  <div class="sub" style="font-size:40px;margin-top:28px">${esc(S.feat)}</div>
+  <div style="display:flex;gap:64px;margin-top:26px">${S.stats.map(t=>`<div class="stat"><div class="l" style="font-size:20px">${esc(t.label)}</div><div class="big" style="font-size:120px;margin-top:8px">${esc(t.big)}</div><div class="u" style="font-size:24px;margin-top:8px">${esc(t.unit)}</div></div>`).join('')}</div>
+  <div class="meta" style="font-size:27px;margin-top:28px">${esc(S.match)} · ${esc(S.result)}</div>
+ </div>
+ <img class="crest" src="assets/rra-academy-white.png" style="right:64px;bottom:250px">
+ </div>`}
+if(F=='hero'){h=`<div class="f hero"><div class="stage"></div><div class="haze"></div>
+ ${lit(S,[880,0,640,900],{x:50,y:34,rx:62,ry:72})}
+ ${rig([[75,0,800,250],[22,-5,300],[44,5,300]])}
+ <div class="pool" style="left:900px;top:810px;width:600px;height:110px"></div>
+ <div class="spot" style="background:radial-gradient(20% 46% at 76% 32%,rgba(0,10,30,0) 40%,rgba(0,10,30,.86) 100%)"></div>
+ <div class="spot" style="background:linear-gradient(90deg,rgba(0,10,30,.95) 0%,rgba(0,10,30,.7) 45%,rgba(0,10,30,0) 62%)"></div>
+ ${lion('height:820px;left:520px;top:80px;opacity:.08')}
+ <img class="logo" src="assets/rra-melbourne-white.svg" style="left:80px;top:64px">
+ <div style="position:absolute;left:80px;top:300px;width:820px">
+  <img class="lock" src="assets/royals-spotlight-horizontal-dark.svg" style="width:400px;margin-bottom:30px">
+  <div data-fit="800" class="name" style="font-size:136px">${esc(S.first)}<br><em>${esc(S.last)}</em></div>
+  <div class="sub" style="font-size:32px;margin-top:24px">${esc(S.feat)} <span style="color:var(--pink)">·</span> ${esc(S.featLine)}</div>
+  <div class="meta" style="font-size:24px;margin-top:12px">${esc(S.match)} · ${esc(S.result)} · ${esc(S.date)}</div>
+ </div>
+ <img class="crest" src="assets/rra-academy-white.png" style="right:64px;bottom:56px;width:72px">
+ </div>`}
+if(F=='moment'){const M=S.moment;h=`<div class="f moment"><div class="stage"></div><div class="haze"></div>
+ ${rig([[22,-6,330],[50,0,380],[78,6,330]])}
+ ${lion('height:1100px;right:-200px;top:140px')}
+ <img class="logo" src="assets/rra-melbourne-white.svg">
+ <div style="position:absolute;right:64px;top:64px"><img src="assets/royals-spotlight-horizontal-dark.svg" style="width:400px"></div>
+ <div style="position:absolute;left:64px;top:290px;width:952px">
+  <div class="h" style="font-size:210px">${esc(M.title[0])}<br><em>${esc(M.title[1])}</em></div>
+  <div class="sub" style="font-size:32px;margin-top:30px;line-height:1.3">${esc(M.sub)}</div>
+ </div>
+ <div class="balls" style="position:absolute;left:64px;right:64px;top:800px">${M.balls.map(b=>`<div class="ball ${b.r=='W'?'w':''}"><div class="c">${esc(b.r)}</div><div class="n">${esc(b.n)}</div><div class="t">${esc(b.t)}</div></div>`).join('')}</div>
+ <div style="position:absolute;left:64px;right:64px;bottom:140px;display:flex;align-items:center;gap:22px;font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:.04em">${esc(M.before)} <span style="flex:1;height:4px;background:linear-gradient(90deg,rgba(255,255,255,.3),var(--pink))"></span> <span style="color:#fff">${esc(M.after)}</span></div>
+ ${foot()}</div>`}
+if(F=='chase'){const C=S.chase;h=`<div class="f chase"><div class="stage"></div><div class="haze"></div>
+ ${rig([[72,4,420]])}
+ <img class="logo" src="assets/rra-melbourne-white.svg">
+ <div style="position:absolute;right:64px;top:64px"><img src="assets/royals-spotlight-horizontal-dark.svg" style="width:400px"></div>
+ <div style="position:absolute;left:64px;top:250px;width:952px">
+  <div class="h" style="font-size:200px">${esc(C.title[0])}<br><em>${esc(C.title[1])}</em></div>
+  <div class="sub" style="font-size:32px;margin-top:26px">${esc(C.sub)}</div>
+ </div>
+ <div style="position:absolute;left:64px;right:64px;top:720px;height:420px;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)">
+  <div style="position:absolute;inset:0;background:url(${C.photo}) center/cover;filter:saturate(1.15) contrast(1.08)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,10,30,.72) 0%,rgba(0,10,30,.72) ${C.band[0]-4}%,rgba(0,10,30,0) ${C.band[0]}%,rgba(0,10,30,0) ${C.band[1]}%,rgba(0,10,30,.72) ${C.band[1]+4}%)"></div>
+  <div style="position:absolute;left:0;right:0;top:${C.band[0]}%;height:${C.band[1]-C.band[0]}%;border-top:4px solid var(--pink);border-bottom:4px solid var(--pink)"></div>
+ </div>
+ <div style="position:absolute;left:64px;right:64px;top:1160px;display:flex;gap:64px">${C.facts.map(t=>`<div class="stat"><span class="big" style="font-size:48px">${esc(t.big)}</span> <span class="u" style="font-size:22px;margin-left:10px">${esc(t.unit)}</span></div>`).join('')}</div>
+ ${foot()}</div>`}
+if(F=='numbers'){h=`<div class="f numbers"><div class="stage"></div><div class="haze"></div>
+ ${rig([[30,-5,320],[70,5,320]])}
+ ${lion('height:1100px;right:-220px;top:160px;opacity:.1')}
+ <img class="logo" src="assets/rra-melbourne-white.svg">
+ <div style="position:absolute;right:64px;top:64px"><img src="assets/royals-spotlight-horizontal-dark.svg" style="width:400px"></div>
+ <div style="position:absolute;left:64px;top:250px;width:952px">
+  <div class="h" style="font-size:150px">${esc(S.first)}'s<br><em>day</em></div>
+  <div class="meta" style="font-size:28px;margin-top:24px">${esc(S.match)} · ${esc(S.date)}</div>
+ </div>
+ <div style="position:absolute;left:64px;right:64px;top:600px;display:grid;grid-template-columns:1fr 1fr;gap:24px">${S.numbers.map(n=>`<div class="card"><div class="e">${esc(n.e)}</div><div class="big">${esc(n.big)}</div><div class="d">${esc(n.d)}</div></div>`).join('')}</div>
+ <div class="meta" style="position:absolute;left:64px;right:150px;bottom:136px;font-size:25px;line-height:1.35">${esc(S.first)} trains with the Royals Academy: ${esc(S.program)}.</div>
+ <img class="crest" src="assets/rra-academy-white.png" style="right:64px;bottom:130px">
+ ${foot()}</div>`}
+document.getElementById('root').innerHTML=h;document.fonts.ready.then(()=>{fitName();document.body.dataset.ready=1})}
+</script></body></html>
