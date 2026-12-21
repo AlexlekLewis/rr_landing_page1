@@ -1,14 +1,12 @@
 # Royals Spotlight: series identity and templates
 
 Series renamed from "A Royals Performance" to **Royals Spotlight** (Andy, 21 Dec 2026). Look: a dark
-stage, one spotlight on the player, brand pink, blue and navy.
+stage, one spotlight on the player, brand pink, blue and navy, Montserrat only.
 
-## lockup/
-- `royals-spotlight-horizontal-dark` / `-stacked-dark`: white and pink, for dark, navy or photo backgrounds
-- `-horizontal-light` / `-stacked-light`: navy and pink, for light backgrounds
-- `royals-spotlight-badge`: navy chip, for small uses (news cards, thumbnails)
-- SVG (Montserrat embedded) and transparent PNG at 2x. Rebuild with `node build-lockup.cjs`.
-- Use the files as supplied. Don't retype the words or recolour the mark.
+## Logo
+There is no separate series logo (Andy, 21 Dec 2026: "I just need the Rajasthan Royals Academy Melbourne
+logo"). Every frame carries the RRA Melbourne logo (`assets/rra-melbourne-white.svg`, the supplied file)
+top-left. "Royals Spotlight" appears only as a typeset label in Montserrat, never as a badge or wordmark.
 
 ## template/
 `spotlight.html?f=<frame>&d=<data>`. Frames:
