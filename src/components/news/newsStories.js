@@ -63,8 +63,9 @@ export const NEWS_STORIES = [
         heroAlt: 'Royals Spotlight: a Prahran bowler holding the match ball under a spotlight, with her hat-trick figures of 3/22 and 39 not out',
         gallery: [
             { src: `${IMG}/royals-spotlight-sharvi-bellur-tile.jpg`, alt: 'Royals Spotlight: hat-trick, 3/22, and 39 not out off 51 balls' },
-            { src: `${IMG}/royals-performance-sharvi-bellur-hero.jpg`, alt: 'The match ball and the scoreboard: Prahran 5/132 after 30.2 overs, target 132' },
-            { src: `${IMG}/royals-performance-sharvi-bellur-hat-trick-over.jpg`, alt: 'Ball-by-ball of the final over: three wickets in three balls' },
+            { src: `${IMG}/royals-spotlight-sharvi-bellur-last-over.jpg`, alt: 'The last over: dot ball, then wickets with balls 30.4, 30.5 and 30.6' },
+            { src: `${IMG}/royals-spotlight-sharvi-bellur-chase.jpg`, alt: 'The chase: 39 not out off 51 balls, Prahran 5/132 after 30.2 overs' },
+            { src: `${IMG}/royals-spotlight-sharvi-bellur-numbers.jpg`, alt: 'The day in numbers: 3/22, three wickets in three balls, 39 not out, won' },
         ],
         // Royals Spotlight reel v3 (Video Studio Agent), approved by Andy 22 Dec 2026.
         video: {

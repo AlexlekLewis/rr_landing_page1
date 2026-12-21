@@ -11,3 +11,8 @@ match line at the foot. Colours: ink #04060D, pink #E11F8F, light pink #F29AC9, 
 
 Use: replace cutout.png (rembg isnet-general-use on the 2x photo), edit the text in spotlight.html, run
 `node shoot.cjs` (Playwright) to render out-tile (1080x1350), out-story (1080x1920) and out-hero (1600x900).
+
+Update 22 Dec 2026 (Andy approved): the Rajasthan Royals Academy Melbourne logo is the ONLY logo, top right of every
+frame (about 180px tall on 1080 wide). "Royals Spotlight" is the italic series title, not a logo. Carousel slides:
+car-moment / car-chase / car-numbers (render with `node shootcar.cjs`); the chase slide shows the whole scoreboard,
+never a cut-through crop.
