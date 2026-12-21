@@ -49,6 +49,31 @@ const IMG = '/assets/news';
 
 export const NEWS_STORIES = [
     {
+        // A ROYALS PERFORMANCE: new series (Andy, 21 Dec 2026) celebrating a standout day by one of our
+        // program players. Log of every one: Power_Cricket content/royals-performances/LOG.md.
+        slug: 'royals-performance-sharvi-bellur-hat-trick',
+        sites: ['rra-melbourne'],
+        brand: 'A Royals Performance',
+        type: 'article',
+        publishedAt: '2026-12-21',
+        title: 'A hat-trick to finish, 39 not out to win it: Sharvi Bellur’s day at Prahran',
+        excerpt:
+            'Sharvi Bellur took a hat-trick with the last three balls of Melbourne’s innings, then made 39 not out to help Prahran’s Women’s 3rd XI over the line.',
+        heroImage: `${IMG}/royals-performance-sharvi-bellur-hero.jpg`,
+        heroAlt: 'A Prahran bowler holding the match ball, next to the scoreboard showing Prahran 5/132 after 30.2 overs',
+        gallery: [
+            { src: `${IMG}/royals-performance-sharvi-bellur-tile.jpg`, alt: 'A Royals Performance: hat-trick, 3/22 off six overs, and 39 not out off 51 balls' },
+            { src: `${IMG}/royals-performance-sharvi-bellur-hat-trick-over.jpg`, alt: 'Ball-by-ball of the final over: three wickets in three balls' },
+        ],
+        body: paragraphs(
+            'Sharvi Bellur had a day to remember on Saturday 13 December, taking a hat-trick and then batting through to 39 not out as Prahran’s Women’s 3rd XI beat Melbourne in Victorian Premier Cricket.',
+            'Melbourne were 4/129 going into the last over of their innings, with their top scorer well set. Sharvi had her caught for 55 with the fourth ball of the over, bowled the next batter first ball, and had the one after that caught first ball as well: three wickets in three balls to end the innings. Melbourne finished on 7/137 from 31 overs, and Sharvi finished with 3/22 from her six overs.',
+            'Prahran needed 132 to win, and Sharvi was there at the finish. She made 39 not out off 51 balls as Prahran reached 5/132 in 30.2 overs.',
+            'Sharvi is part of our Power Game Pre-Season program at Williamstown, and was named in RRA North Melbourne’s junior side for the Power League’s double-header at Montmorency in November.',
+            'A Royals Performance is our new series celebrating the standout days our players have in their own cricket: hat-tricks, big scores, rep call-ups and personal milestones. Seen one we should know about? Email info@rramelbourne.com.',
+        ),
+    },
+    {
         slug: 'weekly-wrap-14-20-december',
         sites: ['rra-melbourne'],
         brand: 'Weekly Wrap',
