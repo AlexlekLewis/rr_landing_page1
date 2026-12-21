@@ -16,17 +16,19 @@ body{font-family:M,sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-
 .s.pink{background:linear-gradient(150deg,#E11F8F 0%,#b0136c 100%)}
 .ph{position:absolute;object-fit:cover}
 .logo{position:absolute;left:120px;top:72px;height:104px}
-.pg{position:absolute;right:120px;top:84px;font-weight:800;font-size:20px;letter-spacing:.24em;opacity:.75}
+.pg{position:absolute;right:120px;top:100px;font-weight:800;font-size:19px;letter-spacing:.2em;color:#fff;background:rgba(0,29,72,.82);padding:12px 18px 12px 22px;border-radius:4px;z-index:5}
 .pg b{color:var(--pink)}
 .light .pg b{color:var(--pink)}
 .foot{position:absolute;left:120px;right:120px;bottom:56px;display:flex;justify-content:space-between;font-weight:800;font-size:18px;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
 .bar{position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,var(--navy),var(--blue) 45%,var(--pink))}
 .k{font-weight:800;font-size:24px;letter-spacing:.24em;text-transform:uppercase;color:var(--pink)}
-.rule{width:96px;height:6px;background:var(--pink);margin:26px 0 34px}
-.h{font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.02em}
+.rule{width:96px;height:6px;background:var(--pink);margin:24px 0 30px}
+.h{text-wrap:balance;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.02em}
 .h em{font-style:normal;color:var(--pink)}
-.lead{font-weight:500;font-size:34px;line-height:1.42}
+.lead{text-wrap:pretty;font-weight:500;font-size:34px;line-height:1.42}
 .txt{position:absolute;left:120px}
+.vc{top:0!important;bottom:0;display:flex;flex-direction:column;justify-content:center;padding:220px 0 110px}
+.url,.chip{white-space:nowrap}
 .chip{display:inline-block;font-weight:800;font-size:26px;letter-spacing:.08em;text-transform:uppercase;padding:18px 28px;border-radius:4px;background:var(--pink);color:#fff}
 .chip.n{background:var(--navy)}.chip.b{background:var(--blue)}.chip.w{background:#fff;color:var(--navy)}
 .url{font-weight:800;font-size:28px;letter-spacing:.06em}
@@ -35,13 +37,15 @@ body{font-family:M,sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-
 .fadeL{position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,rgba(0,29,72,.92) 30%,rgba(0,29,72,.35) 55%,rgba(0,29,72,0) 75%)}
 .fadeB{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,29,72,.95) 0%,rgba(0,29,72,.5) 35%,rgba(0,29,72,0) 60%)}
 .card{background:#fff;border-radius:16px;box-shadow:0 18px 40px rgba(0,29,72,.10);padding:44px 40px;color:var(--ink)}
-.card .t{font-weight:900;font-size:36px;text-transform:uppercase;letter-spacing:-.01em;color:var(--navy);line-height:1.05}
+.card .t{text-wrap:balance;font-weight:900;font-size:36px;text-transform:uppercase;letter-spacing:-.01em;color:var(--navy);line-height:1.05}
 .card .d{font-weight:500;font-size:27px;line-height:1.45;color:var(--grey);margin-top:18px}
 .card .e{font-weight:800;font-size:18px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
 .ncard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:44px 40px}
-.ncard .t{font-weight:900;font-size:36px;text-transform:uppercase;line-height:1.05}
+.ncard .t{text-wrap:balance;font-weight:900;font-size:36px;text-transform:uppercase;line-height:1.05}
 .ncard .d{font-weight:500;font-size:27px;line-height:1.45;opacity:.85;margin-top:18px}
 .num{font-weight:900;color:var(--pink)}
+.big4 .card{min-height:300px}.big4 .t{font-size:42px}.big4 .d{font-size:30px}.big4 .e{font-size:20px}
+.big3 .card{min-height:330px}.big3 .t{font-size:31px}.big3 .d{font-size:28px}
 .note{font-weight:600;font-size:20px;color:var(--grey)}
 </style></head><body>
 
@@ -50,9 +54,9 @@ body{font-family:M,sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-
  <img class="ph" src="img/team.jpg" style="right:0;top:0;width:1150px;height:1080px;object-position:50% 40%">
  <div class="fadeL" style="background:linear-gradient(90deg,var(--navy) 0%,var(--navy) 40%,rgba(0,29,72,.6) 52%,rgba(0,29,72,0) 68%)"></div>
  <img class="logo" src="../../logos/rra-melbourne-white.svg">
- <div class="txt" style="top:250px;width:1000px">
+ <div class="txt vc" style="width:880px">
   <div class="k">A chat before the Christmas break</div><div class="rule"></div>
-  <div class="h" style="font-size:118px">Royals<br><em>Mid-Season<br>Check-In</em></div>
+  <div class="h" style="font-size:112px">Royals<br><em>Mid-Season<br>Check-In</em></div>
   <div class="lead" style="margin-top:40px;width:720px;font-size:32px">Time to rest, time to feel fresh, and a few ideas for your representative carnivals.</div>
  </div>
  <div class="foot" style="right:auto"><span>Rajasthan Royals Academy Melbourne</span></div>
@@ -61,17 +65,16 @@ body{font-family:M,sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-
 
 <!-- 2 HPC TOUR -->
 <section class="s">
- <img class="ph" src="img/hpc.jpg" style="inset:0;width:100%;height:100%;object-position:50% 45%">
- <div class="fadeL"></div>
+ <img class="ph" src="img/hpc.jpg" style="left:560px;top:0;width:1360px;height:100%;object-position:30% 45%">
+ <div class="fadeL" style="background:linear-gradient(90deg,var(--navy) 0%,rgba(0,29,72,.97) 52%,rgba(0,29,72,.75) 64%,rgba(0,29,72,.1) 88%)"></div>
  <img class="logo" src="../../logos/rra-melbourne-white.svg"><div class="pg">02 <b>/</b> 19</div>
- <div class="txt" style="top:270px;width:1000px">
+ <div class="txt vc" style="width:1000px">
   <div class="k">What's next</div><div class="rule"></div>
-  <div class="h" style="font-size:112px">High-Performance<br><em>Tour</em></div>
+  <div class="h" style="font-size:100px">High-Performance<br><em>Tour</em></div>
   <div class="url" style="margin-top:44px">Live now <span>•</span> rramelbourne.com/tours</div>
   <div style="margin-top:36px"><span class="chip">Zoom info night: Tue 29 Dec • 8:15 pm</span></div>
   <div class="url" style="margin-top:30px;font-size:24px;opacity:.85">Register: rramelbourne.com/tours/info-night</div>
  </div>
- <div class="foot"><span>Rajasthan Royals Academy Melbourne</span></div>
  <div class="bar"></div>
 </section>
 
@@ -80,23 +83,23 @@ body{font-family:M,sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-
  <img class="ph" src="img/elite_group.jpg" style="right:0;top:0;width:820px;height:1080px;object-position:50% 55%">
  <div style="position:absolute;right:820px;top:0;width:10px;height:1080px;background:var(--pink)"></div>
  <img class="logo" src="../../logos/rra-melbourne-white.svg">
+ <div class="pg" style="right:940px">03 <b>/</b> 19</div>
  <img class="lion" src="../../logos/lion-rampant-white.png" style="height:980px;left:620px;top:120px;opacity:.07">
- <div class="txt" style="top:330px;width:900px">
+ <div class="txt vc" style="width:900px">
   <div class="k">What's next</div><div class="rule"></div>
   <div class="h" style="font-size:112px">12-Week<br>Elite <em>Program</em></div>
-  <div style="margin-top:50px;display:flex;gap:18px"><span class="chip">Enrolments open</span><span class="chip b">Early-bird price for players</span></div>
+  <div style="margin-top:48px;display:flex;flex-direction:column;align-items:flex-start;gap:14px"><span class="chip">Enrolments open</span><span class="chip b">Early-bird price for players</span></div>
  </div>
- <div class="foot" style="right:940px"><span>Rajasthan Royals Academy Melbourne</span><span>03 / 19</span></div>
  <div class="bar"></div>
 </section>
 
 <!-- 4 FEELING -->
 <section class="s light">
- <img class="logo" src="../../logos/rra-melbourne-blue.svg"><div class="pg" style="color:var(--navy)">04 <b>/</b> 19</div>
- <div class="txt" style="top:230px;right:120px">
+ <img class="logo" src="../../logos/rra-melbourne-blue.svg"><div class="pg">04 <b>/</b> 19</div>
+ <div class="txt vc" style="right:120px">
   <div class="k">Let's start with you</div><div class="rule"></div>
   <div class="h" style="font-size:84px;color:var(--navy)">First, how are you <em>feeling?</em></div>
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:70px">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:64px" class="big4">
    <div class="card" style="padding:52px 44px 60px;border-top:8px solid var(--navy)"><div class="e">01</div><div class="t">Excited</div><div class="d">Can't wait to get out there.</div></div>
    <div class="card" style="padding:52px 44px 60px;border-top:8px solid var(--blue)"><div class="e">02</div><div class="t">Nervous</div><div class="d">Butterflies and a few what-ifs.</div></div>
    <div class="card" style="padding:52px 44px 60px;border-top:8px solid #7a1fa0"><div class="e">03</div><div class="t">A bit of both</div><div class="d">Honestly, a lot of players are.</div></div>
@@ -127,11 +130,11 @@ body{font-family:M,sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-
 
 <!-- 6 REST -->
 <section class="s light">
- <img class="logo" src="../../logos/rra-melbourne-blue.svg"><div class="pg" style="color:var(--navy)">06 <b>/</b> 19</div>
- <div class="txt" style="top:230px;right:120px">
+ <img class="logo" src="../../logos/rra-melbourne-blue.svg"><div class="pg">06 <b>/</b> 19</div>
+ <div class="txt vc" style="right:120px">
   <div class="k">Feeling fresh matters</div><div class="rule"></div>
   <div class="h" style="font-size:84px;color:var(--navy)">Rest is part of <em>the plan</em></div>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:70px">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:64px" class="big3">
    <div class="card" style="background:var(--navy);color:#fff"><div class="e" style="color:var(--pink)">01</div><div class="t" style="color:#fff">Rest isn't lazy</div><div class="d" style="color:rgba(255,255,255,.82)">Training and recovery work together. Too much training without enough recovery can leave you tired, flat or sore.</div></div>
    <div class="card" style="background:var(--navy);color:#fff"><div class="e" style="color:var(--pink)">02</div><div class="t" style="color:#fff">Everyone is different</div><div class="d" style="color:rgba(255,255,255,.82)">Rest affects every player in their own way. A gentle, planned build-up is a sensible way back, at your own pace.</div></div>
    <div class="card" style="background:var(--navy);color:#fff"><div class="e" style="color:var(--pink)">03</div><div class="t" style="color:#fff">Balance matters</div><div class="d" style="color:rgba(255,255,255,.82)">Doctors who look after young athletes say training and recovery need to be balanced. Overuse and overtraining are real risks.</div></div>
@@ -144,13 +147,13 @@ body{font-family:M,sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-
 <!-- 7 TIME AND SPACE -->
 <section class="s grad">
  <img class="lion" src="../../logos/lion-rampant-white.png" style="height:1100px;left:380px;top:60px;opacity:.1">
- <img class="logo" src="../../logos/rra-melbourne-white.svg"><div class="pg">07 <b style="color:#fff">/</b> 19</div>
- <div class="txt" style="top:300px;width:760px">
+ <img class="logo" src="../../logos/rra-melbourne-white.svg"><div class="pg">07 <b>/</b> 19</div>
+ <div class="txt vc" style="width:760px">
   <div class="k" style="color:#fff">Over the break</div><div class="rule" style="background:#fff"></div>
-  <div class="h" style="font-size:118px">Give yourself<br><em style="color:#fff;opacity:.55">time and space</em></div>
+  <div class="h" style="font-size:118px">Give yourself<br><em>time and space</em></div>
   <div style="margin-top:48px;font-weight:800;font-size:34px;line-height:1.3">Rest is part of getting ready, not falling behind.</div>
  </div>
- <div style="position:absolute;left:1000px;right:120px;top:240px;display:grid;gap:22px">
+ <div style="position:absolute;left:1000px;right:120px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:22px;padding-top:40px">
   <div class="ncard" style="padding:34px 40px"><div class="t" style="font-size:32px"><span class="num" style="color:#fff;opacity:.5">01 </span>Sleep</div><div class="d" style="font-size:26px;margin-top:10px">Give yourself enough sleep. Good sleep helps you feel and play better.</div></div>
   <div class="ncard" style="padding:34px 40px"><div class="t" style="font-size:32px"><span class="num" style="color:#fff;opacity:.5">02 </span>People</div><div class="d" style="font-size:26px;margin-top:10px">Family, friends, holidays, barbecues.</div></div>
   <div class="ncard" style="padding:34px 40px"><div class="t" style="font-size:32px"><span class="num" style="color:#fff;opacity:.5">03 </span>Other fun</div><div class="d" style="font-size:26px;margin-top:10px">Swim, kick a footy, go for a bike ride, play games.</div></div>
@@ -161,8 +164,8 @@ body{font-family:M,sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-
 
 <!-- 8 FLEXIBLE PLAN -->
 <section class="s light">
- <img class="logo" src="../../logos/rra-melbourne-blue.svg"><div class="pg" style="color:var(--navy)">08 <b>/</b> 19</div>
- <div class="txt" style="top:230px;right:120px">
+ <img class="logo" src="../../logos/rra-melbourne-blue.svg"><div class="pg">08 <b>/</b> 19</div>
+ <div class="txt vc" style="right:120px;padding-bottom:200px">
   <div class="k">Your plan, not a rule</div><div class="rule"></div>
   <div class="h" style="font-size:84px;color:var(--navy)">A flexible plan <em>for the break</em></div>
   <div style="position:relative;margin-top:80px">
@@ -182,11 +185,11 @@ body{font-family:M,sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-
 
 <!-- 9 TALK WITH PARENTS -->
 <section class="s light">
- <img class="logo" src="../../logos/rra-melbourne-blue.svg"><div class="pg" style="color:var(--navy)">09 <b>/</b> 19</div>
- <div class="txt" style="top:230px;right:120px">
+ <img class="logo" src="../../logos/rra-melbourne-blue.svg"><div class="pg">09 <b>/</b> 19</div>
+ <div class="txt vc" style="right:120px">
   <div class="k">A conversation, not a contract</div><div class="rule"></div>
-  <div class="h" style="font-size:84px;color:var(--navy)">Talk it through with <em>your parents</em></div>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px">
+  <div class="h" style="font-size:78px;color:var(--navy)">Talk it through with <em>your parents</em></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px">
    <div class="card" style="padding:28px 34px"><div class="e" style="color:var(--pink);font-size:40px;font-weight:900;letter-spacing:0">01</div><div class="t" style="font-size:30px">Start with how you feel</div><div class="d" style="font-size:25px">“I'm feeling ___ about carnival.”</div></div>
    <div class="card" style="padding:28px 34px"><div class="e" style="color:var(--pink);font-size:40px;font-weight:900;letter-spacing:0">02</div><div class="t" style="font-size:30px">Say what rest looks like to you</div><div class="d" style="font-size:25px">Sleep, friends, family, other fun.</div></div>
    <div class="card" style="padding:28px 34px"><div class="e" style="color:var(--pink);font-size:40px;font-weight:900;letter-spacing:0">03</div><div class="t" style="font-size:30px">Shape the three phases together</div><div class="d" style="font-size:25px">Rest, light and fun, then build gently.</div></div>
@@ -203,13 +206,13 @@ body{font-family:M,sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-
  <img class="ph" src="img/nerves.jpg" style="right:0;top:0;width:700px;height:1080px;object-position:62% 50%">
  <div style="position:absolute;right:0;top:0;width:700px;height:1080px;background:linear-gradient(90deg,var(--navy) 0%,rgba(0,29,72,0) 30%)"></div>
  <img class="logo" src="../../logos/rra-melbourne-white.svg"><div class="pg" style="right:760px">10 <b>/</b> 19</div>
- <div class="txt" style="top:220px;width:1050px">
+ <div class="txt vc" style="width:1050px">
   <div class="k">Feeling ready</div><div class="rule"></div>
   <div class="h" style="font-size:80px">Nerves are <em>normal.</em><br>Use them.</div>
   <div style="margin-top:44px;display:grid;gap:18px">
-   <div class="ncard" style="display:grid;grid-template-columns:300px 1fr;gap:30px;padding:32px 36px;align-items:center"><div class="t" style="font-size:30px;color:var(--pink)">Call it excitement</div><div class="d" style="margin:0;font-size:26px">If it helps, try saying “I'm excited” instead of “I'm nervous”. The two feel alike in your body.</div></div>
-   <div class="ncard" style="display:grid;grid-template-columns:300px 1fr;gap:30px;padding:32px 36px;align-items:center"><div class="t" style="font-size:30px;color:var(--pink)">Have a routine</div><div class="d" style="margin:0;font-size:26px">Breathe out slowly. Pick one target. Say your cue. Play the ball. Same each time.</div></div>
-   <div class="ncard" style="display:grid;grid-template-columns:300px 1fr;gap:30px;padding:32px 36px;align-items:center"><div class="t" style="font-size:30px;color:var(--pink)">Pick your own cue</div><div class="d" style="margin:0;font-size:26px">Short and simple, in your words. Our favourites: “Reset.” “One ball at a time.” “Trust your routine.”</div></div>
+   <div class="ncard" style="display:grid;grid-template-columns:330px 1fr;gap:30px;padding:26px 36px;align-items:center"><div class="t" style="font-size:28px;color:var(--pink)">Call it excitement</div><div class="d" style="margin:0;font-size:26px">If it helps, try saying “I'm excited” instead of “I'm nervous”. The two feel alike in your body.</div></div>
+   <div class="ncard" style="display:grid;grid-template-columns:330px 1fr;gap:30px;padding:26px 36px;align-items:center"><div class="t" style="font-size:28px;color:var(--pink)">Have a routine</div><div class="d" style="margin:0;font-size:26px">Breathe out slowly. Pick one target. Say your cue. Play the ball. Same each time.</div></div>
+   <div class="ncard" style="display:grid;grid-template-columns:330px 1fr;gap:30px;padding:26px 36px;align-items:center"><div class="t" style="font-size:28px;color:var(--pink)">Pick your own cue</div><div class="d" style="margin:0;font-size:26px">Short and simple, in your words. Our favourites: “Reset.” “One ball at a time.” “Trust your routine.”</div></div>
   </div>
  </div>
  <div class="bar"></div>
@@ -217,12 +220,12 @@ body{font-family:M,sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-
 
 <!-- 11 BEST VERSION -->
 <section class="s light">
- <img class="logo" src="../../logos/rra-melbourne-blue.svg"><div class="pg" style="color:var(--navy)">11 <b>/</b> 19</div>
- <div class="txt" style="top:220px;right:120px">
+ <img class="logo" src="../../logos/rra-melbourne-blue.svg"><div class="pg">11 <b>/</b> 19</div>
+ <div class="txt vc" style="right:120px">
   <div class="k">Your game, your way</div><div class="rule"></div>
   <div class="h" style="font-size:88px;color:var(--navy)">Be the best version of you, <em>no one else</em></div>
-  <div style="margin-top:34px;font-weight:700;font-size:32px;color:var(--navy)">The Royals Way says technique serves the person, not the other way around.</div>
-  <div style="margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:24px">
+  <div style="margin-top:30px;font-weight:700;font-size:32px;color:var(--navy)">The Royals Way says technique serves the person, not the other way around.</div>
+  <div style="margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:22px">
    <div class="card" style="padding:34px 38px;border-left:8px solid var(--pink)"><div class="t" style="font-size:32px">Play your own game</div><div class="d" style="font-size:25px;margin-top:12px">Keep your own style. Don't copy someone because it looks good.</div></div>
    <div class="card" style="padding:34px 38px;border-left:8px solid var(--pink)"><div class="t" style="font-size:32px">Play bold</div><div class="d" style="font-size:25px;margin-top:12px">Back a smart, brave choice. A good attempt that doesn't come off is still the right call.</div></div>
    <div class="card" style="padding:34px 38px;border-left:8px solid var(--pink)"><div class="t" style="font-size:32px">Make it yours</div><div class="d" style="font-size:25px;margin-top:12px">Your own cue, your own routine, your own way to settle nerves.</div></div>
@@ -236,15 +239,15 @@ body{font-family:M,sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-
 <section class="s">
  <img class="ph" src="img/tour_coach.jpg" style="left:0;top:0;width:1100px;height:1080px;object-position:62% 40%">
  <div style="position:absolute;left:0;top:0;width:1100px;height:1080px;background:linear-gradient(270deg,var(--navy) 0%,rgba(0,29,72,0) 28%)"></div>
- <img class="logo" src="../../logos/rra-melbourne-white.svg" style="left:auto;right:120px">
- <div class="txt" style="left:1180px;top:220px;width:640px">
+ <img class="logo" src="../../logos/rra-melbourne-white.svg" style="left:1180px"><div class="pg">12 <b>/</b> 19</div>
+ <div class="txt vc" style="left:1180px;width:640px">
   <div class="k">High-performance</div><div class="rule"></div>
   <div class="h" style="font-size:108px">The tour<br><em>is live</em></div>
   <div class="url" style="margin-top:44px;font-size:26px">Sign up: <span>rramelbourne.com/tours</span></div>
   <div style="margin-top:44px;padding-top:34px;border-top:2px solid rgba(255,255,255,.18)">
    <div style="display:flex;gap:14px"><span class="chip">Info night • Tue 29 Dec</span></div>
    <div style="margin-top:22px;font-weight:700;font-size:26px">8:15 pm Melbourne time • Zoom</div>
-   <div class="url" style="margin-top:14px;font-size:24px;opacity:.9">Register at rramelbourne.com/tours/info-night</div>
+   <div style="margin-top:14px;font-weight:700;font-size:22px;opacity:.9">Register at</div><div class="url" style="font-size:24px">rramelbourne.com/tours/info-night</div>
   </div>
  </div>
  <div class="bar"></div>
@@ -256,7 +259,7 @@ body{font-family:M,sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-
  <div style="position:absolute;right:820px;top:0;width:10px;height:1080px;background:var(--pink)"></div>
  <img class="logo" src="../../logos/rra-melbourne-white.svg"><div class="pg" style="right:940px">13 <b>/</b> 19</div>
  <img class="lion" src="../../logos/lion-rampant-white.png" style="height:980px;left:620px;top:120px;opacity:.07">
- <div class="txt" style="top:320px;width:900px">
+ <div class="txt vc" style="width:900px">
   <div class="k">Enrolments open</div><div class="rule"></div>
   <div class="h" style="font-size:112px">12-Week<br>Elite <em>Program</em></div>
   <div class="lead" style="margin-top:40px;width:780px">We're super excited to offer an early-bird price for our players.</div>
@@ -269,8 +272,8 @@ body{font-family:M,sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-
 <section class="s pink">
  <img class="ph" src="img/back.jpg" style="right:0;top:0;width:1120px;height:1080px;object-position:50% 50%">
  <div style="position:absolute;right:0;top:0;width:1120px;height:1080px;background:linear-gradient(90deg,#d01a84 0%,rgba(208,26,132,0) 26%)"></div>
- <img class="logo" src="../../logos/rra-melbourne-white.svg"><div class="pg">14 <b style="color:#fff">/</b> 19</div>
- <div class="txt" style="top:380px;width:800px">
+ <img class="logo" src="../../logos/rra-melbourne-white.svg"><div class="pg">14 <b>/</b> 19</div>
+ <div class="txt vc" style="width:800px">
   <div class="k" style="color:#fff">January 2027</div><div class="rule" style="background:#fff"></div>
   <div class="h" style="font-size:150px">Back<br><span style="color:var(--navy)">in action</span></div>
  </div>
@@ -282,21 +285,21 @@ body{font-family:M,sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-
  <img class="ph" src="img/squads.jpg" style="right:0;top:0;width:820px;height:1080px;object-position:50% 50%">
  <div style="position:absolute;right:820px;top:0;width:10px;height:1080px;background:var(--pink)"></div>
  <img class="logo" src="../../logos/rra-melbourne-white.svg"><div class="pg" style="right:940px">15 <b>/</b> 19</div>
- <div class="txt" style="top:380px;width:900px">
+ <div class="txt vc" style="width:900px">
   <div style="margin-bottom:40px"><span class="chip">Training returns • 4 Jan</span></div>
-  <div class="h" style="font-size:116px">Performance<br><em>squads</em></div>
+  <div class="h" style="font-size:100px">Performance<br><em>squads</em></div>
  </div>
  <div class="bar"></div>
 </section>
 
 <!-- 16 IVANHOE -->
 <section class="s pink">
- <img class="ph" src="img/ivanhoe.jpg" style="right:0;top:0;width:1060px;height:1080px;object-position:52% 50%">
- <div style="position:absolute;right:0;top:0;width:1060px;height:1080px;background:linear-gradient(90deg,#d01a84 0%,rgba(208,26,132,0) 22%)"></div>
- <img class="logo" src="../../logos/rra-melbourne-white.svg"><div class="pg">16 <b style="color:#fff">/</b> 19</div>
- <div class="txt" style="top:320px;width:820px">
+ <img class="ph" src="img/ivanhoe.jpg" style="right:0;top:0;width:980px;height:1080px;object-position:52% 50%">
+ <div style="position:absolute;right:0;top:0;width:980px;height:1080px;background:linear-gradient(90deg,#d01a84 0%,rgba(208,26,132,0) 22%)"></div>
+ <img class="logo" src="../../logos/rra-melbourne-white.svg"><div class="pg">16 <b>/</b> 19</div>
+ <div class="txt vc" style="width:820px">
   <div style="margin-bottom:40px"><span class="chip n">Match day • 21 Jan</span></div>
-  <div class="h" style="font-size:132px">Ivanhoe<br><span style="color:var(--navy)">Grammar</span></div>
+  <div class="h" style="font-size:112px">Ivanhoe<br><span style="color:var(--navy)">Grammar</span></div>
   <div style="margin-top:44px;font-weight:800;font-size:32px;letter-spacing:.04em">Ages 15–18 • Time &amp; venue TBC</div>
   <div style="margin-top:44px;background:var(--navy);border-radius:12px;padding:30px 36px;width:660px;font-weight:700;font-size:27px;line-height:1.5">Respond to the WhatsApp group poll<br><span style="opacity:.8">Or message me on WhatsApp.</span></div>
  </div>
@@ -307,8 +310,8 @@ body{font-family:M,sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-
 <section class="s light">
  <img class="ph" src="img/games.jpg" style="left:0;top:0;width:1000px;height:1080px;object-position:40% 50%">
  <div style="position:absolute;left:1000px;top:0;width:10px;height:1080px;background:var(--pink)"></div>
- <img class="logo" src="../../logos/rra-melbourne-blue.svg" style="left:auto;right:120px">
- <div class="txt" style="left:1110px;top:330px;width:700px">
+ <img class="logo" src="../../logos/rra-melbourne-blue.svg" style="left:1110px"><div class="pg">17 <b>/</b> 19</div>
+ <div class="txt vc" style="left:1110px;width:700px">
   <div style="margin-bottom:40px"><span class="chip">Match days • 23–24 Jan</span></div>
   <div class="h" style="font-size:132px;color:var(--navy)">More<br><em>games</em></div>
   <div style="margin-top:44px;font-weight:600;font-size:30px;line-height:1.5;color:var(--ink)">We're aiming for at least one game each day across the age groups, depending on who's available.</div>
@@ -320,9 +323,9 @@ body{font-family:M,sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-
 <section class="s">
  <img class="ph" src="img/spin.jpg" style="left:0;top:0;width:820px;height:1080px;object-position:50% 55%">
  <div style="position:absolute;left:820px;top:0;width:10px;height:1080px;background:var(--pink)"></div>
- <img class="logo" src="../../logos/rra-melbourne-white.svg" style="left:auto;right:120px">
+ <img class="logo" src="../../logos/rra-melbourne-white.svg" style="left:960px"><div class="pg">18 <b>/</b> 19</div>
  <img class="lion" src="../../logos/lion-rampant-white.png" style="height:1000px;right:-120px;top:110px;opacity:.08">
- <div class="txt" style="left:960px;top:400px;width:800px">
+ <div class="txt vc" style="left:960px;width:800px">
   <div style="margin-bottom:40px"><span class="chip">Returns • End of January</span></div>
   <div class="h" style="font-size:170px">Spin<br><em>Club</em></div>
  </div>
@@ -333,7 +336,7 @@ body{font-family:M,sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-
 <section class="s grad">
  <img class="lion" src="../../logos/lion-rampant-white.png" style="height:1160px;right:-160px;top:40px;opacity:.14">
  <img class="logo" src="../../logos/rra-melbourne-white.svg">
- <div class="txt" style="top:300px;width:1100px">
+ <div class="txt vc" style="width:1100px;padding-bottom:180px">
   <div class="k" style="color:#fff">Happy holidays</div><div class="rule" style="background:#fff"></div>
   <div class="h" style="font-size:150px">Enjoy your<br><em>break</em></div>
   <div class="lead" style="margin-top:44px">Rest well. Have fun. Look after yourselves.</div>
