@@ -50,9 +50,12 @@ g = np.ones(N, np.float32)
 for h in [b['t'] for b in C['balls'] if b['mark'] == 'W'] + [WIN]: g[(t > h - 0.42) & (t < h - 0.02)] = 0.12
 g[(t > SCN['turn'][0] + 0.1) & (t < SCN['turn'][1] - 0.1)] = np.minimum(g[(t > SCN['turn'][0] + 0.1) & (t < SCN['turn'][1] - 0.1)], 0.35)
 k = int(0.06 * SR); g = np.convolve(g, np.ones(k) / k, 'same').astype(np.float32)
-MOFF = 0.8   # music starts late so its tail carries the end card
-mus = np.zeros(N, np.float32); mm = load(music, peak=False)[:N - int(MOFF * SR)]; mus[int(MOFF * SR):int(MOFF * SR) + len(mm)] = mm
-mus[(t > STAMP - 5.0) & (t < STAMP + 2.3)] *= 0.7   # leave room for the crowd and the wickets
+MS = data.get('musicStart', -0.8)   # >0: start this far into the track; <0: delay the track (its tail then carries the end card)
+mm = load(music, peak=False); mus = np.zeros(N, np.float32)
+if MS >= 0: mm = mm[int(MS * SR):][:N]; mus[:len(mm)] = mm
+else: d0 = int(-MS * SR); mm = mm[:N - d0]; mus[d0:d0 + len(mm)] = mm
+mus[:int(0.6 * SR)] *= np.linspace(0, 1, int(0.6 * SR)) ** 2
+mus[(t > STAMP - 5.0) & (t < STAMP + 1.4)] *= 0.7   # leave room for the crowd and the wickets
 fo = int(1.6 * SR); mus[-fo:] *= np.linspace(1, 0, fo) ** 2
 crowd = np.zeros(N, np.float32); i0 = int(a0 * SR); crowd[i0:i0 + len(bed)] = bed[:N - i0]
 # commentary VO + duck under it

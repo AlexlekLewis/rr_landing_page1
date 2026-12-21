@@ -26,14 +26,14 @@
   },
   "balls": [
     {
-      "t": 9.8,
+      "t": 7.65,
       "over": "30.3",
       "mark": "\u2022",
       "big": "Dot ball",
       "sfx": "tick"
     },
     {
-      "t": 11.0,
+      "t": 8.6,
       "over": "30.4",
       "mark": "W",
       "big": "Caught!",
@@ -41,14 +41,14 @@
       "sfx": "catch"
     },
     {
-      "t": 14.3,
+      "t": 11.55,
       "over": "30.5",
       "mark": "W",
       "big": "Bowled!",
       "sfx": "stumps"
     },
     {
-      "t": 15.9,
+      "t": 12.7,
       "over": "30.6",
       "mark": "W",
       "big": "Caught!",
@@ -56,139 +56,156 @@
     }
   ],
   "stamp": {
-    "t": 16.9,
+    "t": 13.5,
     "text": "Hat-trick",
     "sub": "The last three balls of the innings"
   },
   "figures": {
-    "t": 18.7,
+    "t": 14.9,
     "kicker": "the hat-trick",
     "big": "3/22",
     "small": "Bowling \u00b7 3 for 22 off 6 overs"
   },
   "turn": {
-    "t": 20.7,
+    "t": 16.2,
     "text": "And she wasn't done."
   },
   "chase": {
-    "t": 22.5,
+    "t": 17.3,
     "kicker": "then, with the bat",
     "big": "39*",
     "small": "Not out \u00b7 off 51 balls",
     "proof": {
-      "src": "photos/sharvi-score-top.jpg",
-      "w": 694,
-      "h": 206,
-      "clip": [
+      "src": "photos/sharvi-scoreboard-full.jpg",
+      "w": 1180,
+      "h": 990,
+      "dimFrom": 612,
+      "row": [
         [
-          0,
-          0
+          150,
+          492
         ],
         [
-          694,
-          0
+          945,
+          492
         ],
         [
-          694,
-          206
+          945,
+          522
         ],
         [
-          270,
-          206
+          1100,
+          522
         ],
         [
-          270,
-          166
+          1100,
+          652
         ],
         [
-          0,
-          166
+          945,
+          652
+        ],
+        [
+          945,
+          612
+        ],
+        [
+          150,
+          612
         ]
+      ],
+      "bar": [
+        118,
+        500,
+        604
       ]
     },
     "result": "Prahran win",
-    "resultSub": "Target 132 reached in 30.2 overs"
+    "resultSub": "Target 132 reached in 30.2 overs",
+    "win": 2.1
   },
   "end": {
-    "t": 26.5,
+    "t": 20.9,
     "line": "Congratulations, Sharvi"
   },
-  "T": 30.4,
+  "T": 23.4,
   "vo": [
     {
       "id": "vo1",
-      "t": 6.15,
+      "t": 4.1,
       "text": "Last over. Melbourne, four down."
     },
     {
       "id": "vo2",
-      "t": 8.7,
+      "t": 6.41,
       "text": "Bellur to bowl."
     },
     {
       "id": "vo3",
-      "t": 9.9,
+      "t": 7.67,
       "text": "Dot ball."
     },
     {
       "id": "vo4",
-      "t": 10.85,
+      "t": 8.63,
       "text": "Caught! Their top scorer's gone for fifty-five!"
     },
     {
       "id": "vo5",
-      "t": 14.4,
+      "t": 11.52,
       "text": "Bowled her!"
     },
     {
       "id": "vo6",
-      "t": 16.0,
+      "t": 12.68,
       "text": "Caught! That's a hat-trick!"
     },
     {
       "id": "vo7",
-      "t": 18.9,
+      "t": 14.9,
       "text": "Three for twenty-two."
     },
     {
       "id": "vo8",
-      "t": 20.9,
+      "t": 16.27,
       "text": "And she wasn't done."
     },
     {
       "id": "vo9",
-      "t": 22.75,
-      "text": "Thirty-nine not out. And Prahran win!"
+      "t": 17.6,
+      "text": "Thirty-nine not out. And Prahran win! (said \"Pran\")"
     }
   ],
   "scn": {
     "open": [
       0,
-      3.4
+      2.3
     ],
     "name": [
-      3.4,
-      6.0
+      2.3,
+      4.0
     ],
     "over": [
-      6.0,
-      18.7
+      4.0,
+      14.9
     ],
     "figures": [
-      18.7,
-      20.7
+      14.9,
+      16.2
     ],
     "turn": [
-      20.7,
-      22.5
+      16.2,
+      17.3
     ],
     "chase": [
-      22.5,
-      26.5
+      17.3,
+      20.9
     ],
     "end": [
-      26.5,
-      30.4
+      20.9,
+      23.4
     ]
-  }
+  },
+  "openPace": 0.62,
+  "musicStart": 4.0
 }

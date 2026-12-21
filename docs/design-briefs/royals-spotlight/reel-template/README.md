@@ -9,15 +9,18 @@ real scoreboard), and the end card (player back in the spotlight, wordmark, Acad
 
 ## Rules
 - Real photo only. The cut-out is moved and lit, never animated, retouched or generated. Juniors: no AI picture of them.
-- No opposition names: hide them on any scoreboard with `chase.proof.clip` (a polygon) on the unedited crop.
+- Scoreboard: show the whole board with straight edges (never a stepped mask through the text). Light the player's row
+  with `chase.proof.row` (pink) and `bar`, and dim the rows below `dimFrom`.
 - Commentary is facts only, no invented quotes, and the script needs Andy's approval before any voice is made.
 - Audio is mastered to -14 LUFS.
 
 ## Make one
 1. Cut out the player locally (rembg `isnet-general-use`, so the photo never goes to an outside service) and put it in `photos/`.
-2. Copy `data/sharvi-bellur.json` and edit it: text, ball times, `scn` (scene times) and `vo` (line, start time).
+2. Copy `data/sharvi-bellur.json` and edit it: text, ball times, `scn` (scene times), `vo` (line, start time),
+   `openPace` (1 = slow reveal) and `musicStart` (seconds into the track). Aim for about 22 s: punchy, no dead air.
 3. Commentary: one mp3 per `vo` id in `vo/<slug>/` (ElevenLabs, voice "Monika Sogam - Live Cricket Commentator",
-   `eleven_multilingual_v2`, stability 0.3, style 0.6). Check names are said right.
+   `eleven_multilingual_v2`, stability 0.28, style 0.75, speed 1.12). Spell names phonetically and listen back:
+   Prahran is one syllable, "Pran"; Bellur is "Bel-loor".
 4. `node render.mjs data/<slug>.json 916` and `node render.mjs data/<slug>.json 45`.
 5. `python3 build.py data/<slug>.json 916 music/spot_a.mp3 out_9x16.mp4 vo/<slug>` (and again with `45`).
    Leave out the VO folder for a preview with music and sound only.
