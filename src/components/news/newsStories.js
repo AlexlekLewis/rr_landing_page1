@@ -67,10 +67,10 @@ export const NEWS_STORIES = [
             { src: `${IMG}/royals-spotlight-sharvi-bellur-chase.jpg`, alt: 'The chase: 39 not out off 51 balls, Prahran 5/132 after 30.2 overs' },
             { src: `${IMG}/royals-spotlight-sharvi-bellur-numbers.jpg`, alt: 'The day in numbers: 3/22, three wickets in three balls, 39 not out, won' },
         ],
-        // Royals Spotlight reel v3 (Video Studio Agent), approved by Andy 22 Dec 2026.
+        // Royals Spotlight reel v4 (Video Studio Agent), approved by Andy 22 Dec 2026.
         video: {
-            src: `${IMG}/royals-spotlight-sharvi-bellur-reel.mp4`,
-            poster: `${IMG}/royals-spotlight-sharvi-bellur-reel-poster.jpg`,
+            src: `${IMG}/royals-spotlight-sharvi-bellur-reel-v4.mp4`,
+            poster: `${IMG}/royals-spotlight-sharvi-bellur-reel-v4-poster.jpg`,
             title: 'The last over, ball by ball',
             caption: 'Royals Spotlight',
             vertical: true,
