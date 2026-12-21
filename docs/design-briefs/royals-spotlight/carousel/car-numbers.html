@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:Play;font-style:italic;font-weight:700;src:url(fonts/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:Play;font-style:italic;font-weight:900;src:url(fonts/playfair-display-latin-900-italic.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+:root{--pink:#E11F8F;--lpink:#F29AC9;--gold:#F4D9A6;--ink:#04060D}
+*{margin:0;box-sizing:border-box}
+body{width:var(--w);height:var(--h);background:var(--ink);overflow:hidden;position:relative;font-family:Inter;color:#fff}
+/* stage */
+.stage{position:absolute;inset:0;background:
+ radial-gradient(ellipse 60% 9% at var(--sx) var(--floor), rgba(255,226,240,.55), rgba(225,31,143,.25) 45%, transparent 75%),
+ radial-gradient(ellipse 80% 70% at var(--sx) 30%, rgba(26,28,70,.9), transparent 70%),
+ linear-gradient(180deg,#070A1C,#04060D 70%)}
+.beam{position:absolute;left:calc(var(--sx) - var(--bw)/2);top:-5%;width:var(--bw);height:calc(var(--floor) + 5%);
+ background:linear-gradient(180deg,rgba(255,240,248,.38),rgba(255,214,236,.16) 55%,rgba(225,31,143,.10));
+ clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);filter:blur(14px);mix-blend-mode:screen}
+.haze{position:absolute;inset:0;background:radial-gradient(circle at var(--sx) 0%,rgba(255,255,255,.22),transparent 28%);mix-blend-mode:screen}
+.ghost{position:absolute;font-family:Anton;color:transparent;-webkit-text-stroke:2px rgba(242,154,201,.2);
+ white-space:nowrap;line-height:.8;letter-spacing:2px;z-index:1}
+.player{position:absolute;z-index:2;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 99%);filter:drop-shadow(0 0 2px rgba(255,255,255,.6)) drop-shadow(-8px 0 22px rgba(225,31,143,.42)) drop-shadow(12px 0 24px rgba(90,110,255,.28)) brightness(1.06) contrast(1.05)}
+.grain{position:absolute;inset:0;z-index:5;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.vign{position:absolute;inset:0;z-index:4;background:radial-gradient(ellipse at var(--sx) 45%,transparent 45%,rgba(0,0,0,.75) 100%)}
+.mark{position:absolute;z-index:6;line-height:.82}
+.mark .r{font-family:Inter;font-weight:800;letter-spacing:.55em;font-size:calc(var(--u)*1.25);color:var(--lpink);display:block;margin-left:.2em}
+.mark .s{font-family:Play;font-style:italic;font-weight:900;font-size:calc(var(--u)*5.2);color:#fff;letter-spacing:-.02em;
+ text-shadow:0 0 30px rgba(225,31,143,.55)}
+.mark .s i{font-style:italic;color:var(--pink)}
+.star{display:inline-block;width:.32em;height:.32em;background:var(--gold);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);vertical-align:.9em;margin-left:.06em;filter:drop-shadow(0 0 10px #fff)}
+.name{position:absolute;z-index:6;font-family:Anton;line-height:.86;text-transform:uppercase;letter-spacing:.01em}
+.name .f{display:block;color:#fff;font-size:calc(var(--u)*6.4)}
+.name .l{display:block;color:var(--pink);font-size:calc(var(--u)*6.4);text-shadow:0 0 34px rgba(225,31,143,.6)}
+.feat{position:absolute;z-index:6}.feat span{white-space:nowrap}.feat.right .rule{margin-left:auto}
+.feat .k{font-family:Play;font-style:italic;font-weight:700;color:var(--gold);font-size:calc(var(--u)*1.9);display:block;margin-bottom:calc(var(--u)*.2)}
+.feat .v{font-family:Anton;font-size:calc(var(--u)*4.6);line-height:.9;display:block}
+.feat .d{font-family:Inter;font-weight:600;font-size:calc(var(--u)*1.05);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.75);display:block;margin-top:calc(var(--u)*.45)}
+.rule{display:block;width:calc(var(--u)*3);height:2px;background:linear-gradient(90deg,var(--pink),transparent);margin:calc(var(--u)*.9) 0}
+.foot{position:absolute;z-index:6;display:flex;align-items:center;gap:calc(var(--u)*.9);font-family:Inter;font-weight:600;font-size:calc(var(--u)*.95);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.foot img{height:calc(var(--u)*4.2)}
+.foot span{white-space:nowrap}.foot b{display:block;color:#fff;font-weight:800}
+
+body{--w:1080px;--h:1350px;--u:22px;--sx:50%;--floor:95%;--bw:900px}
+.k2{font-family:Play;font-style:italic;font-weight:700;color:var(--gold);font-size:46px}
+.cap{font-family:Inter;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.72);font-size:24px}
+.abs{position:absolute;z-index:6}
+.balls{display:flex;justify-content:center;gap:54px;width:100%}
+.ball{text-align:center}
+.ball b{display:block;font-family:Anton;font-weight:400;font-size:230px;line-height:1}
+.ball.w b{color:var(--pink);text-shadow:0 0 40px rgba(225,31,143,.8),0 0 4px #fff}
+.ball.d b{color:rgba(255,255,255,.28)}
+.ball i{display:block;font-style:normal;font-family:Inter;font-weight:800;font-size:26px;letter-spacing:.12em;margin-top:14px}
+.ball span{display:block;font-family:Inter;font-weight:600;font-size:19px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-top:6px}
+.big{font-family:Play;font-style:italic;font-weight:900;color:#fff;text-shadow:0 0 40px rgba(225,31,143,.7)}
+.huge{font-family:Anton;line-height:.85}
+.board{-webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 45%,transparent 100%);filter:contrast(1.05) saturate(1.1)}
+.row{display:flex;align-items:baseline;gap:26px;padding:12px 0;border-bottom:1px solid rgba(242,154,201,.25)}
+.row .n{font-family:Anton;font-size:100px;line-height:.9;min-width:330px}
+.row .t{font-family:Play;font-style:italic;font-weight:700;color:var(--gold);font-size:40px;display:block}
+.row .c{font-family:Inter;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7);font-size:21px;display:block;margin-top:6px}
+</style></head><body>
+<div class="stage"></div><div class="beam"></div><div class="haze"></div>
+<div class="abs" style="left:60px;top:290px;right:60px">
+<div class="big" style="font-size:110px;line-height:1">Sharvi’s day.</div>
+<div style="margin-top:34px">
+<div class="row"><div class="n">3/22</div><div><span class="t">with the ball</span><span class="c">Off 6 overs</span></div></div>
+<div class="row"><div class="n" style="color:var(--pink);text-shadow:0 0 30px rgba(225,31,143,.7)">3 in 3</div><div><span class="t">the hat-trick</span><span class="c">Balls 30.4, 30.5, 30.6</span></div></div>
+<div class="row"><div class="n">39*</div><div><span class="t">with the bat</span><span class="c">Off 51 balls</span></div></div>
+<div class="row" style="border:0"><div class="n">WON</div><div><span class="t">the result</span><span class="c">Prahran 5/132, chasing 132</span></div></div>
+</div><div class="cap" style="margin-top:30px;color:var(--lpink)">Congratulations, Sharvi</div></div>
+<div class="vign"></div><div class="grain"></div>
+<div class="mark abs" style="left:60px;top:56px"><span class="r" style="font-size:22px">ROYALS</span><span class="s" style="font-size:86px">Spotlight<span class="star"></span></span></div>
+<img src="academy-logo.png" style="position:absolute;z-index:6;right:50px;top:46px;height:180px;filter:drop-shadow(0 0 18px rgba(0,0,0,.6))"><div class="foot abs" style="left:60px;bottom:60px;position:absolute"><span><b>Prahran Women’s 3rd XI v Melbourne</b>Sunday 13 December 2026</span></div>
+</body></html>

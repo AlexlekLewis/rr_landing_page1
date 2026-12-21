@@ -37,7 +37,7 @@ body{width:var(--w);height:var(--h);background:var(--ink);overflow:hidden;positi
 .feat .d{font-family:Inter;font-weight:600;font-size:calc(var(--u)*1.05);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.75);display:block;margin-top:calc(var(--u)*.45)}
 .rule{display:block;width:calc(var(--u)*3);height:2px;background:linear-gradient(90deg,var(--pink),transparent);margin:calc(var(--u)*.9) 0}
 .foot{position:absolute;z-index:6;display:flex;align-items:center;gap:calc(var(--u)*.9);font-family:Inter;font-weight:600;font-size:calc(var(--u)*.95);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7)}
-.foot img{height:calc(var(--u)*4.2)}
+.crest{position:absolute;z-index:6;height:calc(var(--u)*8.2);filter:drop-shadow(0 0 18px rgba(0,0,0,.6))}
 .foot span{white-space:nowrap}.foot b{display:block;color:#fff;font-weight:800}
 </style></head><body>
 <div class="stage"></div><div class="beam"></div><div class="haze"></div>
@@ -48,20 +48,20 @@ body{width:var(--w);height:var(--h);background:var(--ink);overflow:hidden;positi
 <div class="name" id="name"><span class="f">Sharvi</span><span class="l">Bellur</span></div>
 <div class="feat" id="f1"><span class="k">the hat-trick</span><span class="v">3/22</span><span class="d">Last three balls</span>
 <span class="rule"></span><span class="k">then, with the bat</span><span class="v">39*</span><span class="d">Off 51 · Prahran win</span></div>
-<div class="foot" id="foot"><img src="academy-logo.png"><span><b>Prahran Women’s 3rd XI v Melbourne</b>Sunday 13 December 2026</span></div>
+<img class="crest" id="crest" src="academy-logo.png"><div class="foot" id="foot"><span><b>Prahran Women’s 3rd XI v Melbourne</b>Sunday 13 December 2026</span></div>
 <script>
 const L={
  tile:{w:1080,h:1350,u:22,sx:'64%',floor:'93%',bw:'860px',
-  player:[420,150,null,1190],ghost:[0,690,250],mark:[60,62],name:[60,950],f1:[60,400],foot:[60,1235]},
+  player:[420,150,null,1190],ghost:[0,690,250],mark:[60,62],name:[60,950],f1:[60,400],foot:[60,1250],crest:[50,46]},
  story:{w:1080,h:1920,u:23,sx:'64%',floor:'82%',bw:'960px',
-  player:[400,360,null,1330],ghost:[0,1080,250],mark:[70,120],name:[70,1430],f1:[70,620],foot:[70,1790]},
+  player:[400,360,null,1330],ghost:[0,1080,250],mark:[70,120],name:[70,1430],f1:[70,620],foot:[70,1810],crest:[60,90]},
  hero:{w:1600,h:900,u:19,sx:'50%',floor:'96%',bw:'760px',
-  player:[595,40,null,870],ghost:[0,300,250],mark:[70,70],name:[70,600],f1:[80,250,'right'],foot:[980,795]},
+  player:[595,40,null,870],ghost:[0,300,250],mark:[70,70],name:[70,600],f1:[80,250,'right'],foot:[70,815],crest:[60,40]},
 };
 const fmt=new URLSearchParams(location.search).get('fmt')||'tile',c=L[fmt],R=document.documentElement.style;
 R.setProperty('--w',c.w+'px');R.setProperty('--h',c.h+'px');R.setProperty('--u',c.u+'px');R.setProperty('--sx',c.sx);R.setProperty('--floor',c.floor);R.setProperty('--bw',c.bw);
 const pos=(id,[x,y,al])=>{const e=document.getElementById(id);if(al==='right'){e.style.right=x+'px';e.style.textAlign='right';e.classList.add('right')}else e.style.left=x+'px';e.style.top=y+'px'};
 const p=document.getElementById('player');p.style.left=c.player[0]+'px';p.style.top=c.player[1]+'px';p.style.height=c.player[3]+'px';
 const g=document.getElementById('ghost');g.style.left=0;g.style.width='100%';g.style.textAlign='center';g.style.top=c.ghost[1]+'px';g.style.fontSize=c.ghost[2]+'px';
-['mark','name','f1','foot'].forEach(k=>pos(k,c[k]));
+['mark','name','f1','foot'].forEach(k=>pos(k,c[k]));const cr=document.getElementById('crest');cr.style.right=c.crest[0]+'px';cr.style.top=c.crest[1]+'px';
 </script></body></html>
