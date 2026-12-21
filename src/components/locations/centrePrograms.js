@@ -161,6 +161,14 @@ const privateCoaching = (slug) => {
     };
 };
 
+// Two sessions a week (one weeknight, one weekend) at the venues in lib/eliteProgram2027.js.
+const eliteSessions = (venue) => {
+    const list = (venue.sessions || []).map((x) => (x.time ? `${x.label} ${x.time}` : x.label));
+    const away = ELITE_ENTRY.weekendElsewhere?.[venue.slug];
+    const days = list.length ? list.join(', ') : 'Session days to be confirmed';
+    return `${venue.venue}: ${days}${away ? `. Weekend session: ${away.replace(/^At /, "at ")}` : ''}.`;
+};
+
 // ── ELITE PROGRAM 2027 (elite-program/eliteData.js, lib/eliteProgram2027.js) ──
 const eliteProgram = (slug, now) => {
     const venue = ELITE_VENUES.find((v) => v.slug === slug);
@@ -179,11 +187,11 @@ const eliteProgram = (slug, now) => {
         facts: [
             { k: 'Ages', v: ELITE.ages.replace(/^Ages /, '') },
             { k: 'Starts', v: `${ELITE.startShort} · ${ELITE.weeks} weeks` },
-            { k: 'At this centre', v: `${venue.venue}, ${venue.name}. ${venue.sessions.length ? `${venue.sessions.map((d) => (d.time ? `${d.label} ${d.time}` : d.label)).join(', ')}. One weeknight and one weekend session a week${venue.sessions.some((d) => d.slug === 'sat' || d.slug === 'sun') ? '' : ' (weekends at Ravenhall or Hallam)'}.` : 'Session days and times to be confirmed.'}` },
+            { k: 'At this centre', v: eliteSessions(venue) },
             early
                 ? { k: 'Early bird', v: `${eliteMoney(ELITE_PRICE)} incl. GST, or a ${eliteMoney(ELITE_DEPOSIT)} deposit and the rest monthly` }
                 : { k: 'Price', v: 'See the program page' },
-            { k: 'Entry', v: ELITE_ENTRY.points.find((p) => p.k === 'Minimum playing standard')?.v.split(',')[0] },
+            { k: 'Entry', v: (ELITE_ENTRY.facts || []).find((f) => f.label === 'Minimum playing standard')?.more?.split(',')[0] || 'Representative or senior club cricket' },
         ],
         included: ELITE_INSIDE.pillars.slice(0, 4).map((p) => p.name),
         note: early ? ELITE_OFFER.body : undefined,
@@ -229,8 +237,20 @@ export const EVERYWHERE = {
 // Menu programs that are neither (a one-day event at a club ground, not at a centre).
 export const ELSEWHERE = ['/lower-plenty-junior-royals-day'];
 
+// A program whose data file changes shape is left off the centre page instead of crashing it
+// (9 Dec 2026: the Elite entry standard was restructured and the Mickleham, Hallam and Ravenhall
+// pages went blank). locations.test.ts calls every builder unguarded, so the break is still caught.
+const guard = (route, build) => (...args) => {
+    try {
+        return build(...args);
+    } catch (e) {
+        if (typeof console !== 'undefined') console.error(`centre pages: ${route} left off`, e);
+        return null;
+    }
+};
+
 export const localProgramsAt = (slug, now = new Date()) =>
-    Object.values(LOCAL).map((build) => build(slug, now)).filter(Boolean);
+    Object.entries(LOCAL).map(([route, build]) => guard(route, build)(slug, now)).filter(Boolean);
 
 export const everywherePrograms = (now = new Date()) =>
-    Object.values(EVERYWHERE).map((build) => build(now)).filter(Boolean);
+    Object.entries(EVERYWHERE).map(([route, build]) => guard(route, build)(now)).filter(Boolean);

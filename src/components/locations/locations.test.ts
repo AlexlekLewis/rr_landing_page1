@@ -54,6 +54,13 @@ describe('centre pages', () => {
         for (const s of ['mickleham', 'cranbourne-north', 'hallam', 'ravenhall']) expect(coachesAt(s).length).toBeGreaterThan(0);
     });
 
+    it('every program builder runs without crashing on today\'s program data', () => {
+        for (const slug of slugs) {
+            for (const [route, build] of Object.entries(LOCAL) as any[]) expect(() => build(slug, during), `${route} at ${slug}`).not.toThrow();
+        }
+        for (const [route, build] of Object.entries(EVERYWHERE) as any[]) expect(() => build(during), route).not.toThrow();
+    });
+
     it('gives every program its facts and a button into its own form with the centre chosen', () => {
         for (const slug of ['mickleham', 'cranbourne-north', 'hallam', 'ravenhall']) {
             for (const p of programsAt(slug, during) as any[]) {
