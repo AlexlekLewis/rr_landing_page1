@@ -25,7 +25,7 @@ describe('call slots (Andy, 18 Dec 2026)', () => {
     it('never offers a time during Andy\'s meetings', () => {
         const busy = [['2027-01-04', '14:30', '15:30'], ['2027-01-05', '10:00', '11:00'], ['2027-01-05', '16:00', '21:00'],
             ['2027-01-07', '10:00', '10:30'], ['2027-01-07', '16:00', '21:00'], ['2027-01-11', '14:30', '15:30'],
-            ['2027-01-12', '16:00', '21:00'], ['2027-01-14', '16:00', '21:00'], ['2026-12-21', '09:45', '11:00'], ['2026-12-21', '12:30', '15:30'], ['2026-12-22', '10:30', '11:30'], ['2026-12-22', '14:00', '15:00']];
+            ['2027-01-12', '16:00', '21:00'], ['2027-01-14', '16:00', '21:00'], ['2026-12-21', '09:45', '11:00'], ['2026-12-21', '12:30', '15:30'], ['2026-12-22', '08:30', '09:30'], ['2026-12-22', '10:30', '11:30'], ['2026-12-22', '14:00', '15:00']];
         for (const [d, a, b] of busy) {
             const from = new Date(slotIso(d, a)).getTime(); const to = new Date(slotIso(d, b)).getTime();
             for (const s of ALL_SLOTS) {
@@ -42,7 +42,7 @@ describe('call slots (Andy, 18 Dec 2026)', () => {
             .toEqual(['10:00am', '11:00am', '2:00pm', '3:00pm', '4:00pm']);
         const three = [...booked, slotIso(d, '15:00')];
         expect(availableDays({ taken: three, now: before }).find((x) => x.day === d)!.slots).toEqual([]);
-        expect(availableDays({ taken: three, now: before }).find((x) => x.day === '2026-12-22')!.slots).toHaveLength(6);
+        expect(availableDays({ taken: three, now: before }).find((x) => x.day === '2026-12-22')!.slots).toHaveLength(4);
         // Friday: an 11:00 call booked direct (outside the afternoon list) still counts
         const fri = [slotIso('2026-12-18', '11:00'), slotIso('2026-12-18', '14:00'), slotIso('2026-12-18', '15:30')];
         expect(availableDays({ taken: fri, now: before }).find((x) => x.day === '2026-12-18')!.slots).toEqual([]);
