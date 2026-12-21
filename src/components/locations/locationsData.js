@@ -39,13 +39,25 @@ const jrBenefit = (name) => `/assets/junior-royals/benefits/${name}.webp`;
 const jrVideo = (name) => `/junior-royals/videos/${name}.mp4`;
 
 // Media that is not in the Junior Royals lists. Wording as on the page it comes from.
+const loc = (name) => `/assets/locations/${name}.webp`;
 const EXTRA = [
+    // Content Archive selects (RRA_Master_Index, Select = Y), tagged by the venue visible in the photo:
+    // the Mickleham Indoor Sports Centre sign, or the Elite Cricket Centre nets (GPS: Cranbourne North).
+    // Adults only are named; never a child.
+    { type: 'image', src: loc('mick-circle-alex-sid'), alt: 'Players in a circle at Mickleham Indoor Sports Centre with head coach Alex Lewis and Siddhartha Lahiri of the Rajasthan Royals', caption: 'Squad circle with Alex Lewis and Sid Lahiri' }, // A000028
+    { type: 'image', src: loc('mick-sid-briefing'), alt: 'Siddhartha Lahiri of the Rajasthan Royals briefing players under the Mickleham Indoor Sports Centre sign', caption: 'Sid Lahiri briefs the squad' }, // A000029
+    { type: 'image', src: loc('crn-warm-up-wide'), alt: 'Warm-up on the indoor turf at the Elite Cricket Centre, Cranbourne North', caption: 'Warming up at the Elite Cricket Centre' }, // A000015
+    { type: 'image', src: loc('crn-down-the-nets'), alt: 'Batters training down the nets at the Elite Cricket Centre, Cranbourne North, with video tablets on tripods', caption: 'Down the nets, with video on every lane' }, // A000016
+    { type: 'image', src: loc('crn-sid-indoor-turf'), alt: 'Siddhartha Lahiri of the Rajasthan Royals with a guest in front of the nets at the Elite Cricket Centre, Cranbourne North', caption: 'Sid Lahiri at the Elite Cricket Centre' }, // A000019
+    { type: 'image', src: loc('crn-andy-sid-selfie'), alt: 'Founder Andy Crook with Siddhartha Lahiri of the Rajasthan Royals at the Elite Cricket Centre, Cranbourne North', caption: 'Andy Crook and Sid Lahiri' }, // A000022
     // premium-coaching/premiumCoachingMedia.js VIDEOS
     { type: 'video', src: '/assets/premium-coaching/still-1to2-mickleham.mp4', poster: '/assets/premium-coaching/still-1to2-mickleham.jpg', title: 'Learning together', caption: 'Hands-on with one batter while a second works alongside.' },
 ];
 
 export const TAGS = {
     mickleham: [
+        loc('mick-circle-alex-sid'),
+        loc('mick-sid-briefing'),
         jr('girl-batting-pull'),
         jrVideo('pull-shots'),
         jr('batting-with-coach'),
@@ -53,10 +65,14 @@ export const TAGS = {
         jr('hands-on-batting'),
     ],
     'cranbourne-north': [
+        loc('crn-warm-up-wide'),
+        loc('crn-down-the-nets'),
         jr('coach-demo-bat'),
         jrBenefit('small-group-two-coaches'),
         jr('ecc-bowling-pair'),
         jrBenefit('warm-up-run'),
+        loc('crn-sid-indoor-turf'),
+        loc('crn-andy-sid-selfie'),
     ],
     hallam: [],
     ravenhall: [],
