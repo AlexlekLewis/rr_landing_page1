@@ -12,7 +12,8 @@ logo) sits top right, about 180px tall at 1080 wide, from the open until the end
 ## Rules
 - Real photo only. The cut-out is moved and lit, never animated, retouched or generated. Juniors: no AI picture of them.
 - Scoreboard: show the whole board with straight edges (never a stepped mask through the text). Light the player's row
-  with `chase.proof.row` (pink) and `bar`, and dim the rows below `dimFrom`.
+  with a soft glow and underline that follow its slope (`chase.proof.rowLine` = two points on the row's centre line in
+  image pixels, `glowH`, `underOff`), and dim the rows below it (`dimOff`). No hard rectangles: the board is tilted.
 - Commentary is facts only, no invented quotes, and the script needs Andy's approval before any voice is made.
 - Audio is mastered to -14 LUFS.
 

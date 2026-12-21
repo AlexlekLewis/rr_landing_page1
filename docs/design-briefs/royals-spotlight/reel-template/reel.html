@@ -126,16 +126,20 @@ window.setT=(t)=>{
    win=c0+(d.chase.win||2.15),pr=eo(E(t,c0+0.45,0.45))*(1-eo(E(t,win-0.2,0.25))),hl=eo(E(t,c0+0.9,0.35)),r=E(t,win,0.3);
   w+=`<div class="a" style="inset:0;opacity:${o}">${stage(t,{sx:W/2,lit:0.6+0.35*eo(r),floor:Y(.80,.88),bw:Y(900,800)})}</div>`;
   const P=d.chase.proof,PW=Y(760,600),k=PW/P.w,PH=Math.round(P.h*k),pz=1+0.04*E(t,c0+0.45,2.0);
-  const hlx=P.row.map(([x,y])=>`${x*k}px ${y*k}px`).join(','), bt=Y(800,470);
+  const bt=Y(800,470);
   h+=`<div class="a lock" style="top:${Y(250,40)}px;opacity:${o}"><div class="k" style="font-size:${58*S}px;opacity:${a}">${d.chase.kicker}</div>
    <div class="an" style="font-size:${Y(300,250)*S}px;margin-top:${10*S}px;transform:scale(${0.6+0.4*b})">${d.chase.big}</div>
    <div class="d" style="font-size:${30*S}px;margin-top:${22*S}px;opacity:${c}">${d.chase.small}</div></div>
    <div class="a" style="left:${(W-PW)/2}px;top:${bt}px;width:${PW}px;height:${PH}px;opacity:${o*pr};transform:translateY(${(1-eo(E(t,c0+0.45,0.45)))*50}px) scale(${pz}) rotate(-1.2deg);
-     box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.08)">
+     box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.08);overflow:hidden">
     <img src="${P.src}" style="position:absolute;left:0;top:0;width:${PW}px;height:${PH}px">
-    <div style="position:absolute;left:0;right:0;top:${P.dimFrom*k}px;bottom:0;background:linear-gradient(180deg,rgba(4,6,13,${.45*hl}),rgba(4,6,13,${.7*hl}))"></div>
-    <div style="position:absolute;inset:0;clip-path:polygon(${hlx});background:rgba(225,31,143,${.38*hl});mix-blend-mode:screen"></div>
-    <div style="position:absolute;left:${P.bar[0]*k}px;top:${P.bar[1]*k}px;width:${8*S}px;height:${(P.bar[2]-P.bar[1])*k*hl}px;background:var(--pink);box-shadow:0 0 24px var(--pink)"></div></div>
+    ${(()=>{const [x0,y0,x1,y1]=P.rowLine,ang=Math.atan2(y1-y0,x1-x0),deg=ang*180/Math.PI,L=Math.hypot(x1-x0,y1-y0),sl=(y1-y0)/(x1-x0),at=(x,off)=>y0+sl*(x-x0)+off;
+      return `<div style="position:absolute;left:${-300*k}px;top:${at(-300,P.dimOff)*k}px;width:${2000*k}px;height:${1200*k}px;transform-origin:0 0;transform:rotate(${deg}deg);
+         background:linear-gradient(180deg,rgba(4,6,13,0),rgba(4,6,13,${.55*hl}) ${30*k}px,rgba(4,6,13,${.68*hl}) ${120*k}px);-webkit-mask-image:linear-gradient(90deg,transparent ${300*k}px,#000 ${430*k}px)"></div>
+       <div style="position:absolute;left:${x0*k}px;top:${(y0-P.glowH/2)*k}px;width:${L*k}px;height:${P.glowH*k}px;transform-origin:0 50%;transform:rotate(${deg}deg);
+         background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(225,31,143,.55),rgba(225,31,143,0));filter:blur(${10*k}px);mix-blend-mode:screen;opacity:${hl}"></div>
+       <div style="position:absolute;left:${(x0+20)*k}px;top:${at(x0+20,P.underOff)*k}px;width:${(L-40)*k}px;height:${5*k}px;transform-origin:0 50%;transform:rotate(${deg}deg) scaleX(${hl});
+         background:linear-gradient(90deg,rgba(225,31,143,0),var(--pink) 12%,var(--pink) 88%,rgba(225,31,143,0));box-shadow:0 0 ${18*k}px var(--pink);border-radius:3px"></div>`})()}</div></div>
    ${t>=win?`<div class="a lock" style="top:${Y(940,600)}px;opacity:${o}">
     <div class="an" style="font-size:${170*S}px;color:var(--pink);transform:scale(${1.7-0.7*eb(r)});opacity:${Math.min(1,r*3)};text-shadow:0 0 60px rgba(225,31,143,.6)">${d.chase.result}</div>
     <div class="d" style="font-size:${26*S}px;margin-top:${30*S}px;opacity:${eo(E(t,win+0.4,0.3))}">${d.chase.resultSub}</div></div>`:''}`;}

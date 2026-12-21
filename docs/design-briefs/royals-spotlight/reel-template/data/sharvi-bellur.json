@@ -79,46 +79,15 @@
       "src": "photos/sharvi-scoreboard-full.jpg",
       "w": 1180,
       "h": 990,
-      "dimFrom": 612,
-      "row": [
-        [
-          150,
-          492
-        ],
-        [
-          945,
-          492
-        ],
-        [
-          945,
-          522
-        ],
-        [
-          1100,
-          522
-        ],
-        [
-          1100,
-          652
-        ],
-        [
-          945,
-          652
-        ],
-        [
-          945,
-          612
-        ],
-        [
-          150,
-          612
-        ]
+      "rowLine": [
+        140,
+        516,
+        1100,
+        588
       ],
-      "bar": [
-        118,
-        500,
-        604
-      ]
+      "glowH": 150,
+      "underOff": 64,
+      "dimOff": 80
     },
     "result": "Prahran win",
     "resultSub": "Target 132 reached in 30.2 overs",
