@@ -17,8 +17,8 @@
 //   heroImage     a LANDSCAPE photo in public/assets/news/ (cards and share previews are 16:9)
 //   body          paragraphs, separated by a blank line ('\n\n')
 //   gallery       optional extra photos shown under the story
-//   video         optional { src, poster, title, caption }: an MP4 in public/assets/news/,
-//                 shown as a "Watch" player under the story (16:9)
+//   video         optional { src, poster, title, caption, vertical }: an MP4 in public/assets/news/,
+//                 shown as a "Watch" player under the story (16:9, or 9:16 with vertical: true)
 //   cta           optional { label, href } button to the program the story is about
 //   source        optional { name, note }: where a story was pulled in from
 //   sites         where it appears: ['rra-melbourne'] (this site, the default if left out),
@@ -65,6 +65,13 @@ export const NEWS_STORIES = [
             { src: `${IMG}/royals-performance-sharvi-bellur-tile.jpg`, alt: 'A Royals Performance: hat-trick, 3/22 off six overs, and 39 not out off 51 balls' },
             { src: `${IMG}/royals-performance-sharvi-bellur-hat-trick-over.jpg`, alt: 'Ball-by-ball of the final over: three wickets in three balls' },
         ],
+        video: {
+            src: `${IMG}/royals-performance-sharvi-bellur-reel.mp4`,
+            poster: `${IMG}/royals-performance-sharvi-bellur-reel-poster.jpg`,
+            title: 'The last over, ball by ball',
+            caption: 'A Royals Performance',
+            vertical: true, // 9:16 reel
+        },
         body: paragraphs(
             'Sharvi Bellur had a day to remember on Saturday 13 December, taking a hat-trick and then batting through to 39 not out as Prahran’s Women’s 3rd XI beat Melbourne in Victorian Premier Cricket.',
             'Melbourne were 4/129 going into the last over of their innings, with their top scorer well set. Sharvi had her caught for 55 with the fourth ball of the over, bowled the next batter first ball, and had the one after that caught first ball as well: three wickets in three balls to end the innings. Melbourne finished on 7/137 from 31 overs, and Sharvi finished with 3/22 from her six overs.',
