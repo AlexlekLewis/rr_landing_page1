@@ -1,0 +1,40 @@
+{
+  "slug": "2026-12-13-sharvi-bellur",
+  "series": "A Royals Performance",
+  "date": "Saturday 13 December 2026",
+  "player": {
+    "first": "Sharvi",
+    "last": "Bellur",
+    "team": "Prahran Women's 3rd XI",
+    "program": "Power Game Pre-Season"
+  },
+  "photo": { "src": "photos/sharvi-portrait.jpg", "w": 754, "h": 1530 },
+  "moment": {
+    "kicker": "The last over",
+    "sub": "Over 31 · Melbourne 4/129",
+    "balls": [
+      { "over": "30.3", "mark": "•", "label": "Dot ball" },
+      { "over": "30.4", "mark": "W", "label": "Caught", "note": "Top scorer, 55" },
+      { "over": "30.5", "mark": "W", "label": "Bowled" },
+      { "over": "30.6", "mark": "W", "label": "Caught" }
+    ],
+    "stamp": "Hat-trick",
+    "stampSub": "The last three balls of the innings"
+  },
+  "figures": {
+    "kicker": "With the ball",
+    "big": "3/22",
+    "small": "off 6 overs",
+    "foot": "Melbourne 7/137"
+  },
+  "chase": {
+    "kicker": "Then with the bat",
+    "big": "39*",
+    "small": "off 51 balls",
+    "proof": { "src": "photos/sharvi-score-top.jpg", "w": 694, "h": 206,
+               "clip": [[0,0],[694,0],[694,206],[270,206],[270,166],[0,166]] },
+    "result": "Prahran won",
+    "resultSub": "Target 132, reached in 30.2 overs"
+  },
+  "end": { "line": "Congratulations, Sharvi" }
+}

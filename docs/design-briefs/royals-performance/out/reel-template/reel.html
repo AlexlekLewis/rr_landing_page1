@@ -1,0 +1,103 @@
+<!doctype html>
+<!-- A Royals Performance: 9:16 reel template. Driven by window.init(data) + window.setT(seconds).
+     Scene timing lives in SCN below; content comes from data/<slug>.json. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;font-weight:600;src:url(assets/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(assets/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:900;src:url(assets/montserrat-latin-900-normal.woff2)}
+:root{--pink:#E11F8F;--lpink:#E96BB0;--navy:#001D48;--blue:#1226AA}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:M,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#bg{inset:0;background:linear-gradient(160deg,#001D48 0%,#0B1F7A 55%,#1226AA 100%)}
+.glow{width:1400px;height:1400px;border-radius:50%;background:radial-gradient(circle,rgba(225,31,143,.38),rgba(225,31,143,0) 62%)}
+.streak{width:340px;height:3200px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.07),rgba(255,255,255,0));transform-origin:center}
+.grid{inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.035) 2px,transparent 2px);background-size:90px 90px}
+.pill{display:inline-block;background:var(--pink);font-weight:800;font-size:32px;letter-spacing:.2em;text-transform:uppercase;padding:12px 22px 10px}
+.up{text-transform:uppercase}
+.h1{font-weight:900;line-height:.9;letter-spacing:-.02em;text-transform:uppercase}
+.p{color:var(--pink)} .lp{color:var(--lpink)}
+.mask{overflow:hidden;display:block}
+.mask>span{display:inline-block}
+.lock{left:0;right:0;text-align:center}
+.ball{width:200px;height:200px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:110px;line-height:1}
+.ball.dot{background:rgba(255,255,255,.12);border:6px solid rgba(255,255,255,.4)}
+.ball.w{background:var(--pink);box-shadow:0 0 60px rgba(225,31,143,.8)}
+.ov{font-weight:800;font-size:30px;letter-spacing:.08em;opacity:.75;text-align:center;margin-top:16px}
+.lab{font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:.06em;text-align:center;margin-top:6px}
+.note{font-weight:600;font-size:24px;text-align:center;color:var(--lpink);margin-top:4px}
+.card{background:rgba(0,29,72,.86);border-top:10px solid var(--pink)}
+.url{display:inline-block;background:#fff;color:var(--navy);font-weight:900;font-size:56px;padding:18px 36px;border-radius:14px}
+</style></head><body>
+<div class="a" id="bg"></div><div class="a grid"></div>
+<div class="a glow" id="glow"></div><div class="a streak" id="streak"></div>
+<div class="a" id="root" style="inset:0"></div>
+<script>
+let D=null;
+const E=(t,a,d)=>Math.min(1,Math.max(0,(t-a)/d)), eo=x=>1-Math.pow(1-x,3), eb=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// scene timing (seconds). Ball pops are evenly spaced inside MOMENT.
+const SCN={open:[0,2.6],player:[2.6,6.0],moment:[6.0,13.4],figures:[13.4,16.2],chase:[16.2,20.4],end:[20.4,23.4]};
+const BALL0=6.9, BALLSTEP=0.9;
+window.SCN=SCN; window.T=23.4;
+window.init=async(d)=>{D=d; window.STAMP=BALL0+BALLSTEP*(d.moment.balls.length-1)+0.7;
+  await document.fonts.load('900 50px M');await document.fonts.load('800 50px M');await document.fonts.load('600 50px M');
+  await Promise.all([...[d.photo.src,d.chase.proof.src,'assets/crest_white.png']].map(s=>new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src=s})));};
+function vis(t,[a,b],fi=0.35,fo=0.3){return Math.min(eo(E(t,a,fi)),1-E(t,b-fo,fo))}
+window.setT=(t)=>{
+ let h=''; const d=D;
+ // living background
+ const g=document.getElementById('glow'); g.style.left=(-160+260*Math.sin(t*0.35))+'px'; g.style.top=(1000-500*Math.cos(t*0.22))+'px';
+ const s=document.getElementById('streak'); s.style.left=(-600+((t*260)%2400))+'px'; s.style.top='-700px'; s.style.transform='rotate(24deg)';
+ // OPEN: series lockup
+ if(t<SCN.open[1]){const o=vis(t,SCN.open,0.01,0.3),a=eo(E(t,0.1,0.45)),b=eo(E(t,0.35,0.45)),c=eo(E(t,0.6,0.45)),e=eo(E(t,1.0,0.4));
+  h+=`<div class="a lock" style="top:560px;opacity:${o}"><img src="assets/crest_white.png" style="width:${260}px;opacity:${a};transform:scale(${0.85+0.15*a})">
+   <div class="h1" style="font-size:126px;margin-top:40px"><span class="mask"><span style="transform:translateY(${(1-b)*110}%)">A Royals</span></span><span class="mask"><span class="p" style="transform:translateY(${(1-c)*110}%)">Performance</span></span></div>
+   <div style="height:8px;width:${520*e}px;margin:36px auto 0;background:linear-gradient(90deg,var(--blue),var(--pink))"></div>
+   <div class="up" style="font-weight:800;font-size:32px;letter-spacing:.18em;margin-top:30px;opacity:${e}">${d.date}</div></div>`;}
+ // PLAYER: photo + name
+ if(t>=SCN.player[0]&&t<SCN.player[1]){const o=vis(t,SCN.player),a=eo(E(t,SCN.player[0],0.5)),n=eo(E(t,SCN.player[0]+0.45,0.45)),m=eo(E(t,SCN.player[0]+0.75,0.45));
+  const W=760,H=Math.round(W*d.photo.h/d.photo.w),z=1+0.05*E(t,SCN.player[0],3.4);
+  h+=`<div class="a" style="left:${160+(1-a)*80}px;top:130px;width:${W}px;height:${Math.min(H,1060)}px;overflow:hidden;border:10px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.45),18px 18px 0 var(--pink);opacity:${o*a}">
+   <img src="${d.photo.src}" style="width:${W}px;transform:scale(${z});transform-origin:50% 20%"></div>
+   <div class="a" style="left:70px;top:1270px;opacity:${o}"><div class="pill" style="opacity:${n}">${d.series}</div>
+   <div class="h1" style="font-size:150px;margin-top:18px"><span class="mask"><span style="transform:translateY(${(1-n)*110}%)">${d.player.first}</span></span><span class="mask"><span class="p" style="transform:translateY(${(1-m)*110}%)">${d.player.last}</span></span></div>
+   <div style="font-weight:800;font-size:34px;margin-top:22px;opacity:${m}">${d.player.team}<br><span class="lp" style="font-weight:600;font-size:30px">${d.player.program}</span></div></div>`;}
+ // MOMENT: ball by ball + stamp
+ if(t>=SCN.moment[0]&&t<SCN.moment[1]){const o=vis(t,SCN.moment),a=eo(E(t,SCN.moment[0],0.4)),st=window.STAMP;
+  h+=`<div class="a" style="left:70px;top:420px;opacity:${o}"><div class="pill" style="transform:translateX(${(1-a)*-60}px)">${d.moment.kicker}</div>
+   <div style="font-weight:800;font-size:46px;margin-top:22px;opacity:${a}">${d.moment.sub}</div></div>`;
+  const n=d.moment.balls.length, gap=(1080-140-n*200)/(n-1);
+  d.moment.balls.forEach((b,i)=>{const t0=BALL0+BALLSTEP*i,q=E(t,t0,0.32),sc=q<=0?0:eb(q),lit=eo(E(t,t0+0.1,0.3));
+   const dim=t>=st&&b.mark!=='W'?0.45:1;
+   h+=`<div class="a" style="left:${70+i*(200+gap)}px;top:760px;width:200px;opacity:${o*dim}">
+    <div class="ball ${b.mark==='W'?'w':'dot'}" style="transform:scale(${sc})">${b.mark}</div>
+    <div class="ov" style="opacity:${lit}">${b.over}</div><div class="lab" style="opacity:${lit}">${b.label}</div>${b.note?`<div class="note" style="opacity:${lit}">${b.note}</div>`:''}</div>`;});
+  if(t>=st){const p=E(t,st,0.45),sc=eb(p),fl=1-E(t,st,0.5),u=eo(E(t,st+0.45,0.4));
+   h+=`<div class="a" style="inset:0;background:#fff;opacity:${0.55*fl}"></div>
+    <div class="a lock" style="top:1260px;opacity:${o}"><div class="h1 p" style="font-size:176px;white-space:nowrap;transform:scale(${2.2-1.2*sc}) rotate(${-4*sc}deg);opacity:${Math.min(1,p*3)};text-shadow:0 0 60px rgba(225,31,143,.6)">${d.moment.stamp}</div>
+    <div class="up" style="font-weight:800;font-size:38px;letter-spacing:.08em;margin-top:30px;opacity:${u}">${d.moment.stampSub}</div></div>`;}}
+ // FIGURES
+ if(t>=SCN.figures[0]&&t<SCN.figures[1]){const o=vis(t,SCN.figures),a=eo(E(t,SCN.figures[0],0.4)),b=eb(E(t,SCN.figures[0]+0.2,0.5)),c=eo(E(t,SCN.figures[0]+0.6,0.4));
+  h+=`<div class="a lock" style="top:620px;opacity:${o}"><div class="pill" style="opacity:${a}">${d.figures.kicker}</div>
+   <div class="h1" style="font-size:330px;margin-top:40px;transform:scale(${0.6+0.4*b})">${d.figures.big}</div>
+   <div class="up p" style="font-weight:900;font-size:64px;margin-top:10px;opacity:${c}">${d.figures.small}</div>
+   <div style="font-weight:800;font-size:36px;margin-top:40px;opacity:${c*0.85}">${d.figures.foot}</div></div>`;}
+ // CHASE
+ if(t>=SCN.chase[0]&&t<SCN.chase[1]){const o=vis(t,SCN.chase),c0=SCN.chase[0],a=eo(E(t,c0,0.4)),b=eb(E(t,c0+0.2,0.5)),c=eo(E(t,c0+0.6,0.4)),pr=eo(E(t,c0+1.3,0.5)),r=eo(E(t,c0+2.3,0.45));
+  const P=d.chase.proof,PW=940,k=PW/P.w,PH=Math.round(P.h*k),clip=P.clip.map(([x,y])=>`${x*k}px ${y*k}px`).join(',');
+  h+=`<div class="a lock" style="top:300px;opacity:${o}"><div class="pill" style="opacity:${a}">${d.chase.kicker}</div>
+   <div class="h1" style="font-size:300px;margin-top:30px;transform:scale(${0.6+0.4*b})">${d.chase.big}</div>
+   <div class="up p" style="font-weight:900;font-size:60px;margin-top:6px;opacity:${c}">${d.chase.small}</div></div>
+   <div class="a" style="left:70px;top:1010px;width:${PW}px;height:${PH}px;opacity:${o*pr};transform:translateY(${(1-pr)*40}px)">
+    <img src="${P.src}" style="width:${PW}px;height:${PH}px;clip-path:polygon(${clip});filter:drop-shadow(0 20px 40px rgba(0,0,0,.4))"></div>
+   <div class="a lock" style="top:${1080+PH}px;opacity:${o*r}"><div class="h1" style="font-size:110px;transform:scale(${0.8+0.2*r})">${d.chase.result}</div>
+   <div style="font-weight:800;font-size:36px;margin-top:20px">${d.chase.resultSub}</div></div>`;}
+ // END
+ if(t>=SCN.end[0]){const o=1-E(t,SCN.end[1]-0.5,0.5),a=eo(E(t,SCN.end[0],0.4)),b=eo(E(t,SCN.end[0]+0.25,0.45)),c=eo(E(t,SCN.end[0]+0.7,0.4));
+  h+=`<div class="a lock" style="top:420px;opacity:${o}"><img src="assets/crest_white.png" style="width:240px;opacity:${a}">
+   <div class="up" style="font-weight:900;font-size:54px;margin-top:50px;opacity:${b};transform:translateY(${(1-b)*30}px)">${d.end.line}</div>
+   <div class="h1" style="font-size:96px;margin-top:60px;opacity:${b}">A Royals <span class="p">Performance</span></div>
+   <div style="height:8px;width:520px;margin:46px auto 0;background:linear-gradient(90deg,var(--blue),var(--pink));opacity:${c}"></div>
+   <div class="url" style="margin-top:60px;opacity:${c};transform:scale(${0.9+0.1*c})">rramelbourne.com</div></div>`;}
+ document.getElementById('root').innerHTML=h;};
+</script></body></html>
