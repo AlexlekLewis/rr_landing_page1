@@ -52,7 +52,7 @@ export const CALL_SCHEDULE = {
     '2026-12-18': ['14:00', '14:45', '15:30'], // Fri afternoon (an 11:00 call booked direct counts towards the 3)
     '2026-12-21': ['09:30', '11:45', '16:00', '16:45'], // Mon: Spartan 9:30–11 (added 19 Dec), lunch 12:30–2:30, ops meeting 2:30–3:30
     '2026-12-22': ['12:00', '12:45', '15:30', '16:15'], // Tue: meetings 8:30–9:30 (Ballarat), 10:30–11:30 and 2–3
-    '2026-12-23': ['13:00', '14:00', '15:00', '16:00'], // Wed: cricket 7–10, interview 11–12
+    '2026-12-23': ['13:00', '14:00', '16:00'], // Wed: cricket 7–10, interview 11–12, parade email 2:30–3:30
     // Andy, 19 Dec 2026: "Allow people to book from Jan 4 onwards too on weekdays under the same rules".
     // Checked against his Outlook calendar on Sat 19 Dec 2026. Lunch 12–1 kept free.
     '2027-01-04': ['09:00', '10:00', '11:00', '13:00', '16:00'], // Mon: ops meeting 2:30–3:30

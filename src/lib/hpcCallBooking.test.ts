@@ -25,7 +25,7 @@ describe('call slots (Andy, 18 Dec 2026)', () => {
     it('never offers a time during Andy\'s meetings', () => {
         const busy = [['2027-01-04', '14:30', '15:30'], ['2027-01-05', '10:00', '11:00'], ['2027-01-05', '11:00', '12:00'], ['2027-01-08', '09:00', '09:30'], ['2027-01-05', '16:00', '21:00'],
             ['2027-01-07', '10:00', '10:30'], ['2027-01-07', '16:00', '21:00'], ['2027-01-11', '14:30', '15:30'],
-            ['2027-01-12', '16:00', '21:00'], ['2027-01-14', '16:00', '21:00'], ['2026-12-21', '09:45', '11:00'], ['2026-12-21', '12:30', '15:30'], ['2026-12-22', '08:30', '09:30'], ['2026-12-23', '11:00', '12:00'], ['2026-12-23', '07:00', '10:00'], ['2026-12-22', '10:30', '11:30'], ['2026-12-22', '14:00', '15:00']];
+            ['2027-01-12', '16:00', '21:00'], ['2027-01-14', '16:00', '21:00'], ['2026-12-21', '09:45', '11:00'], ['2026-12-21', '12:30', '15:30'], ['2026-12-22', '08:30', '09:30'], ['2026-12-23', '11:00', '12:00'], ['2026-12-23', '07:00', '10:00'], ['2026-12-23', '14:30', '15:30'], ['2026-12-22', '10:30', '11:30'], ['2026-12-22', '14:00', '15:00']];
         for (const [d, a, b] of busy) {
             const from = new Date(slotIso(d, a)).getTime(); const to = new Date(slotIso(d, b)).getTime();
             for (const s of ALL_SLOTS) {
@@ -36,10 +36,10 @@ describe('call slots (Andy, 18 Dec 2026)', () => {
     });
     it('closes a day once 3 are booked, counting any call that day', () => {
         const d = '2026-12-23';
-        expect(availableDays({ now: before }).find((x) => x.day === d)!.slots).toHaveLength(4);
+        expect(availableDays({ now: before }).find((x) => x.day === d)!.slots).toHaveLength(3);
         const booked = [slotIso(d, '09:00'), slotIso(d, '13:00')];
         expect(availableDays({ taken: booked, now: before }).find((x) => x.day === d)!.slots.map((s) => s.time))
-            .toEqual(['2:00pm', '3:00pm', '4:00pm']);
+            .toEqual(['2:00pm', '4:00pm']);
         const three = [...booked, slotIso(d, '15:00')];
         expect(availableDays({ taken: three, now: before }).find((x) => x.day === d)!.slots).toEqual([]);
         expect(availableDays({ taken: three, now: before }).find((x) => x.day === '2026-12-22')!.slots).toHaveLength(4);
