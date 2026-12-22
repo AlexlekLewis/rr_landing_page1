@@ -67,7 +67,14 @@ export const NEWS_STORIES = [
             { src: `${IMG}/royals-spotlight-sharvi-bellur-chase.jpg`, alt: 'The chase: 39 not out off 51 balls, Prahran 5/132 after 30.2 overs' },
             { src: `${IMG}/royals-spotlight-sharvi-bellur-numbers.jpg`, alt: 'The day in numbers: 3/22, three wickets in three balls, 39 not out, won' },
         ],
-        // video: reel taken down 22 Dec 2026 (Andy: audio not right); v5 goes here once Andy approves it.
+        // Royals Spotlight reel v5 (Video Studio Agent; audio remixed), approved by Andy 22 Dec 2026.
+        video: {
+            src: `${IMG}/royals-spotlight-sharvi-bellur-reel-v5.mp4`,
+            poster: `${IMG}/royals-spotlight-sharvi-bellur-reel-v5-poster.jpg`,
+            title: 'The last over, ball by ball',
+            caption: 'Royals Spotlight',
+            vertical: true,
+        },
         body: paragraphs(
             'Sharvi Bellur had a day to remember on Sunday 13 December, taking a hat-trick and then batting through to 39 not out as Prahran’s Women’s 3rd XI beat Melbourne in Victorian Premier Cricket.',
             'Melbourne were 4/129 going into the last over of their innings, with their top scorer well set. Sharvi had her caught for 55 with the fourth ball of the over, bowled the next batter first ball, and had the one after that caught first ball as well: three wickets in three balls to end the innings. Melbourne finished on 7/137 from 31 overs, and Sharvi finished with 3/22 from her six overs.',
