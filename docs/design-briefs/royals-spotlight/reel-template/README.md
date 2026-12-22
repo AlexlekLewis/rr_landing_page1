@@ -46,3 +46,16 @@ swell, roar_big, catch, stumps, batpad, whoosh, riser, boom, sting.
 - Light sweeps (`sweeps`) motivate every scene change, each with a whoosh. Music is chosen and offset (`musicStart`) so its
   big downbeats land on the hat-trick ball and on "win". The end card holds 4 s and the sting rings out.
 - Master now: limiter 0.79 and loudnorm TP -2, so the AAC file stays at or under -1.5 dBTP.
+
+## The standard structure (from v6, approved by Andy) and the QA before every delivery
+Structure: open (the spotlight finds the player, then the name) → set-up → the moments → a **hushed build before the big
+moment** → the **release on the music's downbeat** (biggest roar, stamp held 2 s or more) → figures → turn → a **recreated
+scoreboard graphic** (our player only) → a **4 s end card** (series title, crest, rramelbourne.com, sting rings out).
+
+Self-QA, every time, before anything is sent:
+1. Render twice and review the second render.
+2. `python3 qa_sheet.py frames/<slug>_916 916 qa916` (and `45`): a contact sheet every 0.5 s. Check for typos, overlaps,
+   cut-offs and text over faces; the crest is present; the numbers match the scorecard; there are no opposition names.
+3. `python3 qa_audio.py out.mp4`: no holes or level jumps in the bed, the sub band below 250 Hz-2 kHz, stereo,
+   -14 LUFS, true peak <= -1 dBTP. Run Whisper over the mix and check every line lands on its visual.
+4. New commentary words need Andy's script approval.
