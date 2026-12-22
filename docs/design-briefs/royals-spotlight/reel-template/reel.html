@@ -6,6 +6,8 @@
 @font-face{font-family:Anton;src:url(assets/anton-latin-400-normal.woff2)}
 @font-face{font-family:Play;font-style:italic;font-weight:700;src:url(assets/playfair-display-latin-700-italic.woff2)}
 @font-face{font-family:Play;font-style:italic;font-weight:900;src:url(assets/playfair-display-latin-900-italic.woff2)}
+@font-face{font-family:RC;font-weight:500;src:url(assets/roboto-condensed-latin-500-normal.woff2)}
+@font-face{font-family:RC;font-weight:700;src:url(assets/roboto-condensed-latin-700-normal.woff2)}
 @font-face{font-family:Inter;font-weight:400;src:url(assets/inter-latin-400-normal.woff2)}
 @font-face{font-family:Inter;font-weight:600;src:url(assets/inter-latin-600-normal.woff2)}
 @font-face{font-family:Inter;font-weight:800;src:url(assets/inter-latin-800-normal.woff2)}
@@ -24,6 +26,9 @@ html,body{width:1080px;height:100vh;overflow:hidden;background:var(--ink);font-f
 .star{display:inline-block;width:.32em;height:.32em;background:var(--gold);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);vertical-align:.9em;margin-left:.06em;filter:drop-shadow(0 0 10px #fff)}
 .rule{height:2px;background:linear-gradient(90deg,transparent,var(--pink),transparent);margin:0 auto}
 .url{font-family:Inter;font-weight:800;letter-spacing:.12em;color:#fff}
+/* recreated LED scoreboard */
+.led{font-family:RC;font-weight:700;line-height:1;white-space:nowrap;letter-spacing:.01em}
+.dots{-webkit-mask-image:radial-gradient(circle,#000 52%,rgba(0,0,0,.45) 72%);-webkit-mask-size:var(--dp) var(--dp)}
 #grain{inset:0;mix-blend-mode:overlay;opacity:.15;background-size:512px 512px}
 #vig{inset:0;background:radial-gradient(ellipse 78% 64% at 50% 45%,rgba(0,0,0,0) 48%,rgba(0,0,0,.78) 100%)}
 </style></head><body>
@@ -40,13 +45,13 @@ window.SCN=SCN; window.T=29.4; let HITS=[];
 window.init=async(d)=>{D=d; if(d.scn)Object.assign(SCN,d.scn); H=window.innerHeight; TALL=H>1500; S=TALL?1:0.82; window.T=d.T||29.4;
   HITS=d.balls.filter(b=>b.mark==='W').map(b=>b.t).concat([d.stamp.t, d.chase.t+(d.chase.win||2.15)]);
   window.CUES={SCN,T:window.T,HITS,balls:d.balls,stamp:d.stamp.t,win:d.chase.t+(d.chase.win||2.15)};
-  for(const f of ['50px Anton','italic 700 50px Play','italic 900 50px Play','400 50px Inter','600 50px Inter','800 50px Inter']) await document.fonts.load(f);
-  await Promise.all([d.photo.cutout,d.chase.proof.src,'assets/Logo_White_Transparent.png','assets/grain0.png','assets/grain1.png','assets/grain2.png','assets/grain3.png']
+  for(const f of ['50px Anton','italic 700 50px Play','italic 900 50px Play','400 50px Inter','600 50px Inter','800 50px Inter','700 50px RC']) await document.fonts.load(f);
+  await Promise.all([d.photo.cutout,'assets/Logo_White_Transparent.png','assets/grain0.png','assets/grain1.png','assets/grain2.png','assets/grain3.png']
     .map(s=>new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src=s})));};
 function vis(t,[a,b],fi=0.3,fo=0.25){return Math.min(eo(E(t,a,fi)),1-E(t,b-fo,fo))}
 function shake(t){let x=0,y=0,r=0;for(const h of HITS){const u=t-h;if(u<0||u>0.55)continue;const k=Math.exp(-u*7)*(TALL?1:0.8);
   x+=k*22*Math.sin(u*71+h);y+=k*16*Math.sin(u*53+2*h);r+=k*0.6*Math.sin(u*47+h);}return[x,y,r]}
-function flashAt(t){let f=0;for(const h of HITS){const u=t-h;if(u>=0&&u<0.35)f=Math.max(f,(1-u/0.35)**2*0.6)}return f}
+function flashAt(t){let f=0;for(const h of HITS){const u=t-h;if(u>=0&&u<0.35)f=Math.max(f,(1-u/0.35)**2*0.36)}return f}
 // the stage: ink, one beam at sx (px), a pool of light on the floor. lit 0..1
 function stage(t,{sx,lit,floor,bw}){const fl=floor*H;
   return `<div class="a" style="inset:0;background:radial-gradient(ellipse 60% ${9*lit}% at ${sx}px ${fl}px,rgba(255,226,240,${.55*lit}),rgba(225,31,143,${.25*lit}) 45%,transparent 75%),
@@ -84,12 +89,21 @@ window.setT=(t)=>{
  // ---------- THE LAST OVER ----------
  if(t>=SCN.over[0]&&t<SCN.over[1]){const o=vis(t,SCN.over,0.25,0.3),t0=SCN.over[0],st=d.stamp.t,n=d.balls.length;
   const bx=W/2+180*Math.sin(t*0.55), wk=d.balls.filter(b=>b.mark==='W'&&t>=b.t).length;
-  w+=`<div class="a" style="inset:0;opacity:${o}">${stage(t,{sx:bx,lit:0.55+0.15*wk,floor:Y(.80,.88),bw:Y(900,800)})}
+  // THE BUILD: before the last ball the stage empties onto Sharvi under the spotlight, then the hat-trick ball snaps back
+  const [b0,b1]=d.build||[1e9,1e9], bm=Math.min(eio(E(t,b0,0.5)),1-E(t,b1-0.04,0.08));
+  w+=`<div class="a" style="inset:0;opacity:${o*(1-bm)}">${stage(t,{sx:bx,lit:0.55+0.15*wk,floor:Y(.80,.88),bw:Y(900,800)})}
     ${ghost(t>=st?d.stamp.text:'Last over',Y(1180,830),Y(230,170),0.8,(t-t0)*-10)}</div>`;
+  if(bm>0){const u=E(t,b0,b1-b0), hc=Y(880,620), top=Y(500,250);
+   w+=`<div class="a" style="inset:0;opacity:${o*bm}">${stage(t,{sx:W/2,lit:0.55+0.4*u,floor:Y(.80,.86),bw:Y(820,720)})}
+     ${player(t,{hc,top,cx:W/2,z:1.0+0.12*eio(u),lit:0.55+0.45*eo(E(t,b0,1.2)),par:0})}</div>`;
+   const lines=d.buildText||[];
+   h+=`<div class="a lock" style="top:${Y(455,212)}px;opacity:${o*bm}">${lines.map(([lt,txt],i)=>{const nx=i+1<lines.length?lines[i+1][0]:b1;
+      const v=Math.min(eo(E(t,lt,0.35)),1-E(t,nx-0.2,0.2));return v>0?`<div class="a lock k" style="top:0;font-size:${Y(70,54)}px;opacity:${v};transform:translateY(${(1-v)*14}px)">${txt}</div>`:''}).join('')}</div>`;}
   const a=eo(E(t,t0,0.5)),b=eo(E(t,t0+0.55,0.5)),up=eio(E(t,d.balls[0].t-0.5,0.5));
-  h+=`<div class="a lock" style="top:${Y(640-360*up,420-330*up)}px;opacity:${o}">
+  h+=`<div class="a lock" style="top:${Y(640-360*up,420-330*up)}px;opacity:${o*(1-bm)}">
     <div class="k" style="font-size:${(96-46*up)*S}px;opacity:${a};transform:translateY(${(1-a)*20}px)">${d.setup.kicker.toLowerCase()}</div>
-    <div class="d" style="font-size:${(34-10*up)*S}px;margin-top:${16*S}px;opacity:${b}">${d.setup.sub}</div></div>`;
+    <div class="d" style="font-size:${(34-10*up)*S}px;margin-top:${16*S}px;opacity:${b}">${d.setup.sub}</div>
+    ${d.setup.bowl?`<div class="k" style="font-size:${(64-30*up)*S}px;margin-top:${(30-18*up)*S}px;color:#fff;opacity:${eo(E(t,d.setup.bowlT,0.4))};transform:translateY(${(1-eo(E(t,d.setup.bowlT,0.4)))*14}px)">${d.setup.bowl}</div>`:''}</div>`;
   // ball by ball: Anton marks over a thin rule, no boxes
   const cw=Y(200,170), x0=(W-n*cw)/2, ty=Y(1300,1060);
   h+=`<div class="a" style="left:${x0}px;top:${ty+Y(132,112)}px;width:${n*cw}px;opacity:${o*eo(E(t,t0+0.9,0.5))}"><div class="rule" style="width:100%"></div></div>`;
@@ -97,9 +111,11 @@ window.setT=(t)=>{
    const glow=isW&&t>=st?(0.6+0.4*Math.sin((t-st)*9)):0.6;
    h+=`<div class="a" style="left:${x0+i*cw}px;top:${ty}px;width:${cw}px;text-align:center;opacity:${o*ap}">
      <div class="an" style="font-size:${Y(120,100)}px;height:${Y(110,92)}px;color:${isW?'var(--pink)':'#fff'};opacity:${q>0?1:0};transform:scale(${sc});${isW?`text-shadow:0 0 ${40*glow+10}px rgba(225,31,143,${glow})`:''}">${isW?'W':`<span style="display:inline-block;width:${Y(34,28)}px;height:${Y(34,28)}px;border-radius:50%;background:#fff;margin-top:${Y(40,34)}px"></span>`}</div>
-     <div class="d" style="font-size:${22*S}px;margin-top:${Y(40,36)}px;opacity:${q>0?1:.45}">${bl.over}</div></div>`;});
+     ${q<=0&&d.build&&t>=d.build[0]&&i===n-1?`<div class="a" style="left:${cw/2-Y(46,38)}px;top:${Y(10,8)}px;width:${Y(92,76)}px;height:${Y(92,76)}px;border-radius:50%;border:${Y(5,4)}px solid var(--pink);
+        box-shadow:0 0 ${24+16*Math.sin(t*7)}px rgba(225,31,143,.8);transform:scale(${1+0.08*Math.sin(t*7)});opacity:${eo(E(t,d.build[0]+0.4,0.4))}"></div>`:''}
+     <div class="d" style="font-size:${22*S}px;margin-top:${Y(40,36)}px;opacity:${q>0||(d.build&&t>=d.build[0]&&i===n-1)?1:.45};${q<=0&&d.build&&t>=d.build[0]&&i===n-1?'color:var(--lpink)':''}">${bl.over}</div></div>`;});
   // the call: one big word per ball
-  d.balls.forEach((bl,i)=>{const nx=i+1<n?d.balls[i+1].t:st; if(t<bl.t||t>=nx)return;
+  d.balls.forEach((bl,i)=>{const nx0=i+1<n?d.balls[i+1].t:st, nx=bl.t<(d.build||[1e9])[0]?Math.min(nx0,d.build[0]+0.35):nx0; if(t<bl.t||t>=nx)return;
    const isW=bl.mark==='W',q=E(t,bl.t,isW?0.22:0.3),sc=isW?(1.9-0.9*eb(q)):(0.92+0.08*eo(q)),out=1-E(t,nx-0.18,0.18),u=eo(E(t,bl.t+0.35,0.35));
    h+=`<div class="a lock" style="top:${Y(640,420)}px;opacity:${o*out}">
      ${isW?`<div class="an" style="font-size:${230*S}px;opacity:${Math.min(1,q*3)};transform:scale(${sc}) rotate(-2deg);text-shadow:0 0 60px rgba(225,31,143,.55)">${bl.big}</div>`
@@ -121,28 +137,33 @@ window.setT=(t)=>{
  if(t>=SCN.turn[0]&&t<SCN.turn[1]){const o=vis(t,SCN.turn,0.2,0.2),words=d.turn.text.split(' ');
   h+=`<div class="a lock" style="top:${Y(800,560)}px;opacity:${o}"><div class="k" style="font-size:${92*S}px;line-height:1.15;white-space:normal;padding:0 70px;color:#fff">${
    words.map((x,i)=>`<span style="opacity:${eo(E(t,SCN.turn[0]+0.05+0.11*i,0.22))};${i===words.length-1?'color:var(--gold)':''}">${x}</span>`).join(' ')}</div></div>`;}
- // ---------- THE CHASE: 39*, the full scoreboard with her row lit, then the win ----------
- if(t>=SCN.chase[0]&&t<SCN.chase[1]){const o=vis(t,SCN.chase,0.15,0.3),c0=SCN.chase[0],a=eo(E(t,c0,0.3)),b=eb(E(t,c0+0.05,0.4)),c=eo(E(t,c0+0.35,0.3)),
-   win=c0+(d.chase.win||2.15),pr=eo(E(t,c0+0.45,0.45))*(1-eo(E(t,win-0.2,0.25))),hl=eo(E(t,c0+0.9,0.35)),r=E(t,win,0.3);
+ // ---------- THE CHASE: the scoreboard recreated as an LED graphic (our player only), 39 counts up, her row lights pink ----------
+ if(t>=SCN.chase[0]&&t<SCN.chase[1]){const o=vis(t,SCN.chase,0.15,0.3),c0=SCN.chase[0],B=d.chase.board,win=c0+(d.chase.win||2.15),r=E(t,win,0.3);
   w+=`<div class="a" style="inset:0;opacity:${o}">${stage(t,{sx:W/2,lit:0.6+0.35*eo(r),floor:Y(.80,.88),bw:Y(900,800)})}</div>`;
-  const P=d.chase.proof,PW=Y(760,600),k=PW/P.w,PH=Math.round(P.h*k),pz=1+0.04*E(t,c0+0.45,2.0);
-  const bt=Y(800,470);
+  const a=eo(E(t,c0,0.35)), cnt=E(t,c0+0.95,1.0), runs=Math.round(B.runs*eio(cnt)), big=eb(E(t,c0+1.95,0.45)), cap=eo(E(t,c0+2.2,0.35));
+  const PW=Y(860,660), k=PW/1000, PH=470*k, bt=Y(790,450), sl=eo(E(t,c0+0.15,0.55)), z=1+0.03*E(t,c0+0.2,3);
+  const s1=eb(E(t,c0+0.45,0.4)), s2=eo(E(t,c0+0.6,0.35)), s3=eo(E(t,c0+0.8,0.35)), hl=eo(E(t,c0+2.05,0.4));
+  const wh='#F3F5F7', yl='#F2E04B', pk='#FF5BB8', rowc=hl>0.5?pk:wh;
   h+=`<div class="a lock" style="top:${Y(250,40)}px;opacity:${o}"><div class="k" style="font-size:${58*S}px;opacity:${a}">${d.chase.kicker}</div>
-   <div class="an" style="font-size:${Y(300,250)*S}px;margin-top:${10*S}px;transform:scale(${0.6+0.4*b})">${d.chase.big}</div>
-   <div class="d" style="font-size:${30*S}px;margin-top:${22*S}px;opacity:${c}">${d.chase.small}</div></div>
-   <div class="a" style="left:${(W-PW)/2}px;top:${bt}px;width:${PW}px;height:${PH}px;opacity:${o*pr};transform:translateY(${(1-eo(E(t,c0+0.45,0.45)))*50}px) scale(${pz}) rotate(-1.2deg);
-     box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.08);overflow:hidden">
-    <img src="${P.src}" style="position:absolute;left:0;top:0;width:${PW}px;height:${PH}px">
-    ${(()=>{const [x0,y0,x1,y1]=P.rowLine,ang=Math.atan2(y1-y0,x1-x0),deg=ang*180/Math.PI,L=Math.hypot(x1-x0,y1-y0),sl=(y1-y0)/(x1-x0),at=(x,off)=>y0+sl*(x-x0)+off;
-      return `<div style="position:absolute;left:${-300*k}px;top:${at(-300,P.dimOff)*k}px;width:${2000*k}px;height:${1200*k}px;transform-origin:0 0;transform:rotate(${deg}deg);
-         background:linear-gradient(180deg,rgba(4,6,13,0),rgba(4,6,13,${.55*hl}) ${30*k}px,rgba(4,6,13,${.68*hl}) ${120*k}px);-webkit-mask-image:linear-gradient(90deg,transparent ${300*k}px,#000 ${430*k}px)"></div>
-       <div style="position:absolute;left:${x0*k}px;top:${(y0-P.glowH/2)*k}px;width:${L*k}px;height:${P.glowH*k}px;transform-origin:0 50%;transform:rotate(${deg}deg);
-         background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(225,31,143,.55),rgba(225,31,143,0));filter:blur(${10*k}px);mix-blend-mode:screen;opacity:${hl}"></div>
-       <div style="position:absolute;left:${(x0+20)*k}px;top:${at(x0+20,P.underOff)*k}px;width:${(L-40)*k}px;height:${5*k}px;transform-origin:0 50%;transform:rotate(${deg}deg) scaleX(${hl});
-         background:linear-gradient(90deg,rgba(225,31,143,0),var(--pink) 12%,var(--pink) 88%,rgba(225,31,143,0));box-shadow:0 0 ${18*k}px var(--pink);border-radius:3px"></div>`})()}</div></div>
-   ${t>=win?`<div class="a lock" style="top:${Y(940,600)}px;opacity:${o}">
-    <div class="an" style="font-size:${170*S}px;color:var(--pink);transform:scale(${1.7-0.7*eb(r)});opacity:${Math.min(1,r*3)};text-shadow:0 0 60px rgba(225,31,143,.6)">${d.chase.result}</div>
-    <div class="d" style="font-size:${26*S}px;margin-top:${30*S}px;opacity:${eo(E(t,win+0.4,0.3))}">${d.chase.resultSub}</div></div>`:''}`;}
+    <div class="an" style="font-size:${Y(280,230)*S}px;margin-top:${10*S}px;height:${Y(240,198)*S}px;opacity:${Math.min(1,big*2)};transform:scale(${0.6+0.4*big})">${d.chase.big}</div>
+    <div class="d" style="font-size:${30*S}px;margin-top:${22*S}px;opacity:${cap}">${d.chase.small}</div></div>
+   <div class="a" style="left:${(W-PW)/2}px;top:${bt}px;width:${PW}px;height:${PH}px;opacity:${o*sl};--dp:${Math.max(3,6*k)}px;
+     transform:translateY(${(1-sl)*120}px) scale(${z});transform-origin:50% 50%;border-radius:${10*k}px;
+     background:linear-gradient(180deg,#a7adb3,#6c7277 55%,#5b6166);box-shadow:0 40px 90px rgba(0,0,0,.75),inset 0 2px 0 rgba(255,255,255,.35)">
+    <div style="position:absolute;inset:${18*k}px;border-radius:${4*k}px;background:#07090A;background-image:radial-gradient(rgba(255,255,255,.05) 22%,transparent 30%);background-size:${6*k}px ${6*k}px;overflow:hidden">
+     <div style="position:absolute;left:0;right:0;top:${335*k}px;height:${110*k}px;opacity:${hl};background:linear-gradient(90deg,rgba(225,31,143,0),rgba(225,31,143,.30) 12%,rgba(225,31,143,.30) 88%,rgba(225,31,143,0));filter:blur(${8*k}px)"></div>
+     <div style="position:absolute;inset:0;filter:drop-shadow(0 0 ${5*k}px rgba(255,255,255,.35))">
+      <div class="led dots" style="position:absolute;left:${34*k}px;top:${22*k}px;font-size:${66*k}px;color:${wh};opacity:${s2}">${B.team}</div>
+      <div style="position:absolute;left:${34*k}px;top:${112*k}px;width:${330*k}px;height:${170*k}px;border-radius:${24*k}px;background:#EEF1F4;transform:scale(${s1});opacity:${Math.min(1,s1*2)};
+        display:flex;align-items:center;justify-content:center"><span class="led" style="font-size:${128*k}px;color:#1d2126">${B.score}</span></div>
+      <div class="led dots" style="position:absolute;left:${400*k}px;top:${124*k}px;font-size:${80*k}px;color:${yl};opacity:${s2};line-height:1.08">OVERS<br>TARGET</div>
+      <div class="led dots" style="position:absolute;right:${34*k}px;top:${124*k}px;font-size:${80*k}px;color:${yl};opacity:${s2};line-height:1.08;text-align:right">${B.overs}<br>${B.target}</div>
+      <div class="led dots" style="position:absolute;left:${60*k}px;top:${345*k}px;font-size:${88*k}px;color:${rowc};opacity:${s3};filter:drop-shadow(0 0 ${12*k*hl}px ${pk})">${B.batter}</div>
+      <div class="led dots" style="position:absolute;right:${34*k}px;top:${345*k}px;font-size:${88*k}px;color:${rowc};opacity:${s3};text-align:right;filter:drop-shadow(0 0 ${12*k*hl}px ${pk})">${runs}&nbsp;&nbsp;(${B.balls})</div>
+     </div></div></div>
+   ${t>=win?`<div class="a lock" style="top:${Y(1300,935)}px;opacity:${o}">
+    <div class="an" style="font-size:${Y(170,150)*S}px;color:var(--pink);transform:scale(${1.7-0.7*eb(r)});opacity:${Math.min(1,r*3)};text-shadow:0 0 60px rgba(225,31,143,.6)">${d.chase.result}</div>
+    <div class="d" style="font-size:${26*S}px;margin-top:${26*S}px;opacity:${eo(E(t,win+0.4,0.3))}">${d.chase.resultSub}</div></div>`:''}`;}
  // ---------- END: back in the spotlight ----------
  if(t>=SCN.end[0]){const e0=SCN.end[0],o=1-E(t,SCN.end[1]-0.6,0.6),lit=eo(E(t,e0,1.3)),z=1+0.05*E(t,e0,4),hc=Y(960,700),top=Y(470,230);
   w+=`<div class="a" style="inset:0;opacity:${o}">${stage(t,{sx:W/2,lit,floor:Y(.80,.80),bw:Y(900,760)})}
@@ -157,5 +178,8 @@ window.setT=(t)=>{
  // the Academy Melbourne crest, top right, from the open until the end card takes over
  {const ch=Y(194,160), bo=eo(E(t,0.6*(d.openPace||1),0.6))*(1-E(t,SCN.end[0]-0.1,0.3));
   h+=bo>0?`<img src="assets/Logo_White_Transparent.png" class="a" style="left:${W-Y(50,40)-ch*0.74}px;top:${Y(230,40)-ch*0.026}px;height:${ch}px;opacity:${bo};filter:drop-shadow(0 0 14px rgba(0,0,0,.55))">`:'';}
+  for(const ts of (d.sweeps||[])){const u=E(t,ts-0.28,0.56); if(u<=0||u>=1)continue;
+   h+=`<div class="a" style="left:${-900+2900*eio(u)}px;top:${-H*0.25}px;width:${Y(420,360)}px;height:${H*1.5}px;transform:rotate(18deg);mix-blend-mode:screen;filter:blur(24px);
+     background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,232,246,.55) 45%,rgba(225,31,143,.45) 60%,rgba(255,255,255,0));opacity:${Math.sin(Math.PI*u)}"></div>`;}
  document.getElementById('world').innerHTML=w; document.getElementById('root').innerHTML=h;};
 </script></body></html>

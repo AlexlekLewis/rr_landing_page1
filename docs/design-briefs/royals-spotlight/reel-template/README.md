@@ -34,3 +34,15 @@ logo) sits top right, about 180px tall at 1080 wide, from the open until the end
 
 Music: `music/spot_a.mp3` (ElevenLabs music, composition plan). Sound effects: `sfx/` (ElevenLabs sound effects): crowdbed,
 swell, roar_big, catch, stumps, batpad, whoosh, riser, boom, sting.
+
+## v6 (TV edit), Andy's notes: "a high class TV edit ... thought through"
+- **The build before the hat-trick ball** (`build: [start, ball]`, `buildText`): the stage empties onto the player under the
+  spotlight, slow push-in, the next ball's marker pulses pink and empty, hushed commentary lines (`vohush`, mixed 2.5 dB
+  quieter). Audio: the music strips to a low-passed pulse that opens up, a heartbeat, the crowd drops to a murmur and builds,
+  a long riser, a short "suck", then the full drop, the biggest roar (`roar_huge`) and the stamp on the hat-trick ball.
+- **The scoreboard is recreated, not photographed** (`chase.board`): an LED board in the real board's shape (grey frame,
+  white team, score in a white rounded box, yellow OVERS/TARGET), our player's row only. It slides in, the runs count up,
+  and her row lights pink. Never put opposition names on it.
+- Light sweeps (`sweeps`) motivate every scene change, each with a whoosh. Music is chosen and offset (`musicStart`) so its
+  big downbeats land on the hat-trick ball and on "win". The end card holds 4 s and the sting rings out.
+- Master now: limiter 0.79 and loudnorm TP -2, so the AAC file stays at or under -1.5 dBTP.

@@ -52,7 +52,7 @@ for v in data.get('vo', []):
     if not p or not os.path.exists(p): continue
     dry = load(p, VOF); m = np.abs(dry).max(1); nz = np.where(m > 0.01)[0]
     dry = dry[max(0, nz[0] - int(0.03 * SR)):nz[-1] + int(0.12 * SR)]; at = v['t'] + max(0, nz[0] - int(0.03 * SR)) / SR
-    dry = fades(norm(dry, -17), 0.008, 0.08)
+    dry = fades(norm(dry, -19.5 if v['id'] in data.get('vohush', []) else -17), 0.008, 0.08)
     wet = np.stack([fftconvolve(dry.mean(1), ir[:, 0]), fftconvolve(dry.mean(1), ir[:, 1])], 1).astype(np.float32) * 10 ** (-15 / 20)
     sig = np.zeros((len(wet), 2), np.float32); sig[:len(dry)] += dry; sig += wet; put('vo', sig, at)
     i = int(at * SR); vo_on[i:i + len(dry)] = 1
@@ -60,15 +60,23 @@ for v in data.get('vo', []):
 MS = data.get('musicStart', 0.0); mm = load(music)
 mm = mm[int(MS * SR):] if MS >= 0 else np.concatenate([np.zeros((int(-MS * SR), 2), np.float32), mm])
 mus = np.zeros((N, 2), np.float32); n = min(N, len(mm)); mus[:n] = mm[:n]
-mus = shelf(hpf(mus, 30), 70, -4)
+mus = shelf(hpf(mus, 32), 80, -7)
 mus[:int(0.5 * SR)] *= np.linspace(0, 1, int(0.5 * SR))[:, None] ** 2
 # the turn: dip to a soft, filtered pad, then re-enter on the chase downbeat
 t0, t1 = SCN['turn'][0], SCN['chase'][0]
 dip = np.clip(np.minimum((t - t0 + 0.25) / 0.25, (t1 - t) / 0.06), 0, 1).astype(np.float32)
 soft = lpf(mus, 650, 2) * 0.55
 mus = mus * (1 - dip[:, None]) + soft * dip[:, None]
+# the build before the hat-trick ball: strip back to a low filtered pulse that opens up, a short suck, then the full drop
+if data.get('build'):
+    b0, b1 = data['build']; u = np.clip((t - b0) / (b1 - b0), 0, 1).astype(np.float32)
+    inb = np.clip(np.minimum((t - b0 + 0.4) / 0.4, (b1 - t) / 0.03), 0, 1).astype(np.float32)
+    lo, md = lpf(mus, 380, 2), lpf(mus, 1500, 2)
+    sw = (lo * (1 - u[:, None]) + md * u[:, None]) * (0.6 + 0.35 * u[:, None])
+    suck = 1 - 0.55 * np.clip(1 - np.abs(t - (b1 - 0.12)) / 0.12, 0, 1).astype(np.float32)
+    mus = (mus * (1 - inb[:, None]) + sw * inb[:, None]) * suck[:, None]
 # end: music hands over to the sting under the end card
-e0 = SCN['end'][0]; out_g = np.clip(1 - (t - (e0 + 0.05)) / 0.9, 0, 1).astype(np.float32) ** 2; mus *= out_g[:, None]
+e0 = SCN['end'][0]; out_g = np.clip(1 - (t - (e0 + 0.1)) / 1.6, 0, 1).astype(np.float32) ** 2; mus *= out_g[:, None]
 # sidechain duck under the VO: -7 dB, attack ~100 ms, release ~400 ms, never a mute
 duck = smooth(1 - vo_on * (1 - 10 ** (-7 / 20)), 0.1, 0.42)
 bus['music'] = norm(mus, -17) * duck[:, None] if rms_db(mus) > -80 else mus
@@ -76,30 +84,45 @@ bus['music'] = norm(mus, -17) * duck[:, None] if rms_db(mus) > -80 else mus
 bed = load(SFX('crowdbed')); a0, a1 = SCN['over'][0] - 0.4, e0 + 0.6; Lb = int((a1 - a0) * SR); cb = np.zeros((Lb, 2), np.float32); xf = int(0.8 * SR); p = 0
 while p < Lb:
     seg = bed.copy(); seg[:xf] *= np.linspace(0, 1, xf)[:, None]; seg[-xf:] *= np.linspace(1, 0, xf)[:, None]; k = min(len(seg), Lb - p); cb[p:p + k] += seg[:k]; p += len(seg) - xf
-cb = fades(hpf(cb, 120), 0.8, 1.0); put('crowd', norm(cb, -29) * duck[int(a0 * SR):int(a0 * SR) + len(cb), None] ** 0.5, a0)
+cb = fades(hpf(cb, 120), 0.8, 1.0)
+if data.get('build'):   # the crowd hushes to an expectant murmur, then builds back up to the ball
+    b0, b1 = data['build']; tt = a0 + np.arange(len(cb)) / SR
+    hg = 1 - 0.6 * np.clip(np.minimum((tt - b0) / 0.6, 1 - (tt - b0 - 0.6) / (b1 - b0 - 0.6)), 0, 1)
+    cb *= hg[:, None].astype(np.float32)
+put('crowd', norm(cb, -29) * duck[int(a0 * SR):int(a0 * SR) + len(cb), None] ** 0.5, a0)
 # ---------- SFX (ElevenLabs), all high-passed so nothing booms ----------
-fx = {k: hpf(load(SFX(k)), f) for k, f in (('swell', 150), ('roar_big', 150), ('stumps', 120), ('catch', 120), ('batpad', 90), ('whoosh', 150), ('riser', 120), ('sting', 40), ('boom', 55))}
+fx = {k: hpf(load(SFX(k)), f) for k, f in (('roar_huge', 140), ('riser_long', 120), ('crowdhush', 120), ('heartbeat', 60), ('swell', 150), ('roar_big', 150), ('stumps', 120), ('catch', 120), ('batpad', 90), ('whoosh', 150), ('riser', 120), ('sting', 40), ('boom', 55))}
 fx['boom'] = shelf(fx['boom'], 80, -6)
-for k in ('name', 'over', 'figures', 'chase'): put('fx', norm(fx['whoosh'], -30), SCN[k][0] - 0.32)
+for ts in data.get('sweeps', [SCN[k][0] for k in ('name', 'over', 'figures', 'chase')]): put('fx', norm(fx['whoosh'], -31), ts - 0.32)
 for b in C['balls']:
     if b['mark'] != 'W': put('fx', norm(fx['batpad'], -30), b['t'] - 0.02); continue
     put('fx', norm(fx['stumps'] if b.get('sfx') == 'stumps' else fx['catch'], -22), b['t'] - 0.03)
     if b['t'] != C['balls'][-1]['t']: put('fx', norm(fx['swell'][:int(2.2 * SR)], -24), b['t'] + 0.02, 0.6)
-put('fx', norm(fx['boom'], -21), STAMP - 0.02); put('fx', norm(fx['roar_big'][int(0.25 * SR):int(3.6 * SR)], -22), STAMP - 0.05, 1.0)
+if data.get('build'):
+    b0, b1 = data['build']
+    put('fx', norm(fx['crowdhush'], -33), b0 + 0.3, 1.0)
+    hb = shelf(fx['heartbeat'], 90, -3); k = 0
+    while b0 + 0.4 + k * len(hb) / SR < b1 - 0.3:
+        put('fx', norm(hb, -34 + 2.5 * k) [:int((b1 - 0.25 - (b0 + 0.4 + k * len(hb) / SR)) * SR)], b0 + 0.4 + k * len(hb) / SR, 0.08); k += 1
+    rl = fx['riser_long']; put('fx', norm(rl, -28)[-int((b1 - b0 - 0.6) * SR):], b0 + 0.6, 0.0)
+put('fx', norm(fx['boom'], -23), C['balls'][-1]['t'] - 0.02); put('fx', norm(fx['roar_huge'][int(0.05 * SR):int(4.6 * SR)], -20), C['balls'][-1]['t'] - 0.03, 1.4)
 put('fx', norm(fx['riser'], -27), t1 - len(fx['riser']) / SR)
 put('fx', norm(fx['boom'], -25), WIN - 0.02); put('fx', norm(fx['roar_big'][int(0.25 * SR):int(2.8 * SR)], -23), WIN - 0.04, 0.9)
 put('fx', norm(fx['sting'], -18), e0 - 0.02)
+# the open: the spotlight swings on (whoosh) and a riser carries into the music's first downbeat, so the first second isn't empty
+oh = data.get('openHit', 2.3); rl = norm(fx['riser_long'], -27)[-int((oh - 0.25) * SR):]; rl[:int(0.3 * SR)] *= np.linspace(0, 1, int(0.3 * SR))[:, None]; put('fx', rl, 0.25)
+put('fx', norm(fx['whoosh'], -29), 0.12)
 # ---------- master ----------
 mix = bus['music'] + bus['crowd'] + bus['fx'] + bus['vo']
 mix = shelf(hpf(mix, 30, 4), 60, -2)
 fo = int(0.35 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
 raw = f'{TMP}/{data["slug"]}_{asp}_raw.wav'; sf.write(raw, mix, SR, subtype='FLOAT')
-e = subprocess.run(['ffmpeg', '-hide_banner', '-i', raw, '-af', 'loudnorm=I=-14.3:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+e = subprocess.run(['ffmpeg', '-hide_banner', '-i', raw, '-af', 'loudnorm=I=-14.3:TP=-2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 J = json.loads(e[e.rindex('{'):e.rindex('}') + 1])
 wav = f'{TMP}/{data["slug"]}_{asp}.wav'
 run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', raw, '-af',
-     f"loudnorm=I=-14.3:TP=-1.5:LRA=11:measured_I={J['input_i']}:measured_TP={J['input_tp']}:measured_LRA={J['input_lra']}:measured_thresh={J['input_thresh']}:offset={J['target_offset']}:linear=true,"
-     "alimiter=limit=0.85:attack=2:release=50:level=disabled", '-ar', '48000', '-c:a', 'pcm_s24le', wav])
+     f"loudnorm=I=-14.3:TP=-2:LRA=11:measured_I={J['input_i']}:measured_TP={J['input_tp']}:measured_LRA={J['input_lra']}:measured_thresh={J['input_thresh']}:offset={J['target_offset']}:linear=true,"
+     "alimiter=limit=0.79:attack=2:release=50:level=disabled", '-ar', '48000', '-c:a', 'pcm_s24le', wav])
 print('mix', lufs(wav))
 run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-framerate', '24', '-i', f'{fr}/%05d.png', '-i', wav, '-map', '0:v', '-map', '1:a', '-t', f'{T:.3f}',
      '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', '24',

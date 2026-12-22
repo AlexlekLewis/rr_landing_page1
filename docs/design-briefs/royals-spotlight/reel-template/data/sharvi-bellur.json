@@ -22,18 +22,20 @@
   },
   "setup": {
     "kicker": "The last over",
-    "sub": "Melbourne 4/129"
+    "sub": "Melbourne 4/129",
+    "bowl": "Bellur to bowl",
+    "bowlT": 7.4
   },
   "balls": [
     {
-      "t": 7.65,
+      "t": 8.55,
       "over": "30.3",
       "mark": "\u2022",
       "big": "Dot ball",
       "sfx": "tick"
     },
     {
-      "t": 8.6,
+      "t": 9.5,
       "over": "30.4",
       "mark": "W",
       "big": "Caught!",
@@ -41,14 +43,14 @@
       "sfx": "catch"
     },
     {
-      "t": 11.55,
+      "t": 12.5,
       "over": "30.5",
       "mark": "W",
       "big": "Bowled!",
       "sfx": "stumps"
     },
     {
-      "t": 12.7,
+      "t": 18.3,
       "over": "30.6",
       "mark": "W",
       "big": "Caught!",
@@ -56,125 +58,170 @@
     }
   ],
   "stamp": {
-    "t": 13.5,
+    "t": 19.2,
     "text": "Hat-trick",
     "sub": "The last three balls of the innings"
   },
   "figures": {
-    "t": 14.9,
+    "t": 21.5,
     "kicker": "the hat-trick",
     "big": "3/22",
     "small": "Bowling \u00b7 3 for 22 off 6 overs"
   },
   "turn": {
-    "t": 16.2,
+    "t": 23.6,
     "text": "And she wasn't done."
   },
   "chase": {
-    "t": 17.3,
+    "t": 25.0,
     "kicker": "then, with the bat",
     "big": "39*",
     "small": "Not out \u00b7 off 51 balls",
-    "proof": {
-      "src": "photos/sharvi-scoreboard-full.jpg",
-      "w": 1180,
-      "h": 990,
-      "rowLine": [
-        140,
-        516,
-        1100,
-        588
-      ],
-      "glowH": 150,
-      "underOff": 64,
-      "dimOff": 80
-    },
     "result": "Prahran win",
     "resultSub": "Target 132 reached in 30.2 overs",
-    "win": 2.1
+    "win": 3.3,
+    "board": {
+      "team": "PRAHRAN 3RDS",
+      "score": "5/132",
+      "overs": "30.2",
+      "target": "132",
+      "batter": "S BELLUR",
+      "runs": 39,
+      "balls": 51
+    }
   },
   "end": {
-    "t": 20.9,
+    "t": 29.8,
     "line": "Congratulations, Sharvi"
   },
-  "T": 23.4,
+  "T": 33.8,
   "vo": [
     {
       "id": "vo1",
-      "t": 4.1,
+      "t": 5.05,
       "text": "Last over. Melbourne, four down."
     },
     {
       "id": "vo2",
-      "t": 6.41,
+      "t": 7.36,
       "text": "Bellur to bowl."
     },
     {
       "id": "vo3",
-      "t": 7.67,
+      "t": 8.6,
       "text": "Dot ball."
     },
     {
       "id": "vo4",
-      "t": 8.63,
+      "t": 9.56,
       "text": "Caught! Their top scorer's gone for fifty-five!"
     },
     {
       "id": "vo5",
-      "t": 11.52,
+      "t": 12.5,
       "text": "Bowled her!"
     },
     {
+      "id": "b1",
+      "t": 13.7,
+      "text": "Oh... she's on a hat-trick."
+    },
+    {
+      "id": "b2",
+      "t": 15.55,
+      "text": "The whole ground's waiting."
+    },
+    {
+      "id": "b3",
+      "t": 17.0,
+      "text": "Bellur runs in..."
+    },
+    {
       "id": "vo6",
-      "t": 12.68,
-      "text": "Caught! That's a hat-trick!"
+      "t": 18.3,
+      "text": "Caught! It's a hat-trick!"
     },
     {
       "id": "vo7",
-      "t": 14.9,
+      "t": 21.65,
       "text": "Three for twenty-two."
     },
     {
       "id": "vo8",
-      "t": 16.27,
+      "t": 23.65,
       "text": "And she wasn't done."
     },
     {
-      "id": "vo9",
-      "t": 17.6,
-      "text": "Thirty-nine not out. And Prahran win! (said \"Pran\")"
+      "id": "vo9a",
+      "t": 26.85,
+      "text": "Thirty-nine, not out..."
+    },
+    {
+      "id": "vo9b",
+      "t": 28.25,
+      "text": "And Pran win!"
     }
   ],
   "scn": {
     "open": [
       0,
-      2.3
+      3.0
     ],
     "name": [
-      2.3,
-      4.0
+      3.0,
+      4.8
     ],
     "over": [
-      4.0,
-      14.9
+      4.8,
+      21.5
     ],
     "figures": [
-      14.9,
-      16.2
+      21.5,
+      23.6
     ],
     "turn": [
-      16.2,
-      17.3
+      23.6,
+      25.0
     ],
     "chase": [
-      17.3,
-      20.9
+      25.0,
+      29.8
     ],
     "end": [
-      20.9,
-      23.4
+      29.8,
+      33.8
     ]
   },
-  "openPace": 0.62,
-  "musicStart": 4.0
+  "openPace": 0.85,
+  "musicStart": -0.3,
+  "build": [
+    13.5,
+    18.3
+  ],
+  "buildText": [
+    [
+      13.65,
+      "on a hat-trick\u2026"
+    ],
+    [
+      15.5,
+      "the whole ground's waiting\u2026"
+    ],
+    [
+      16.95,
+      "Bellur runs in\u2026"
+    ]
+  ],
+  "sweeps": [
+    4.8,
+    13.5,
+    21.5,
+    25.0,
+    29.8
+  ],
+  "vohush": [
+    "b1",
+    "b2",
+    "b3"
+  ]
 }
