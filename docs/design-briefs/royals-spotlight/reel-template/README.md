@@ -15,7 +15,11 @@ logo) sits top right, about 180px tall at 1080 wide, from the open until the end
   with a soft glow and underline that follow its slope (`chase.proof.rowLine` = two points on the row's centre line in
   image pixels, `glowH`, `underOff`), and dim the rows below it (`dimOff`). No hard rectangles: the board is tilted.
 - Commentary is facts only, no invented quotes, and the script needs Andy's approval before any voice is made.
-- Audio is mastered to -14 LUFS.
+- Audio (v5 rules, after Andy: "make sure all the audio sounds bang on"): one continuous stereo music bed that never
+  mutes; a smooth sidechain duck (-7 dB, ~100 ms attack, ~420 ms release) under each commentary line; a filtered dip
+  plus riser for the turn, re-entering on the chase; the sting resolves the end card. Commentary chain: HPF 90 Hz,
+  de-ess, 3:1 compression, +3 dB at 3.2 kHz, a short stereo room. Sound effects are ElevenLabs recordings, high-passed
+  (no sub boom). Master: HPF 30 Hz, low shelf, -14 LUFS integrated, true peak <= -1 dBTP. Check for holes before sending.
 
 ## Make one
 1. Cut out the player locally (rembg `isnet-general-use`, so the photo never goes to an outside service) and put it in `photos/`.
@@ -28,4 +32,5 @@ logo) sits top right, about 180px tall at 1080 wide, from the open until the end
 5. `python3 build.py data/<slug>.json 916 music/spot_a.mp3 out_9x16.mp4 vo/<slug>` (and again with `45`).
    Leave out the VO folder for a preview with music and sound only.
 
-Music: `music/spot_a.mp3` (ElevenLabs music, composition plan). Sound effects: `sfx/` (ElevenLabs sound effects).
+Music: `music/spot_a.mp3` (ElevenLabs music, composition plan). Sound effects: `sfx/` (ElevenLabs sound effects): crowdbed,
+swell, roar_big, catch, stumps, batpad, whoosh, riser, boom, sting.
