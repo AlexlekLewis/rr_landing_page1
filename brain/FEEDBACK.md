@@ -16,6 +16,20 @@
    - a shot-by-shot diff against the last version Andy saw: every change traces to a specific Andy note
 3. LOCKED SHOTS. Change only what Andy asked for. A shot he has seen and not criticised stays exactly as it was.
 4. BE INDEPENDENT. Exhaust every route before saying "can't" or handing Andy a job.
+5. A MEDIA BUSINESS, NOT RANDOM CLIPS (Andy, 23 Dec 2026: "commit that to memory"). Think like a world-class media agent
+   making high-quality video for TV and every platform. Style: TV sports documentary, cinematic; sometimes up-tempo,
+   sometimes slightly down-tempo; think differently for each video and work out what THIS one needs and which content will
+   shift it. "This has got to be able to stand up to some of the best brands in the world." These videos are keeping people
+   subscribed to the channel and are "turning us into a media business".
+6. REVIEW YOUR OWN WORK BEFORE ANDY SEES IT (same message). "Make sure voice, footage all lines up properly. Edited to the
+   same level ... I don't want you being random about it and giving me something that's not been thought through." Every
+   part of the film gets the same level of finish. The gate, all of it, every version:
+   - Voice: run `python3 brain/tools/voice_cut_check.py <source audio> <cuts.json>`. Every line starts and ends in a real
+     pause. If the speaker runs straight on, carry on to the end of his sentence or drop the line; never cut on the word.
+     A transcript reading correctly is NOT proof: it hides clipped tails and stray half-words from the next sentence.
+   - Identity: put a name to the featured person in every shot, from a full-size still. Not certain = not in the film.
+   - Words and pictures: each line is over a shot that shows what is being said.
+   - No source moment used twice; every action completes; names spelt as Andy gave them; captions match the voice.
 
 Newest wins. Update an old line instead of keeping both.
 
@@ -156,3 +170,7 @@ Newest wins. Update an old line instead of keeping both.
 - [2026-12-03] RULE: A labelled skill shot must show that skill. "SPIN" needs a spinner bowling or a batter facing spin, not a generic sweep; "PACE" needs a real delivery (the walk-up and pick-up of a ball is not pace). When Andy uploads a named clip ("Spin Bowling 1", "Speed"), that's the one he wants for that skill. Zooming or cropping the 4K/phone originals to fit the narrative is approved (Andy, 3 Dec). FROM: T20 Elite drafts 6-7
 - [2026-12-03] RULE: Say a fact once. Don't repeat a player's name or story in consecutive captions (e.g. "Mitch Clark" twice), and don't show the same player in a near-identical clip twice in one section. Keep the film on its goal: the T20 Elite film promotes the 2027 program, so the close is about 2027 ("2026 was big, but 2027 will be huge"), not more about one player. FROM: T20 Elite draft 7
 - [2026-12-03] RULE (end cards): The crest lockup aligns on the left with the text blocks below it, not centred. FROM: T20 Elite draft 7
+- [2026-12-23] RULE: Never cut a speaker mid-flow. WHY: "you've still cut more off ... I'm sick of this. Just fix it." Cause: cuts were placed on transcript word times, so tails were clipped and half-words from the next sentence ("than", "but as", "and") were left on. FROM: Mitch Clark film v3/v4
+- [2026-12-23] RULE: Only the featured player appears as the featured player. Zach Vandernest (brown hair, orange-soled shoes, spin bowler; MVI_2187) was used as Mitch Clark (strawberry-blond, fast bowler). Zach gets his own film later. WHY: "Zach Vandernest shouldn't be in a Mitch Clark video." FROM: Mitch Clark film v4
+- [2026-12-23] FACT: Mitch Clark's supporters are Total Aluminium, and Hari and Mayur (not "Harry and Maya"). FROM: Mitch Clark film v4
+- [2026-12-23] RULE: Mitch Clark film: no Greenvale footage, no Junior Royals clips, no coaches or players outside his journey, under 2 minutes, Paarl Royals up front, a hook in the first seconds. Show Sid and Mitch together when he talks about Sid. FROM: Mitch Clark film v1-v4
