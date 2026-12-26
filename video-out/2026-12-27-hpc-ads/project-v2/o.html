@@ -1,0 +1,33 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:M;font-weight:900;src:url(montserrat-latin-900-normal.woff2)}@font-face{font-family:M;font-weight:800;src:url(montserrat-latin-800-normal.woff2)}</style>
+<canvas id=c width=1080 height=1920></canvas><script>
+const x=c.getContext('2d'),N='#001D48',P='#E11F8F',W='#fff';const lg=new Image();
+window.ready=Promise.all([document.fonts.load('900 60px M'),document.fonts.load('800 30px M'),new Promise(r=>{lg.onload=r;lg.src='logo.png'})]);
+const ez=u=>1-Math.pow(1-Math.max(0,Math.min(1,u)),3);
+// tape: parts = [[text,color],...]; wipes in from left
+function tape(parts,y,t,t0,o={}){if(t<t0)return 0;const sz=o.sz||62,bg=o.bg||N,X=o.x||56;x.save();x.font=`900 ${sz}px M`;x.textBaseline='alphabetic';let w=0;for(const p of parts)w+=x.measureText(p[0]).width;const pad=sz*.36,h=sz*1.42,k=ez((t-t0)/.22);
+x.beginPath();x.rect(X,y,(w+pad*2)*k,h);x.clip();x.fillStyle=bg;x.fillRect(X,y,w+pad*2,h);let cx=X+pad;for(const p of parts){x.fillStyle=p[1]||W;x.fillText(p[0],cx,y+sz*1.06);cx+=x.measureText(p[0]).width}x.restore();return h}
+function pill(s,y,t,t0){if(t<t0)return;x.save();x.globalAlpha=ez((t-t0)/.2);x.font='800 34px M';x.letterSpacing='5px';const w=x.measureText(s).width+44;x.fillStyle=P;x.fillRect(56,y,w,62);x.fillStyle=W;x.textBaseline='middle';x.fillText(s,78,y+33);x.restore()}
+function Q(n,s,t,t0){pill('QUESTION '+n,1296,t,t0);tape([[s]],1374,t,t0+.12,{sz:76})}
+const Y=1380,D=96;
+window.setT=t=>{x.clearRect(0,0,1080,1920);x.globalAlpha=1;
+if(t<30.7){x.save();x.globalAlpha=.92;x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=14;x.drawImage(lg,40,96,150,150);x.restore()}
+if(t<4.1){tape([['BEFORE YOUR CRICKETER']],Y,t,.3);tape([['GOES OVERSEAS,']],Y+D,t,.42);tape([['ASK 3 QUESTIONS.']],Y+2*D,t,2.15,{bg:P})}
+else if(t<6.95)Q(1,'WHO’S WITH THEM?',t,4.1);
+else if(t<10.8){tape([['OUR ACADEMY COACHES.']],Y,t,7.0);tape([['WITH THE PLAYERS']],Y+D,t,8.75,{bg:P});tape([['THE WHOLE TIME.']],Y+2*D,t,9.3,{bg:P})}
+else if(t<12.8){tape([['PARENTS DON’T TRAVEL']],Y,t,10.85);tape([['WITH THE TOUR.']],Y+D,t,10.97)}
+else if(t<15.25)Q(2,'HOW DO THEY TRAIN?',t,12.8);
+else if(t<19.4){tape([['DAILY COACHING']],Y,t,15.3,{bg:P});if(t>=16.2){tape([['AT THE RAJASTHAN ROYALS']],Y+D,t,16.25,{sz:54});tape([['HIGH PERFORMANCE CENTRE,']],Y+D+84,t,17.2,{sz:54});tape([['NAGPUR.']],Y+D+168,t,18.4,{sz:54})}}
+else if(t<19.95)tape([['LIVE.']],Y,t,19.27,{sz:120,bg:P});
+else if(t<20.6)tape([['EAT.']],Y,t,19.97,{sz:120,bg:P});
+else if(t<21.4)tape([['TRAIN.']],Y,t,20.62,{sz:120,bg:P});
+else if(t<22.95)Q(3,'WHAT’S INCLUDED?',t,21.4);
+else if(t<25.9){tape([['RETURN FLIGHTS']],Y-D,t,23.0);tape([['13 NIGHTS']],Y,t,23.7);tape([['MEALS']],Y+D,t,24.48);tape([['DAILY COACHING']],Y+2*D,t,24.92,{bg:P})}
+else if(t<28.0){tape([['EXTRA:']],Y,t,25.95,{bg:P});tape([['KIT, INSURANCE, VISA.']],Y+D,t,26.3)}
+else if(t<30.7){tape([['CAN’T GET ANSWERS?']],Y,t,28.05);tape([['KEEP ASKING.']],Y+D,t,29.75,{bg:P,sz:84})}
+else{const k=ez((t-30.7)/.4);x.save();x.globalAlpha=k;const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'rgba(0,29,72,.90)');g.addColorStop(.55,'rgba(18,38,170,.66)');g.addColorStop(1,'rgba(225,31,143,.60)');x.fillStyle=g;x.fillRect(0,0,1080,1920);x.drawImage(lg,330,250,420,420);x.restore();
+ const c=(parts,y,t0,o)=>{x.font=`900 ${o.sz}px M`;let w=0;for(const p of parts)w+=x.measureText(p[0]).width;o.x=540-(w+o.sz*.72)/2;tape(parts,y,t,t0,o)};
+ c([['FREE ONLINE']],760,30.95,{sz:80});c([['INFO NIGHT']],880,31.1,{sz:124,bg:P});
+ c([['TUESDAY 29 DEC · 8:15PM']],1100,31.9,{sz:60});c([['ASK US ANYTHING']],1210,32.9,{sz:44,bg:'#1226AA'});
+ if(t>33.4){x.save();x.globalAlpha=ez((t-33.4)/.3);x.textAlign='center';x.fillStyle=W;x.font='800 46px M';x.fillText('rramelbourne.com/tours/info-night',540,1400);x.font='800 34px M';x.globalAlpha*=.9;x.fillText('Sign up by 6:15pm Tuesday',540,1462);x.restore()}}
+}</script>
