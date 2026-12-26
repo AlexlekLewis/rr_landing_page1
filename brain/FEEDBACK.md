@@ -185,3 +185,4 @@ Newest wins. Update an old line instead of keeping both.
 - [2026-12-27] FOOTAGE: Rane's September 2026 clips download again. Centre-wicket practice with fielders out: 20260924_172951, _173721, _173857 and IMG_5316 (landscape).
 - [2026-12-27] RULE: Never ask Andy to read or record a script. Every Andy voice-over is made with ElevenLabs "Andy v2". Keep questions to him to one simple step. WHY: "I won't be reading anything. Don't ask me that again."
 - [2026-12-27] RULE: Always give Andy a clickable link for anything he has to open, watch or do. Never describe where to find a page without linking it. WHY: "Have you forgotten everything I tell you?? I need links."
+- [2026-12-27] Andy on ElevenLabs: "looks amazing as a tool. You should definitely use this much more." Use it by default for voice-over, and consider it for original music beds. Still no whooshes/SFX, script approval first, never clone a coach or player voice without their own consent.
