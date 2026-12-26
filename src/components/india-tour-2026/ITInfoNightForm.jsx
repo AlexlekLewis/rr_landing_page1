@@ -185,6 +185,8 @@ const ITInfoNightForm = ({ onTrack, onDone, now, scrollTargetId = 'register' }) 
         if (Object.keys(errs).length) {
             setErrors(errs);
             setFormError('Please fix the highlighted fields.');
+            // So the report can show where people get stuck (Andy, 26 Dec 2026).
+            track('form_error', { fields: Object.keys(errs).sort().join(',') });
             setTimeout(() => document.querySelector('[data-info-night-form] [data-error="true"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 30);
             return;
         }
@@ -269,15 +271,14 @@ const ITInfoNightForm = ({ onTrack, onDone, now, scrollTargetId = 'register' }) 
                 <input id="in-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={f.website} onChange={(e) => set('website')(e.target.value)} />
             </div>
 
-            {/* 4. Consent */}
-            <div data-error={!!errors.consent_emails} className="pt-5 border-t border-slate-100">
+            {/* 4. Camp emails: optional (Andy, 26 Dec 2026). Everyone gets the Zoom link and reminders. */}
+            <div className="pt-5 border-t border-slate-100">
                 <label className="flex items-start gap-3 cursor-pointer">
                     <input type="checkbox" className="mt-0.5 w-5 h-5 accent-rr-pink shrink-0" checked={f.consent_emails} onChange={(e) => set('consent_emails')(e.target.checked)} />
-                    <span className="text-sm text-rr-charcoal font-medium leading-relaxed">I’m happy to receive emails about the camp. <Req /></span>
+                    <span className="text-sm text-rr-charcoal font-medium leading-relaxed">Also send me news about the camp. <Optional /></span>
                 </label>
-                <Err>{errors.consent_emails}</Err>
                 <p className="text-xs text-rr-charcoal/60 font-medium mt-3 leading-relaxed">
-                    We use your details to send your Zoom link and reminders, and information about the camp. See our{' '}
+                    We use your details to send your Zoom link and reminders, and camp news if you tick the box. See our{' '}
                     <a href="/privacy-policy" target="_blank" rel="noreferrer" className="text-rr-pink font-bold hover:underline">Privacy Policy</a>.
                 </p>
             </div>

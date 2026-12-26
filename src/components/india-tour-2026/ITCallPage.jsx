@@ -271,14 +271,13 @@ const ITCallPage = ({ program = 'hpc' }) => {
                                                         <input id="call-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={f.website} onChange={(e) => set('website')(e.target.value)} />
                                                     </div>
 
-                                                    <div data-error={!!errors.consent_call} className="pt-2">
+                                                    <div className="pt-2">
                                                         <label className="flex items-start gap-3 cursor-pointer">
                                                             <input type="checkbox" className="mt-0.5 w-5 h-5 accent-rr-pink shrink-0" checked={f.consent_call} onChange={(e) => set('consent_call')(e.target.checked)} />
-                                                            <span className="text-sm text-rr-charcoal font-medium leading-relaxed">I’m happy for Andy to call me at this time, and to receive emails about {elite ? 'the Elite Program' : 'the camp'}. <span className="text-rr-pink">*</span></span>
+                                                            <span className="text-sm text-rr-charcoal font-medium leading-relaxed">Also send me news about {elite ? 'the Elite Program' : 'the camp'}. <span className="text-rr-charcoal/50">(optional)</span></span>
                                                         </label>
-                                                        <Err>{errors.consent_call}</Err>
                                                         <p className="text-xs text-rr-charcoal/60 font-medium mt-2 leading-relaxed">
-                                                            We use your details only to arrange your call and send you information about {elite ? 'the Elite Program' : 'the camp'}. See our{' '}
+                                                            We use your details to arrange your call, and send you news about {elite ? 'the Elite Program' : 'the camp'} if you tick the box. See our{' '}
                                                             <a href="/privacy-policy" target="_blank" rel="noreferrer" className="text-rr-pink font-bold hover:underline">Privacy Policy</a>.
                                                         </p>
                                                     </div>

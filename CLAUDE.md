@@ -34,6 +34,18 @@ children in captions or alt text.
 compressing a clip for the site, keep its audio (e.g. ffmpeg `-c:a aac -b:a 128k`, never `-an`).
 Only clips made from a still photo have no sound.
 
+## No required tick boxes on free sign-ups
+
+Andy, 26 Dec 2026: *"It shouldn't be [required] when all they're doing is coming to a Zoom meeting … that should
+never be a thing."*
+
+**Applies to:** every free sign-up: Info Nights, webinars, calls with Andy, free events, register-your-interest
+forms. Signing up is the agreement. Never make a tick box required on these forms. Ask only what the sign-up
+needs (name, email, mobile, the date or time). A tick for marketing emails may be offered, but it is optional,
+unticked by default, and only people who tick it get marketing; everyone still gets their link, confirmation
+and reminders. Paid sign-ups keep the governance boxes above. Tests: `hpcInfoNight.test.ts`,
+`hpcCallBooking.test.ts`.
+
 ## Mandatory training shirt on every paid program page
 
 Andy, 9 Nov 2026: *"on every page we ever create … the mandatory shirt ordering component that

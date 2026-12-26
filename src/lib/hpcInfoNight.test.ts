@@ -55,10 +55,17 @@ describe('validateRegistration', () => {
     });
     it('explains each missing field in plain English', () => {
         const { errors } = validateRegistration({}, { now });
-        expect(Object.keys(errors).sort()).toEqual(['consent_emails', 'email', 'mobile', 'parent_name', 'session_id']);
+        expect(Object.keys(errors).sort()).toEqual(['email', 'mobile', 'parent_name', 'session_id']);
         expect(errors.email).toMatch(/Zoom link/);
     });
-    it('only asks for the night, name, email, mobile and consent before sign-up (Andy, 8 Dec 2026)', () => {
+    it('lets people sign up without ticking the camp-emails box, and records whether they ticked it (Andy, 26 Dec 2026)', () => {
+        const { consent_emails, ...noTick } = good;
+        const r = validateRegistration(noTick, { now });
+        expect(r.errors).toEqual({});
+        expect(r.clean.consent_emails).toBe(false);
+        expect(validateRegistration(good, { now }).clean.consent_emails).toBe(true);
+    });
+    it('only asks for the night, name, email and mobile before sign-up (Andy, 8 Dec 2026)', () => {
         const { attendee_role, player_age_band, academy_member, ...short } = good;
         const { errors, clean } = validateRegistration(short, { now });
         expect(errors).toEqual({});
