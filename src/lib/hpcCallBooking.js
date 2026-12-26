@@ -117,7 +117,8 @@ export function validateCallBooking(body = {}) {
     if (!EMAIL_RE.test(email)) errors.email = 'Please enter a valid email.';
     const mobile = normMobile(body.mobile);
     if (!mobile) errors.mobile = 'Please enter an Australian mobile, e.g. 0412 345 678.';
-    if (body.consent_call !== true) errors.consent_call = 'Please tick so Andy can call you.';
+    // No required tick (Andy, 26 Dec 2026): booking the time is the agreement to the call. The tick only
+    // opts in to program emails (CLAUDE.md: no required tick boxes on free sign-ups).
     const program = programOf(body.program);
     const age = str(body.player_age_band, 20);
     const clean = {

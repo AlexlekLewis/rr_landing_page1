@@ -195,7 +195,8 @@ export function validateRegistration(body = {}, { now = new Date(), checkSession
     else if (!mobile) errors.mobile = 'Please enter an Australian mobile, like 0412 345 678.';
     // Who's coming, the player's age and member status are optional (Andy, 8 Dec 2026: only the night,
     // name, email and mobile before sign-up). They're asked again on the thank-you screen.
-    if (body.consent_emails !== true) errors.consent_emails = 'Please tick the box so we can email you the Zoom link.';
+    // The camp-emails tick is optional (Andy, 26 Dec 2026): a missed tick was the only thing that could stop
+    // a sign-up. The Zoom link and reminders go to everyone; camp marketing only to those who ticked.
 
     return {
         errors,

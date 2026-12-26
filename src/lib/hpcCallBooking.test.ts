@@ -76,9 +76,9 @@ describe('validateCallBooking', () => {
         expect(errors).toEqual({});
         expect(clean).toMatchObject({ email: 'sam@example.com', mobile: '0412345678', slot_day: '2026-12-23', player_age_band: null, question: null });
     });
-    it('needs a real slot, name, email, mobile and consent', () => {
+    it('needs a real slot, name, email and mobile; the email tick is optional (Andy, 26 Dec 2026)', () => {
         const { errors } = validateCallBooking({ slot_start: '2026-12-23T05:10:00.000Z' });
-        expect(Object.keys(errors).sort()).toEqual(['consent_call', 'email', 'mobile', 'name', 'slot_start']);
+        expect(Object.keys(errors).sort()).toEqual(['email', 'mobile', 'name', 'slot_start']);
     });
     it('drops unknown age bands', () => {
         expect(validateCallBooking({ ...ok, player_age_band: '30+' }).clean.player_age_band).toBeNull();
