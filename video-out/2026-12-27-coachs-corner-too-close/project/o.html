@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:M;font-weight:900;src:url(montserrat-latin-900-normal.woff2)}@font-face{font-family:M;font-weight:800;src:url(montserrat-latin-800-normal.woff2)}</style>
+<canvas id=c width=1080 height=1920></canvas><script>
+const x=c.getContext('2d'),N='#001D48',P='#E11F8F',W='#fff';const lg=new Image();
+window.ready=Promise.all([document.fonts.load('900 60px M'),document.fonts.load('800 30px M'),new Promise(r=>{lg.onload=r;lg.src='logo.png'})]);
+const ez=u=>1-Math.pow(1-Math.max(0,Math.min(1,u)),3);
+// tape: parts = [[text,color],...]; wipes in from left
+function tape(parts,y,t,t0,o={}){if(t<t0)return 0;let sz=o.sz||62;const bg=o.bg||N;x.save();x.textBaseline='alphabetic';let w=0;for(let k=0;k<8;k++){x.font=`900 ${sz}px M`;w=0;for(const p of parts)w+=x.measureText(p[0]).width;if(w+sz*.72<=968)break;sz*=.94}const pad=sz*.36,h=sz*1.42,k=ez((t-t0)/.22);const X=o.c?540-(w+pad*2)/2:(o.x||56);
+x.beginPath();x.rect(X,y,(w+pad*2)*k,h);x.clip();x.fillStyle=bg;x.fillRect(X,y,w+pad*2,h);let cx=X+pad;for(const p of parts){x.fillStyle=p[1]||W;x.fillText(p[0],cx,y+sz*1.06);cx+=x.measureText(p[0]).width}x.restore();return h}
+function pill(s,y,t,t0){if(t<t0)return;x.save();x.globalAlpha=ez((t-t0)/.2);x.font='800 34px M';x.letterSpacing='5px';const w=x.measureText(s).width+44;x.fillStyle=P;x.fillRect(56,y,w,62);x.fillStyle=W;x.textBaseline='middle';x.fillText(s,78,y+33);x.restore()}
+function Q(n,s,t,t0){pill('QUESTION '+n,1296,t,t0);tape([[s]],1374,t,t0+.12,{sz:76})}
+const Y=1380,D=96;
+const C=[[0.06, 3.5, "AS SOON AS I SEE", 0.06, "YOUR FULL FACE", 1.98, 0], [3.5, 4.82, "GOING TOWARDS MID-OFF,", 3.5, null, 0, 0], [4.82, 6.36, "THAT'S HOW I KNOW", 4.82, "YOU NAILED THE SHOT.", 5.34, 1], [6.41, 8.87, "WHAT I'M NOTICING", 6.41, "A LOT OF RIGHT NOW,", 7.47, 0], [8.87, 10.2, "WE'RE TRYING TO HIT", 8.87, "THE MID-OFF.", 9.43, 0], [10.25, 11.55, "POSITION,", 10.25, "EVERYTHING'S RIGHT.", 10.5, 0], [11.59, 13.99, "LAST MINUTE,", 11.59, "YOU'RE OPENING YOUR FACE.", 12.61, 1], [13.99, 14.75, "BECAUSE YOU FEEL LIKE", 13.99, null, 0, 0], [14.75, 16.12, "YOU'RE NOT ABLE", 14.75, "TO GET IT THERE.", 15.19, 0], [16.15, 19.02, "YOU'RE GOING", 16.2, "TOO CLOSE TO THE BALL.", 17.3, 1], [19.04, 21.28, "MEANING YOU FEEL", 19.04, "A BIT CRAMPED,", 20.24, 0], [21.28, 23.32, "YOU'RE GONNA BE FORCED", 21.5, "TO OPEN THE FACE.", 22.3, 0], [23.35, 25.09, "WITH A MID-OFF SHOT,", 23.4, null, 0, 0], [25.09, 27.31, "OR A STRAIGHT SHOT", 25.09, "IN GENERAL,", 25.91, 0], [27.31, 28.84, "YOU WANNA HAVE", 27.31, "THE FULL FACE OF YOUR BAT.", 27.81, 1], [28.87, 30.79, "YOU WANNA GIVE YOURSELF", 28.87, "AS MUCH ROOM", 30.1, 0], [30.79, 32.32, "TO FREE YOUR HANDS", 30.79, "AS YOU CAN.", 31.5, 0], [32.36, 33.9, "SO TRY YOUR BEST", 32.36, "NOT TO MOVE", 33.36, 0], [33.9, 35.041666666666664, "NOT TO MOVE", 33.9, "TOO CLOSE TO THE BALL.", 33.95, 1]],E=35.041666666666664;
+window.setT=t=>{x.clearRect(0,0,1080,1920);x.globalAlpha=1;
+if(t<E){x.save();x.globalAlpha=.95;x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=14;x.drawImage(lg,40,96,150,150);x.restore();tape([["COACH'S CORNER"]],124,t,.3,{sz:44,x:210});tape([['BATTING · THE STRAIGHT DRIVE']],196,t,.5,{sz:32,bg:P,x:210});
+ for(const c of C)if(t>=c[0]&&t<c[1]){const y=c[4]?1430:1478;tape([[c[2]]],y,t,c[3],{sz:64,c:1});if(c[4])tape([[c[4]]],y+D,t,c[5],{sz:64,c:1,bg:c[6]?P:N})}}
+else{const k=ez((t-E)/.4);x.save();x.globalAlpha=k;const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'rgba(0,29,72,.94)');g.addColorStop(.55,'rgba(18,38,170,.80)');g.addColorStop(1,'rgba(225,31,143,.74)');x.fillStyle=g;x.fillRect(0,0,1080,1920);x.drawImage(lg,330,300,420,420);x.restore();
+ tape([["COACH'S CORNER"]],800,t,E+.25,{sz:84,c:1});tape([['GIVE YOURSELF ROOM.']],950,t,E+.5,{sz:84,bg:P,c:1});
+ if(t>E+1.0){x.save();x.globalAlpha=ez((t-E-1.0)/.3);x.textAlign='center';x.fillStyle=W;x.font='800 54px M';x.fillText('rramelbourne.com',540,1240);x.restore()}}
+}</script>
