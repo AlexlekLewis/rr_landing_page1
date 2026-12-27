@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:M;font-weight:900;src:url(montserrat-latin-900-normal.woff2)}@font-face{font-family:M;font-weight:800;src:url(montserrat-latin-800-normal.woff2)}</style>
+<canvas id=c width=1080 height=1920></canvas><script>
+const x=c.getContext('2d'),N='#001D48',P='#E11F8F',W='#fff';const lg=new Image();
+window.ready=Promise.all([document.fonts.load('900 60px M'),document.fonts.load('800 30px M'),new Promise(r=>{lg.onload=r;lg.src='logo.png'})]);
+const ez=u=>1-Math.pow(1-Math.max(0,Math.min(1,u)),3);
+// tape: parts = [[text,color],...]; wipes in from left
+function tape(parts,y,t,t0,o={}){if(t<t0)return 0;let sz=o.sz||62;const bg=o.bg||N;x.save();x.textBaseline='alphabetic';let w=0;for(let k=0;k<8;k++){x.font=`900 ${sz}px M`;w=0;for(const p of parts)w+=x.measureText(p[0]).width;if(w+sz*.72<=968)break;sz*=.94}const pad=sz*.36,h=sz*1.42,k=ez((t-t0)/.22);const X=o.c?540-(w+pad*2)/2:(o.x||56);
+x.beginPath();x.rect(X,y,(w+pad*2)*k,h);x.clip();x.fillStyle=bg;x.fillRect(X,y,w+pad*2,h);let cx=X+pad;for(const p of parts){x.fillStyle=p[1]||W;x.fillText(p[0],cx,y+sz*1.06);cx+=x.measureText(p[0]).width}x.restore();return h}
+function pill(s,y,t,t0){if(t<t0)return;x.save();x.globalAlpha=ez((t-t0)/.2);x.font='800 34px M';x.letterSpacing='5px';const w=x.measureText(s).width+44;x.fillStyle=P;x.fillRect(56,y,w,62);x.fillStyle=W;x.textBaseline='middle';x.fillText(s,78,y+33);x.restore()}
+function Q(n,s,t,t0){pill('QUESTION '+n,1296,t,t0);tape([[s]],1374,t,t0+.12,{sz:76})}
+const Y=1380,D=96;
+window.setT=t=>{x.clearRect(0,0,1080,1920);x.globalAlpha=1;const E=27.5;
+if(t<E){x.save();x.globalAlpha=.92;x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=14;x.drawImage(lg,40,96,150,150);x.restore()}
+if(t<2.4){tape([['HOW GOOD']],Y-40,t,.25,{sz:104});tape([['COULD YOU BECOME?']],Y+110,t,.75,{sz:84,bg:P})}
+else if(t<6.6){tape([['THE QUESTION']],Y,t,2.55);tape([['EVERY CRICKETER ASKS']],Y+D,t,3.1);tape([['WHEN A SEASON ENDS.']],Y+2*D,t,4.6,{bg:P})}
+else if(t<10.0){tape([['PICTURE TWO WEEKS']],Y,t,6.9,{sz:76});tape([['WHERE CRICKET']],Y+118,t,8.0,{bg:P});tape([['IS ALL YOU DO.']],Y+118+D,t,8.6,{bg:P})}
+else if(t<10.8)tape([['WAKE UP.']],Y,t,10.05,{sz:120,bg:P});
+else if(t<11.3)tape([['TRAIN.']],Y,t,10.82,{sz:120,bg:P});
+else if(t<11.95)tape([['PLAY.']],Y,t,11.32,{sz:120,bg:P});
+else if(t<12.8)tape([['LEARN.']],Y,t,11.97,{sz:120,bg:P});
+else if(t<16.3){tape([['INSIDE ONE OF THE BEST']],Y,t,12.9);tape([['HIGH PERFORMANCE']],Y+D,t,13.7,{bg:P});tape([['ENVIRONMENTS IN THE GAME.']],Y+2*D,t,14.25)}
+else if(t<19.2){tape([['TWO WEEKS OF CRICKET.']],Y,t,16.35);tape([['HOW MUCH COULD']],Y+D,t,17.55,{sz:80,bg:P});tape([['YOU IMPROVE?']],Y+D+122,t,17.95,{sz:80,bg:P})}
+else if(t<21.8){tape([['PUT YOURSELF IN THE']],Y,t,19.25);tape([['BEST POSITION']],Y+D,t,19.9,{sz:80,bg:P});tape([['POSSIBLE.']],Y+D+122,t,20.5,{sz:80,bg:P})}
+else if(t<24.3){tape([['MAKE THIS YOUR']],Y,t,21.9);tape([['BEST OFF-SEASON YET.']],Y+D,t,22.45,{sz:80,bg:P})}
+else if(t<E){tape([['IT STARTS AT THE']],Y,t,24.4);tape([['RAJASTHAN ROYALS']],Y+D,t,25.15,{bg:P});tape([['HIGH PERFORMANCE CENTRE.']],Y+2*D,t,26.0)}
+else{const k=ez((t-E)/.4);x.save();x.globalAlpha=k;const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'rgba(0,29,72,.90)');g.addColorStop(.55,'rgba(18,38,170,.66)');g.addColorStop(1,'rgba(225,31,143,.60)');x.fillStyle=g;x.fillRect(0,0,1080,1920);x.drawImage(lg,330,230,420,420);x.restore();
+ tape([['FIND OUT']],730,t,E+.2,{sz:110,c:1});tape([['MORE NOW']],890,t,E+.4,{sz:124,bg:P,c:1});
+ tape([['INDIA · 27 MARCH – 10 APRIL 2027']],1130,t,E+1.1,{sz:50,c:1});tape([['FREE ONLINE INFO NIGHT']],1250,t,E+1.9,{sz:56,bg:'#1226AA',c:1});tape([['TUESDAY 29 DEC · 8:15PM']],1340,t,E+2.1,{sz:50,c:1});
+ if(t>E+2.8){x.save();x.globalAlpha=ez((t-E-2.8)/.3);x.textAlign='center';x.fillStyle=W;x.font='800 46px M';x.fillText('rramelbourne.com/tours/info-night',540,1520);x.restore()}}
+}</script>
