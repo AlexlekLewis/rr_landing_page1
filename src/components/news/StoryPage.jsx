@@ -50,7 +50,8 @@ const StoryPage = () => {
                                     <span className="bg-rr-pink text-white font-black rounded-full px-3 py-1">{story.brand}</span>
                                     <span>{story.date}</span>
                                 </p>
-                                <h1 className="text-2xl md:text-4xl font-black text-rr-dark leading-tight mb-6">{story.title}</h1>
+                                <h1 className={`text-2xl md:text-4xl font-black text-rr-dark leading-tight ${story.subtitle ? 'mb-3' : 'mb-6'}`}>{story.title}</h1>
+                                {story.subtitle && <h2 className="text-lg md:text-2xl font-bold text-rr-pink leading-snug mb-6">{story.subtitle}</h2>}
                                 <div className="mb-8"><ShareBar story={story} /></div>
                                 {story.body.map((p, i) => (
                                     <p key={i} className="mb-4 text-base md:text-[17px] leading-relaxed text-rr-charcoal">{p}</p>
