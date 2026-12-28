@@ -1,0 +1,59 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:M;font-weight:900;src:url(montserrat-latin-900-normal.woff2)}@font-face{font-family:M;font-weight:800;src:url(montserrat-latin-800-normal.woff2)}</style>
+<canvas id=c width=1080 height=1920></canvas><script>
+const x=c.getContext('2d'),N='#001D48',P='#E11F8F',W='#fff';const lg=new Image();
+window.ready=Promise.all([document.fonts.load('900 60px M'),document.fonts.load('800 30px M'),new Promise(r=>{lg.onload=r;lg.src='logo.png'})]);
+const ez=u=>1-Math.pow(1-Math.max(0,Math.min(1,u)),3);
+// tape: parts = [[text,color],...]; wipes in from left
+function tape(parts,y,t,t0,o={}){if(t<t0)return 0;let sz=o.sz||62;const bg=o.bg||N;x.save();x.textBaseline='alphabetic';let w=0;for(let k=0;k<8;k++){x.font=`900 ${sz}px M`;w=0;for(const p of parts)w+=x.measureText(p[0]).width;if(w+sz*.72<=968)break;sz*=.94}const pad=sz*.36,h=sz*1.42,k=ez((t-t0)/.22);const X=o.c?540-(w+pad*2)/2:(o.x||56);
+x.beginPath();x.rect(X,y,(w+pad*2)*k,h);x.clip();x.fillStyle=bg;x.fillRect(X,y,w+pad*2,h);let cx=X+pad;for(const p of parts){x.fillStyle=p[1]||W;x.fillText(p[0],cx,y+sz*1.06);cx+=x.measureText(p[0]).width}x.restore();return h}
+function pill(s,y,t,t0){if(t<t0)return;x.save();x.globalAlpha=ez((t-t0)/.2);x.font='800 34px M';x.letterSpacing='5px';const w=x.measureText(s).width+44;x.fillStyle=P;x.fillRect(56,y,w,62);x.fillStyle=W;x.textBaseline='middle';x.fillText(s,78,y+33);x.restore()}
+function Q(n,s,t,t0){pill('QUESTION '+n,1296,t,t0);tape([[s]],1374,t,t0+.12,{sz:76})}
+const Y=1380,D=96;
+const TLD={"caps": [[0.06, 3.5, "AS SOON AS I SEE", 0.06, "YOUR FULL FACE", 1.98, 0], [3.5, 4.82, "GOING TOWARDS MID-OFF,", 3.5, null, -71.3, 0], [4.82, 6.33, "THAT'S HOW I KNOW", 4.82, "YOU NAILED THE SHOT.", 5.34, 1], [8.41, 10.83, "WHAT I'M NOTICING", 8.41, "A LOT OF RIGHT NOW,", 9.47, 0], [10.87, 12.12, "WE'RE TRYING TO HIT", 10.87, "THE MID-OFF.", 11.43, 0], [12.24, 13.42, "POSITION,", 12.24, "EVERYTHING'S RIGHT.", 12.5, 0], [13.59, 15.58, "LAST MINUTE,", 13.59, "YOU'RE OPENING YOUR FACE.", 14.61, 1], [18.45, 19.25, "BECAUSE YOU FEEL LIKE", 18.45, null, 2.82, 0], [19.25, 20.53, "YOU'RE NOT ABLE", 19.25, "TO GET IT THERE.", 19.64, 0], [20.61, 23.46, "YOU'RE GOING", 20.61, "TOO CLOSE TO THE BALL.", 21.69, 1], [23.5, 25.46, "MEANING YOU FEEL", 23.5, "A BIT CRAMPED,", 24.6, 0], [28.1, 30.08, "YOU'RE GONNA BE FORCED", 28.1, "TO OPEN THE FACE.", 29.16, 0], [31.94, 33.58, "WITH A MID-OFF SHOT,", 31.94, null, -11.12, 0], [33.67, 35.08, "OR A STRAIGHT SHOT", 33.67, "IN GENERAL,", 34.5, 0], [35.15, 36.54, "YOU WANNA HAVE", 35.15, "THE FULL FACE OF YOUR BAT.", 35.53, 1], [39.2, 41.12, "YOU WANNA GIVE YOURSELF", 39.2, "AS MUCH ROOM", 40.2, 0], [41.32, 42.61, "TO FREE YOUR HANDS", 41.32, "AS YOU CAN.", 42.0, 0], [45.28, 46.1, "SO TRY YOUR BEST", 45.28, null, -9.94, 0], [46.1, 47.96, "NOT TO MOVE", 46.1, "TOO CLOSE TO THE BALL.", 46.6, 1], [50.98, 52.54, "THIS IS WHERE", 50.98, "THE CAMERA COMES HANDY.", 51.44, 0], [52.6, 54.04, "AFTER YOU PLAY YOUR SHOT,", 52.6, null, -8.86, 0], [54.18, 55.88, "WATCH YOUR POSITIONING", 54.18, "WHEN YOU HIT THE BALL.", 55.04, 0], [55.92, 58.03, "IF YOU FEEL LIKE", 55.92, "YOU'RE TOO CLOSE TO IT,", 56.62, 0], [58.28, 60.78, "THAT MEANS YOU GOTTA", 58.28, "GIVE YOURSELF ROOM SOMEHOW.", 59.17, 1], [60.86, 62.25, "THAT'S HOW I KNOW", 60.86, "YOU NAILED THE SHOT.", 61.38, 1]], "segs": [[0.0, 6.333, "v", "hook"], [6.333, 8.333, "f", "title"], [8.333, 12.125, "v", "1"], [12.125, 13.417, "v", "1"], [13.417, 15.583, "v", "1"], [15.583, 18.375, "f", "fzA"], [18.375, 20.542, "v", "1"], [20.542, 23.458, "v", "2"], [23.458, 25.458, "v", "2"], [25.458, 28.042, "f", "fzB"], [28.042, 30.083, "v", "d1"], [30.083, 31.875, "f", "d1h"], [31.875, 35.083, "v", "3"], [35.083, 36.542, "v", "3"], [36.542, 39.125, "f", "fzC"], [39.125, 42.625, "v", "3"], [42.625, 45.208, "f", "fzD"], [45.208, 47.958, "v", "3"], [47.958, 50.958, "f", "d2"], [50.958, 52.542, "v", "4"], [52.542, 55.875, "v", "4"], [55.875, 60.792, "v", "4"], [60.792, 62.25, "v", "out"], [62.25, 66.833, "f", "end"]], "E0": 62.25, "END": 66.83333333333333};
+const B='#1226AA',E=TLD.E0;
+function ln(a,b,c,d,u,col,w,dash){u=Math.max(0,Math.min(1,u));if(u<=0)return;x.save();x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';if(dash)x.setLineDash(dash);x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=8;x.beginPath();x.moveTo(a,b);x.lineTo(a+(c-a)*u,b+(d-b)*u);x.stroke();x.restore()}
+function arr(a,b,c,d,u,col,w){ln(a,b,c,d,u,col,w);if(u>=1){const an=Math.atan2(d-b,c-a),h=w*3.4;x.save();x.fillStyle=col;x.beginPath();x.moveTo(c+Math.cos(an)*h*.6,d+Math.sin(an)*h*.6);x.lineTo(c-Math.cos(an-.5)*h,d-Math.sin(an-.5)*h);x.lineTo(c-Math.cos(an+.5)*h,d-Math.sin(an+.5)*h);x.fill();x.restore()}}
+function ring(cx,cy,r,u,col){u=Math.max(0,Math.min(1,u));if(u<=0)return;x.save();x.strokeStyle=col;x.lineWidth=8;x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=8;x.beginPath();x.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*u);x.stroke();x.restore()}
+function spot(cx,cy,r,k){x.save();x.globalAlpha=.62*k;x.fillStyle=N;x.beginPath();x.rect(0,0,1080,1920);x.arc(cx,cy,r,0,Math.PI*2,true);x.fill('evenodd');x.restore()}
+function txt(s,X,Y,f,col,al,a){x.save();x.globalAlpha=a==null?1:a;x.font=f;x.fillStyle=col;x.textAlign=al||'left';x.fillText(s,X,Y);x.restore()}
+function card(n,ti,sub,t,t0){const k=ez((t-t0)/.3);x.save();x.globalAlpha=k;x.fillStyle='rgba(0,29,72,.94)';x.fillRect(56,1330,968,300);x.fillStyle=P;x.fillRect(56,1330,12,300);x.restore();
+ txt(n,96,1560,'900 210px M',P,'left',k);txt(ti,400,1440,'900 62px M',W,'left',k);let y=1512;for(const l of sub){txt(l,400,y,'800 38px M','#C9D4F0','left',ez((t-t0-.25)/.3));y+=52}}
+function head(t){x.save();x.globalAlpha=.95;x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=14;x.drawImage(lg,40,96,150,150);x.restore();tape([["COACH'S CORNER"]],124,t,.3,{sz:44,x:210});tape([['WITH RITTIN RAMAN']],196,t,.5,{sz:36,bg:P,x:210})}
+const SEC=[['01','FAULT'],['02','CAUSE'],['03','FIX'],['04','CHECK']],ACT={'1':0,fzA:0,'2':1,fzB:1,d1:1,d1h:1,'3':2,fzC:2,fzD:2,d2:2,'4':3};
+function track(t,id){if(t<8.33)return;const a=ACT[id];const k=ez((t-8.33)/.4);x.save();x.globalAlpha=k;for(let i=0;i<4;i++){const X=40+i*252,on=i===a,done=a!=null&&i<a||id=='out';x.fillStyle=on?P:'rgba(0,29,72,.86)';x.fillRect(X,290,244,62);x.font='900 26px M';x.fillStyle=on||done?W:'rgba(255,255,255,.5)';x.textBaseline='middle';x.fillText(SEC[i][0],X+16,322);x.font='800 26px M';x.fillText(SEC[i][1],X+62,322);if(done){x.fillStyle=P;x.fillRect(X,346,244,6)}}x.restore()}
+function pitch(t,t0,close){const k=ez((t-t0)/.35);x.save();x.globalAlpha=k;x.fillStyle='rgba(0,29,72,.95)';x.fillRect(70,420,940,1000);x.fillStyle=P;x.fillRect(70,420,940,10);
+ x.fillStyle='#0E7A45';x.fillRect(110,600,860,780);x.fillStyle='#D9C39A';x.fillRect(470,640,150,700);x.strokeStyle=W;x.lineWidth=4;x.beginPath();x.moveTo(440,1230);x.lineTo(650,1230);x.moveTo(440,720);x.lineTo(650,720);x.stroke();
+ x.fillStyle='#F2C230';for(const dx of[-16,0,16])x.fillRect(541+dx,1262,8,26);x.restore();
+ txt(close?'TOO CLOSE TO THE BALL':'GIVE YOURSELF ROOM',110,520,'900 60px M',W,'left',k);txt(close?'Cramped, so the face opens':'Hands free, full face to mid-off',110,574,'800 34px M','#C9D4F0','left',k);
+ const u=(a)=>(t-t0-a)/.45,bx=575,by=1130,mx=700,my=690;
+ // mid-off marker
+ x.save();x.globalAlpha=ez(u(.2));x.strokeStyle=W;x.lineWidth=5;x.setLineDash([10,10]);x.beginPath();x.arc(mx,my,34,0,7);x.stroke();x.restore();txt('MID-OFF',mx+50,my+12,'900 32px M',W,'left',ez(u(.2)));
+ // batter + bat
+ const px=close?bx-58:bx-150;x.save();x.globalAlpha=ez(u(.5));x.fillStyle=B;x.strokeStyle=W;x.lineWidth=5;x.beginPath();x.arc(px,by+6,34,0,7);x.fill();x.stroke();x.restore();
+ if(close)ln(px+30,by-6,bx+4,by-46,u(.7),'#F1E3C0',14);else ln(px+36,by-2,bx+14,by-2,u(.7),'#F1E3C0',14);
+ x.save();x.globalAlpha=ez(u(.6));x.fillStyle='#fff';x.beginPath();x.arc(bx,by-22,11,0,7);x.fill();x.restore();
+ if(close){ln(bx,by-30,mx,my,u(.9),'rgba(255,255,255,.45)',5,[10,12]);arr(bx+8,by-34,920,900,u(1.2),P,12);txt('FACE OPENS',690,1150,'900 34px M',W,'left',ez(u(1.6)));txt('BALL GOES SQUARE',690,1192,'800 28px M',W,'left',ez(u(1.6)))}
+ else{arr(bx+4,by-34,mx-12,my+34,u(1.0),W,12);txt('FULL FACE',670,930,'900 34px M',W,'left',ez(u(1.5)));txt('STRAIGHT TO MID-OFF',670,970,'800 26px M',W,'left',ez(u(1.5)))}
+ txt('BATTER',px,by-48,'800 26px M',W,'center',ez(u(.5)));
+ if(!close){ln(px+40,by+44,bx-6,by+44,u(1.3),P,5);txt('ROOM',(px+bx)/2+16,by+84,'900 28px M',W,'center',ez(u(1.5)))}}
+window.setT=t=>{x.clearRect(0,0,1080,1920);x.globalAlpha=1;x.textBaseline='alphabetic';
+ let sg=TLD.segs[TLD.segs.length-1];for(const q of TLD.segs)if(t>=q[0]&&t<q[1]){sg=q;break}const id=sg[3],t0=sg[0];
+ if(id=='end'){const k=ez((t-E)/.4);x.save();x.globalAlpha=k;const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'rgba(0,29,72,.96)');g.addColorStop(.6,'rgba(18,38,170,.88)');g.addColorStop(1,'rgba(225,31,143,.80)');x.fillStyle=g;x.fillRect(0,0,1080,1920);x.drawImage(lg,415,150,250,250);x.restore();
+  tape([["COACH'S CORNER"]],450,t,E+.2,{sz:70,c:1});tape([['WITH RITTIN RAMAN']],560,t,E+.35,{sz:42,bg:P,c:1});
+  const R=[['01','FAULT','The face opens at the last minute'],['02','CAUSE','Too close to the ball'],['03','FIX','Room to free your hands. Full face.'],['04','CHECK','Watch your position on camera']];
+  R.forEach((r,i)=>{const a=ez((t-E-.6-i*.28)/.3),y=780+i*150;txt(r[0],110,y+52,'900 84px M',P,'left',a);txt(r[1],250,y+8,'900 40px M',W,'left',a);txt(r[2],250,y+58,'800 34px M','#D6DEF5','left',a)});
+  txt('rramelbourne.com',540,1500,'800 54px M',W,'center',ez((t-E-1.9)/.3));return}
+ if(id=='title'){const k=ez((t-t0)/.3);x.save();x.globalAlpha=.72*k;x.fillStyle=N;x.fillRect(0,0,1080,1920);x.restore();head(t);
+  txt('BATTING',90,790,'800 40px M',P,'left',k);tape([['THE STRAIGHT DRIVE']],830,t,t0+.15,{sz:92,x:80});tape([['WHY THE FACE OPENS,']],980,t,t0+.4,{sz:62,bg:P,x:80});tape([['AND HOW TO FIX IT.']],1076,t,t0+.55,{sz:62,bg:P,x:80});return}
+ const u=a=>(t-t0-a)/.4,k=ez((t-t0)/.3);
+ if(id=='fzA'){spot(560,852,430,k);ln(690,522,430,1172,u(.3),W,8);arr(455,1132,330,1262,u(.8),P,12);tape([['FACE OPENS']],1150,t,t0+1.1,{sz:46,bg:P,x:560});card('01','THE FAULT',['At the last minute,','the face opens.'],t,t0+.2)}
+ if(id=='fzB'){spot(520,900,380,k);ring(600,720,120,u(.3),P);ln(590,710,420,1150,u(.6),W,8);tape([['CRAMPED']],560,t,t0+1.0,{sz:46,bg:P,x:690});card('02','THE CAUSE',['Too close to the ball.','No room for the hands.'],t,t0+.2)}
+ if(id=='fzC'){spot(560,860,380,k);ln(640,628,520,1108,u(.3),W,8);ln(580,612,460,1092,u(.5),W,8);ln(580,612,640,628,u(.8),W,8);ln(460,1092,520,1108,u(.8),W,8);tape([['FULL FACE']],560,t,t0+1.0,{sz:46,bg:P,x:700});card('03','THE FIX',['Show the full face','of the bat.'],t,t0+.2)}
+ if(id=='fzD'){spot(600,560,430,k);ring(690,340,130,u(.3),P);ln(690,330,520,750,u(.6),W,8);tape([['HANDS FREE']],760,t,t0+1.0,{sz:46,bg:P,x:120});card('03','THE FIX',['Give yourself room','to free your hands.'],t,t0+.2)}
+ if(id=='d1'||id=='d1h')pitch(t,28.042,true);
+ if(id=='d2')pitch(t,t0,false);
+ head(t);if(id!='fzD')track(t,id);
+ if(id=='4'&&t<t0+2.4&&t0<52)tape([['04 · CHECK IT ON CAMERA']],1300,t,t0+.2,{sz:44,bg:P,x:56});
+ for(const c of TLD.caps)if(t>=c[0]&&t<c[1]){const y=c[4]?1470:1518;tape([[c[2]]],y,t,c[3],{sz:60,c:1});if(c[4])tape([[c[4]]],y+90,t,c[5],{sz:60,c:1,bg:c[6]?P:N})}
+}</script>
