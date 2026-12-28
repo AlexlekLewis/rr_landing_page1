@@ -169,6 +169,8 @@ export const NEWS_STORIES = [
         // Andy approved for both sites, 9 Dec 2026 ("YES"). Video: Andy's approved v2g "Pathways" cut
         // (Video Studio). Never describe a relationship between the Academy and the Paarl Royals:
         // Mitch was scouted from the Academy and given an opportunity.
+        // Updated wording and Total Aluminium thank-you approved by Andy, 29 Dec 2026. Squad, coach, captain and
+        // fixtures checked that day on sa20.co.za and paarlroyals.com.
         slug: 'mitch-clark-paarl-royals-sa20-training-partner',
         sites: ['rra-melbourne'],
         brand: 'Royals Academy',
@@ -199,6 +201,7 @@ export const NEWS_STORIES = [
             'Mitch was selected from a number of players put forward in the Academy’s scouting report, provided to Sid Lahiri and the Rajasthan Royals by Head Coach Alex Lewis and our coaching team following the 2026 Elite Program, which ran from April to July.',
             '“We wish Mitch all the best for this incredible opportunity to train with one of the leading franchises on the global T20 cricket stage,” Academy Director Andy Crook said. “The pathways on the global T20 scene have opened up, and we look forward to providing more opportunities to our players in the near future.”',
             'Mitch plays his club cricket with Greenvale and has come through the Academy’s programs and the Power League.',
+            'Thank you to Total Aluminium for supporting Mitch’s trip.',
         ),
     },
     {
