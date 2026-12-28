@@ -13,6 +13,7 @@
 //   type          'article' (or 'video' with youtubeId)
 //   publishedAt   YYYY-MM-DD; stories show newest first
 //   title         the headline, ideally under ~80 characters
+//   subtitle      optional second headline, shown under the title on the story page
 //   excerpt       one or two sentences for the card; must make sense on its own
 //   heroImage     a LANDSCAPE photo in public/assets/news/ (cards and share previews are 16:9)
 //   body          paragraphs, separated by a blank line ('\n\n')
@@ -168,14 +169,17 @@ export const NEWS_STORIES = [
         // Andy approved for both sites, 9 Dec 2026 ("YES"). Video: Andy's approved v2g "Pathways" cut
         // (Video Studio). Never describe a relationship between the Academy and the Paarl Royals:
         // Mitch was scouted from the Academy and given an opportunity.
+        // Updated wording and Total Aluminium thank-you approved by Andy, 29 Dec 2026. Squad, coach, captain and
+        // fixtures checked that day on sa20.co.za and paarlroyals.com.
         slug: 'mitch-clark-paarl-royals-sa20-training-partner',
         sites: ['rra-melbourne'],
         brand: 'Royals Academy',
         type: 'article',
         publishedAt: '2026-12-09',
-        title: 'Melbourne to Paarl: Mitch Clark selected as an SA20 training partner',
+        title: 'From Melbourne to the Paarl Royals: here’s Mitch’s journey',
+        subtitle: 'Mitch Clark selected as the Academy’s first SA20 training partner',
         excerpt:
-            'Rajasthan Royals Academy Melbourne congratulates fast bowler Mitch Clark, selected as a training partner for the Paarl Royals in the SA20.',
+            'Fast bowler Mitch Clark is the Academy’s first SA20 training partner. He’ll be in amongst David Miller’s Paarl Royals as they prepare for their first two games.',
         heroImage: `${IMG}/mitch-clark-paarl-hero.jpg`,
         heroAlt: 'Melbourne to Paarl: Mitch Clark, SA20 training partner',
         video: {
@@ -190,11 +194,14 @@ export const NEWS_STORIES = [
             { src: `${IMG}/mitch-clark-academy-43.jpg`, alt: 'Mitch Clark at Academy training' },
         ],
         body: paragraphs(
-            'Rajasthan Royals Academy Melbourne would like to congratulate Mitch Clark on being selected as a training partner for the Paarl Royals in the SA20.',
+            'Rajasthan Royals Academy Melbourne would like to congratulate Mitch Clark on being selected as a training partner for the Paarl Royals in the SA20. He is the first Academy player to be given the opportunity.',
+            'The strong, robust fast bowler heads to South Africa in January. He’ll be in amongst the team, supporting their preparation for the first two games of the season: Joburg Super Kings in Paarl on Monday 18 January, and MI Cape Town in Cape Town on Friday 22 January.',
+            'The Paarl Royals are coached by Trevor Penney and captained by David Miller, who has led the side since the first SA20 season. England’s Joe Root is back as their Wildcard signing.',
+            'Mitch will be amongst a squad that also includes Ottneil Baartman, JJ Basson, Bjorn Fortuin, Rubin Hermann, Dan Lawrence, Keagan Lion-Cachet, Nqobani Mokoena, Gudakesh Motie, Azmatullah Omarzai, Delano Potgieter, Lhuan-dre Pretorius, Sikandar Raza, Thomas Rew, Asa Tribe, Mujeeb Ur Rahman, Kyle Verreynne and Hardus Viljoen.',
             'Mitch was selected from a number of players put forward in the Academy’s scouting report, provided to Sid Lahiri and the Rajasthan Royals by Head Coach Alex Lewis and our coaching team following the 2026 Elite Program, which ran from April to July.',
-            'A strong, robust fast bowler, Mitch heads to South Africa to join the team in the middle of January, and will be in and around the squad through the build-up to the SA20 and the first part of the season.',
             '“We wish Mitch all the best for this incredible opportunity to train with one of the leading franchises on the global T20 cricket stage,” Academy Director Andy Crook said. “The pathways on the global T20 scene have opened up, and we look forward to providing more opportunities to our players in the near future.”',
             'Mitch plays his club cricket with Greenvale and has come through the Academy’s programs and the Power League.',
+            'Thank you to Total Aluminium for supporting Mitch’s trip.',
         ),
     },
     {
