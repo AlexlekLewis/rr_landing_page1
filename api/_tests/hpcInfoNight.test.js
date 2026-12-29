@@ -73,7 +73,7 @@ describe('emails', () => {
     });
     it('follow-up for someone who came: booking link and the Early Bird while it lasts', () => {
         const before = buildFollowupEmail({ reg: { ...REG, attended: true }, session: S17, now: new Date('2026-12-16T12:00:00Z') });
-        expect(before.subject).toBe('Thanks for coming: HPC Camp Info Night');
+        expect(before.subject).toBe('Thanks for joining us: HPC Camp Info Night');
         expect(before.html).toContain('utm_source=infonight&amp;utm_medium=email&amp;utm_campaign=hpc-camp-2027&amp;utm_content=followup');
         expect(before.text).toContain('Early Bird prices end');
         const after = buildFollowupEmail({ reg: { ...REG, attended: true }, session: sessionById('2027-01-13'), now: new Date('2027-01-13T12:00:00Z') });
@@ -81,7 +81,7 @@ describe('emails', () => {
     });
     it('follow-up for someone who missed it: recording, next night, booking link', () => {
         const e = buildFollowupEmail({ reg: { ...REG, attended: false }, session: S17, recordingUrl: 'https://zoom.us/rec/abc', now: new Date('2026-12-16T12:00:00Z') });
-        expect(e.subject).toBe('Sorry we missed you: HPC Camp Info Night');
+        expect(e.subject).toBe('Sorry I missed you: HPC Camp Info Night');
         expect(e.text).toContain('https://zoom.us/rec/abc');
         expect(e.text).toContain(nextSessionUrl(sessionById('2026-12-29')));
         expect(e.text).toContain('utm_content=followup');
@@ -92,7 +92,7 @@ describe('emails', () => {
         const e = buildFollowupEmail({ reg: { ...REG, attended: null }, session: S17, now: new Date('2026-12-16T12:00:00Z') });
         expect(e.subject).toBe('Thank you: HPC Camp Info Night');
         for (const body of [e.html, e.text]) {
-            expect(body).not.toMatch(/sorry we missed you/i);
+            expect(body).not.toMatch(/missed you/i);
             expect(body).toContain('Thanks for joining us');
         }
         expect(e.text).toContain(nextSessionUrl(sessionById('2026-12-29')));

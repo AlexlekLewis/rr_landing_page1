@@ -4,8 +4,9 @@
 // 15 minutes (vercel.json). Sends, once each (the *_sent_at columns):
 //   the confirmation again if the sign-up's own send failed,
 //   the 24h reminder ("Tomorrow night, 8:15pm"), the 1h reminder ("We start at 8:15pm"),
-//   the follow-up 2h after the session ends ("Thanks for coming" if attended is true,
-//   otherwise "Sorry we missed you" with the recording and the next night).
+//   the follow-up: 15 min after the session ends for people marked as joined ("Thanks for joining
+//   us") or not joined ("Sorry I missed you"); at 10am the next day, in neutral wording, for
+//   anyone whose attendance isn't marked.
 // Timing rules: dueEmail() in src/lib/hpcInfoNight.js. Cancelled rows are never emailed.
 // Auth: Vercel's cron header (Bearer CRON_SECRET), as api/notify-coach-applications.js.
 // Env: CRON_SECRET, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, RESEND_FROM_EMAIL,

@@ -314,8 +314,14 @@ export function buildIcs(session, { uid, joinUrl = null, now = new Date() } = {}
 //   reminder_24h  start − 24h ≤ now < start − 2h, and they signed up more than 24h before start
 //                 (anyone later just got the confirmation with the link)
 //   reminder_1h   start − 75 min ≤ now < start
-//   followup      end + 2h ≤ now < end + 3 days
+//   followup      end + 15 min (attendance marked) or end + 13h (not marked) ≤ now < end + 3 days
 export const H = 3600000;
+// Andy, 29 Dec 2026: the follow-up goes straight after the Info Night, not at 11pm.
+// That is for people marked as joined or not joined. Anyone not marked yet waits until 10am the next
+// day, so there is time to mark them, then gets wording that is right either way.
+export const FOLLOWUP_AFTER_MS = 15 * 60000;
+export const FOLLOWUP_UNKNOWN_AFTER_MS = 13 * 3600000;
+
 export function dueEmail(row, now = new Date()) {
     if (!row || row.cancelled_at) return null;
     const s = sessionById(row.session_id);
@@ -328,7 +334,7 @@ export function dueEmail(row, now = new Date()) {
     if (!row.confirmation_sent_at && t < start && t - created > 10 * 60000) return 'confirmation';
     if (!row.reminder_24h_sent_at && t >= start - 24 * H && t < start - 2 * H && created <= start - 24 * H) return 'reminder_24h';
     if (!row.reminder_1h_sent_at && t >= start - 75 * 60000 && t < start) return 'reminder_1h';
-    if (!row.followup_sent_at && t >= end + 2 * H && t < end + 72 * H) return 'followup';
+    if (!row.followup_sent_at && t >= end + (typeof row.attended === 'boolean' ? FOLLOWUP_AFTER_MS : FOLLOWUP_UNKNOWN_AFTER_MS) && t < end + 72 * H) return 'followup';
     return null;
 }
 
