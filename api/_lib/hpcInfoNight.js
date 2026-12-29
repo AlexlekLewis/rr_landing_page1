@@ -238,12 +238,19 @@ export function buildFollowupEmail({ reg, session, recordingUrl = null, now = ne
         return { subject, html, text };
     }
     const next = nextOpenSession(session.id, now);
-    const subject = `Sorry we missed you: ${TITLE}`;
+    // Nobody marks attendance yet, so `attended` is usually null. Only say "Sorry we missed you"
+    // when someone is marked false; otherwise use wording that is right either way.
+    const missed = reg.attended === false;
+    const heading = missed ? 'Sorry we missed you.' : 'Thanks from all of us.';
+    const opening = missed
+        ? `We’re sorry we missed you at the HPC Camp Info Night on ${fmtSessionLabel(session, ', ')}.`
+        : `Thanks for joining us for the HPC Camp Info Night on ${fmtSessionLabel(session, ', ')}. If you couldn’t make it, ${next ? 'you’re welcome at the next one' : 'reply to this email and we’ll help with your questions'}.`;
+    const subject = missed ? `Sorry we missed you: ${TITLE}` : `Thank you: ${TITLE}`;
     const html = shell({
-        heading: 'Sorry we missed you.',
+        heading,
         body: `
           <p style="margin:0 0 8px;color:#0a0a14;font-size:16px">Hi ${esc(firstName(reg.parent_name))},</p>
-          <p style="${P}">We’re sorry we missed you at the HPC Camp Info Night on ${esc(fmtSessionLabel(session, ', '))}.</p>
+          <p style="${P}">${esc(opening)}</p>
           ${recordingUrl ? `<h2 style="${H2}">Watch the recording</h2>${button(recordingUrl, 'Watch the recording')}` : ''}
           ${next ? `<h2 style="${H2}">Join the next one</h2><p style="${P}">The next info night is <b>${esc(fmtSessionLong(next))}</b>.</p>${button(nextSessionUrl(next), `Save my place: ${fmtSessionLabel(next, ', ')}`)}` : ''}
           <h2 style="${H2}">Ready to book?</h2>
@@ -252,7 +259,7 @@ export function buildFollowupEmail({ reg, session, recordingUrl = null, now = ne
     });
     const text = [
         `Hi ${firstName(reg.parent_name)},`, '',
-        `We’re sorry we missed you at the HPC Camp Info Night on ${fmtSessionLabel(session, ', ')}.`, '',
+        opening, '',
         ...(recordingUrl ? [`Watch the recording: ${recordingUrl}`, ''] : []),
         ...(next ? [`The next info night is ${fmtSessionLong(next)}. Save your place: ${nextSessionUrl(next)}`, ''] : []),
         `Ready to book? ${BOOKING_URL}`,

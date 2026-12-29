@@ -80,13 +80,22 @@ describe('emails', () => {
         expect(after.text).not.toContain('Early Bird');
     });
     it('follow-up for someone who missed it: recording, next night, booking link', () => {
-        const e = buildFollowupEmail({ reg: { ...REG, attended: null }, session: S17, recordingUrl: 'https://zoom.us/rec/abc', now: new Date('2026-12-16T12:00:00Z') });
+        const e = buildFollowupEmail({ reg: { ...REG, attended: false }, session: S17, recordingUrl: 'https://zoom.us/rec/abc', now: new Date('2026-12-16T12:00:00Z') });
         expect(e.subject).toBe('Sorry we missed you: HPC Camp Info Night');
         expect(e.text).toContain('https://zoom.us/rec/abc');
         expect(e.text).toContain(nextSessionUrl(sessionById('2026-12-29')));
         expect(e.text).toContain('utm_content=followup');
         const none = buildFollowupEmail({ reg: { ...REG, attended: false }, session: S17, now: new Date('2026-12-16T12:00:00Z') });
         expect(none.html).not.toContain('Watch the recording');
+    });
+    it('follow-up when attendance was not recorded never says they missed it', () => {
+        const e = buildFollowupEmail({ reg: { ...REG, attended: null }, session: S17, now: new Date('2026-12-16T12:00:00Z') });
+        expect(e.subject).toBe('Thank you: HPC Camp Info Night');
+        for (const body of [e.html, e.text]) {
+            expect(body).not.toMatch(/sorry we missed you/i);
+            expect(body).toContain('Thanks for joining us');
+        }
+        expect(e.text).toContain(nextSessionUrl(sessionById('2026-12-29')));
     });
     it('reads Zoom links from the env only', () => {
         expect(zoomLinkFor('2026-12-16', ENV)).toBe('https://us06web.zoom.us/j/111');
