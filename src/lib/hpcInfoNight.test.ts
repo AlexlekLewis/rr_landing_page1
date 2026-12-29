@@ -133,12 +133,16 @@ describe('dueEmail (cron timing)', () => {
         expect(dueEmail(row({ reminder_24h_sent_at: 'x' }), at(DEC17, -1))).toBe('reminder_1h');
         expect(dueEmail(row({ reminder_24h_sent_at: 'x' }), at(DEC17, 0))).toBeNull();
     });
-    it('sends the follow-up 2 hours after the end, for 3 days', () => {
+    it('sends the follow-up 15 minutes after the end once attendance is marked, else 13 hours after, for 3 days', () => {
         const done = { reminder_24h_sent_at: 'x', reminder_1h_sent_at: 'x' };
         const end = 45 * 60000;
-        expect(dueEmail(row(done), at(DEC17, end + 2 * H - 1))).toBeNull();
-        expect(dueEmail(row(done), at(DEC17, end + 2 * H))).toBe('followup');
-        expect(dueEmail(row({ ...done, followup_sent_at: 'x' }), at(DEC17, end + 3 * H))).toBeNull();
+        for (const attended of [true, false]) {
+            expect(dueEmail(row({ ...done, attended }), at(DEC17, end + H / 4 - 1))).toBeNull();
+            expect(dueEmail(row({ ...done, attended }), at(DEC17, end + H / 4))).toBe('followup');
+        }
+        expect(dueEmail(row({ ...done, attended: null }), at(DEC17, end + 13 * H - 1))).toBeNull();
+        expect(dueEmail(row({ ...done, attended: null }), at(DEC17, end + 13 * H))).toBe('followup');
+        expect(dueEmail(row({ ...done, attended: true, followup_sent_at: 'x' }), at(DEC17, end + 14 * H))).toBeNull();
         expect(dueEmail(row(done), at(DEC17, end + 80 * H))).toBeNull();
     });
     it('retries a confirmation that failed, and never emails a cancelled row', () => {

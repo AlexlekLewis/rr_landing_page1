@@ -213,51 +213,67 @@ export function buildReminderEmail({ kind, reg, session, joinUrl }) {
 export const nextSessionUrl = (s) =>
     `${PAGE_URL}?session=${encodeURIComponent(s.id)}&utm_source=infonight&utm_medium=email&utm_campaign=hpc-camp-2027&utm_content=missed`;
 
+// Follow-ups are in Andy's voice (Andy, 29 Dec 2026).
+const SIGN_HTML = '<p style="margin:0 0 16px;color:#0a0a14;font-size:15px;line-height:1.5"><b>Andy Crook</b><br>Academy Director</p>';
+const SIGN_TEXT = 'Andy Crook\nAcademy Director';
+
 export function buildFollowupEmail({ reg, session, recordingUrl = null, now = new Date() }) {
     const early = isEarlyBird(now);
     // $499 deposit (Andy, 16 Dec 2026): secure the spot and the Early Bird price for $499.
     const earlyLine = 'Secure your spot for as little as $499 and lock in the Early Bird price. Early Bird prices end 11:59pm, 31 December 2026 (Melbourne time). From 1 January 2027 every price goes up $500.';
     if (reg.attended === true) {
-        const subject = `Thanks for coming: ${TITLE}`;
+        const subject = `Thanks for joining us: ${TITLE}`;
         const html = shell({
-            heading: 'Thanks for coming.',
+            heading: 'Thanks for joining us.',
             body: `
           <p style="margin:0 0 8px;color:#0a0a14;font-size:16px">Hi ${esc(firstName(reg.parent_name))},</p>
           <p style="${P}">Thanks for joining us for the HPC Camp Info Night. When you’re ready, you can book online in a few minutes.</p>
           ${button(BOOKING_URL, 'Book a place')}
           ${early ? `<p style="${P}"><b>${esc(earlyLine)}</b></p>` : ''}
-          <p style="${P}">Still have a question? Just reply to this email and Andy or the team will get back to you.</p>`,
+          <h2 style="${H2}">Any more questions?</h2>
+          <p style="${P}">Ask me anything you didn’t get to on the night. Just reply to this email and I’ll get back to you.</p>
+          ${SIGN_HTML}`,
         });
         const text = [
             `Hi ${firstName(reg.parent_name)},`, '',
             'Thanks for joining us for the HPC Camp Info Night. When you’re ready, you can book online in a few minutes:',
             BOOKING_URL, '',
             ...(early ? [earlyLine, ''] : []),
-            'Still have a question? Just reply to this email and Andy or the team will get back to you.',
+            `Any more questions? Ask me anything you didn’t get to on the night. Just reply to this email and I’ll get back to you.`, '',
+            SIGN_TEXT,
         ].join('\n') + textFooter;
         return { subject, html, text };
     }
     const next = nextOpenSession(session.id, now);
-    const subject = `Sorry we missed you: ${TITLE}`;
+    // Nobody marks attendance yet, so `attended` is usually null. Only say "Sorry I missed you"
+    // when someone is marked false; otherwise use wording that is right either way.
+    const missed = reg.attended === false;
+    const heading = missed ? 'Sorry I missed you.' : 'Thanks from all of us.';
+    const opening = missed
+        ? `Sorry I missed you at the HPC Camp Info Night on ${fmtSessionLabel(session, ', ')}.`
+        : `Thanks for joining us for the HPC Camp Info Night on ${fmtSessionLabel(session, ', ')}. If you couldn’t make it, ${next ? 'you’re welcome at the next one' : 'reply to this email and we’ll help with your questions'}.`;
+    const subject = missed ? `Sorry I missed you: ${TITLE}` : `Thank you: ${TITLE}`;
     const html = shell({
-        heading: 'Sorry we missed you.',
+        heading,
         body: `
           <p style="margin:0 0 8px;color:#0a0a14;font-size:16px">Hi ${esc(firstName(reg.parent_name))},</p>
-          <p style="${P}">We’re sorry we missed you at the HPC Camp Info Night on ${esc(fmtSessionLabel(session, ', '))}.</p>
+          <p style="${P}">${esc(opening)}</p>
           ${recordingUrl ? `<h2 style="${H2}">Watch the recording</h2>${button(recordingUrl, 'Watch the recording')}` : ''}
           ${next ? `<h2 style="${H2}">Join the next one</h2><p style="${P}">The next info night is <b>${esc(fmtSessionLong(next))}</b>.</p>${button(nextSessionUrl(next), `Save my place: ${fmtSessionLabel(next, ', ')}`)}` : ''}
           <h2 style="${H2}">Ready to book?</h2>
           <p style="${P}">You can book online in a few minutes: <a href="${esc(BOOKING_URL)}" style="color:#E11F8F;font-weight:600">rramelbourne.com/tours</a>.${early ? ` ${esc(earlyLine)}` : ''}</p>
-          <p style="${P}">Or reply to this email with your questions.</p>`,
+          <p style="${P}">Got a question? Just reply to this email and I’ll get back to you.</p>
+          ${SIGN_HTML}`,
     });
     const text = [
         `Hi ${firstName(reg.parent_name)},`, '',
-        `We’re sorry we missed you at the HPC Camp Info Night on ${fmtSessionLabel(session, ', ')}.`, '',
+        opening, '',
         ...(recordingUrl ? [`Watch the recording: ${recordingUrl}`, ''] : []),
         ...(next ? [`The next info night is ${fmtSessionLong(next)}. Save your place: ${nextSessionUrl(next)}`, ''] : []),
         `Ready to book? ${BOOKING_URL}`,
         ...(early ? [earlyLine] : []), '',
-        'Or reply to this email with your questions.',
+        'Got a question? Just reply to this email and I’ll get back to you.', '',
+        SIGN_TEXT,
     ].join('\n') + textFooter;
     return { subject, html, text };
 }
@@ -335,7 +351,7 @@ export async function runInfoNightCron(sb, { now = new Date(), env = process.env
 }
 
 // For the later Zoom integration: mark who came to a session (by email). Rows not listed are
-// left as they are (null = unknown, which gets the "Sorry we missed you" email).
+// left as they are (null = unknown, which gets wording that is right either way).
 export async function markAttendance(sessionId, emails, { sb = getSupabase(), attended = true } = {}) {
     if (!sessionById(sessionId)) throw new Error(`Unknown info night session: ${sessionId}`);
     const list = [...new Set((emails || []).map((e) => String(e || '').trim().toLowerCase()).filter(Boolean))];
