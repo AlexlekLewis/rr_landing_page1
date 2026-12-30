@@ -8,6 +8,7 @@
 //   sendHpcConfirmation()the confirmation email (Resend)
 // ============================================================
 import { createClient } from '@supabase/supabase-js';
+import { endOfLastPeriod } from './subscriptionEnd.js';
 import {
     PROGRAM, PROGRAM_NAME, TOUR_DATES_LABEL, ROUTE, SUCCESS_ROUTE, TERMS_ROUTE,
     nameKey, money, dueLabel, kitSummary, PLAN_LABELS,
@@ -140,7 +141,7 @@ export function buildStripeSession({ booking, plan, kit, base, attribution = {} 
         };
     }
     // Later payments: a monthly subscription that starts (trial ends) on the first later date
-    // and is ended by the webhook straight after the last one (cancel_at).
+    // and is ended by the webhook when the last one's month finishes (cancel_at).
     const each = later[0].cents;
     return {
         ...params,
@@ -179,13 +180,13 @@ export async function handleHpcCampPaid(sb, stripe, session) {
     const subscriptionId = typeof session.subscription === 'string' ? session.subscription : session.subscription?.id || null;
     const customerId = typeof session.customer === 'string' ? session.customer : session.customer?.id || null;
 
-    // End the instalment subscription the day after its last payment, with no proration.
+    // End the subscription when the last payment's month finishes (see subscriptionEnd.js).
     if (subscriptionId) {
         const sub = await stripe.subscriptions.retrieve(subscriptionId);
         const lastDue = sub.metadata?.last_due;
-        if (lastDue && !sub.cancel_at) {
+        if (lastDue && sub.trial_end && !sub.cancel_at) {
             await stripe.subscriptions.update(subscriptionId, {
-                cancel_at: toUnix(lastDue) + 24 * 60 * 60,
+                cancel_at: endOfLastPeriod(sub),
                 proration_behavior: 'none',
             });
         }
