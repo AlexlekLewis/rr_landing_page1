@@ -53,6 +53,9 @@ export const MEMBER_PREMIUM = 500; // non-members pay this much more, on every o
 // From 1 January 2027. Publicly worded as "at least $500" (Andy, 2 Dec 2026), so it can go higher.
 export const PRICE_RISE = 500;
 export const FLIGHT_PAYMENT = 2500; // a return flight (Andy, 30 Dec 2026): the first payment after the $499, due DUE.flights
+// While true, later payments on 'Pay over time' are held: Stripe drafts them but charges nobody until
+// a person releases each subscription (Resume collection in Stripe) once the camp is confirmed.
+export const HOLD_LATER_PAYMENTS = true;
 export const DEPOSIT = 499; // 'secure your spot for $499' (Andy, 16 Dec 2026)
 
 // Early Bird member prices (dollars). Everything else is derived from these. 'half' is only sold

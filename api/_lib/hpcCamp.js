@@ -10,7 +10,7 @@
 import { createClient } from '@supabase/supabase-js';
 import {
     PROGRAM, PROGRAM_NAME, TOUR_DATES_LABEL, ROUTE, SUCCESS_ROUTE, TERMS_ROUTE,
-    nameKey, money, dueLabel, kitSummary, PLAN_LABELS, PAY_EVERY_WEEKS,
+    nameKey, money, dueLabel, kitSummary, PLAN_LABELS, PAY_EVERY_WEEKS, HOLD_LATER_PAYMENTS,
 } from '../../src/lib/hpcCamp2027.js';
 
 export const TABLE = 'hpc_camp_2027_bookings';
@@ -155,7 +155,7 @@ export function buildStripeSession({ booking, plan, kit, base, attribution = {} 
         subscription_data: {
             trial_end: toUnix(later[0].due),
             description: `${PROGRAM_NAME} · ${booking.player_name} · ${later.map((x) => `${money(x.cents)} on ${dueLabel(x.due)}`).join(', ')}`,
-            metadata: { ...metadata, last_due: later[later.length - 1].due, payments: String(later.length), first_extra_cents: String(later[0].cents - each) },
+            metadata: { ...metadata, last_due: later[later.length - 1].due, payments: String(later.length), first_extra_cents: String(later[0].cents - each), hold: HOLD_LATER_PAYMENTS && plan.id === 'instalments' ? 'yes' : 'no' },
         },
         payment_method_collection: 'always',
         // Later payments come off this card automatically, so no buy-now-pay-later methods here.
@@ -190,6 +190,10 @@ export async function handleHpcCampPaid(sb, stripe, session) {
             await stripe.subscriptions.update(subscriptionId, {
                 cancel_at: toUnix(lastDue) + PAY_EVERY_WEEKS * 7 * 24 * 60 * 60,
                 proration_behavior: 'none',
+                // Held until the camp is confirmed: invoices are drafted, the card isn't charged.
+                // To release: resume collection before the due date. Any invoice already drafted
+                // must also be finalised by hand.
+                ...(sub.metadata.hold === 'yes' ? { pause_collection: { behavior: 'keep_as_draft' } } : {}),
             });
         }
         // The first later payment (flights) can be more or less than the others. The idempotency key
