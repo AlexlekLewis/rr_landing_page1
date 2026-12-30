@@ -8,10 +8,9 @@
 //   sendHpcConfirmation()the confirmation email (Resend)
 // ============================================================
 import { createClient } from '@supabase/supabase-js';
-import { endOfLastPeriod } from './subscriptionEnd.js';
 import {
     PROGRAM, PROGRAM_NAME, TOUR_DATES_LABEL, ROUTE, SUCCESS_ROUTE, TERMS_ROUTE,
-    nameKey, money, dueLabel, kitSummary, PLAN_LABELS,
+    nameKey, money, dueLabel, kitSummary, PLAN_LABELS, PAY_EVERY_WEEKS,
 } from '../../src/lib/hpcCamp2027.js';
 
 export const TABLE = 'hpc_camp_2027_bookings';
@@ -140,21 +139,23 @@ export function buildStripeSession({ booking, plan, kit, base, attribution = {} 
             ],
         };
     }
-    // Later payments: a monthly subscription that starts (trial ends) on the first later date
-    // and is ended by the webhook when the last one's month finishes (cancel_at).
-    const each = later[0].cents;
+    // Later payments: a subscription every PAY_EVERY_WEEKS that starts (trial ends) on the first
+    // later date and is ended by the webhook when the last one's period finishes (cancel_at).
+    // It charges the usual amount; when the first later payment differs (the flights), the webhook
+    // adds the difference, up or down, to that first invoice (first_extra_cents).
+    const each = later[later.length - 1].cents;
     return {
         ...params,
         mode: 'subscription',
         line_items: [
             { quantity: 1, price_data: { currency: 'aud', unit_amount: plan.schedule[0].cents, product_data: { name: `${PROGRAM_NAME}: ${plan.id === 'instalments' ? 'deposit (secures the spot)' : 'first payment'}`, description: `${TOUR_DATES_LABEL} · ${booking.player_name} · ${PLAN_LABELS[plan.id]}` } } },
             ...kitItems,
-            { quantity: 1, price_data: { currency: 'aud', unit_amount: each, recurring: { interval: 'month' }, product_data: { name: `${PROGRAM_NAME}: ${later.length === 1 ? 'balance' : 'instalment'}` } } },
+            { quantity: 1, price_data: { currency: 'aud', unit_amount: each, recurring: { interval: 'week', interval_count: PAY_EVERY_WEEKS }, product_data: { name: `${PROGRAM_NAME}: ${later.length === 1 ? 'balance' : 'instalment'}` } } },
         ],
         subscription_data: {
             trial_end: toUnix(later[0].due),
             description: `${PROGRAM_NAME} · ${booking.player_name} · ${later.map((x) => `${money(x.cents)} on ${dueLabel(x.due)}`).join(', ')}`,
-            metadata: { ...metadata, last_due: later[later.length - 1].due, payments: String(later.length) },
+            metadata: { ...metadata, last_due: later[later.length - 1].due, payments: String(later.length), first_extra_cents: String(later[0].cents - each) },
         },
         payment_method_collection: 'always',
         // Later payments come off this card automatically, so no buy-now-pay-later methods here.
@@ -163,8 +164,8 @@ export function buildStripeSession({ booking, plan, kit, base, attribution = {} 
             submit: {
                 message:
                     `Today you pay ${money(plan.schedule[0].cents)}${kit.length ? ' plus kit' : ''}. Then ` +
-                    `${later.length === 1 ? 'one payment' : `${later.length} payments only`} of ${money(each)}, taken from this card at 9am on ` +
-                    `${later.map((x) => dueLabel(x.due)).join(', ')}. Nothing after that. ` +
+                    `${later.length === 1 ? 'one payment' : `${later.length} payments only`}, taken from this card at 9am: ` +
+                    `${later.map((x) => `${money(x.cents)}${x.for ? ` for ${x.for}` : ''} on ${dueLabel(x.due)}`).join(', ')}. Nothing after that. ` +
                     `By paying you agree to the tour terms (rramelbourne.com${TERMS_ROUTE}); payments are non-refundable except where the law requires.`,
             },
         },
@@ -180,15 +181,29 @@ export async function handleHpcCampPaid(sb, stripe, session) {
     const subscriptionId = typeof session.subscription === 'string' ? session.subscription : session.subscription?.id || null;
     const customerId = typeof session.customer === 'string' ? session.customer : session.customer?.id || null;
 
-    // End the subscription when the last payment's month finishes (see subscriptionEnd.js).
+    // End the subscription exactly when the last payment's period finishes, never earlier
+    // (subscriptionEnd.js explains why).
     if (subscriptionId) {
         const sub = await stripe.subscriptions.retrieve(subscriptionId);
         const lastDue = sub.metadata?.last_due;
-        if (lastDue && sub.trial_end && !sub.cancel_at) {
+        if (lastDue && !sub.cancel_at) {
             await stripe.subscriptions.update(subscriptionId, {
-                cancel_at: endOfLastPeriod(sub),
+                cancel_at: toUnix(lastDue) + PAY_EVERY_WEEKS * 7 * 24 * 60 * 60,
                 proration_behavior: 'none',
             });
+        }
+        // The first later payment (flights) can be more or less than the others. The idempotency key
+        // means a webhook retry, or the success page doing the same job, can't add it twice.
+        const extra = Number(sub.metadata?.first_extra_cents || 0);
+        if (extra !== 0 && !sub.metadata?.first_extra_added) {
+            await stripe.invoiceItems.create({
+                customer: customerId || sub.customer,
+                subscription: subscriptionId,
+                amount: extra,
+                currency: 'aud',
+                description: `${PROGRAM_NAME}: flight payment adjustment`,
+            }, { idempotencyKey: `hpc-first-payment-${subscriptionId}` });
+            await stripe.subscriptions.update(subscriptionId, { metadata: { first_extra_added: '1' } });
         }
     }
 
@@ -256,7 +271,7 @@ export async function sendHpcConfirmation(row) {
     if (!apiKey) return { skipped: true };
     const first = esc(String(row.parent_name || '').split(' ')[0]);
     const schedule = (row.schedule || []).map((s, i) =>
-        `<tr><td style="padding:4px 12px 4px 0">${i === 0 ? 'Paid today' : esc(dueLabel(s.due))}</td><td style="padding:4px 0;text-align:right"><b>${money(s.cents)}</b></td></tr>`).join('');
+        `<tr><td style="padding:4px 12px 4px 0">${i === 0 ? 'Paid today' : esc(dueLabel(s.due)) + (s.for ? ` (${esc(s.for)})` : '')}</td><td style="padding:4px 0;text-align:right"><b>${money(s.cents)}</b></td></tr>`).join('');
     const html = `
 <div style="font-family:Arial,sans-serif;color:#001D48;max-width:560px">
   <h2 style="margin:0 0 12px">You're booked, ${first}!</h2>

@@ -12,7 +12,7 @@ const planLine = (p) => {
     if (!p) return '—';
     const later = p.schedule.slice(1);
     if (!later.length) return `${money(p.totalCents)}, paid in full at booking`;
-    return `${money(p.totalCents)}: ${money(p.schedule[0].cents)} at booking, then ${later.map((s) => `${money(s.cents)} on ${dueLabel(s.due)}`).join(', ')}`;
+    return `${money(p.totalCents)}: ${money(p.schedule[0].cents)} at booking, then ${later.map((s) => `${money(s.cents)}${s.for ? ` for ${s.for}` : ''} on ${dueLabel(s.due)}`).join(', ')}`;
 };
 
 const PriceTable = ({ title, rows }) => (
@@ -58,10 +58,10 @@ const ITTerms = () => {
 
                     <h2 className="text-xl font-black text-rr-dark uppercase tracking-tight mb-4">Terms</h2>
                     <ol className="list-decimal pl-5 space-y-4 leading-relaxed font-medium">
-                        <li><b>Early Bird.</b> Early Bird prices end at 11:59pm on 31 December 2026 (Melbourne time). From 1 January 2027 all tour prices increase by at least $500, and the pay-over-time option is no longer offered. The price shown when you book is the price you pay.</li>
+                        <li><b>Early Bird.</b> Early Bird prices end at 11:59pm on 31 December 2026 (Melbourne time). From 1 January 2027 all tour prices increase by at least $500, and the $499 option is no longer offered. The price shown when you book is the price you pay.</li>
                         <li><b>Member pricing.</b> Member prices are for players who have been in the T20 Elite Program or Power Game Pre-Season, or who are currently paid-up Performance Squads members. Membership is checked against our records using the player’s name exactly as it appears in the player portal (and date of birth where we hold one).</li>
                         <li><b>Price and refunds.</b> The price is fixed at the time of booking. Payments are non-refundable, except where the law requires otherwise.</li>
-                        <li><b>Later payments.</b> If you choose to pay 50% now or pay over time, the remaining payments are taken automatically from the card used at booking, at 9am (Melbourne time) on the dates shown. They must be paid by those dates. If a payment fails, we will contact you to arrange it.</li>
+                        <li><b>Later payments.</b> If you choose to pay in more than one payment, the remaining payments are taken automatically from the card used at booking, at 9am (Melbourne time) on the dates shown. They must be paid by those dates. You can pay the balance sooner: email info@rramelbourne.com. If a payment fails, we will contact you to arrange it.</li>
                         <li><b>What’s included.</b> Return flights, 13 nights’ accommodation at the Rajasthan Royals High Performance Centre, meals, and daily coaching and training at the centre.</li>
                         <li><b>Royals training kit (required, not included).</b> Players must wear Royals training kit every day on tour. We recommend 3 training shirts, 2 training shorts and 1 cap. Kit does not have to be paid for when booking: it can be added to the booking, or paid for later, before the tour. Everyone pays the player price (shirt {money(k.member.shirt)}, shorts {money(k.member.shorts)}, cap {money(k.member.cap)}, pants {money(k.member.pants)}, fleece jacket {money(k.member.jacket)}). Kit added to a booking is paid with the first payment.</li>
                         <li><b>Insurance (compulsory).</b> Every player must hold travel insurance that covers playing cricket.</li>

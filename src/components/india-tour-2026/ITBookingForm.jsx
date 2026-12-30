@@ -366,8 +366,11 @@ const ITBookingForm = ({ onTrack }) => {
                                         {/* $499 deposit (Andy, 16 Dec 2026). */}
                                         {p.id === 'instalments' && !testKey && (
                                             <span className="mt-1 inline-block rounded-full bg-rr-pink text-white text-[10px] font-black uppercase tracking-[0.15em] px-2.5 py-1" data-deposit-tag>
-                                                Secure your spot for {money(p.schedule[0].cents)}{p.tier === 'early' ? ' · keeps the Early Bird price' : ''}
+                                                Secure your spot for {money(p.schedule[0].cents)} · holds the Early Bird price
                                             </span>
+                                        )}
+                                        {p.tier === 'early' && p.id !== 'full' && !testKey && (
+                                            <span className="mt-1 block text-xs font-bold text-rr-pink" data-same-price>Same price as paying in full</span>
                                         )}
                                         {testKey ? (
                                             <span className="block mt-1 text-xl font-black text-rr-dark tabular-nums">{headline(p.totalCents)}</span>
@@ -390,7 +393,7 @@ const ITBookingForm = ({ onTrack }) => {
                                             {!testKey && <b className="text-rr-dark">{isMember ? 'Member: ' : 'New to the Academy: '}</b>}
                                             {later.length === 0
                                                 ? (testKey ? 'One payment today.' : 'One payment today. Prefer to spread it? Choose Zip, Afterpay or Klarna at checkout (subject to their approval).')
-                                                : `${money(p.schedule[0].cents)} today, then ${later.length === 1 ? money(later[0].cents) : `${later.length} payments of ${money(later[0].cents)}`} on ${later.map((x) => dueLabel(x.due).replace(' 2027', '')).join(', ')} 2027, taken automatically.`}
+                                                : `${money(p.schedule[0].cents)} today, then ${later.map((x) => `${money(x.cents)}${x.for ? ` for ${x.for}` : ''} on ${dueLabel(x.due).replace(' 2027', '')}`).join(', ')} 2027, taken automatically.`}
                                         </span>
                                     </button>
                                 );
@@ -503,7 +506,7 @@ const ITBookingForm = ({ onTrack }) => {
                                     : <li className="flex justify-between gap-4 text-white/70"><span>Royals training kit</span><span>Pay later, before the tour</span></li>}
                                 <li className="flex justify-between gap-4 pt-3 mt-1 border-t border-white/15 text-lg font-black"><span>Pay today</span><span className="tabular-nums" data-due-today>{money(plan.schedule[0].cents + kitCents)}</span></li>
                                 {plan.schedule.slice(1).map((s) => (
-                                    <li key={s.due} className="flex justify-between gap-4 text-white/70"><span>{dueLabel(s.due)}</span><span className="tabular-nums">{money(s.cents)}</span></li>
+                                    <li key={s.due} className="flex justify-between gap-4 text-white/70"><span>{dueLabel(s.due)}{s.for ? ` (${s.for})` : ''}</span><span className="tabular-nums">{money(s.cents)}</span></li>
                                 ))}
                             </ul>
                         ) : (

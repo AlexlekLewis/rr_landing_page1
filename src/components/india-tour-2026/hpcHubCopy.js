@@ -69,7 +69,7 @@ function plansAnswer(now) {
         if (p.id === 'full') out.push('Pay in full: one payment when you book.');
         if (p.id === 'half') out.push(`50% now, 50% later: half when you book, the rest on ${dueLabel(later[0].due)}.`);
         if (p.id === 'instalments') {
-            out.push(`Pay over time (Early Bird only): a ${money(DEPOSIT * 100)} deposit when you book, then three equal payments on 5 January, 5 February and 5 March 2027.`);
+            out.push(`Pay over time (Early Bird only): ${money(DEPOSIT * 100)} when you book, then ${later.map((x) => (x.for ? `${money(x.cents)} for ${x.for} on ${dueLabel(x.due)}` : dueLabel(x.due))).join(', ')}. The last two payments are equal. It costs the same as paying in full.`);
         }
     }
     return out;
@@ -152,7 +152,7 @@ export function faq(now = new Date()) {
             q: 'When does the Early Bird end?',
             a: early
                 ? [
-                    'At 11:59pm on 31 December 2026, Melbourne time. From 1 January 2027 every price goes up $500 and “pay over time” is no longer offered.',
+                    'At 11:59pm on 31 December 2026, Melbourne time. From 1 January 2027 every price goes up $500 and the $499 option is no longer offered.',
                     'Bookings close at 11:59pm on 5 March 2027.',
                 ]
                 : ['The Early Bird ended on 31 December 2026. Bookings close at 11:59pm on 5 March 2027, Melbourne time.'],
