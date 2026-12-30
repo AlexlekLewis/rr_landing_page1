@@ -39,24 +39,18 @@ export const TERMS_ROUTE = '/tours/terms';
 // Melbourne is on daylight time (UTC+11) for every date below.
 export const EARLY_BIRD_ENDS = '2026-12-31T12:59:59Z'; // 11:59:59pm 31 Dec 2026, Melbourne
 export const BOOKINGS_CLOSE = '2027-03-05T12:59:59Z'; // 11:59:59pm 5 Mar 2027, Melbourne
-// Payments after the first are taken at 9am Melbourne on these days.
+// Payments after the first are due on these days. We email a payment link; nothing is automatic.
 const at9am = (ymd) => `${ymd}T09:00:00+11:00`;
 export const DUE = {
     flights: at9am('2027-01-22'),
     feb12: at9am('2027-02-12'),
     mar5: at9am('2027-03-05'),
 };
-// Later payments are a Stripe subscription, which can only repeat at an even gap: every 3 weeks.
-// The dates above must stay exactly this far apart.
-export const PAY_EVERY_WEEKS = 3;
 
 export const MEMBER_PREMIUM = 500; // non-members pay this much more, on every option
 // From 1 January 2027. Publicly worded as "at least $500" (Andy, 2 Dec 2026), so it can go higher.
 export const PRICE_RISE = 500;
 export const FLIGHT_PAYMENT = 2500; // a return flight (Andy, 30 Dec 2026): the first payment after the $499, due DUE.flights
-// While true, later payments on 'Pay over time' are held: Stripe drafts them but charges nobody until
-// a person releases each subscription (Resume collection in Stripe) once the camp is confirmed.
-export const HOLD_LATER_PAYMENTS = true;
 export const DEPOSIT = 499; // 'secure your spot for $499' (Andy, 16 Dec 2026)
 
 // Early Bird member prices (dollars). Everything else is derived from these. 'half' is only sold
@@ -90,7 +84,7 @@ const tourPrice = (plan, member, tier) =>
     BASE[plan] + (member ? 0 : MEMBER_PREMIUM) + (tier === 'standard' ? PRICE_RISE : 0);
 
 // The plans a family can choose right now, each with its full payment schedule (cents).
-// schedule[0] is always "today"; later entries carry the ISO time Stripe charges them.
+// schedule[0] is always "today"; later entries carry the ISO time they are due.
 export const plansFor = ({ member, now = new Date() }) => {
     const tier = priceTier(now);
     if (tier === 'closed') return [];

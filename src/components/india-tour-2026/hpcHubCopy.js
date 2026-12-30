@@ -143,7 +143,7 @@ export function faq(now = new Date()) {
                 ? ['Bookings for this camp have closed.']
                 : [
                     ...plansAnswer(now),
-                    'Later payments are taken automatically from the card used to book, at 9am Melbourne time on those dates.',
+                    'We email you a secure payment link before each date. Nothing is taken automatically.',
                 ],
             source: 'src/lib/hpcCamp2027.js plansFor(); ITTerms.jsx (Later payments)',
         },

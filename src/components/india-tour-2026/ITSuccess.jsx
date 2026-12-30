@@ -95,7 +95,7 @@ const ITSuccess = () => {
                                     <div key={s.due} className="flex justify-between gap-4"><dt className="text-rr-charcoal/70 font-medium">{dueLabel(s.due)}</dt><dd className="font-bold text-rr-dark tabular-nums">{money(s.cents)}</dd></div>
                                 ))}
                             </dl>
-                            {later.length > 0 && <p className="mt-4 text-xs text-rr-charcoal/70 font-medium">Later payments are taken automatically from the card you used, at 9am on each date. Nothing after the last one.</p>}
+                            {later.length > 0 && <p className="mt-4 text-xs text-rr-charcoal/70 font-medium">We’ll email you a secure payment link before each date. Nothing is taken automatically.</p>}
                         </div>
                     )}
 

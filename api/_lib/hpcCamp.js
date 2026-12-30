@@ -10,7 +10,7 @@
 import { createClient } from '@supabase/supabase-js';
 import {
     PROGRAM, PROGRAM_NAME, TOUR_DATES_LABEL, ROUTE, SUCCESS_ROUTE, TERMS_ROUTE,
-    nameKey, money, dueLabel, kitSummary, PLAN_LABELS, PAY_EVERY_WEEKS, HOLD_LATER_PAYMENTS,
+    nameKey, money, dueLabel, kitSummary, PLAN_LABELS,
 } from '../../src/lib/hpcCamp2027.js';
 
 export const TABLE = 'hpc_camp_2027_bookings';
@@ -93,7 +93,6 @@ export async function checkMember(sb, who) {
 }
 
 // ---- Stripe ------------------------------------------------------------------------
-const toUnix = (iso) => Math.floor(new Date(iso).getTime() / 1000);
 
 // `attribution`: ad tags for the Checkout Session's own metadata only (attributionMetadata()
 // in api/_lib/metaCapi.js, plus fbclid), so the webhook's Conversions API Purchase can match
@@ -139,33 +138,23 @@ export function buildStripeSession({ booking, plan, kit, base, attribution = {} 
             ],
         };
     }
-    // Later payments: a subscription every PAY_EVERY_WEEKS that starts (trial ends) on the first
-    // later date and is ended by the webhook when the last one's period finishes (cancel_at).
-    // It charges the usual amount; when the first later payment differs (the flights), the webhook
-    // adds the difference, up or down, to that first invoice (first_extra_cents).
-    const each = later[later.length - 1].cents;
+    // More than one payment: today's is a one-off, exactly like pay in full. Nothing is taken
+    // automatically later: we email a payment link before each date, once the camp is confirmed.
     return {
         ...params,
-        mode: 'subscription',
+        mode: 'payment',
+        customer_creation: 'always',
+        payment_intent_data: { metadata, description: tourName },
+        payment_method_types: ['card', 'link'],
         line_items: [
             { quantity: 1, price_data: { currency: 'aud', unit_amount: plan.schedule[0].cents, product_data: { name: `${PROGRAM_NAME}: ${plan.id === 'instalments' ? 'deposit (secures the spot)' : 'first payment'}`, description: `${TOUR_DATES_LABEL} · ${booking.player_name} · ${PLAN_LABELS[plan.id]}` } } },
             ...kitItems,
-            { quantity: 1, price_data: { currency: 'aud', unit_amount: each, recurring: { interval: 'week', interval_count: PAY_EVERY_WEEKS }, product_data: { name: `${PROGRAM_NAME}: ${later.length === 1 ? 'balance' : 'instalment'}` } } },
         ],
-        subscription_data: {
-            trial_end: toUnix(later[0].due),
-            description: `${PROGRAM_NAME} · ${booking.player_name} · ${later.map((x) => `${money(x.cents)} on ${dueLabel(x.due)}`).join(', ')}`,
-            metadata: { ...metadata, last_due: later[later.length - 1].due, payments: String(later.length), first_extra_cents: String(later[0].cents - each), hold: HOLD_LATER_PAYMENTS && plan.id === 'instalments' ? 'yes' : 'no' },
-        },
-        payment_method_collection: 'always',
-        // Later payments come off this card automatically, so no buy-now-pay-later methods here.
-        payment_method_types: ['card', 'link'],
         custom_text: {
             submit: {
                 message:
-                    `Today you pay ${money(plan.schedule[0].cents)}${kit.length ? ' plus kit' : ''}. Then ` +
-                    `${later.length === 1 ? 'one payment' : `${later.length} payments only`}, taken from this card at 9am: ` +
-                    `${later.map((x) => `${money(x.cents)} on ${dueLabel(x.due)}`).join(', ')}. Nothing after that. ` +
+                    `Today you pay ${money(plan.schedule[0].cents)}${kit.length ? ' plus kit' : ''}. Still to pay: ` +
+                    `${later.map((x) => `${money(x.cents)} by ${dueLabel(x.due)}`).join(', ')}. We’ll email you a secure payment link before each date. ` +
                     `By paying you agree to the tour terms (rramelbourne.com${TERMS_ROUTE}); refunds are as set out in those terms.`,
             },
         },
@@ -180,36 +169,6 @@ export async function handleHpcCampPaid(sb, stripe, session) {
     if (!id) return { ignored: 'no booking id' };
     const subscriptionId = typeof session.subscription === 'string' ? session.subscription : session.subscription?.id || null;
     const customerId = typeof session.customer === 'string' ? session.customer : session.customer?.id || null;
-
-    // End the subscription exactly when the last payment's period finishes, never earlier
-    // (subscriptionEnd.js explains why).
-    if (subscriptionId) {
-        const sub = await stripe.subscriptions.retrieve(subscriptionId);
-        const lastDue = sub.metadata?.last_due;
-        if (lastDue && !sub.cancel_at) {
-            await stripe.subscriptions.update(subscriptionId, {
-                cancel_at: toUnix(lastDue) + PAY_EVERY_WEEKS * 7 * 24 * 60 * 60,
-                proration_behavior: 'none',
-                // Held until the camp is confirmed: invoices are drafted, the card isn't charged.
-                // To release: resume collection before the due date. Any invoice already drafted
-                // must also be finalised by hand.
-                ...(sub.metadata.hold === 'yes' ? { pause_collection: { behavior: 'keep_as_draft' } } : {}),
-            });
-        }
-        // The first later payment (flights) can be more or less than the others. The idempotency key
-        // means a webhook retry, or the success page doing the same job, can't add it twice.
-        const extra = Number(sub.metadata?.first_extra_cents || 0);
-        if (extra !== 0 && !sub.metadata?.first_extra_added) {
-            await stripe.invoiceItems.create({
-                customer: customerId || sub.customer,
-                subscription: subscriptionId,
-                amount: extra,
-                currency: 'aud',
-                description: `${PROGRAM_NAME}: first instalment adjustment`,
-            }, { idempotencyKey: `hpc-first-payment-${subscriptionId}` });
-            await stripe.subscriptions.update(subscriptionId, { metadata: { first_extra_added: '1' } });
-        }
-    }
 
     const { data, error } = await sb
         .from(TABLE)
@@ -282,7 +241,7 @@ export async function sendHpcConfirmation(row) {
   <p><b>${esc(row.player_name)}</b> has a place on the <b>${PROGRAM_NAME}</b>, Nagpur, India, ${TOUR_DATES_LABEL}.</p>
   <p style="margin:18px 0 6px"><b>Your payments (${esc(PLAN_LABELS[row.plan])})</b></p>
   <table style="border-collapse:collapse">${schedule}</table>
-  ${row.schedule?.length > 1 ? '<p style="font-size:13px;color:#555">Later payments are taken automatically from the card you used, at 9am on each date.</p>' : ''}
+  ${row.schedule?.length > 1 ? '<p style="font-size:13px;color:#555">We’ll email you a secure payment link before each date.</p>' : ''}
   <p style="margin:18px 0 6px"><b>Royals training kit</b></p>
   <p style="margin:0">${esc(row.kit_summary || 'Already has the full kit')}${row.kit_cents ? ` (${money(row.kit_cents)}, paid today)` : ''}</p>
   <p style="margin:18px 0 6px"><b>What happens next</b></p>

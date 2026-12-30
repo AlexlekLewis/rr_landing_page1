@@ -394,7 +394,7 @@ const ITBookingForm = ({ onTrack }) => {
                                             {!testKey && <b className="text-rr-dark">{isMember ? 'Member: ' : 'New to the Academy: '}</b>}
                                             {later.length === 0
                                                 ? (testKey ? 'One payment today.' : 'One payment today. Prefer to spread it? Choose Zip, Afterpay or Klarna at checkout (subject to their approval).')
-                                                : `${money(p.schedule[0].cents)} today, then ${later.map((x) => `${money(x.cents)} on ${dueLabel(x.due).replace(' 2027', '')}`).join(', ')} 2027, taken automatically.`}
+                                                : `${money(p.schedule[0].cents)} today, then ${later.map((x) => `${money(x.cents)} on ${dueLabel(x.due).replace(' 2027', '')}`).join(', ')} 2027. We’ll email you a payment link before each date.`}
                                         </span>
                                     </button>
                                 );

@@ -2,7 +2,7 @@
 // would be charged something we have not agreed to.
 import { describe, it, expect } from 'vitest';
 import {
-    plansFor, freeKitLines, freeKitErrors, kitSummary, priceTier, kitLines, kitErrors, kitTotalCents, recommendedKitCents, nameKey, money, headline, PRICE_TABLE, PAY_EVERY_WEEKS,
+    plansFor, freeKitLines, freeKitErrors, kitSummary, priceTier, kitLines, kitErrors, kitTotalCents, recommendedKitCents, nameKey, money, headline, PRICE_TABLE,
 } from './hpcCamp2027.js';
 
 const DEC = new Date('2026-12-10T00:00:00Z');
@@ -74,14 +74,6 @@ describe('payment schedules', () => {
         expect(p(true).schedule.map((s) => s.cents)).toEqual([49900, 250000, 174500, 174500]);
         expect(p(false).schedule.map((s) => s.cents)).toEqual([49900, 250000, 199500, 199500]);
         expect(p(true).schedule.slice(1).map((s) => s.due!.slice(0, 10))).toEqual(['2027-01-22', '2027-02-12', '2027-03-05']);
-    });
-    it('payment dates are exactly the gap Stripe repeats at', () => {
-        for (const now of [DEC, NEW_YEAR]) {
-            for (const p of plansFor({ member: true, now })) {
-                const t = p.schedule.slice(1).map((s) => new Date(s.due!).getTime());
-                t.slice(1).forEach((x, i) => expect(x - t[i]).toBe(PAY_EVERY_WEEKS * 7 * 24 * 60 * 60 * 1000));
-            }
-        }
     });
 });
 
