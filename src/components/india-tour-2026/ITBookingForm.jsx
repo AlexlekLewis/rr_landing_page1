@@ -12,7 +12,7 @@ import {
 } from '../../lib/hpcCamp2027';
 
 // HPC Camp 2027 booking (Andy, 2 Dec 2026: "start selling"). One form, one payment:
-//   player → member check → how to pay (smallest first) → kit (optional) → parent → agreements → summary → Stripe.
+//   how to pay (prices first, smallest first) → player → member check → kit (optional) → parent → agreements → summary → Stripe.
 // The browser only SHOWS prices; api/hpc-camp-book.js decides and charges them (same rules,
 // src/lib/hpcCamp2027.js). Governance boxes per CLAUDE.md; kit per Andy 10 Dec 2026 (optional,
 // player price for everyone, 3 shirts, 2 shorts, 1 cap recommended). No caps on places shown, ever.
@@ -29,8 +29,9 @@ const ageOn = (dob, on) => {
 
 const label = 'block text-xs font-black text-rr-dark uppercase tracking-widest mb-2';
 const helper = 'text-xs text-rr-charcoal/60 font-medium mt-1';
+// 16px text on phones: iPhones zoom the whole page in when a smaller field is tapped.
 const inputCls = (err) =>
-    `w-full bg-slate-50 border ${err ? 'border-red-400' : 'border-slate-200'} rounded-xl px-4 py-3 text-rr-dark font-medium focus:outline-none focus:border-rr-pink focus:ring-2 focus:ring-rr-pink/20 transition-all text-sm placeholder-slate-400`;
+    `w-full bg-slate-50 border ${err ? 'border-red-400' : 'border-slate-200'} rounded-xl px-4 py-3 text-rr-dark font-medium focus:outline-none focus:border-rr-pink focus:ring-2 focus:ring-rr-pink/20 transition-all text-base sm:text-sm placeholder-slate-400`;
 const Err = ({ children }) => (children ? <p role="alert" className="text-red-500 text-xs font-medium mt-1">{children}</p> : null);
 
 const Field = ({ id, title, value, onChange, error, type = 'text', placeholder, optional, hint, autoComplete }) => (
@@ -83,7 +84,8 @@ const STEP_KEYS = {
     parent: ['parent_name', 'email', 'phone'],
     agree: ['accept_terms', 'accept_player_code', 'accept_parent_code', 'accept_social_media', 'accept_tour_terms'],
 };
-const STEP_ORDER = ['player', 'pay', 'kit', 'parent', 'agree'];
+// Prices come first: nobody has to give a player's name and date of birth to see what it costs.
+const STEP_ORDER = ['pay', 'player', 'kit', 'parent', 'agree'];
 
 const Step = ({ id, n, title, summary, open, done, error, onOpen, children }) => (
     <div id={`hpc-step-${id}`} className={`rounded-2xl border-2 transition-colors scroll-mt-24 ${open ? 'border-rr-pink/40 bg-white' : error ? 'border-red-300 bg-red-50/40' : 'border-slate-200 bg-white'}`} data-step={id} data-step-open={open}>
@@ -112,6 +114,7 @@ const ITBookingForm = ({ onTrack }) => {
     // For the daily report: who starts the form, and who presses pay (api/hpc-camp-daily-report.js).
     const started = useRef(false);
     const track = (type, data) => { try { onTrack?.(type, { form: 'hpc-camp-2027', ...data }); } catch { /* never blocks */ } };
+    // A tap or a focused field counts as a start; scrolling past the form does not.
     const onFirstTouch = () => { if (!started.current) { started.current = true; track('form_start'); } };
     const [f, setF] = useState(EMPTY);
     const [kit, setKit] = useState(EMPTY_KIT);
@@ -123,7 +126,7 @@ const ITBookingForm = ({ onTrack }) => {
     const [errors, setErrors] = useState({});
     const [busy, setBusy] = useState(false);
     const [formError, setFormError] = useState('');
-    const [openStep, setOpenStep] = useState('player');
+    const [openStep, setOpenStep] = useState('pay');
     const [doneSteps, setDoneSteps] = useState({});
     const cancelled = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('cancelled') === '1';
     // Private $1 end-to-end test link: /tours?test=<key> (checked by the server).
@@ -204,6 +207,7 @@ const ITBookingForm = ({ onTrack }) => {
         if (after) goTo(after);
         else { setOpenStep(null); setTimeout(() => document.querySelector('[data-summary]')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); }
     };
+    const pendingStep = STEP_ORDER.find((id) => !doneSteps[id]) || null;
     const stepError = (id) => STEP_KEYS[id].some((k) => errors[k]);
     const continueBtn = (id, label = 'Continue') => (
         <button type="button" onClick={() => next(id)} data-step-next={id}
@@ -215,6 +219,11 @@ const ITBookingForm = ({ onTrack }) => {
     const submit = async (ev) => {
         ev.preventDefault();
         setFormError('');
+        // Not every step is finished yet (e.g. Enter pressed in a field): carry on with the next one.
+        if (pendingStep) {
+            if (openStep === pendingStep) next(pendingStep); else goTo(pendingStep);
+            return;
+        }
         const e = validate();
         setErrors(e);
         if (Object.keys(e).length) {
@@ -338,9 +347,62 @@ const ITBookingForm = ({ onTrack }) => {
                     </p>
                 )}
 
-                <form onSubmit={submit} onFocusCapture={onFirstTouch} onPointerDownCapture={onFirstTouch} noValidate className="bg-white rounded-2xl p-3 sm:p-6 md:p-8 space-y-3" data-booking-form>
-                    {/* 1. Player (and member pricing) */}
-                    <Step {...stepProps('player', 1, 'The player')}>
+                <form onSubmit={submit} onFocusCapture={onFirstTouch} onClickCapture={onFirstTouch} noValidate className="bg-white rounded-2xl p-3 sm:p-6 md:p-8 space-y-3" data-booking-form>
+                    {/* 1. How to pay: prices before any personal details */}
+                    <Step {...stepProps('pay', 1, 'How you’ll pay')}>
+                    <div data-error={!!errors.plan}>
+                        <p className="text-sm text-rr-charcoal font-medium mb-4">
+                            {isMember ? <b className="text-rr-pink">Member prices applied ($500 off every option).</b> : <>Prices for players new to the Academy. <b className="text-rr-pink">Academy members pay $500 less</b>: tick Member pricing in the next step.</>} Includes return flights, 13 nights at the centre, meals and coaching.
+                            {tier === 'early' && ' Early Bird prices end 31 December 2026; from 1 January 2027, all prices go up by at least $500.'}
+                        </p>
+                        <div className="space-y-3" role="radiogroup" aria-label="Payment options">
+                            {plans.map((p) => {
+                                const on = planId === p.id;
+                                const later = p.schedule.slice(1);
+                                return (
+                                    <button key={p.id} type="button" role="radio" aria-checked={on} onClick={() => { setPlanId(p.id); setErrors((x) => ({ ...x, plan: undefined })); }} data-plan={p.id}
+                                        className={`w-full text-left rounded-xl border-2 p-5 transition-all ${on ? 'border-rr-pink bg-rr-pink/5' : `${errors.plan ? 'border-red-300' : 'border-slate-200'} bg-slate-50 hover:border-rr-pink/60`}`}>
+                                        <span className="block text-sm font-black text-rr-dark uppercase tracking-wide">{p.label}</span>
+                                        {/* $499 deposit (Andy, 16 Dec 2026). */}
+                                        {p.id === 'instalments' && !testKey && (
+                                            <span className="mt-1 inline-block rounded-full bg-rr-pink text-white text-[10px] font-black uppercase tracking-[0.15em] px-2.5 py-1" data-deposit-tag>
+                                                Secure your spot for {money(p.schedule[0].cents)}{p.tier === 'early' ? ' · keeps the Early Bird price' : ''}
+                                            </span>
+                                        )}
+                                        {testKey ? (
+                                            <span className="block mt-1 text-xl font-black text-rr-dark tabular-nums">{headline(p.totalCents)}</span>
+                                        ) : (
+                                            // Both prices, always (Andy, 2 Dec 2026); the one that applies is highlighted.
+                                            <span className="mt-2.5 grid grid-cols-2 gap-2">
+                                                {[[false, 'New to the Academy'], [true, 'Academy member']].map(([m, lab]) => {
+                                                    const pp = (m ? memberPlans : standardPlans).find((x) => x.id === p.id);
+                                                    const applies = m === isMember;
+                                                    return (
+                                                        <span key={lab} className={`rounded-lg px-3 py-2 border ${applies ? (m ? 'bg-rr-pink text-white border-rr-pink' : 'bg-rr-dark text-white border-rr-dark') : (m ? 'bg-rr-pink/10 text-rr-pink border-rr-pink/20' : 'bg-white text-rr-dark border-slate-200')}`}>
+                                                            <span className="block text-[10px] font-black uppercase tracking-widest opacity-80">{lab}</span>
+                                                            <span className="block text-lg font-black tabular-nums leading-tight">{pp ? headline(pp.totalCents) : '—'}</span>
+                                                        </span>
+                                                    );
+                                                })}
+                                            </span>
+                                        )}
+                                        <span className="block text-xs text-rr-charcoal/75 font-medium mt-2 leading-relaxed">
+                                            {!testKey && <b className="text-rr-dark">{isMember ? 'Member: ' : 'New to the Academy: '}</b>}
+                                            {later.length === 0
+                                                ? (testKey ? 'One payment today.' : 'One payment today. Prefer to spread it? Choose Zip, Afterpay or Klarna at checkout (subject to their approval).')
+                                                : `${money(p.schedule[0].cents)} today, then ${later.length === 1 ? money(later[0].cents) : `${later.length} payments of ${money(later[0].cents)}`} on ${later.map((x) => dueLabel(x.due).replace(' 2027', '')).join(', ')} 2027, taken automatically.`}
+                                        </span>
+                                    </button>
+                                );
+                            })}
+                        </div>
+                        <Err>{errors.plan}</Err>
+                    </div>
+                    {continueBtn('pay')}
+                    </Step>
+
+                    {/* 2. Player (and member pricing) */}
+                    <Step {...stepProps('player', 2, 'The player')}>
                         <div className="space-y-4">
                             <Field id="hpc-player" title="Player’s full name" value={f.player_name} onChange={set('player_name')} error={errors.player_name} placeholder="First and last name" autoComplete="off" hint="Spelt exactly as in the player portal, so we can check member pricing." />
                             <div data-error={!!errors.player_dob}>
@@ -388,59 +450,6 @@ const ITBookingForm = ({ onTrack }) => {
                         )}
                     </div>
                     {continueBtn('player')}
-                    </Step>
-
-                    {/* 2. How to pay */}
-                    <Step {...stepProps('pay', 2, 'How you’ll pay')}>
-                    <div data-error={!!errors.plan}>
-                        <p className="text-sm text-rr-charcoal font-medium mb-4">
-                            {isMember ? <b className="text-rr-pink">Member prices applied ($500 off every option).</b> : <>Prices for players new to the Academy. <b className="text-rr-pink">Academy members pay $500 less</b>: tick Member pricing above.</>} Includes return flights, 13 nights at the centre, meals and coaching.
-                            {tier === 'early' && ' Early Bird prices end 31 December 2026; from 1 January 2027, all prices go up by at least $500.'}
-                        </p>
-                        <div className="space-y-3" role="radiogroup" aria-label="Payment options">
-                            {plans.map((p) => {
-                                const on = planId === p.id;
-                                const later = p.schedule.slice(1);
-                                return (
-                                    <button key={p.id} type="button" role="radio" aria-checked={on} onClick={() => { setPlanId(p.id); setErrors((x) => ({ ...x, plan: undefined })); }} data-plan={p.id}
-                                        className={`w-full text-left rounded-xl border-2 p-5 transition-all ${on ? 'border-rr-pink bg-rr-pink/5' : `${errors.plan ? 'border-red-300' : 'border-slate-200'} bg-slate-50 hover:border-rr-pink/60`}`}>
-                                        <span className="block text-sm font-black text-rr-dark uppercase tracking-wide">{p.label}</span>
-                                        {/* $499 deposit (Andy, 16 Dec 2026). */}
-                                        {p.id === 'instalments' && !testKey && (
-                                            <span className="mt-1 inline-block rounded-full bg-rr-pink text-white text-[10px] font-black uppercase tracking-[0.15em] px-2.5 py-1" data-deposit-tag>
-                                                Secure your spot for {money(p.schedule[0].cents)}{p.tier === 'early' ? ' · keeps the Early Bird price' : ''}
-                                            </span>
-                                        )}
-                                        {testKey ? (
-                                            <span className="block mt-1 text-xl font-black text-rr-dark tabular-nums">{headline(p.totalCents)}</span>
-                                        ) : (
-                                            // Both prices, always (Andy, 2 Dec 2026); the one that applies is highlighted.
-                                            <span className="mt-2.5 grid grid-cols-2 gap-2">
-                                                {[[false, 'New to the Academy'], [true, 'Academy member']].map(([m, lab]) => {
-                                                    const pp = (m ? memberPlans : standardPlans).find((x) => x.id === p.id);
-                                                    const applies = m === isMember;
-                                                    return (
-                                                        <span key={lab} className={`rounded-lg px-3 py-2 border ${applies ? (m ? 'bg-rr-pink text-white border-rr-pink' : 'bg-rr-dark text-white border-rr-dark') : (m ? 'bg-rr-pink/10 text-rr-pink border-rr-pink/20' : 'bg-white text-rr-dark border-slate-200')}`}>
-                                                            <span className="block text-[10px] font-black uppercase tracking-widest opacity-80">{lab}</span>
-                                                            <span className="block text-lg font-black tabular-nums leading-tight">{pp ? headline(pp.totalCents) : '—'}</span>
-                                                        </span>
-                                                    );
-                                                })}
-                                            </span>
-                                        )}
-                                        <span className="block text-xs text-rr-charcoal/75 font-medium mt-2 leading-relaxed">
-                                            {!testKey && <b className="text-rr-dark">{isMember ? 'Member: ' : 'New to the Academy: '}</b>}
-                                            {later.length === 0
-                                                ? (testKey ? 'One payment today.' : 'One payment today. Prefer to spread it? Choose Zip, Afterpay or Klarna at checkout (subject to their approval).')
-                                                : `${money(p.schedule[0].cents)} today, then ${later.length === 1 ? money(later[0].cents) : `${later.length} payments of ${money(later[0].cents)}`} on ${later.map((x) => dueLabel(x.due).replace(' 2027', '')).join(', ')} 2027, taken automatically.`}
-                                        </span>
-                                    </button>
-                                );
-                            })}
-                        </div>
-                        <Err>{errors.plan}</Err>
-                    </div>
-                    {continueBtn('pay')}
                     </Step>
 
                     {/* 3. Kit: a proper kit order (Andy, 2 Dec 2026), folded until they get there */}
@@ -501,11 +510,16 @@ const ITBookingForm = ({ onTrack }) => {
                             <p className="text-sm text-white/70 font-medium">Choose how you’d like to pay to see your total.</p>
                         )}
                         {formError && <p role="alert" className="mt-5 rounded-xl bg-red-500/15 border border-red-400/40 text-red-100 text-sm font-medium px-4 py-3">{formError}</p>}
-                        <button type="submit" disabled={busy} data-cta="hpc-book-pay"
-                            className="mt-6 w-full inline-flex items-center justify-center gap-2.5 bg-rr-pink hover:bg-rr-light-pink text-white font-black uppercase tracking-wider text-sm sm:text-base px-6 py-4 rounded-full transition-all disabled:opacity-60 whitespace-nowrap">
-                            {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <Lock className="w-4 h-4" />}
-                            {busy ? 'Opening payment…' : 'Continue to payment'}
-                        </button>
+                        {/* The pay button appears once every step is done, so nobody presses it on an empty form. */}
+                        {pendingStep ? (
+                            <p className="mt-5 text-sm text-white/70 font-medium" data-pay-pending>Complete the steps above, then pay here.</p>
+                        ) : (
+                            <button type="submit" disabled={busy} data-cta="hpc-book-pay"
+                                className="mt-6 w-full inline-flex items-center justify-center gap-2.5 bg-rr-pink hover:bg-rr-light-pink text-white font-black uppercase tracking-wider text-sm sm:text-base px-6 py-4 rounded-full transition-all disabled:opacity-60 whitespace-nowrap">
+                                {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <Lock className="w-4 h-4" />}
+                                {busy ? 'Opening payment…' : 'Continue to payment'}
+                            </button>
+                        )}
                         <p className="mt-3 text-center text-xs text-white/55 font-medium">Payments by Stripe. Tour operated by Whitewall Sport Tours.</p>
                     </div>
                 </form>
