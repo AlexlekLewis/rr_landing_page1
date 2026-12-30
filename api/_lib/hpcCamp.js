@@ -8,6 +8,7 @@
 //   sendHpcConfirmation()the confirmation email (Resend)
 // ============================================================
 import { createClient } from '@supabase/supabase-js';
+import { FROM, firstName, thankYouHtml, thankYouText } from './thankYou.js';
 import {
     PROGRAM, PROGRAM_NAME, TOUR_DATES_LABEL, ROUTE, SUCCESS_ROUTE, TERMS_ROUTE,
     nameKey, money, dueLabel, kitSummary, PLAN_LABELS,
@@ -248,43 +249,47 @@ export async function recordHpcInvoice(sb, invoice, eventType) {
 }
 
 // ---- Confirmation email ---------------------------------------------------------------
-const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export function hpcEmail(row) {
+    const content = {
+        eyebrow: PROGRAM_NAME,
+        heading: "Thank you. You're booked!",
+        name: firstName(row.parent_name),
+        intro: [`Thank you for booking. ${row.player_name} is now registered for the ${PROGRAM_NAME} in Nagpur, India, ${TOUR_DATES_LABEL}, and we have your details saved.`],
+        rows: [
+            ['Player', row.player_name],
+            ['Payment plan', PLAN_LABELS[row.plan]],
+            ...(row.schedule || []).map((s, i) => [i === 0 ? 'Paid today' : dueLabel(s.due), money(s.cents)]),
+            ['Royals training kit', `${row.kit_summary || 'Already has the full kit'}${row.kit_cents ? ` (${money(row.kit_cents)}, paid today)` : ''}`],
+        ],
+        next: [
+            ...(row.plan === 'instalments' ? ['Andy will give you a call to welcome you and talk you through the payments.'] : []),
+            "We'll be in touch about passports, visas and travel details.",
+            'Arrange travel insurance that covers cricket (compulsory).',
+            'Kit is handed out before the tour.',
+            ...(row.schedule?.length > 1 ? ['Later payments are taken automatically from the card you used, at 9am on each date.'] : []),
+        ],
+        closing: 'We look forward to travelling with you.',
+        smallPrint: `Tour terms: https://rramelbourne.com${TERMS_ROUTE}. Tour operated by Whitewall Sport Tours.`,
+    };
+    return {
+        subject: `${/^TEST/.test(row.notes || '') ? 'TEST $1 · ' : ''}Thank you: ${row.player_name} is booked on the ${PROGRAM_NAME}`,
+        html: thankYouHtml(content), text: thankYouText(content),
+    };
+}
 
 export async function sendHpcConfirmation(row) {
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) return { skipped: true };
-    const first = esc(String(row.parent_name || '').split(' ')[0]);
-    const schedule = (row.schedule || []).map((s, i) =>
-        `<tr><td style="padding:4px 12px 4px 0">${i === 0 ? 'Paid today' : esc(dueLabel(s.due))}</td><td style="padding:4px 0;text-align:right"><b>${money(s.cents)}</b></td></tr>`).join('');
-    const html = `
-<div style="font-family:Arial,sans-serif;color:#001D48;max-width:560px">
-  <h2 style="margin:0 0 12px">You're booked, ${first}!</h2>
-  <p><b>${esc(row.player_name)}</b> has a place on the <b>${PROGRAM_NAME}</b>, Nagpur, India, ${TOUR_DATES_LABEL}.</p>
-  <p style="margin:18px 0 6px"><b>Your payments (${esc(PLAN_LABELS[row.plan])})</b></p>
-  <table style="border-collapse:collapse">${schedule}</table>
-  ${row.schedule?.length > 1 ? '<p style="font-size:13px;color:#555">Later payments are taken automatically from the card you used, at 9am on each date.</p>' : ''}
-  <p style="margin:18px 0 6px"><b>Royals training kit</b></p>
-  <p style="margin:0">${esc(row.kit_summary || 'Already has the full kit')}${row.kit_cents ? ` (${money(row.kit_cents)}, paid today)` : ''}</p>
-  <p style="margin:18px 0 6px"><b>What happens next</b></p>
-  <ul style="padding-left:18px;margin:0">
-    ${row.plan === 'instalments' ? "<li>Andy will give you a call to welcome you and talk you through the payments.</li>" : ''}
-    <li>We'll be in touch about passports, visas and travel details.</li>
-    <li>Arrange travel insurance that covers cricket (compulsory).</li>
-    <li>Kit is handed out before the tour.</li>
-  </ul>
-  <p style="margin-top:18px">Questions? Text us on 0421 261 825 or email <a href="mailto:info@rramelbourne.com">info@rramelbourne.com</a>.</p>
-  <p style="font-size:12px;color:#777">Tour terms: https://rramelbourne.com${TERMS_ROUTE}. Tour operated by Whitewall Sport Tours.</p>
-</div>`;
+    const { subject, html, text } = hpcEmail(row);
     const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            from: process.env.RESEND_FROM_EMAIL || 'Royals Melbourne Academy <onboarding@resend.dev>',
+            from: FROM,
             to: [row.email],
             bcc: process.env.RESEND_BCC ? [process.env.RESEND_BCC] : undefined,
             reply_to: 'info@rramelbourne.com',
-            subject: `${/^TEST/.test(row.notes || '') ? 'TEST $1 · ' : ''}Booked: ${row.player_name}, ${PROGRAM_NAME}`,
-            html,
+            subject, html, text,
         }),
     });
     if (!res.ok) throw new Error(`Resend ${res.status}`);

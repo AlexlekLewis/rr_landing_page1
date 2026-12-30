@@ -25,6 +25,7 @@ import { unpackApplication, buildPaidRow } from './_lib/pgpCheckout.js';
 import { sendPgpConfirmation } from './_lib/pgpEmail.js';
 import { isJrT3Session, classifyJrT3, completeJrT3Registration } from './_lib/jrTerm3.js';
 import { sendMetaPurchase } from './_lib/metaCapi.js';
+import { purchaseThankYou } from './_lib/thankYou.js';
 import { handlePrivateCoachingPaid } from './_lib/privateCoachingPayment.js';
 import { isHpcSession, handleHpcCampPaid, isHpcInvoice, recordHpcInvoice } from './_lib/hpcCamp.js';
 import { isEliteSession, handleElitePaid, isEliteInvoice, recordEliteInvoice } from './_lib/eliteProgram.js';
@@ -375,12 +376,31 @@ export default async function handler(req, res) {
   // and times out in 3s. Awaited only after fileSession has answered Stripe, so
   // Vercel doesn't freeze the function before the request goes out.
   const metaPurchase = sendMetaPurchase(session, { contentName: metaContentName(session) });
+  // Thank-you email (Andy, 30 Dec 2026: after every purchase). Sent once Stripe has its answer,
+  // only when the payment was filed, and never for payments that send their own email.
+  const outcome = { statusCode: null, payload: null };
+  const watched = {
+    status(code) { outcome.statusCode = code; res.status(code); return watched; },
+    json(body) { outcome.payload = body; return res.json(body); },
+  };
   try {
-    return await fileSession(res, session, stripe);
+    return await fileSession(watched, session, stripe);
   } finally {
-    await metaPurchase;
+    await Promise.all([metaPurchase, thankBuyer(session, outcome)]);
   }
 }
+
+const thankBuyer = async (session, outcome) => {
+  try {
+    const items = (session.line_items?.data || []).map((i) => ({ description: i.description, price_id: i.price?.id }));
+    let program = classifyAsProgram(session, items);
+    // Filed as a program some other way (holiday recovery): use what the filing step decided.
+    if (!program && outcome.payload?.program) program = { program: outcome.payload.program };
+    await purchaseThankYou(getSupabase(), session, program, outcome);
+  } catch (e) {
+    console.error('thank-you step failed (payment is recorded):', e.message);
+  }
+};
 
 // What the payment was for, as Meta's content_name: the program label when the
 // session classifies as a program, else its source tag or first line item.
@@ -502,7 +522,7 @@ async function fileSession(res, session, stripe) {
       if (error) console.error('power_game create-on-payment failed:', error.message);
       else if (data && data.length) await finalisePg(data[0]); // [] = another path already created it
       console.log(`power_game create-on-payment (session=${session.id})`);
-      return res.status(200).json({ received: true, routed_to: 'power_game_applications', id: data?.[0]?.id || null });
+      return res.status(200).json({ received: true, ownEmail: true, routed_to: 'power_game_applications', id: data?.[0]?.id || null });
     }
 
     // Legacy flow — only a MATCHED update counts as PG (a bare UUID may belong to
@@ -526,7 +546,7 @@ async function fileSession(res, session, stripe) {
       } else if (pgRows && pgRows.length) {
         await finalisePg(pgRows[0]);
         console.log(`power_game payment reconciled (id=${pgId}, session=${session.id})`);
-        return res.status(200).json({ received: true, routed_to: 'power_game_applications', id: pgId });
+        return res.status(200).json({ received: true, ownEmail: true, routed_to: 'power_game_applications', id: pgId });
       }
     }
   }
@@ -923,5 +943,5 @@ async function fileSession(res, session, stripe) {
     console.warn('Resend email failed (non-blocking):', e.message);
   }
 
-  return res.status(200).json({ received: true });
+  return res.status(200).json({ received: true, ownEmail: true });
 }
