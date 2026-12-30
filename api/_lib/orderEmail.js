@@ -4,16 +4,12 @@
 // ============================================================
 // Required env vars in Vercel:
 //   RESEND_API_KEY    = re_...
-//   RESEND_FROM_EMAIL = "Royals Melbourne Academy <info@rramelbourne.com>"
-//                       (domain must be verified in Resend; until DNS is verified,
-//                        use "onboarding@resend.dev" and send only to the
-//                        Resend account owner email)
+//   (the sender is FROM in thankYou.js: info@rramelbourne.com)
 //   RESEND_BCC        = info@rramelbourne.com   (optional, BCC ops inbox)
 // ============================================================
 
+import { FROM } from './thankYou.js';
 import { pickupVenue as lookupPickupVenue } from './pickupVenues.js';
-
-const FROM_DEFAULT = 'Royals Melbourne Academy <onboarding@resend.dev>';
 
 const formatAUD = (cents) =>
   new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' })
@@ -76,7 +72,7 @@ export const buildOrderConfirmationEmail = ({
     ? formatAUD(totalCents)
     : formatMoney(total);
 
-  const subject = `Royals Melbourne Academy — Order Confirmation${orderRef ? ` (${orderRef.slice(0, 8)})` : ''}`;
+  const subject = `Thank you for your Royals Academy order${orderRef ? ` (${orderRef.slice(0, 8)})` : ''}`;
 
   const html = `<!DOCTYPE html>
 <html><body style="margin:0;background:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
@@ -85,12 +81,12 @@ export const buildOrderConfirmationEmail = ({
       <table width="100%" style="max-width:560px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.06)">
         <tr><td style="padding:32px;background:linear-gradient(135deg,#E11F8F,#1226AA);text-align:center">
           <img src="https://rramelbourne.com/assets/Logo_White_Transparent.png" alt="Rajasthan Royals Academy Melbourne" width="120" height="120" style="display:inline-block;width:120px;height:auto;margin:0 0 12px" />
-          <p style="margin:0;color:rgba(255,255,255,.85);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase">Royals Melbourne Academy</p>
-          <h1 style="margin:8px 0 0;color:#fff;font-size:28px;font-weight:900;letter-spacing:-0.5px">You're kitted up.</h1>
+          <p style="margin:0;color:rgba(255,255,255,.85);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase">Rajasthan Royals Academy Melbourne</p>
+          <h1 style="margin:8px 0 0;color:#fff;font-size:28px;font-weight:900;letter-spacing:-0.5px">Thank you for your order.</h1>
         </td></tr>
         <tr><td style="padding:32px">
           <p style="margin:0 0 8px;color:#0a0a14;font-size:16px">Hi ${customerName || 'there'},</p>
-          <p style="margin:0 0 24px;color:#555;font-size:15px;line-height:1.6">Thanks for your order. Here's a confirmation of what you bought and how it'll reach you.</p>
+          <p style="margin:0 0 24px;color:#555;font-size:15px;line-height:1.6">Thank you for your order. Your payment has gone through. Here's what you bought and how you'll get it. We look forward to seeing you in your Royals kit.</p>
 
           <h2 style="margin:0 0 12px;color:#0a0a14;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase">Order</h2>
           <table width="100%" style="margin:0 0 24px;font-size:14px">
@@ -115,7 +111,7 @@ export const buildOrderConfirmationEmail = ({
           ${orderRef ? `<p style="margin:24px 0 0;color:#bbb;font-size:11px;font-family:monospace">Order ref: ${orderRef}</p>` : ''}
         </td></tr>
         <tr><td style="padding:24px 32px;background:#0a0a14;text-align:center">
-          <p style="margin:0;color:rgba(255,255,255,.5);font-size:11px">© Royals Melbourne Academy</p>
+          <p style="margin:0;color:rgba(255,255,255,.5);font-size:11px">© Rajasthan Royals Academy Melbourne</p>
         </td></tr>
       </table>
     </td></tr>
@@ -135,7 +131,7 @@ export const sendOrderConfirmation = async ({ to, ...orderData }) => {
     return { skipped: true, reason: 'no_recipient' };
   }
 
-  const from = process.env.RESEND_FROM_EMAIL || FROM_DEFAULT;
+  const from = FROM;
   const bcc = process.env.RESEND_BCC || undefined;
   const { subject, html } = buildOrderConfirmationEmail(orderData);
 

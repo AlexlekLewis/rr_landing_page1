@@ -8,6 +8,7 @@
 //   sendEliteConfirmation()  the confirmation email (Resend)
 // ============================================================
 import { createClient } from '@supabase/supabase-js';
+import { FROM, firstName, thankYouHtml, thankYouText } from './thankYou.js';
 import {
     PROGRAM, PROGRAM_NAME, FULL_NAME, PROGRAM_DATES_LABEL, ROUTE, SUCCESS_ROUTE, PLAN_LABELS, MEMBER_LABEL,
     money, dueLabel, preferenceLine, PREFERENCE_PROMISE,
@@ -206,47 +207,52 @@ export async function recordEliteInvoice(sb, invoice, eventType) {
 }
 
 // ---- Confirmation email ---------------------------------------------------------------
-const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
 export const shirtLine = (row) => {
     if (row.free_kit_summary) return `Free with pay in full: ${row.free_kit_summary}`;
     if (!row.shirt_has) return `Training shirt, size ${row.shirt_size}, ordered with this booking (${money(row.shirt_cents)})`;
     return 'Already has a Royals Academy training shirt';
 };
 
+export function eliteEmail(row) {
+    const player = `${row.player_first_name} ${row.player_last_name}`;
+    const content = {
+        eyebrow: PROGRAM_NAME,
+        heading: "Thank you. You're in!",
+        name: firstName(row.parent_name),
+        intro: [
+            `Thank you for booking. ${player} is now registered for the ${FULL_NAME}, and we have your details saved.`,
+            `The program runs for ${PROGRAM_DATES_LABEL}.`,
+        ],
+        rows: [
+            ['Player', player],
+            ['Preferred sessions', preferenceLine(row)],
+            ['Payment plan', `${row.member_rate ? `${MEMBER_LABEL}, ` : ''}${PLAN_LABELS[row.plan]}`],
+            ...(row.schedule || []).map((s, i) => [i === 0 ? 'Paid today' : dueLabel(s.due), money(s.cents)]),
+            ['Royals training kit', shirtLine(row)],
+        ],
+        next: [
+            `We'll confirm your sessions before the program starts. ${PREFERENCE_PROMISE} Sessions are subject to final availability.`,
+            'Kit is handed out at the first session.',
+            ...(row.schedule?.length > 1 ? ['Later payments are taken automatically from the card you used, at 9am on each date. Nothing after the last one.'] : []),
+        ],
+        closing: 'We look forward to seeing you at training.',
+    };
+    return { subject: `Thank you: ${player} is in the ${PROGRAM_NAME}`, html: thankYouHtml(content), text: thankYouText(content) };
+}
+
 export async function sendEliteConfirmation(row) {
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) return { skipped: true };
-    const first = esc(String(row.parent_name || '').split(' ')[0]);
-    const schedule = (row.schedule || []).map((s, i) =>
-        `<tr><td style="padding:4px 12px 4px 0">${i === 0 ? 'Paid today' : esc(dueLabel(s.due))}</td><td style="padding:4px 0;text-align:right"><b>${money(s.cents)}</b></td></tr>`).join('');
-    const html = `
-<div style="font-family:Arial,sans-serif;color:#001D48;max-width:560px">
-  <h2 style="margin:0 0 12px">You're in, ${first}!</h2>
-  <p><b>${esc(row.player_first_name)} ${esc(row.player_last_name)}</b> has a place in the <b>${FULL_NAME}</b>: ${PROGRAM_DATES_LABEL}.</p>
-  <p>Your preferred sessions: <b>${esc(preferenceLine(row))}</b>. These are preferences, subject to final availability. ${esc(PREFERENCE_PROMISE)}</p>
-  <p style="margin:18px 0 6px"><b>Your payments (${row.member_rate ? `${MEMBER_LABEL}, ` : ''}${esc(PLAN_LABELS[row.plan])})</b></p>
-  <table style="border-collapse:collapse">${schedule}</table>
-  ${row.schedule?.length > 1 ? '<p style="font-size:13px;color:#555">Later payments are taken automatically from the card you used, at 9am on each date. Nothing after the last one.</p>' : ''}
-  <p style="margin:18px 0 6px"><b>Royals training kit</b></p>
-  <p style="margin:0">${esc(shirtLine(row))}</p>
-  <p style="margin:18px 0 6px"><b>What happens next</b></p>
-  <ul style="padding-left:18px;margin:0">
-    <li>We'll confirm your sessions before the program starts.</li>
-    <li>Kit is handed out at the first session.</li>
-  </ul>
-  <p style="margin-top:18px">Questions? Text us on 0421 261 825 or email <a href="mailto:info@rramelbourne.com">info@rramelbourne.com</a>.</p>
-</div>`;
+    const { subject, html, text } = eliteEmail(row);
     const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            from: process.env.RESEND_FROM_EMAIL || 'Royals Melbourne Academy <onboarding@resend.dev>',
+            from: FROM,
             to: [row.email],
             bcc: process.env.RESEND_BCC ? [process.env.RESEND_BCC] : undefined,
             reply_to: 'info@rramelbourne.com',
-            subject: `You're in: ${row.player_first_name} ${row.player_last_name}, ${PROGRAM_NAME}`,
-            html,
+            subject, html, text,
         }),
     });
     if (!res.ok) throw new Error(`Resend ${res.status}`);
