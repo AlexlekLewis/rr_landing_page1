@@ -252,7 +252,11 @@ export async function purchaseThankYou(sb, session, program, outcome, opts) {
 }
 
 // ---- Free sign-ups --------------------------------------------------------------------
-// Info Nights and calls with Andy are not here: they already send their own.
+// Andy, 30 Dec 2026: "anyone who puts details in or registers also need ... [an] acknowledgement
+// email". Not here: Info Nights, calls with Andy and camp questions (they send their own), and
+// booking forms that go straight to payment (thanked when they pay; unfinished ones get nothing).
+//   skip      rows on their way to a payment
+//   fallback  tables a form also copies into: only if that address has had no email in the last day
 const generic = 'our programs';
 export const SIGNUPS = [
     {
@@ -299,6 +303,46 @@ export const SIGNUPS = [
             closing: 'We look forward to seeing you soon.',
         }),
     },
+    {
+        table: 'performance_squad_leads', kind: 'squad-interest', cols: 'id, created_at, player_name, parent_name, email, trial_sessions, on_waitlist',
+        key: (r) => `squad-lead:${r.id}`,
+        skip: (r) => Boolean(r.trial_sessions) && !r.on_waitlist, // booked trial sessions: thanked on payment
+        build: (r) => mail('Thank you for registering for the Performance Squads', {
+            eyebrow: 'Performance Squads', heading: 'Thank you. We have your details.', name: firstName(r.parent_name || r.player_name),
+            intro: ['Thank you for registering your interest in the Performance Squads. We have your details saved.'],
+            next: ['We will contact you about the next opportunity.'],
+            closing: 'We look forward to seeing you soon.',
+        }),
+    },
+    ...['coaching_opportunities_applications', 'coaching_enquiries'].map((table) => ({
+        table, kind: 'coach-application', cols: 'id, created_at, full_name, email',
+        key: (r) => `${table}:${r.id}`,
+        build: (r) => mail('Thank you for your interest in coaching with us', {
+            eyebrow: 'Coaching careers', heading: 'Thank you. We have your details.', name: firstName(r.full_name),
+            intro: [`Thank you for your interest in coaching at ${ACADEMY}. We have your details saved.`],
+            next: ['Our coaching team will read what you sent and contact you.'],
+            closing: 'We look forward to talking with you.',
+        }),
+    })),
+    {
+        table: 'newsletter_subscribers', kind: 'newsletter', cols: 'id, created_at, first_name, email', fallback: true,
+        key: (r) => `newsletter:${r.id}`,
+        build: (r) => mail("Thank you: you're on our newsletter list", {
+            eyebrow: 'The Royals Newsletter', heading: "Thank you. You're on the list.", name: firstName(r.first_name),
+            intro: [`Thank you for signing up for news from ${ACADEMY}. We have your details saved.`],
+            closing: 'We look forward to keeping you up to date.',
+        }),
+    },
+    {
+        table: 'applications', kind: 'application', cols: 'id, created_at, first_name, parent1_name, email', fallback: true,
+        key: (r) => `application:${r.id}`,
+        build: (r) => mail('Thank you for registering', {
+            eyebrow: ACADEMY, heading: 'Thank you. We have your details.', name: firstName(r.parent1_name || r.first_name),
+            intro: [`Thank you for registering with ${ACADEMY}. We have your details saved.`],
+            next: ['We will contact you about what happens next.'],
+            closing: 'We look forward to seeing you soon.',
+        }),
+    },
 ];
 
 // Only sign-ups from the last hour, so switching this on never emails old sign-ups.
@@ -322,10 +366,11 @@ export async function runSignupThankYous(sb, { now = new Date(), fetchImpl = glo
         const { data, error } = await sb.from(s.table).select(s.cols).gte('created_at', new Date(now - SIGNUP_WINDOW_MS).toISOString()).order('created_at').limit(100);
         if (error) { out.errors.push(`${s.table}: ${error.message}`); continue; }
         for (const r of data || []) {
-            if (!r.email) continue;
+            if (!r.email || s.skip?.(r)) continue;
             try {
-                const { data: recent, error: recentErr } = await sb.from(LEDGER).select('key').eq('kind', s.kind).eq('to_email', r.email.trim().toLowerCase())
-                    .gte('created_at', new Date(now - REPEAT_MS).toISOString()).limit(1);
+                let q = sb.from(LEDGER).select('key').eq('to_email', r.email.trim().toLowerCase());
+                if (!s.fallback) q = q.eq('kind', s.kind);
+                const { data: recent, error: recentErr } = await q.gte('created_at', new Date(now - REPEAT_MS).toISOString()).limit(1);
                 if (recentErr) throw new Error(recentErr.message);
                 if (recent?.length) continue;
                 const res = await sendOnce(sb, s.key(r), { to: r.email.trim(), kind: s.kind, ...s.build(r) }, { fetchImpl });

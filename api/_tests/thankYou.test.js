@@ -137,6 +137,21 @@ describe('free sign-ups', () => {
         await runSignupThankYous(sb, { fetchImpl });
         expect(fetchImpl).toHaveBeenCalledTimes(2);
     });
+    it('one email when a form saves to two lists, and none for a booking still to be paid', async () => {
+        const sb = fakeDb({
+            upcoming_program_interest: [{ id: 1, name: 'Kim', email: 'kim@example.com', created_at: at(3) }],
+            newsletter_subscribers: [{ id: 2, first_name: 'Kim', email: 'kim@example.com', created_at: at(3) }, { id: 3, first_name: null, email: 'new@example.com', created_at: at(3) }],
+            coaching_opportunities_applications: [{ id: 4, full_name: 'Jo Park', email: 'jo@example.com', created_at: at(3) }],
+            applications: [{ id: 5, first_name: 'Jo', email: 'jo@example.com', created_at: at(3) }],
+            performance_squad_leads: [
+                { id: 6, player_name: 'A', email: 'trial@example.com', trial_sessions: 2, created_at: at(3) },
+                { id: 7, player_name: 'B', email: 'interest@example.com', trial_sessions: null, created_at: at(3) },
+            ],
+        });
+        const out = await runSignupThankYous(sb, { fetchImpl: okFetch() });
+        expect(out.errors).toEqual([]);
+        expect(sb.db[LEDGER].map((r) => r.to_email).sort()).toEqual(['interest@example.com', 'jo@example.com', 'kim@example.com', 'new@example.com']);
+    });
     it('without a recipient or a key, nothing is sent', async () => {
         const fetchImpl = okFetch();
         expect(await sendOnce(fakeDb(), 'k', { to: null }, { fetchImpl })).toEqual({ skipped: 'no_recipient' });
