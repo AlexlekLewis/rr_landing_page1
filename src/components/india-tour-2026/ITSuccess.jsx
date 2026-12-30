@@ -92,7 +92,7 @@ const ITSuccess = () => {
                                 <div className="flex justify-between gap-4"><dt className="text-rr-charcoal/70 font-medium">Royals training kit</dt><dd className="font-bold text-rr-dark text-right">{info.kitSummary}{info.kitCents ? `, ${money(info.kitCents)}` : ''}</dd></div>
                                 {info.amountPaidCents > 0 && <div className="flex justify-between gap-4 pt-3 border-t border-slate-100"><dt className="font-black text-rr-dark">Paid today</dt><dd className="font-black text-rr-dark tabular-nums">{money(info.amountPaidCents)}</dd></div>}
                                 {later.map((s) => (
-                                    <div key={s.due} className="flex justify-between gap-4"><dt className="text-rr-charcoal/70 font-medium">{dueLabel(s.due)}{s.for ? ` (${s.for})` : ''}</dt><dd className="font-bold text-rr-dark tabular-nums">{money(s.cents)}</dd></div>
+                                    <div key={s.due} className="flex justify-between gap-4"><dt className="text-rr-charcoal/70 font-medium">{dueLabel(s.due)}</dt><dd className="font-bold text-rr-dark tabular-nums">{money(s.cents)}</dd></div>
                                 ))}
                             </dl>
                             {later.length > 0 && <p className="mt-4 text-xs text-rr-charcoal/70 font-medium">Later payments are taken automatically from the card you used, at 9am on each date. Nothing after the last one.</p>}

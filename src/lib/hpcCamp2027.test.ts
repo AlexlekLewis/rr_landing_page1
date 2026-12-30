@@ -2,7 +2,7 @@
 // would be charged something we have not agreed to.
 import { describe, it, expect } from 'vitest';
 import {
-    plansFor, priceTier, kitLines, kitErrors, kitTotalCents, recommendedKitCents, nameKey, money, headline, PRICE_TABLE, PAY_EVERY_WEEKS,
+    plansFor, freeKitLines, freeKitErrors, kitSummary, priceTier, kitLines, kitErrors, kitTotalCents, recommendedKitCents, nameKey, money, headline, PRICE_TABLE, PAY_EVERY_WEEKS,
 } from './hpcCamp2027.js';
 
 const DEC = new Date('2026-12-10T00:00:00Z');
@@ -97,6 +97,18 @@ describe('kit (Andy, 10 Dec 2026: optional, player price for everyone)', () => {
         expect(kitLines(k).map((l) => [l.key, l.size, l.qty, l.totalCents])).toEqual([
             ['shirt', '28', 2, 5990], ['shirt', 'S (38)', 1, 2995], ['jacket', 'M', 1, 4900],
         ]);
+    });
+    it('Early Bird pay in full includes one shirt, one shorts and one cap, and nothing else does', () => {
+        const get = (id: string, now: string) => plansFor({ member: true, now: new Date(now) }).find((p) => p.id === id);
+        const full = get('full', '2026-12-31T12:00:00Z');
+        const kit = { lines: [], free: { shirt: '28', shorts: 'S' } };
+        expect(freeKitLines(kit, full).map((l) => [l.key, l.size, l.qty, l.totalCents])).toEqual([['shirt', '28', 1, 0], ['shorts', 'S', 1, 0], ['cap', null, 1, 0]]);
+        expect(freeKitErrors({ lines: [], free: { shirt: '28' } }, full).kit).toBeTruthy();
+        expect(kitSummary(freeKitLines(kit, full))).toMatch(/^Included with pay in full: 1 × training shirt \(size 28\)/);
+        for (const p of [get('instalments', '2026-12-31T12:00:00Z'), get('full', '2027-01-02T00:00:00Z')]) {
+            expect(freeKitLines(kit, p)).toEqual([]);
+            expect(freeKitErrors({}, p)).toEqual({});
+        }
     });
     it('can be left for later, but any line ordered needs a size and a sensible quantity', () => {
         expect(kitErrors({})).toEqual({});

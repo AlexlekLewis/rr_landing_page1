@@ -74,7 +74,7 @@ describe('Stripe checkout', () => {
         expect(recurring[0].price_data.unit_amount).toBe(199500);
         expect(recurring[0].price_data.recurring).toEqual({ interval: 'week', interval_count: 3 });
         expect(new Date(s.subscription_data.trial_end * 1000).toISOString()).toBe('2027-01-21T22:00:00.000Z'); // 9am 22 Jan, Melbourne
-        expect(s.custom_text.submit.message).toContain('$2,500 for flights on 22 January 2027, $1,995 on 12 February 2027, $1,995 on 5 March 2027');
+        expect(s.custom_text.submit.message).toContain('$2,500 on 22 January 2027, $1,995 on 12 February 2027, $1,995 on 5 March 2027');
         expect(s.custom_text.submit.message.length).toBeLessThan(1200);
         expect(s.subscription_data.metadata).toMatchObject({ source: 'hpc-camp-2027', payments: '3', first_extra_cents: '50500', hold: 'yes', last_due: '2027-03-05T09:00:00+11:00' });
     });

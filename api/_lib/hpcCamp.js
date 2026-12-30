@@ -112,7 +112,7 @@ export function buildStripeSession({ booking, plan, kit, base, attribution = {} 
         price_data: {
             currency: 'aud',
             unit_amount: l.unitCents,
-            product_data: { name: `${l.name} (player price)`, description: l.size ? `Size ${l.size} · for ${booking.player_name}` : `For ${booking.player_name}` },
+            product_data: { name: `${l.name} (${l.free ? 'included with pay in full' : 'player price'})`, description: l.size ? `Size ${l.size} · for ${booking.player_name}` : `For ${booking.player_name}` },
         },
     }));
     const later = plan.schedule.slice(1);
@@ -125,7 +125,7 @@ export function buildStripeSession({ booking, plan, kit, base, attribution = {} 
         cancel_url: `${base}${ROUTE}?cancelled=1#register`,
         allow_promotion_codes: false,
         custom_text: {
-            submit: { message: `By paying you agree to the tour terms (rramelbourne.com${TERMS_ROUTE}). Payments are non-refundable except where the law requires.` },
+            submit: { message: `By paying you agree to the tour terms (rramelbourne.com${TERMS_ROUTE}). Refunds are as set out in those terms.` },
         },
     };
     if (!later.length) {
@@ -165,8 +165,8 @@ export function buildStripeSession({ booking, plan, kit, base, attribution = {} 
                 message:
                     `Today you pay ${money(plan.schedule[0].cents)}${kit.length ? ' plus kit' : ''}. Then ` +
                     `${later.length === 1 ? 'one payment' : `${later.length} payments only`}, taken from this card at 9am: ` +
-                    `${later.map((x) => `${money(x.cents)}${x.for ? ` for ${x.for}` : ''} on ${dueLabel(x.due)}`).join(', ')}. Nothing after that. ` +
-                    `By paying you agree to the tour terms (rramelbourne.com${TERMS_ROUTE}); payments are non-refundable except where the law requires.`,
+                    `${later.map((x) => `${money(x.cents)} on ${dueLabel(x.due)}`).join(', ')}. Nothing after that. ` +
+                    `By paying you agree to the tour terms (rramelbourne.com${TERMS_ROUTE}); refunds are as set out in those terms.`,
             },
         },
     };
@@ -205,7 +205,7 @@ export async function handleHpcCampPaid(sb, stripe, session) {
                 subscription: subscriptionId,
                 amount: extra,
                 currency: 'aud',
-                description: `${PROGRAM_NAME}: flight payment adjustment`,
+                description: `${PROGRAM_NAME}: first instalment adjustment`,
             }, { idempotencyKey: `hpc-first-payment-${subscriptionId}` });
             await stripe.subscriptions.update(subscriptionId, { metadata: { first_extra_added: '1' } });
         }
@@ -275,7 +275,7 @@ export async function sendHpcConfirmation(row) {
     if (!apiKey) return { skipped: true };
     const first = esc(String(row.parent_name || '').split(' ')[0]);
     const schedule = (row.schedule || []).map((s, i) =>
-        `<tr><td style="padding:4px 12px 4px 0">${i === 0 ? 'Paid today' : esc(dueLabel(s.due)) + (s.for ? ` (${esc(s.for)})` : '')}</td><td style="padding:4px 0;text-align:right"><b>${money(s.cents)}</b></td></tr>`).join('');
+        `<tr><td style="padding:4px 12px 4px 0">${i === 0 ? 'Paid today' : esc(dueLabel(s.due))}</td><td style="padding:4px 0;text-align:right"><b>${money(s.cents)}</b></td></tr>`).join('');
     const html = `
 <div style="font-family:Arial,sans-serif;color:#001D48;max-width:560px">
   <h2 style="margin:0 0 12px">You're booked, ${first}!</h2>

@@ -17,7 +17,7 @@
 // ---------------------------------------------------------------------------
 
 import {
-    plansFor, priceTier, headline, money, dueLabel, KIT_PRICES, DEPOSIT, TERMS_ROUTE, TOUR_DATES_LABEL,
+    plansFor, priceTier, headline, money, dueLabel, KIT_PRICES, DEPOSIT, REFUND_NOTE, TERMS_ROUTE, TOUR_DATES_LABEL,
 } from '../../lib/hpcCamp2027.js';
 import { SMS_DISPLAY, INFO_EMAIL } from '../../lib/academyContact.js';
 
@@ -69,7 +69,7 @@ function plansAnswer(now) {
         if (p.id === 'full') out.push('Pay in full: one payment when you book.');
         if (p.id === 'half') out.push(`50% now, 50% later: half when you book, the rest on ${dueLabel(later[0].due)}.`);
         if (p.id === 'instalments') {
-            out.push(`Pay over time (Early Bird only): ${money(DEPOSIT * 100)} when you book, then ${later.map((x) => (x.for ? `${money(x.cents)} for ${x.for} on ${dueLabel(x.due)}` : dueLabel(x.due))).join(', ')}. The last two payments are equal. It costs the same as paying in full.`);
+            out.push(`Pay over time (Early Bird only): ${money(DEPOSIT * 100)} when you book, ${money(later[0].cents)} on ${dueLabel(later[0].due)}, then two equal payments on ${dueLabel(later[1].due)} and ${dueLabel(later[2].due)}. It costs the same as paying in full.`);
         }
     }
     return out;
@@ -161,7 +161,7 @@ export function faq(now = new Date()) {
         {
             id: 'refunds',
             q: 'What if we can’t go after booking?',
-            a: ['The price is fixed when you book. Payments are non-refundable, except where the law requires otherwise. The full tour terms are on one page.'],
+            a: [`The price is fixed when you book. ${early ? REFUND_NOTE : 'Payments are non-refundable, except where the law requires otherwise. If we can’t run the camp, you get a full refund.'} The full tour terms are on one page.`],
             link: { href: TERMS_ROUTE, label: 'Read the tour terms' },
             source: 'ITTerms.jsx (Price and refunds)',
         },

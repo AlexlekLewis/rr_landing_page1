@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Plane, BedDouble, Utensils, Target } from 'lucide-react';
 import ITRegisterButton from './ITRegisterButton';
-import { plansFor, priceTier, money, headline, dueLabel, recommendedKitCents, TERMS_ROUTE, DEPOSIT, PLAN_LABELS } from '../../lib/hpcCamp2027';
+import { plansFor, priceTier, money, headline, dueLabel, recommendedKitCents, TERMS_ROUTE, DEPOSIT, PLAN_LABELS, REFUND_NOTE, FREE_KIT_LABEL } from '../../lib/hpcCamp2027';
 
 // ---------------------------------------------------------------------------
 // What it costs (Andy, 2 Dec 2026: "on mobile it's a jumble ... find a better way").
@@ -24,7 +24,7 @@ const shortDate = (iso) => dueLabel(iso).replace(' 2027', '').replace(/ (\w{3})\
 const whenRows = (p, m) => {
     const later = p.schedule.slice(1);
     const rows = [['Today', money(p.schedule[0].cents), money(m.schedule[0].cents)]];
-    later.forEach((x, i) => rows.push([`${shortDate(x.due)}${x.for ? ` (${x.for})` : ''}`, money(x.cents), money(m.schedule[i + 1].cents)]));
+    later.forEach((x, i) => rows.push([shortDate(x.due), money(x.cents), money(m.schedule[i + 1].cents)]));
     return rows;
 };
 
@@ -106,6 +106,7 @@ const ITPricing = () => {
                                         </div>
                                     ))}
                                 </dl>
+                                {p.freeKit && <p className="px-5 pb-4 text-sm text-rr-dark font-bold" data-free-kit-line>Includes {FREE_KIT_LABEL}.</p>}
                                 {p.id === 'full' && <p className="px-5 pb-4 -mt-1 text-[11px] text-rr-charcoal/60 font-medium">Or spread it with Zip, Afterpay or Klarna at checkout.</p>}
                             </li>
                         );
@@ -132,7 +133,7 @@ const ITPricing = () => {
                         <div>
                             <p className="font-black text-rr-dark">Plus: Royals training kit <span className="text-rr-pink">(required, pay now or later)</span></p>
                             <p className="mt-1 text-rr-charcoal font-medium">
-                                We recommend 3 shirts, 2 shorts and a cap: {money(recommendedKitCents())} at the player price, which everyone pays. Add it when you book, or pay for it later, before the tour.
+                                We recommend 3 shirts, 2 shorts and a cap: {money(recommendedKitCents())} at the player price, which everyone pays. Add it when you book, or pay for it later, before the tour.{tier === 'early' ? ` Pay in full by 31 December and ${FREE_KIT_LABEL} are included.` : ''}
                             </p>
                         </div>
                         <div>
@@ -149,7 +150,7 @@ const ITPricing = () => {
                 <div className="mt-8 flex flex-col items-center gap-3 text-center">
                     <ITRegisterButton label={hasDeposit ? `Secure my spot for ${money(DEPOSIT * 100)}` : 'Book Now'} id="pricing-book" />
                     <p className="text-xs text-rr-charcoal/75 font-medium">
-                        <Link to={TERMS_ROUTE} className="text-rr-pink font-bold hover:underline">Terms and conditions apply.</Link> Payments are non-refundable except where the law requires. Optional day tours are extra.
+                        <Link to={TERMS_ROUTE} className="text-rr-pink font-bold hover:underline">Terms and conditions apply.</Link> {tier === 'early' ? REFUND_NOTE : 'Payments are non-refundable except where the law requires.'} Optional day tours are extra.
                     </p>
                 </div>
             </div>

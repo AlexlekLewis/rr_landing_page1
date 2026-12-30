@@ -7,8 +7,8 @@ import ITKitOrder from './ITKitOrder';
 import { EMPTY_CONSENTS, consentErrors, consentColumns } from '../../lib/governance';
 import { getAttribution } from '../../lib/attribution';
 import {
-    plansFor, priceTier, kitErrors, kitLines, kitTotalCents, money, headline, dueLabel,
-    SHIRT_SIZES, SHORTS_SIZE_LABELS, EMPTY_KIT, KIT_PRICES, TERMS_ROUTE, EARLY_BIRD_ENDS,
+    plansFor, priceTier, kitErrors, kitLines, freeKitErrors, FREE_KIT_LABEL, kitTotalCents, money, headline, dueLabel,
+    SHIRT_SIZES, SHORTS_SIZE_LABELS, EMPTY_KIT, KIT_PRICES, TERMS_ROUTE, EARLY_BIRD_ENDS, REFUND_NOTE,
 } from '../../lib/hpcCamp2027';
 
 // HPC Camp 2027 booking (Andy, 2 Dec 2026: "start selling"). One form, one payment:
@@ -177,7 +177,7 @@ const ITBookingForm = ({ onTrack }) => {
         else if (age !== null && age < MIN_AGE) e.player_dob = 'Players must be 12 or older on 27 March 2027.';
         if (claimed && member.state !== 'yes') e.member = 'Please check membership, or untick the box to continue at the standard price.';
         if (!plan) e.plan = 'Please choose how you’d like to pay.';
-        Object.assign(e, kitErrors(kit));
+        Object.assign(e, freeKitErrors(kit, plan), kitErrors(kit));
         if (!f.parent_name.trim()) e.parent_name = 'Please enter a parent or guardian’s name.';
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = 'Please enter a valid email.';
         if (f.phone.replace(/\D/g, '').length < 8) e.phone = 'Please enter a mobile number.';
@@ -303,7 +303,7 @@ const ITBookingForm = ({ onTrack }) => {
     const summaries = {
         player: f.player_name ? `${f.player_name}${age !== null ? `, ${age} on 27 March` : ''}${isMember ? ' · member price' : ''}` : '',
         pay: plan ? `${plan.label} · ${money(plan.schedule[0].cents)} today` : '',
-        kit: lines.length ? `${kitCount('shirt')} shirts, ${kitCount('shorts')} shorts, ${kitCount('cap')} cap · ${money(kitCents)}` : (doneSteps.kit ? 'Pay for kit later' : ''),
+        kit: lines.length ? `${kitCount('shirt')} shirts, ${kitCount('shorts')} shorts, ${kitCount('cap')} cap · ${money(kitCents)}` : (doneSteps.kit ? (plan?.freeKit ? 'Shirt, shorts and cap included' : 'Pay for kit later') : ''),
         parent: f.parent_name ? `${f.parent_name} · ${f.email}` : '',
         agree: doneSteps.agree ? 'All agreed' : '',
     };
@@ -372,6 +372,7 @@ const ITBookingForm = ({ onTrack }) => {
                                         {p.tier === 'early' && p.id !== 'full' && !testKey && (
                                             <span className="mt-1 block text-xs font-bold text-rr-pink" data-same-price>Same price as paying in full</span>
                                         )}
+                                        {p.freeKit && !testKey && <span className="mt-1 block text-xs font-bold text-rr-pink" data-free-kit-tag>Includes {FREE_KIT_LABEL}</span>}
                                         {testKey ? (
                                             <span className="block mt-1 text-xl font-black text-rr-dark tabular-nums">{headline(p.totalCents)}</span>
                                         ) : (
@@ -393,12 +394,13 @@ const ITBookingForm = ({ onTrack }) => {
                                             {!testKey && <b className="text-rr-dark">{isMember ? 'Member: ' : 'New to the Academy: '}</b>}
                                             {later.length === 0
                                                 ? (testKey ? 'One payment today.' : 'One payment today. Prefer to spread it? Choose Zip, Afterpay or Klarna at checkout (subject to their approval).')
-                                                : `${money(p.schedule[0].cents)} today, then ${later.map((x) => `${money(x.cents)}${x.for ? ` for ${x.for}` : ''} on ${dueLabel(x.due).replace(' 2027', '')}`).join(', ')} 2027, taken automatically.`}
+                                                : `${money(p.schedule[0].cents)} today, then ${later.map((x) => `${money(x.cents)} on ${dueLabel(x.due).replace(' 2027', '')}`).join(', ')} 2027, taken automatically.`}
                                         </span>
                                     </button>
                                 );
                             })}
                         </div>
+                        {tier === 'early' && !testKey && <p className={`${helper} !mt-3`} data-refund-note>{REFUND_NOTE}</p>}
                         <Err>{errors.plan}</Err>
                     </div>
                     {continueBtn('pay')}
@@ -458,6 +460,7 @@ const ITBookingForm = ({ onTrack }) => {
                     {/* 3. Kit: a proper kit order (Andy, 2 Dec 2026), folded until they get there */}
                     <Step {...stepProps('kit', 3, 'Royals training kit')}>
                         <ITKitOrder
+                            freeKit={Boolean(plan?.freeKit)}
                             value={kit}
                             onChange={(k) => { setKit(k); setErrors((e) => ({ ...e, kit: undefined })); }}
                             playerFirst={firstName === 'the player' ? '' : firstName}
@@ -487,7 +490,7 @@ const ITBookingForm = ({ onTrack }) => {
                             <label className="flex items-start gap-3 cursor-pointer">
                                 <input type="checkbox" className="mt-0.5 w-5 h-5 accent-rr-pink shrink-0" checked={tourTerms} onChange={(e) => { setTourTerms(e.target.checked); setErrors((x) => ({ ...x, accept_tour_terms: undefined })); }} />
                                 <span className="text-sm text-rr-charcoal font-medium leading-relaxed">
-                                    I agree to the <a href={TERMS_ROUTE} target="_blank" rel="noopener noreferrer" className="text-rr-pink hover:underline font-bold">tour terms and conditions</a>, including that payments are non-refundable (except where the law requires), the price is fixed when I book, travel insurance covering cricket is compulsory, and later payments are taken from my card on the dates shown.
+                                    I agree to the <a href={TERMS_ROUTE} target="_blank" rel="noopener noreferrer" className="text-rr-pink hover:underline font-bold">tour terms and conditions</a>, including the refund terms, the price is fixed when I book, travel insurance covering cricket is compulsory, and later payments are taken from my card on the dates shown.
                                 </span>
                             </label>
                             <Err>{errors.accept_tour_terms}</Err>
@@ -501,12 +504,13 @@ const ITBookingForm = ({ onTrack }) => {
                         {plan ? (
                             <ul className="space-y-2 text-sm font-medium">
                                 <li className="flex justify-between gap-4"><span>Tour, {plan.label.toLowerCase()}{isMember ? ' (member)' : ''}</span><span className="tabular-nums">{money(plan.totalCents)}</span></li>
+                                {plan.freeKit && <li className="flex justify-between gap-4" data-free-kit-summary><span>Training shirt, shorts and cap</span><span>Included</span></li>}
                                 {lines.length > 0
                                     ? <li className="flex justify-between gap-4"><span>Royals training kit (player price)</span><span className="tabular-nums">{money(kitCents)}</span></li>
-                                    : <li className="flex justify-between gap-4 text-white/70"><span>Royals training kit</span><span>Pay later, before the tour</span></li>}
+                                    : <li className="flex justify-between gap-4 text-white/70"><span>{plan.freeKit ? 'Extra training kit' : 'Royals training kit'}</span><span>Pay later, before the tour</span></li>}
                                 <li className="flex justify-between gap-4 pt-3 mt-1 border-t border-white/15 text-lg font-black"><span>Pay today</span><span className="tabular-nums" data-due-today>{money(plan.schedule[0].cents + kitCents)}</span></li>
                                 {plan.schedule.slice(1).map((s) => (
-                                    <li key={s.due} className="flex justify-between gap-4 text-white/70"><span>{dueLabel(s.due)}{s.for ? ` (${s.for})` : ''}</span><span className="tabular-nums">{money(s.cents)}</span></li>
+                                    <li key={s.due} className="flex justify-between gap-4 text-white/70"><span>{dueLabel(s.due)}</span><span className="tabular-nums">{money(s.cents)}</span></li>
                                 ))}
                             </ul>
                         ) : (
