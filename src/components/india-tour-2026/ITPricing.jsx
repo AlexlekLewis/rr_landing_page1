@@ -57,7 +57,7 @@ const ITPricing = () => {
                     {hasDeposit && (
                         <p className="mt-4 inline-block rounded-2xl bg-rr-dark text-white px-5 py-3 text-sm md:text-base font-bold" data-deposit-line>
                             Secure your spot for as little as <span className="text-rr-pink">{money(DEPOSIT * 100)}</span> today
-                            <span className="block text-xs md:text-sm text-white/75 font-medium">Locks in the Early Bird price. Same price however you pay. The rest comes off your card on 22 January, 12 February and 5 March.</span>
+                            <span className="block text-xs md:text-sm text-white/75 font-medium">Locks in the Early Bird price. It’s part of the total, and the total is the same however you pay. We email you a secure link for each later payment: 22 January, 12 February and 5 March.</span>
                         </p>
                     )}
                 </div>
