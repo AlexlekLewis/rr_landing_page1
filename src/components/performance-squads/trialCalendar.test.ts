@@ -10,7 +10,7 @@ import {
     timeOf,
 } from './trialCalendar';
 import { TRIAL_SESSIONS as OPEN_AGE_SESSIONS } from '../open-age-trial/openAgeData';
-import { MEMBERSHIP, MEMBERSHIP_YEARLY, money, FAQS, MEMBER_PRICING_RULE, TOUR_MEMBER_MONTHS } from './data';
+import { MEMBERSHIP, MEMBERSHIP_YEARLY, money, FAQS, MEMBER_PRICING_RULE } from './data';
 
 const at = (iso: string) => new Date(iso);
 
@@ -77,17 +77,17 @@ describe('membership numbers', () => {
 });
 
 describe('member pricing rule', () => {
-    it('gives tours a six-month minimum and programs the price while active', () => {
-        expect(TOUR_MEMBER_MONTHS).toBe(6);
+    it('gives the member price on programs and tours while active, with no minimum period', () => {
         expect(MEMBER_PRICING_RULE).toContain('while your membership is active');
-        expect(MEMBER_PRICING_RULE).toContain('six months in a row by the date the tour starts');
+        expect(MEMBER_PRICING_RULE).toContain('on tours');
+        expect(MEMBER_PRICING_RULE).not.toMatch(/months/);
     });
 
-    it('says the same in the FAQ, including that rejoining restarts the clock', () => {
+    it('says the same in the FAQ, including what happens if you cancel before the tour', () => {
         const faq = FAQS.find((f) => f.q === 'When do I get member pricing?')!.a;
-        expect(faq).toContain('six months in a row by the date the tour starts');
+        expect(faq).toContain('on tours');
+        expect(faq).not.toMatch(/months/);
         expect(faq).toContain('the member discount becomes payable');
-        expect(faq).toContain('the six months start again');
         expect(faq).toContain('clause 13');
     });
 });

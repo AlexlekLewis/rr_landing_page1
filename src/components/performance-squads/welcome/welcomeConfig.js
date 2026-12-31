@@ -90,8 +90,7 @@ export const WELCOME = {
             { name: 'High Performance Centre Tour', when: 'September' },
             { name: 'Royals apparel and Partner Offers', when: 'Year round' },
         ],
-        // The two-tier rule (programs while active; tours after six months) is
-        // Alex's, 2 October 2026, on top of the v8 overview. Terms clause 13.
+        // Member price on programs and tours while active (Andy, 30 December 2026). Terms clause 13.
         note: `Full pricing on request. ${MEMBER_PRICING_RULE} See ${TERMS_MEMBERSHIP_CLAUSE} of our Terms & Conditions.`,
     },
 
