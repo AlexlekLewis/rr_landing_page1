@@ -32,7 +32,7 @@
 // Nothing here goes live until Andy approves it in writing.
 // ─────────────────────────────────────────────────────────────
 
-import { earlyBirdLive } from '../../lib/eliteProgram2027';
+import { earlyBirdLive, perHour, PRICE } from '../../lib/eliteProgram2027';
 
 export const ROUTE = '/elite-royals';
 export const DRAFT = false;
@@ -171,7 +171,8 @@ export const NEWS = {
 
 export const PROOF = [
     { big: '12', label: 'weeks' },
-    { big: '4 hrs', label: 'coaching a week', tbc: true },
+    { big: '4 hrs', label: 'coaching a week' },
+    { big: perHour(PRICE), label: 'an hour of coaching' },
     { big: '3', label: 'venues across Melbourne' },
     { big: '10–25', label: 'ages' },
     { big: '13 Apr', label: '2027 start' },
@@ -213,7 +214,7 @@ export const INSIDE = {
     structure: [
         { label: 'Length', value: '12 weeks' },
         { label: 'Starts', value: 'Tuesday 13 April 2027' },
-        { label: 'Contact time', value: '4 hours a week', tbc: true },
+        { label: 'Contact time', value: '4 hours a week' },
         { label: 'Sessions', value: 'One weeknight and one weekend session a week, at three venues' },
     ],
 };
