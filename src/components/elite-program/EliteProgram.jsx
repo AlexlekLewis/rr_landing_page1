@@ -6,7 +6,7 @@ import PartnerStack from '../power-game/PartnerStack';
 import StickyCTA from '../performance-squads/StickyCTA';
 import usePageAnalytics from '../../hooks/usePageAnalytics';
 import EliteForm from './EliteForm';
-import { plansFor, planFor, instalmentLine, DEPOSIT, money as centsMoney, MEMBER_LABEL, MEMBER_DEFINITION, MEMBER_PRICE, PRICE, COACHING_HOURS, perHour, VENUES, PREFERENCE_RULE } from '../../lib/eliteProgram2027';
+import { plansFor, planFor, instalmentLine, DEPOSIT, money as centsMoney, MEMBER_LABEL, MEMBER_DEFINITION, MEMBER_PRICE, PRICE, COACHING_HOURS, WEEKS, HOURS_PER_WEEK, perHour, VENUES, PREFERENCE_RULE } from '../../lib/eliteProgram2027';
 import { SMS_NUMBER, SMS_DISPLAY } from '../../lib/academyContact';
 import useMember from './useMember';
 import Tbc from './ui';
@@ -130,10 +130,10 @@ const Hero = () => (
 const Proof = () => (
     <section className="relative" style={GRADIENT}>
         <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
-            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/20 sm:grid-cols-5">
-                {PROOF.map((p, i) => (
-                    <div key={p.label} className={`bg-rr-navy/40 px-5 py-6 text-center backdrop-blur-sm ${i === PROOF.length - 1 ? 'col-span-2 sm:col-span-1' : ''}`}>
-                        <dd className="text-4xl font-black leading-none tracking-tight text-white sm:text-5xl">{p.big}</dd>
+            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/20 sm:grid-cols-3 lg:grid-cols-6">
+                {PROOF.map((p) => (
+                    <div key={p.label} className="bg-rr-navy/40 px-5 py-6 text-center backdrop-blur-sm">
+                        <dd className="text-4xl font-black leading-none tracking-tight text-white tabular-nums">{p.big}</dd>
                         <dt className="mt-2 text-[11px] font-black uppercase tracking-[0.2em] text-white/85">{p.label}</dt>
                     </div>
                 ))}
@@ -612,9 +612,10 @@ const Price = () => {
                         {memberLive && <p className="mt-3 inline-block rounded bg-amber-300 px-2 py-0.5 text-[11px] font-black uppercase tracking-widest text-rr-dark">{MEMBER_LABEL}</p>}
                         <p className="mt-2 text-6xl font-black leading-none text-white sm:text-7xl">{centsMoney((memberLive ? MEMBER_PRICE : PRICE) * 100)}</p>
                         <p className="mt-2 text-sm font-bold text-white/80">{memberLive ? `incl. GST. For Royals Academy members, until ${OFFER.deadlineLabel}. Then ${centsMoney(PRICE * 100)}.` : 'incl. GST. The 2026 price, held for 2027.'}</p>
-                        <p className="mt-3 inline-flex items-baseline gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-bold text-white" data-per-hour>
-                            <span className="font-black text-rr-light-pink">{perHour(memberLive ? MEMBER_PRICE : PRICE)} an hour</span><span className="text-white/75">· {COACHING_HOURS} hours of coaching</span>
-                        </p>
+                        <div className="mt-5 rounded-2xl bg-rr-pink px-5 py-4 text-white" data-per-hour>
+                            <p className="text-3xl font-black leading-none tabular-nums sm:text-4xl">{perHour(memberLive ? MEMBER_PRICE : PRICE)} <span className="text-lg sm:text-xl">an hour</span></p>
+                            <p className="mt-2 text-sm font-bold">{COACHING_HOURS} hours of coaching: {WEEKS} weeks, {HOURS_PER_WEEK} hours a week</p>
+                        </div>
                     </>
                 )}
                 {bothPrices && (
