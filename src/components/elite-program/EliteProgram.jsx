@@ -6,7 +6,7 @@ import PartnerStack from '../power-game/PartnerStack';
 import StickyCTA from '../performance-squads/StickyCTA';
 import usePageAnalytics from '../../hooks/usePageAnalytics';
 import EliteForm from './EliteForm';
-import { plansFor, planFor, instalmentLine, INSTALMENT_EXTRA, DEPOSIT, money as centsMoney, MEMBER_LABEL, MEMBER_DEFINITION, MEMBER_PRICE, PRICE, COACHING_HOURS, perHour, VENUES, PREFERENCE_RULE } from '../../lib/eliteProgram2027';
+import { plansFor, planFor, instalmentLine, DEPOSIT, money as centsMoney, MEMBER_LABEL, MEMBER_DEFINITION, MEMBER_PRICE, PRICE, COACHING_HOURS, perHour, VENUES, PREFERENCE_RULE } from '../../lib/eliteProgram2027';
 import { SMS_NUMBER, SMS_DISPLAY } from '../../lib/academyContact';
 import useMember from './useMember';
 import Tbc from './ui';
@@ -98,7 +98,7 @@ const EarlyBirdBar = () => {
             </p>
             <p className="mt-2 text-base font-black leading-snug text-white sm:text-lg">Elite Program 2027 · 12 weeks from Tuesday 13 April · ages 10 to 25</p>
             <p className="mt-1 text-sm font-medium leading-snug text-white/85">
-                {centsMoney(full * 100)} paid in full, with a free cap, training shirt and shorts. Or secure your spot for {centsMoney(DEPOSIT * 100)} and pay the rest monthly to June ({centsMoney((full + INSTALMENT_EXTRA) * 100)} in total).{member ? ` Then ${centsMoney(PRICE * 100)} from 1 January.` : ''}<Tbc />
+                {centsMoney(full * 100)} paid in full, with a free cap, training shirt and shorts. Or secure your spot for {centsMoney(DEPOSIT * 100)} and pay the rest monthly to June (same price, {centsMoney(full * 100)} in total).{member ? ` Then ${centsMoney(PRICE * 100)} from 1 January.` : ''}<Tbc />
             </p>
             <div className="mt-3 flex flex-col items-stretch justify-center gap-2 sm:flex-row sm:items-center">
                 <button type="button" data-cta="quick-start-secure" onClick={toForm} className="rounded-full bg-rr-pink px-6 py-3 text-sm font-black uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-rr-pink">Secure your spot for {centsMoney(DEPOSIT * 100)}</button>
@@ -578,6 +578,8 @@ const News = () => (
 const Price = () => {
     const { member } = useMember();
     const memberLive = member && offerLive();
+    const bothPrices = offerLive() && !memberLive;
+    const memberPlans = bothPrices ? plansFor(undefined, { member: true }) : [];
     return (
     <section className="relative overflow-hidden py-20 sm:py-28" style={GRADIENT}>
         <img src={LION} alt="" aria-hidden="true" className="pointer-events-none absolute -left-10 top-1/2 h-[110%] w-auto -translate-y-1/2 opacity-[0.10]" />
@@ -587,35 +589,59 @@ const Price = () => {
                 {offerLive() ? (
                     <>
                         <H2 className="mt-4">{OFFER.headline[0]} <span className="text-rr-pink">{OFFER.headline[1]}</span></H2>
-                        <p className="mt-5 max-w-md text-base font-semibold leading-relaxed text-white/90">{memberLive ? `${MEMBER_LABEL}: ${centsMoney(MEMBER_PRICE * 100)} for current and previous Royals Academy participants, then ${centsMoney(PRICE * 100)}. Secure your spot for $499 today and pay the rest monthly up to June, or pay in full and get a free cap, training shirt and shorts.` : OFFER.body}</p>
+                        <p className="mt-5 max-w-md text-base font-semibold leading-relaxed text-white/90">{memberLive ? `${MEMBER_LABEL}: ${centsMoney(MEMBER_PRICE * 100)} for Royals Academy members, then ${centsMoney(PRICE * 100)}. Secure your spot for $499 today and pay the rest monthly up to June, or pay in full and get a free cap, training shirt and shorts.` : OFFER.body}</p>
                         <p className="mt-4 text-sm font-black uppercase tracking-widest text-white">{memberLive ? MEMBER_LABEL : 'Early bird offer'} ends {OFFER.deadlineLabel}</p>
                     </>
                 ) : <H2 className="mt-4">One price. Everything in it.</H2>}
             </div>
             <div className="rounded-3xl border border-white/20 bg-rr-navy/75 p-7 backdrop-blur-sm sm:p-9">
                 <p className="text-xs font-black uppercase tracking-widest text-rr-light-pink">{PROGRAM.name} {PROGRAM.year}, per player</p>
-                {memberLive && <p className="mt-3 inline-block rounded bg-amber-300 px-2 py-0.5 text-[11px] font-black uppercase tracking-widest text-rr-dark">{MEMBER_LABEL}</p>}
-                <p className="mt-2 text-6xl font-black leading-none text-white sm:text-7xl">{centsMoney((memberLive ? MEMBER_PRICE : PRICE) * 100)}</p>
-                <p className="mt-2 text-sm font-bold text-white/80">{memberLive ? `incl. GST. For current and previous Royals Academy participants, until ${OFFER.deadlineLabel}. Then ${centsMoney(PRICE * 100)}.` : 'incl. GST. The 2026 price, held for 2027.'}</p>
-                <p className="mt-3 inline-flex items-baseline gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-bold text-white" data-per-hour>
-                    <span className="font-black text-rr-light-pink">{perHour(memberLive ? MEMBER_PRICE : PRICE)} an hour</span><span className="text-white/75">· {COACHING_HOURS} hours of coaching</span>
-                </p>
-                {offerLive() && !memberLive && (
-                    <div className="mt-5 rounded-2xl border border-amber-300/60 bg-amber-300/10 px-4 py-3" data-member-note>
-                        <p className="text-sm font-black text-white"><span className="mr-2 rounded bg-amber-300 px-1.5 py-0.5 text-[10px] uppercase tracking-widest text-rr-dark">{MEMBER_LABEL}</span>{centsMoney(MEMBER_PRICE * 100)} for Royals Academy members</p>
-                        <p className="mt-1 text-xs font-semibold leading-relaxed text-white/80">Current and previous Royals Academy participants pay {centsMoney(MEMBER_PRICE * 100)} ({perHour(MEMBER_PRICE)} an hour) until {OFFER.deadlineShort}. Use the members’ link we sent you, or <a className="underline hover:text-white" href={`sms:${SMS_NUMBER}`}>text us on {SMS_DISPLAY}</a> for it.</p>
+                {bothPrices ? (
+                    // Alex Lewis, 31 Dec 2026: member and non-member prices side by side, equally clear.
+                    <div className="mt-4 grid grid-cols-2 gap-3" data-both-prices>
+                        {[['Academy members', MEMBER_PRICE], ['Everyone else', PRICE]].map(([who, price]) => (
+                            <div key={who} className="rounded-2xl bg-white/10 px-4 py-4" data-price-for={who}>
+                                <p className="text-xs font-black uppercase tracking-wider text-white">{who}</p>
+                                <p className="mt-2 text-3xl font-black leading-none text-white tabular-nums sm:text-4xl">{centsMoney(price * 100)}</p>
+                                <p className="mt-2 text-xs font-bold text-white/80">incl. GST · {perHour(price)} an hour</p>
+                            </div>
+                        ))}
                     </div>
+                ) : (
+                    <>
+                        {memberLive && <p className="mt-3 inline-block rounded bg-amber-300 px-2 py-0.5 text-[11px] font-black uppercase tracking-widest text-rr-dark">{MEMBER_LABEL}</p>}
+                        <p className="mt-2 text-6xl font-black leading-none text-white sm:text-7xl">{centsMoney((memberLive ? MEMBER_PRICE : PRICE) * 100)}</p>
+                        <p className="mt-2 text-sm font-bold text-white/80">{memberLive ? `incl. GST. For Royals Academy members, until ${OFFER.deadlineLabel}. Then ${centsMoney(PRICE * 100)}.` : 'incl. GST. The 2026 price, held for 2027.'}</p>
+                        <p className="mt-3 inline-flex items-baseline gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-bold text-white" data-per-hour>
+                            <span className="font-black text-rr-light-pink">{perHour(memberLive ? MEMBER_PRICE : PRICE)} an hour</span><span className="text-white/75">· {COACHING_HOURS} hours of coaching</span>
+                        </p>
+                    </>
+                )}
+                {bothPrices && (
+                    <p className="mt-3 text-xs font-semibold leading-relaxed text-white/80" data-member-note>
+                        Members: book through the members’ link we sent you, or <a className="underline hover:text-white" href={`sms:${SMS_NUMBER}`}>text us on {SMS_DISPLAY}</a> for it. Member price ends {OFFER.deadlineLabel}.
+                    </p>
                 )}
                 <div className="mt-6 space-y-3 border-t border-white/15 pt-6">
                     {plansFor(undefined, { member }).map((p) => (
                         <div key={p.id} className={`rounded-2xl px-4 py-3 ${p.id === 'full' ? 'bg-rr-pink/20 ring-1 ring-rr-pink' : 'bg-white/10 ring-2 ring-amber-300'}`} data-plan={p.id}>
                             {p.id !== 'full' && <p className="mb-1 text-xs font-black uppercase tracking-widest text-amber-300">Secure your spot for ${DEPOSIT}</p>}
-                            <p className="flex items-baseline justify-between gap-3 text-sm font-black uppercase tracking-wider text-white">{p.label}<span className="tabular-nums">{centsMoney(p.totalCents)}</span></p>
+                            <p className="flex items-baseline justify-between gap-3 text-sm font-black uppercase tracking-wider text-white">{p.label}{!bothPrices && <span className="tabular-nums">{centsMoney(p.totalCents)}</span>}</p>
                             <p className="mt-1 text-xs font-semibold text-white/85">
                                 {p.id === 'full'
                                     ? <>One payment. <b className="text-rr-light-pink">Free cap, training shirt and shorts.</b></>
-                                    : <>{centsMoney(p.schedule[0].cents)} deposit today, {instalmentLine(p)}. Includes ${INSTALMENT_EXTRA} for paying by instalments.</>}
+                                    : <>{bothPrices ? <>{centsMoney(p.schedule[0].cents)} today, then the 1st of each month, February to June.</> : <>{centsMoney(p.schedule[0].cents)} today, {instalmentLine(p)}.</>} The {centsMoney(p.schedule[0].cents)} is part of the total. Same total as paying in full.</>}
                             </p>
+                            {bothPrices && (
+                                <dl className="mt-3 space-y-1.5 text-xs font-semibold text-white" data-plan-prices>
+                                    {[['Members', memberPlans.find((m) => m.id === p.id)], ['Everyone else', p]].filter(([, x]) => x).map(([who, x]) => (
+                                        <div key={who} className="flex items-baseline justify-between gap-3">
+                                            <dt>{who}</dt>
+                                            <dd className="text-right tabular-nums">{x.id === 'full' ? <b>{centsMoney(x.totalCents)}</b> : <>{centsMoney(x.schedule[0].cents)} + {x.schedule.length - 1} x {centsMoney(x.schedule[x.schedule.length - 1].cents)} = <b>{centsMoney(x.totalCents)}</b></>}</dd>
+                                        </div>
+                                    ))}
+                                </dl>
+                            )}
                         </div>
                     ))}
                 </div>
@@ -627,9 +653,9 @@ const Price = () => {
                 <p className="mt-3 text-xs font-medium text-white/70">
                     Players train in the Royals Academy training shirt. It's free when you pay in full; on instalments it's $29.95 incl. GST if the participant needs one. No other fees.
                 </p>
-                <p className="mt-3 text-xs font-medium leading-relaxed text-white/70" data-member-definition>
+                {offerLive() && <p className="mt-3 text-xs font-medium leading-relaxed text-white/70" data-member-definition>
                     <b className="text-white/85">Who is a member?</b> {MEMBER_DEFINITION} Member early bird {centsMoney(MEMBER_PRICE * 100)} until {OFFER.deadlineLabel}; then {centsMoney(PRICE * 100)}.
-                </p>
+                </p>}
                 <Btn cta="offer-register" className="mt-7 w-full">{CTA}</Btn>
                 <ITCallLink href={CALL_HREF} cta="elite-call-offer" dark className="mt-4" />
             </div>

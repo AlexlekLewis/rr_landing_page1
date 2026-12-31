@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Ruler, Plus, X, Check, Clock, ShoppingBag } from 'lucide-react';
 import UniformSizeGuideModal from '../power-game/UniformSizeGuideModal';
-import { KIT_ITEMS, KIT_PRICE, MAX_PER_LINE, money, recommendedKitCents } from '../../lib/hpcCamp2027';
+import { KIT_ITEMS, KIT_PRICE, MAX_PER_LINE, money, recommendedKitCents, FREE_KIT_LABEL } from '../../lib/hpcCamp2027';
 
 // HPC Camp 2027 kit (Andy, 10 Dec 2026): kit is required for the tour but can be paid later,
 // and everyone pays the player price. 3 shirts, 2 shorts and a cap is recommended. The
@@ -25,9 +25,10 @@ const initialRows = (lines) => Object.fromEntries(KIT_ITEMS.map((i) => {
     return [i.key, mine.length ? mine : [{ size: '', qty: i.min || 0 }]];
 }));
 
-const ITKitOrder = ({ value, onChange, playerFirst, errors = {}, testMode = false }) => {
+const ITKitOrder = ({ value, onChange, playerFirst, errors = {}, testMode = false, freeKit = false }) => {
     const [rows, setRows] = useState(() => initialRows(value?.lines));
     const [mode, setMode] = useState(value?.mode === 'now' ? 'now' : 'later');
+    const [free, setFree] = useState(value?.free || { shirt: '', shorts: '' });
     const [guide, setGuide] = useState(false);
     // Optional extras (pants, fleece) fold away unless something is already ordered (Andy, 11 Dec 2026).
     const [extras, setExtras] = useState(() => (value?.lines || []).some((l) => KIT_ITEMS.find((i) => i.key === l.key)?.optional));
@@ -39,9 +40,9 @@ const ITKitOrder = ({ value, onChange, playerFirst, errors = {}, testMode = fals
         const lines = mode !== 'now' ? [] : KIT_ITEMS.flatMap((i) => rows[i.key]
             .filter((r) => r.qty > 0)
             .map((r) => ({ key: i.key, qty: r.qty, ...(i.oneSize ? {} : { size: r.size }) })));
-        onChange({ lines, mode });
+        onChange({ lines, mode, free });
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [rows, mode]);
+    }, [rows, mode, free]);
 
     const setRow = (key, n, patch) => setRows((r) => ({ ...r, [key]: r[key].map((row, i) => (i === n ? { ...row, ...patch } : row)) }));
     const addRow = (key) => setRows((r) => ({ ...r, [key]: [...r[key], { size: '', qty: 1 }] }));
@@ -54,14 +55,35 @@ const ITKitOrder = ({ value, onChange, playerFirst, errors = {}, testMode = fals
 
     return (
         <div>
+            {freeKit && (
+                <div className="rounded-2xl border-2 border-rr-pink bg-rr-pink/5 p-4 mb-5" data-free-kit>
+                    <p className="font-black text-rr-dark">Included with pay in full</p>
+                    <p className="text-sm text-rr-charcoal font-medium mt-1">You get {FREE_KIT_LABEL}. Choose the sizes. The cap is one size.</p>
+                    <div className="grid grid-cols-2 gap-3 mt-3">
+                        {KIT_ITEMS.filter((i) => i.key === 'shirt' || i.key === 'shorts').map((item) => (
+                            <select key={item.key} value={free[item.key]} onChange={(e) => setFree((x) => ({ ...x, [item.key]: e.target.value }))}
+                                className={`${selectCls(errors.kit && !free[item.key])} w-full min-w-0`} aria-label={`Included ${item.short.toLowerCase()} size`} data-free-size={item.key}>
+                                <option value="">{item.key === 'shirt' ? 'Shirt size…' : 'Shorts size…'}</option>
+                                {groupsOf(item.sizes).map(([g, opts]) => (
+                                    <optgroup key={g} label={g}>{opts.map((o) => <option key={o} value={o}>{o}</option>)}</optgroup>
+                                ))}
+                            </select>
+                        ))}
+                    </div>
+                    <button type="button" onClick={() => setGuide(true)} className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-rr-pink hover:underline">
+                        <Ruler className="w-3.5 h-3.5" /> Size guide
+                    </button>
+                    {errors.kit && mode !== 'now' && <p role="alert" className="text-red-500 text-xs font-medium mt-2">{errors.kit}</p>}
+                </div>
+            )}
             <p className="text-sm text-rr-charcoal font-medium leading-relaxed mb-4">
                 Kit is <b className="text-rr-dark">required on tour</b>. We recommend <b className="text-rr-dark">3 shirts, 2 shorts and a cap</b>
-                {' '}({money(testMode ? 0 : recommendedKitCents())}, <span className="text-rr-pink font-bold">player price</span> for everyone). Pay now or later.
+                {' '}({money(testMode ? 0 : recommendedKitCents())}, <span className="text-rr-pink font-bold">player price</span> for everyone). {freeKit ? 'That’s in total, counting the kit you get with your booking. You can buy the rest now or closer to the camp.' : 'Pay now or later.'}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6" role="radiogroup" aria-label="Training kit">
                 {[
-                    ['later', <Clock className="w-4 h-4 text-rr-pink" />, 'Pay for kit later', 'Nothing to pay for kit today. We’ll send you a link to order it before the tour, at the same player price.'],
-                    ['now', <ShoppingBag className="w-4 h-4 text-rr-pink" />, 'Add kit now', `Choose sizes now and ${who === 'the player' ? 'it’s' : `${who}’s kit is`} ready before the tour.`],
+                    ['later', <Clock className="w-4 h-4 text-rr-pink" />, freeKit ? 'Buy extra kit later' : 'Pay for kit later', 'Nothing to pay for kit today. We’ll send you a link to order it before the tour, at the same player price.'],
+                    ['now', <ShoppingBag className="w-4 h-4 text-rr-pink" />, freeKit ? 'Add extra kit now' : 'Add kit now', `Choose sizes now and ${who === 'the player' ? 'it’s' : `${who}’s kit is`} ready before the tour.`],
                 ].map(([m, icon, title, sub]) => (
                     <button key={m} type="button" role="radio" aria-checked={mode === m} data-kit-mode={m} onClick={() => setMode(m)}
                         className={`text-left rounded-xl border-2 p-4 transition-all ${mode === m ? 'border-rr-pink bg-rr-pink/5' : 'border-slate-200 bg-slate-50 hover:border-rr-pink/60'}`}>

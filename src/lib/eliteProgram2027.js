@@ -10,13 +10,13 @@
 //    hat, a free shirt, and free shorts."
 //
 //   Pay in full:  $2,995 today, plus a free cap, training shirt and training shorts.
-//   Instalments:  $499 deposit today (Andy, 15 Dec 2026; was $1,000), then the rest of $2,995 + INSTALMENT_EXTRA in equal
+//   Instalments:  $499 deposit today (Andy, 15 Dec 2026; was $1,000), then the rest of the same price in equal
 //                 monthly payments on the 1st of each month, last one 1 June 2027.
 //                 Training shirt rule (CLAUDE.md) applies: $29.95 if they don't have one.
 //
-// INSTALMENT_EXTRA is Andy's "additional amount". He didn't give a figure on 4 Dec 2026;
-// $150 is our default until he does. Change it here and the page, the checkout and the
-// emails all follow.
+// ONE PRICE (Andy, 31 Dec 2026: "we probably don't want to be charging almost like extra for
+// paying in installments ... there's one price"): paying by instalments costs the same as
+// paying in full. The $150 extra, our default since 4 Dec 2026, is gone.
 // ============================================================
 // .js extensions so the server (and the Stripe webhook) can load this file in plain Node.
 import { TOPS_SIZES, SHORTS_SIZES } from '../components/academy-shop/sizeData.js';
@@ -42,16 +42,15 @@ export const COACHING_HOURS = WEEKS * HOURS_PER_WEEK;
 // "$62.40" for $2,995 over 48 hours (rounded to the cent).
 export const perHour = (dollars) => `$${(Math.round((dollars * 100) / COACHING_HOURS) / 100).toFixed(2)}`;
 export const MEMBER_LABEL = 'Member early bird';
-// Who a member is (Andy, 9 Dec 2026: "our current participants or previous participants").
+// Who a member is (Andy, 30 Dec 2026; replaces 9 Dec). The same rule as the India camp.
 // Shown as fine print under the price, in the FAQ and on the form.
-export const MEMBER_DEFINITION = 'A Royals Academy member is a player who is enrolled in, or has previously taken part in, a paid Rajasthan Royals Academy Melbourne program: the Elite Program, Power Game, Performance Squads, Junior Royals, Spin Club, a holiday program or private coaching. The member price is for that player only. We check the program named at sign-up; if we can’t confirm it, we’ll contact you before the program starts.';
+export const MEMBER_DEFINITION = 'A Royals Academy member is a player who did the Elite Program, Power Game Pre-Season or the Nagpur High Performance Camp in 2026, or is in one of our Performance Squads now. The member price is for that player only. We check the program named at sign-up; if we can’t confirm it, we’ll contact you before the program starts.';
 export const memberRateLive = (member, now = new Date()) => Boolean(member) && earlyBirdLive(now);
 export const priceFor = (member, now = new Date()) => (memberRateLive(member, now) ? MEMBER_PRICE : PRICE);
 // DEPOSIT (Andy, 15 Dec 2026: "secure your spot for as little as $500 ... a cool thing that we
 // do ... put around so we can actually promote it"). Was $1,000.
 export const DEPOSIT = 499; // Andy, 15 Dec 2026: "I wanted $499" (briefly $500; same as the HPC camp)
 export const DEPOSIT_PROMO = 'Secure your spot for $499';
-export const INSTALMENT_EXTRA = 150; // default until Andy sets it (see above)
 export const TRAINING_SHIRT_CENTS = 2995; // UNIFORM_CATALOG.shirt, api/_lib/uniformPricing.js
 
 // Early bird: the badge and bar on the page. Melbourne is on daylight time (UTC+11).
@@ -98,7 +97,7 @@ const laterDates = (now) => INSTALMENT_DATES.filter((d) => t(d) - new Date(now).
 // exactly $499 (we advertise "for $499"; Andy, 15 Dec 2026, wanted every surface to match the
 // charge). The monthly amount is rounded down to the cent and the leftover cents (at most 5) go
 // on the FIRST monthly payment, so the total is exact: e.g. a booking in
-// January: $499 today, then 5 x $529.20. (In December it divides evenly: $499, then 6 x $441.) Stripe: the subscription is the base amount; the webhook adds the leftover cents
+// January: $499 today, then 5 x $499.20. Stripe: the subscription is the base amount; the webhook adds the leftover cents
 // to its first invoice (api/_lib/eliteProgram.js, first_extra_cents).
 export const plansFor = (now = new Date(), { member = false } = {}) => {
     if (!isOpen(now)) return [];
@@ -107,7 +106,7 @@ export const plansFor = (now = new Date(), { member = false } = {}) => {
     const plans = [{ id: 'full', label: PLAN_LABELS.full, totalCents: cents(price), schedule: [{ due: null, cents: cents(price) }], freeKit: true, memberRate }];
     const dates = laterDates(now);
     if (dates.length) {
-        const totalCents = cents(price + INSTALMENT_EXTRA);
+        const totalCents = cents(price);
         const rest = totalCents - cents(DEPOSIT);
         const each = Math.floor(rest / dates.length);
         const first = each + (rest - each * dates.length);

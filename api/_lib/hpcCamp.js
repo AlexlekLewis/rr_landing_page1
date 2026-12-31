@@ -30,10 +30,10 @@ export const baseFor = (req) => {
 };
 
 // ---- Membership -----------------------------------------------------------------
-// Members (Andy, 1 Dec 2026): attended the T20 Elite Program or Power Game Pre-Season,
-// and/or a currently paid-up Performance Squads member. Withdrawn/removed players don't count.
+// Members (Andy, 30 Dec 2026): did the 2026 Elite Program, Power Game Pre-Season or Nagpur camp (every
+// 2026 Nagpur camper is also in one of the programs below), or is in a Performance Squad now. Withdrawn or removed players don't count.
 const PROGRAM_LABELS = {
-    elite_12week: 'T20 Elite Program',
+    elite_12week: 'Elite Program',
     power_game: 'Power Game Pre-Season',
     performance_squads: 'Performance Squads',
 };
@@ -93,7 +93,6 @@ export async function checkMember(sb, who) {
 }
 
 // ---- Stripe ------------------------------------------------------------------------
-const toUnix = (iso) => Math.floor(new Date(iso).getTime() / 1000);
 
 // `attribution`: ad tags for the Checkout Session's own metadata only (attributionMetadata()
 // in api/_lib/metaCapi.js, plus fbclid), so the webhook's Conversions API Purchase can match
@@ -112,7 +111,7 @@ export function buildStripeSession({ booking, plan, kit, base, attribution = {} 
         price_data: {
             currency: 'aud',
             unit_amount: l.unitCents,
-            product_data: { name: `${l.name} (player price)`, description: l.size ? `Size ${l.size} · for ${booking.player_name}` : `For ${booking.player_name}` },
+            product_data: { name: `${l.name} (${l.free ? 'included with pay in full' : 'player price'})`, description: l.size ? `Size ${l.size} · for ${booking.player_name}` : `For ${booking.player_name}` },
         },
     }));
     const later = plan.schedule.slice(1);
@@ -139,31 +138,23 @@ export function buildStripeSession({ booking, plan, kit, base, attribution = {} 
             ],
         };
     }
-    // Later payments: a monthly subscription that starts (trial ends) on the first later date
-    // and is ended by the webhook straight after the last one (cancel_at).
-    const each = later[0].cents;
+    // More than one payment: today's is a one-off, exactly like pay in full. Nothing is taken
+    // automatically later: we email a payment link before each date, once the camp is confirmed.
     return {
         ...params,
-        mode: 'subscription',
+        mode: 'payment',
+        customer_creation: 'always',
+        payment_intent_data: { metadata, description: tourName },
+        payment_method_types: ['card', 'link'],
         line_items: [
             { quantity: 1, price_data: { currency: 'aud', unit_amount: plan.schedule[0].cents, product_data: { name: `${PROGRAM_NAME}: ${plan.id === 'instalments' ? 'deposit (secures the spot)' : 'first payment'}`, description: `${TOUR_DATES_LABEL} · ${booking.player_name} · ${PLAN_LABELS[plan.id]}` } } },
             ...kitItems,
-            { quantity: 1, price_data: { currency: 'aud', unit_amount: each, recurring: { interval: 'month' }, product_data: { name: `${PROGRAM_NAME}: ${later.length === 1 ? 'balance' : 'instalment'}` } } },
         ],
-        subscription_data: {
-            trial_end: toUnix(later[0].due),
-            description: `${PROGRAM_NAME} · ${booking.player_name} · ${later.map((x) => `${money(x.cents)} on ${dueLabel(x.due)}`).join(', ')}`,
-            metadata: { ...metadata, last_due: later[later.length - 1].due, payments: String(later.length) },
-        },
-        payment_method_collection: 'always',
-        // Later payments come off this card automatically, so no buy-now-pay-later methods here.
-        payment_method_types: ['card', 'link'],
         custom_text: {
             submit: {
                 message:
-                    `Today you pay ${money(plan.schedule[0].cents)}${kit.length ? ' plus kit' : ''}. Then ` +
-                    `${later.length === 1 ? 'one payment' : `${later.length} payments only`} of ${money(each)}, taken from this card at 9am on ` +
-                    `${later.map((x) => dueLabel(x.due)).join(', ')}. Nothing after that. ` +
+                    `Today you pay ${money(plan.schedule[0].cents)}${kit.length ? ' plus kit' : ''}. Still to pay: ` +
+                    `${later.map((x) => `${money(x.cents)} by ${dueLabel(x.due)}`).join(', ')}. We’ll email you a secure payment link before each date. ` +
                     `By paying you agree to the tour terms (rramelbourne.com${TERMS_ROUTE}); payments are non-refundable except where the law requires.`,
             },
         },
@@ -178,18 +169,6 @@ export async function handleHpcCampPaid(sb, stripe, session) {
     if (!id) return { ignored: 'no booking id' };
     const subscriptionId = typeof session.subscription === 'string' ? session.subscription : session.subscription?.id || null;
     const customerId = typeof session.customer === 'string' ? session.customer : session.customer?.id || null;
-
-    // End the instalment subscription the day after its last payment, with no proration.
-    if (subscriptionId) {
-        const sub = await stripe.subscriptions.retrieve(subscriptionId);
-        const lastDue = sub.metadata?.last_due;
-        if (lastDue && !sub.cancel_at) {
-            await stripe.subscriptions.update(subscriptionId, {
-                cancel_at: toUnix(lastDue) + 24 * 60 * 60,
-                proration_behavior: 'none',
-            });
-        }
-    }
 
     const { data, error } = await sb
         .from(TABLE)
@@ -262,7 +241,7 @@ export async function sendHpcConfirmation(row) {
   <p><b>${esc(row.player_name)}</b> has a place on the <b>${PROGRAM_NAME}</b>, Nagpur, India, ${TOUR_DATES_LABEL}.</p>
   <p style="margin:18px 0 6px"><b>Your payments (${esc(PLAN_LABELS[row.plan])})</b></p>
   <table style="border-collapse:collapse">${schedule}</table>
-  ${row.schedule?.length > 1 ? '<p style="font-size:13px;color:#555">Later payments are taken automatically from the card you used, at 9am on each date.</p>' : ''}
+  ${row.schedule?.length > 1 ? '<p style="font-size:13px;color:#555">We’ll email you a secure payment link before each date.</p>' : ''}
   <p style="margin:18px 0 6px"><b>Royals training kit</b></p>
   <p style="margin:0">${esc(row.kit_summary || 'Already has the full kit')}${row.kit_cents ? ` (${money(row.kit_cents)}, paid today)` : ''}</p>
   <p style="margin:18px 0 6px"><b>What happens next</b></p>

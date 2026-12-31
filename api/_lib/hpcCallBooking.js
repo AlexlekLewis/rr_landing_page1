@@ -2,6 +2,7 @@
 // Emails for "Book a 15-minute call with Andy" (api/hpc-call-book.js).
 // The customer gets the time and an .ics. Andy gets every detail they gave, for his diary.
 import { buildCallIcs, fmtCallLong, fmtCallShort, CALL_MIN, CALLER, programOf } from '../../src/lib/hpcCallBooking.js';
+import { earlyBirdLive } from '../../src/lib/eliteProgram2027.js';
 import { SMS_DISPLAY, INFO_EMAIL } from '../../src/lib/academyContact.js';
 
 export const ANDY_EMAIL = 'andy.crook@whitewallsport.com';
@@ -63,7 +64,7 @@ export function buildCallCustomerEmail(row, { now = new Date() } = {}) {
             <p style="margin:6px 0 0;color:#555;font-size:14px">${CALL_MIN} minutes · Andy calls you on ${esc(fmtMobile(row.mobile))}</p>
           </div>
           ${elite ? `<p style="${P}">The calendar file attached adds it to your phone. Bring any questions about the Elite Program: the coaching, the venues and session times, the playing standard, prices and payment plans.</p>
-          <p style="${P}">Ready before then? Secure your spot for $499 and pay the rest monthly up to June. The early bird price of $2,995 ends at midnight on 31 December.</p>
+          <p style="${P}">Ready before then? Secure your spot for $499 and pay the rest monthly up to June. It’s the same price as paying in full.${earlyBirdLive() ? ' The early bird offer ends at midnight on 31 December.' : ''}</p>
           ${button(secureUrl, 'Secure your spot for $499')}` : `<p style="${P}">The calendar file attached adds it to your phone. Bring any questions about the camp: the program, the coaches, safety and supervision, prices and payment plans.</p>
           <p style="${P}">Ready before then? You can secure your place now, or come to a free online info night.</p>
           ${button(`${TOURS_URL}#register`, 'Secure your place')}

@@ -63,23 +63,21 @@ describe('Stripe checkout', () => {
         expect(s.success_url).toContain('/tours/success?session_id={CHECKOUT_SESSION_ID}&b=');
         expect(s.metadata).toMatchObject({ source: 'hpc-camp-2027', booking_id: booking.id, plan: 'full' });
     });
-    it('pay over time: deposit and kit today, then 3 monthly payments from 5 January', () => {
+    it('pay over time: only the deposit and kit are charged, nothing later is automatic', () => {
         const plan = plansFor({ member: false, now: DEC }).find((p) => p.id === 'instalments');
         const s = buildStripeSession({ booking: { ...booking, is_member: false }, plan, kit, base: 'https://rramelbourne.com' });
-        expect(s.mode).toBe('subscription');
-        const oneOff = s.line_items.filter((l) => !l.price_data.recurring);
-        const recurring = s.line_items.filter((l) => l.price_data.recurring);
-        expect(oneOff[0].price_data.unit_amount).toBe(49900); // $499 secures the spot
-        expect(recurring).toHaveLength(1);
-        expect(recurring[0].price_data.unit_amount).toBe(250000);
-        expect(new Date(s.subscription_data.trial_end * 1000).toISOString()).toBe('2027-01-04T22:00:00.000Z'); // 9am 5 Jan, Melbourne
-        expect(s.subscription_data.metadata).toMatchObject({ source: 'hpc-camp-2027', payments: '3', last_due: '2027-03-05T09:00:00+11:00' });
+        expect(s.mode).toBe('payment');
+        expect(s.subscription_data).toBeUndefined();
+        expect(s.line_items.some((l) => l.price_data.recurring)).toBe(false);
+        expect(s.line_items[0].price_data.unit_amount).toBe(49900); // $499 secures the spot
+        expect(s.custom_text.submit.message).toContain('$2,500 by 22 January 2027, $1,995 by 12 February 2027, $1,995 by 5 March 2027');
+        expect(s.custom_text.submit.message.length).toBeLessThan(1200);
     });
-    it('Early Bird 50%: one later payment on 5 February', () => {
-        const plan = plansFor({ member: true, now: DEC }).find((p) => p.id === 'half');
+    it('50% from 1 January: one later payment on 5 March', () => {
+        const plan = plansFor({ member: true, now: new Date('2027-01-02T00:00:00Z') }).find((p) => p.id === 'half');
         const s = buildStripeSession({ booking, plan, kit: [], base: 'https://x' });
-        expect(s.line_items.map((l) => l.price_data.unit_amount)).toEqual([350000, 349900]);
-        expect(s.subscription_data.metadata.payments).toBe('1');
+        expect(s.line_items.map((l) => l.price_data.unit_amount)).toEqual([375000]);
+        expect(s.custom_text.submit.message).toContain('$3,749 by 5 March 2027');
     });
     it('carries the ad attribution on the Checkout Session metadata only', () => {
         const plan = plansFor({ member: true, now: DEC }).find((p) => p.id === 'full');

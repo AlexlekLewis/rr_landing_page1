@@ -6,12 +6,17 @@
 //   Members (T20 Elite Program, Power Game Pre-Season, or currently paid-up Performance
 //   Squads, checked by the server against our records) pay $500 less than everyone else.
 //   Early Bird until 11:59pm 31 December 2026 (Melbourne). From 1 January 2027 every price
-//   goes up $500 and "pay over time" is no longer offered (its first payment is 5 January).
+//   goes up $500 and the $499 option is no longer offered.
 //
-// $499 DEPOSIT (Andy, 16 Dec 2026): "secure your spot for as little as $499". Pay over time
-// now starts with a $499 deposit (was $1,000); the total is unchanged, the rest comes off the
-// card automatically on 5 Jan, 5 Feb and 5 Mar 2027. Paying it before 31 Dec locks in the
-// Early Bird price. Andy still calls each deposit family as a courtesy.
+// ONE EARLY BIRD PRICE (Dec 2026): $6,489 members, $6,989 everyone else, however people pay:
+//   full         all of it today
+//   instalments  $499 today, $2,500 on 22 January 2027, then the rest in two equal
+//                payments on 12 February and 5 March ($1,745 members, $1,995 everyone else)
+// The first is bigger because it covers the flights (FLIGHT_PAYMENT, DUE.flights). Customers just see an
+// instalment (Andy, 30 Dec 2026).
+// The $499 (Andy, 16 Dec 2026: "secure your spot for as little as $499") paid by 31 Dec holds the
+// Early Bird price. From 1 January the $499 option goes, and "50% now, 50% later" is offered.
+// Andy calls each $499 customer as a courtesy.
 //   Nothing ever starts with an 8: the top price is $7,999.
 //
 // Kit (Andy, 10 Dec 2026): kit is required for the tour, but it does NOT have to be paid for
@@ -34,21 +39,24 @@ export const TERMS_ROUTE = '/tours/terms';
 // Melbourne is on daylight time (UTC+11) for every date below.
 export const EARLY_BIRD_ENDS = '2026-12-31T12:59:59Z'; // 11:59:59pm 31 Dec 2026, Melbourne
 export const BOOKINGS_CLOSE = '2027-03-05T12:59:59Z'; // 11:59:59pm 5 Mar 2027, Melbourne
-// Payments after the first are taken at 9am Melbourne on these days.
+// Payments after the first are due on these days. We email a payment link; nothing is automatic.
 const at9am = (ymd) => `${ymd}T09:00:00+11:00`;
 export const DUE = {
-    jan5: at9am('2027-01-05'),
-    feb5: at9am('2027-02-05'),
+    flights: at9am('2027-01-22'),
+    feb12: at9am('2027-02-12'),
     mar5: at9am('2027-03-05'),
 };
 
 export const MEMBER_PREMIUM = 500; // non-members pay this much more, on every option
 // From 1 January 2027. Publicly worded as "at least $500" (Andy, 2 Dec 2026), so it can go higher.
 export const PRICE_RISE = 500;
-export const DEPOSIT = 499; // pay over time: 'secure your spot for $499' (Andy, 16 Dec 2026)
+export const FLIGHT_PAYMENT = 2500; // a return flight (Andy, 30 Dec 2026): the first payment after the $499, due DUE.flights
+export const DEPOSIT = 499; // 'secure your spot for $499' (Andy, 16 Dec 2026)
 
-// Early Bird member prices (dollars). Everything else is derived from these.
-const BASE = { full: 6489, half: 6999, instalments: 7499 };
+// Early Bird member prices (dollars). Everything else is derived from these. 'half' is only sold
+// from 1 January, with PRICE_RISE added ($7,499 members, $7,999 everyone else).
+const BASE = { full: 6489, half: 6999 };
+
 
 export const PLAN_LABELS = {
     full: 'Pay in full',
@@ -74,33 +82,35 @@ const tourPrice = (plan, member, tier) =>
     BASE[plan] + (member ? 0 : MEMBER_PREMIUM) + (tier === 'standard' ? PRICE_RISE : 0);
 
 // The plans a family can choose right now, each with its full payment schedule (cents).
-// schedule[0] is always "today"; later entries carry the ISO time Stripe charges them.
+// schedule[0] is always "today"; later entries carry the ISO time they are due.
 export const plansFor = ({ member, now = new Date() }) => {
     const tier = priceTier(now);
     if (tier === 'closed') return [];
     const plans = [];
 
     const full = tourPrice('full', member, tier);
-    plans.push({ id: 'full', label: PLAN_LABELS.full, tier, totalCents: cents(full), schedule: [{ due: null, cents: cents(full) }] });
+    plans.push({ id: 'full', label: PLAN_LABELS.full, tier, totalCents: cents(full), schedule: [{ due: null, cents: cents(full) }], freeKit: tier === 'early' });
 
-    const halfDue = tier === 'early' ? DUE.feb5 : DUE.mar5;
-    if (laterPaymentOpen(halfDue, now)) {
+    // Early Bird only: $499 holds the pay-in-full price, with no extra charge for paying over time.
+    if (tier === 'early') {
+        const each = Math.floor(cents(full - DEPOSIT - FLIGHT_PAYMENT) / 2); // never more than the advertised price
+        plans.push({
+            id: 'instalments', label: PLAN_LABELS.instalments, tier, totalCents: cents(DEPOSIT) + cents(FLIGHT_PAYMENT) + 2 * each,
+            schedule: [
+                { due: null, cents: cents(DEPOSIT) },
+                { due: DUE.flights, cents: cents(FLIGHT_PAYMENT) },
+                { due: DUE.feb12, cents: each },
+                { due: DUE.mar5, cents: each },
+            ],
+        });
+    }
+
+    if (tier === 'standard' && laterPaymentOpen(DUE.mar5, now)) {
         const half = tourPrice('half', member, tier);
         const first = Math.ceil(half / 2);
         plans.push({
             id: 'half', label: PLAN_LABELS.half, tier, totalCents: cents(half),
-            schedule: [{ due: null, cents: cents(first) }, { due: halfDue, cents: cents(half - first) }],
-        });
-    }
-
-    if (tier === 'early') {
-        const total = tourPrice('instalments', member, tier);
-        // Rounded DOWN to the cent so a family never pays more than the advertised price
-        // (non-members: 3 × $2,500, exactly $7,999; members: 3 × $2,333.33, a cent under $7,499).
-        const each = Math.floor(((total - DEPOSIT) * 100) / 3); // members: $2,333 exactly
-        plans.push({
-            id: 'instalments', label: PLAN_LABELS.instalments, tier, totalCents: cents(DEPOSIT) + 3 * each,
-            schedule: [{ due: null, cents: cents(DEPOSIT) }, { due: DUE.jan5, cents: each }, { due: DUE.feb5, cents: each }, { due: DUE.mar5, cents: each }],
+            schedule: [{ due: null, cents: cents(first) }, { due: DUE.mar5, cents: cents(half - first) }],
         });
     }
     return plans;
@@ -163,6 +173,23 @@ export const kitErrors = (kit) => {
     return e;
 };
 
+// Early Bird pay in full includes one shirt, one pair of shorts and one cap, nothing more
+// (Andy, 30 Dec 2026). Sizes come in kit.free = { shirt, shorts }. Any other kit is bought as usual.
+export const FREE_KIT_KEYS = ['shirt', 'shorts', 'cap'];
+export const FREE_KIT_LABEL = 'a training shirt, training shorts and a cap';
+
+export const freeKitErrors = (kit, plan) => {
+    if (!plan?.freeKit) return {};
+    const ok = ['shirt', 'shorts'].every((k) => sizeLabelsFor(k).includes(kit?.free?.[k]));
+    return ok ? {} : { kit: 'Please choose a shirt size and a shorts size for the kit included with your booking.' };
+};
+
+export const freeKitLines = (kit, plan) =>
+    (!plan?.freeKit || Object.keys(freeKitErrors(kit, plan)).length) ? [] : FREE_KIT_KEYS.map((key) => ({
+        key, size: kit.free[key] && !kitItem(key).oneSize ? kit.free[key] : null, qty: 1,
+        name: kitItem(key).name, unitCents: 0, totalCents: 0, free: true,
+    }));
+
 // What the family is buying: [{ key, name, qty, size, unitCents, totalCents }], same size merged.
 // The second argument (member) is ignored: everyone pays the player price.
 export const kitLines = (kit) => {
@@ -187,10 +214,15 @@ export const orderedCounts = (kit) => {
     return c;
 };
 
-export const kitSummary = (lines) =>
-    lines.length
-        ? lines.map((l) => `${l.qty} × ${kitItem(l.key)?.short.toLowerCase() || l.key}${l.size ? ` (size ${l.size})` : ''}`).join(', ')
-        : 'Kit to be paid later, before the tour';
+const lineText = (lines) =>
+    lines.map((l) => `${l.qty} × ${kitItem(l.key)?.short.toLowerCase() || l.key}${l.size ? ` (size ${l.size})` : ''}`).join(', ');
+
+export const kitSummary = (lines) => {
+    const free = lines.filter((l) => l.free);
+    const paid = lines.filter((l) => !l.free);
+    if (!free.length) return paid.length ? lineText(paid) : 'Kit to be paid later, before the tour';
+    return `Included with pay in full: ${lineText(free)}${paid.length ? `. Also ordered: ${lineText(paid)}` : ''}`;
+};
 
 // ---- Names (member check) ------------------------------------------------------
 // Case, extra spaces, apostrophes and hyphens never count against a family; spelling does.
@@ -209,8 +241,7 @@ export const money = (c) => {
     return `$${v.toLocaleString('en-AU', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
 };
 
-// Headline price, to the dollar (member pay-over-time is $7,498.99: the $7,000 left after the $499 deposit doesn’t
-// split into three equal cent amounts, so members pay 1 cent less than the advertised $7,499).
+// Headline price, to the dollar.
 export const headline = (c) => money(Math.round(c / 100) * 100);
 
 export const dueLabel = (iso) =>
