@@ -22,7 +22,7 @@ const TermsConditions = () => {
                         Back to Home
                     </Link>
                     <h1 className="text-4xl md:text-5xl font-black uppercase tracking-wide">Terms &amp; Conditions</h1>
-                    <p className="text-white/70 mt-4 text-sm">Last updated: October 2026</p>
+                    <p className="text-white/70 mt-4 text-sm">Last updated: December 2026</p>
                 </div>
             </div>
 
@@ -422,30 +422,21 @@ const TermsConditions = () => {
                             paid for while your membership is financial.
                         </p>
 
-                        <h3 className="font-bold uppercase tracking-wide text-rr-navy text-sm mt-6 mb-2">13.5  Member pricing on tours — minimum membership period</h3>
+                        <h3 className="font-bold uppercase tracking-wide text-rr-navy text-sm mt-6 mb-2">13.5  Member pricing on tours</h3>
                         <p className="text-rr-dark/80 leading-relaxed">
                             Member pricing on tours, including Rajasthan Royals High Performance Centre tours, is
-                            available only to members who will have held a continuous, financial membership for at
-                            least six months by the date the tour starts. Members who will not have reached six
-                            months by that date pay the standard tour price. If a membership is cancelled, or the
-                            squad place is released under clause 13.2, before the tour starts, the member is no
-                            longer eligible for member pricing on that tour and the difference between the member
-                            price and the standard tour price becomes payable.
+                            available to players whose Performance Squad membership is financial when they book.
+                            A tour's own terms may also give member pricing to players from other Academy programs.
+                            If a player's member price depends on their squad membership, and that membership is
+                            cancelled, or the squad place is released under clause 13.2, before the tour starts, the
+                            member is no longer eligible for member pricing on that tour and the difference between
+                            the member price and the standard tour price becomes payable.
                         </p>
 
-                        <h3 className="font-bold uppercase tracking-wide text-rr-navy text-sm mt-6 mb-2">13.6  Continuous membership</h3>
-                        <p className="text-rr-dark/80 leading-relaxed">
-                            Your membership period is counted from the date of your first membership payment and
-                            is continuous while your weekly payments continue without a break. If a membership is
-                            cancelled, or the squad place is released under clause 13.2, the membership period
-                            starts again from the date you rejoin.
-                        </p>
-
-                        <h3 className="font-bold uppercase tracking-wide text-rr-navy text-sm mt-6 mb-2">13.7  The Academy's discretion</h3>
+                        <h3 className="font-bold uppercase tracking-wide text-rr-navy text-sm mt-6 mb-2">13.6  The Academy's discretion</h3>
                         <p className="text-rr-dark/80 leading-relaxed">
                             The Academy reserves the right to determine, at its discretion, whether a player is
-                            eligible for member pricing on a tour, including deciding a player's eligibility before
-                            the six-month membership period has been reached.
+                            eligible for member pricing on a tour.
                         </p>
                     </section>
 

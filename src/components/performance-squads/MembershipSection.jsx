@@ -130,7 +130,7 @@ const MembershipSection = () => (
                         </span>
                     ))}
                 </div>
-                {/* Two tiers: programs while active, tours after the minimum period. */}
+                {/* Programs and tours: member price while the membership is active. */}
                 <p className="text-white/80 text-sm font-medium leading-relaxed">
                     {MEMBER_PRICING_RULE}{' '}
                     <a href={TERMS_ROUTE} className="text-rr-light-pink underline underline-offset-2 hover:text-white">

@@ -143,14 +143,11 @@ export const MEMBERSHIP = {
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'];
 export const GRACE_PERIOD = `${NUMBER_WORDS[MEMBERSHIP.graceWeeks] || MEMBERSHIP.graceWeeks}-week`;
 
-// Member pricing has two tiers (Alex, 2 October 2026). Programs such as Spin
-// Club get the member price while the membership is active. TOURS need a
-// minimum period of continuous membership first. Terms & Conditions clause 13
-// (/terms-conditions) is the binding version; every page quotes this line.
-export const TOUR_MEMBER_MONTHS = 6;
-export const TOUR_MEMBER_MONTHS_WORD = NUMBER_WORDS[TOUR_MEMBER_MONTHS] || String(TOUR_MEMBER_MONTHS);
-// Counted to the date the TOUR STARTS (Alex, 2 October 2026), not the booking date.
-export const MEMBER_PRICING_RULE = `Member pricing applies while your membership is active. For tours, including High Performance Centre tours, you need to have been a member for ${TOUR_MEMBER_MONTHS_WORD} months in a row by the date the tour starts.`;
+// Member pricing (Andy, 30 December 2026, replacing the six-month tour minimum of
+// 2 October 2026): anyone in a Performance Squad now gets the member price on
+// programs AND tours. Terms & Conditions clause 13 (/terms-conditions) is the
+// binding version; every page quotes this line.
+export const MEMBER_PRICING_RULE = 'Member pricing applies while your membership is active, on our programs and on tours, including High Performance Centre tours.';
 export const TERMS_ROUTE = '/terms-conditions';
 export const TERMS_MEMBERSHIP_CLAUSE = 'clause 13';
 
@@ -371,7 +368,7 @@ export const FAQS = [
     },
     {
         q: 'When do I get member pricing?',
-        a: `While your membership is active, you get member pricing on our programs, such as Spin Club, masterclasses, the 12-week T20 Program and the Pre-Season Program. For tours, including High Performance Centre tours, you get member pricing if you will have been a member for ${TOUR_MEMBER_MONTHS_WORD} months in a row by the date the tour starts. If you cancel before the tour starts, the member discount becomes payable, and if you cancel and rejoin, the ${TOUR_MEMBER_MONTHS_WORD} months start again. The full rules are in ${TERMS_MEMBERSHIP_CLAUSE} of our Terms & Conditions.`,
+        a: `While your membership is active, you get member pricing on our programs, such as Spin Club, masterclasses, the 12-week T20 Program and the Pre-Season Program, and on tours, including High Performance Centre tours. If you cancel your membership before the tour starts, the member discount becomes payable. See ${TERMS_MEMBERSHIP_CLAUSE} of our Terms & Conditions.`,
     },
     {
         q: 'What do I get as a member?',
