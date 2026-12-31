@@ -17,7 +17,7 @@ import ITPricing from './ITPricing';
 
 const ROWS = [
     { id: 'questions', title: 'Questions & answers', teaser: 'Safety, supervision, flights, food and more', icon: HelpCircle },
-    { id: 'pricing', title: 'Prices & payment plans', teaser: 'Early Bird, member prices, pay over time', icon: Tag },
+    { id: 'pricing', title: 'Prices & payment plans', teaser: 'Member prices and ways to pay', icon: Tag },
     { id: 'coaching', title: 'The coaching', teaser: 'Who coaches and what a day looks like', icon: Users },
     { id: 'home-of-the-royals', title: 'The High Performance Centre', teaser: 'Where players train, stay and eat', icon: Landmark },
     { id: 'september-2026', title: 'September 2026 tour', teaser: 'Photos from our last group in India', icon: CalendarCheck },

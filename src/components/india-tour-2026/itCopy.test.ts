@@ -17,6 +17,7 @@ import {
   fmtRangeAUD,
   getPlayerTypes,
 } from "./itCopy";
+import { priceTier } from "../../lib/hpcCamp2027";
 
 /** Every string in a copy variant (functions are called with a sample range). */
 const allStrings = (node: unknown, out: string[] = []): string[] => {
@@ -108,9 +109,9 @@ describe.each(["simple", "standard"] as const)("%s copy", (level) => {
     expect(copy.hero.tourLength).toBe("Two weeks \u00b7 13 nights");
     expect(copy.hero.comingSoonLabel).toBe("27 March \u2013 10 April 2027");
     // The only day-of-month dates in the copy are arrival (27 March), departure (10 April)
-    // the Early Bird deadline (31 December 2026) and the price rise (1 January).
+    // and, only while the Early Bird runs, its deadline (31 December 2026) and the price rise (1 January).
     const dates = rendered.match(/\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December)\b/g) || [];
-    expect(new Set(dates)).toEqual(new Set(["27 March", "10 April", "31 December", "1 January"]));
+    expect(new Set(dates)).toEqual(new Set(["27 March", "10 April", ...(priceTier() === "early" ? ["31 December", "1 January"] : [])]));
     expect(rendered).not.toMatch(/dates (are )?not set|when the tour has dates|about 10 days|about ten days/i);
   });
 
