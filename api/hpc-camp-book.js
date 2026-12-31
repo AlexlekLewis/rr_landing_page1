@@ -18,7 +18,7 @@
 // ============================================================
 import Stripe from 'stripe';
 import { consentErrors, consentColumns } from '../src/lib/governance.js';
-import { planFor, kitErrors, kitLines, kitTotalCents, kitSummary, priceTier } from '../src/lib/hpcCamp2027.js';
+import { planFor, kitErrors, kitLines, freeKitErrors, freeKitLines, kitTotalCents, kitSummary, priceTier } from '../src/lib/hpcCamp2027.js';
 import { TABLE, getSupabase, checkMember, buildStripeSession, baseFor } from './_lib/hpcCamp.js';
 import { attributionMetadata } from './_lib/metaCapi.js';
 
@@ -124,7 +124,9 @@ export default async function handler(req, res) {
 
     let plan = planFor(isTest ? 'full' : body.plan, { member: member.member });
     if (!plan) return res.status(400).json({ error: 'That payment option is no longer available. Please choose again.', errors: { plan: 'Please choose again.' } });
-    let kit = kitLines(body.kit, member.member);
+    const freeErrors = freeKitErrors(body.kit, plan);
+    if (freeErrors.kit) return res.status(400).json({ error: 'Please check the form.', errors: freeErrors });
+    let kit = [...freeKitLines(body.kit, plan), ...kitLines(body.kit, member.member)];
     if (isTest && plan) {
         plan = { ...plan, totalCents: 100, schedule: [{ due: null, cents: 100 }] };
         kit = kit.map((l) => ({ ...l, unitCents: 0, totalCents: 0 }));

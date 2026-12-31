@@ -69,7 +69,7 @@ function plansAnswer(now) {
         if (p.id === 'full') out.push('Pay in full: one payment when you book.');
         if (p.id === 'half') out.push(`50% now, 50% later: half when you book, the rest on ${dueLabel(later[0].due)}.`);
         if (p.id === 'instalments') {
-            out.push(`Pay over time (Early Bird only): a ${money(DEPOSIT * 100)} deposit when you book, then three equal payments on 5 January, 5 February and 5 March 2027.`);
+            out.push(`Pay over time (Early Bird only): ${money(DEPOSIT * 100)} when you book, ${money(later[0].cents)} on ${dueLabel(later[0].due)}, then two equal payments on ${dueLabel(later[1].due)} and ${dueLabel(later[2].due)}. It costs the same as paying in full.`);
         }
     }
     return out;
@@ -130,7 +130,7 @@ export function faq(now = new Date()) {
             a: price
                 ? [
                     `From ${price.from} for Academy members paying in full${early ? ' at the Early Bird price' : ''}. Everyone else from ${price.everyoneElse}. Members save $500 on every option.${early ? ` Secure your spot for as little as ${money(DEPOSIT * 100)} today and keep the Early Bird price.` : ''}`,
-                    'Members are players who have been in the T20 Elite Program or Power Game Pre-Season, or who are currently paid-up Performance Squads members.',
+                    'Members are players who did the Elite Program, Power Game Pre-Season or the Nagpur High Performance Camp in 2026, or who are in one of our Performance Squads now.',
                 ]
                 : ['Bookings for this camp have closed.'],
             link: price ? { href: PRICES_HREF, label: 'See every price' } : null,
@@ -143,7 +143,7 @@ export function faq(now = new Date()) {
                 ? ['Bookings for this camp have closed.']
                 : [
                     ...plansAnswer(now),
-                    'Later payments are taken automatically from the card used to book, at 9am Melbourne time on those dates.',
+                    'We email you a secure payment link before each date. Nothing is taken automatically.',
                 ],
             source: 'src/lib/hpcCamp2027.js plansFor(); ITTerms.jsx (Later payments)',
         },
@@ -152,7 +152,7 @@ export function faq(now = new Date()) {
             q: 'When does the Early Bird end?',
             a: early
                 ? [
-                    'At 11:59pm on 31 December 2026, Melbourne time. From 1 January 2027 every price goes up $500 and “pay over time” is no longer offered.',
+                    'At 11:59pm on 31 December 2026, Melbourne time. From 1 January 2027 every price goes up $500 and the $499 option is no longer offered.',
                     'Bookings close at 11:59pm on 5 March 2027.',
                 ]
                 : ['The Early Bird ended on 31 December 2026. Bookings close at 11:59pm on 5 March 2027, Melbourne time.'],

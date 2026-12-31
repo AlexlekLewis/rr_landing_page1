@@ -2,7 +2,7 @@
 // would be charged something we have not agreed to.
 import { describe, it, expect } from 'vitest';
 import {
-    plansFor, priceTier, kitLines, kitErrors, kitTotalCents, recommendedKitCents, nameKey, money, PRICE_TABLE,
+    plansFor, freeKitLines, freeKitErrors, kitSummary, priceTier, kitLines, kitErrors, kitTotalCents, recommendedKitCents, nameKey, money, headline, PRICE_TABLE,
 } from './hpcCamp2027.js';
 
 const DEC = new Date('2026-12-10T00:00:00Z');
@@ -17,10 +17,10 @@ const totals = (member: boolean, now: Date) =>
 
 describe('Early Bird prices (until 31 Dec 2026)', () => {
     it('members', () => {
-        expect(totals(true, DEC)).toEqual({ full: 6489, half: 6999, instalments: 7498.99 });
+        expect(totals(true, DEC)).toEqual({ full: 6489, instalments: 6489 });
     });
     it('non-members pay $500 more on every option', () => {
-        expect(totals(false, DEC)).toEqual({ full: 6989, half: 7499, instalments: 7999 });
+        expect(totals(false, DEC)).toEqual({ full: 6989, instalments: 6989 });
     });
     it('still applies at 11:59pm on 31 December, Melbourne time', () => {
         expect(priceTier(LAST_MINUTE)).toBe('early');
@@ -29,7 +29,7 @@ describe('Early Bird prices (until 31 Dec 2026)', () => {
 });
 
 describe('From 1 January 2027', () => {
-    it('every price is $500 more and pay over time is gone', () => {
+    it('every price is $500 more and the $499 option is gone', () => {
         expect(totals(true, NEW_YEAR)).toEqual({ full: 6989, half: 7499 });
         expect(totals(false, NEW_YEAR)).toEqual({ full: 7489, half: 7999 });
     });
@@ -64,17 +64,16 @@ describe('payment schedules', () => {
             }
         }
     });
-    it('Early Bird 50%: $3,500 now, balance 5 February (members)', () => {
-        const half = plansFor({ member: true, now: DEC }).find((p) => p.id === 'half')!;
-        expect(half.schedule.map((s) => s.cents)).toEqual([350000, 349900]);
-        expect(half.schedule[1].due).toBe('2027-02-05T09:00:00+11:00');
+    it('one Early Bird price, however people pay', () => {
+        for (const member of [true, false]) {
+            expect(new Set(plansFor({ member, now: LAST_MINUTE }).map((p) => headline(p.totalCents)))).toEqual(new Set([member ? '$6,489' : '$6,989']));
+        }
     });
-    it('pay over time: $499 deposit secures the spot (Andy, 16 Dec 2026), then 5 Jan, 5 Feb, 5 Mar', () => {
-        const p = plansFor({ member: false, now: DEC }).find((x) => x.id === 'instalments')!;
-        expect(p.schedule.map((s) => s.cents)).toEqual([49900, 250000, 250000, 250000]);
-        const m = plansFor({ member: true, now: DEC }).find((x) => x.id === 'instalments')!;
-        expect(m.schedule.map((s) => s.cents)).toEqual([49900, 233333, 233333, 233333]);
-        expect(p.schedule.slice(1).map((s) => s.due!.slice(0, 10))).toEqual(['2027-01-05', '2027-02-05', '2027-03-05']);
+    it('$499 now, $2,500 for flights on 22 January, then two equal payments', () => {
+        const p = (member: boolean) => plansFor({ member, now: LAST_MINUTE }).find((x) => x.id === 'instalments')!;
+        expect(p(true).schedule.map((s) => s.cents)).toEqual([49900, 250000, 174500, 174500]);
+        expect(p(false).schedule.map((s) => s.cents)).toEqual([49900, 250000, 199500, 199500]);
+        expect(p(true).schedule.slice(1).map((s) => s.due!.slice(0, 10))).toEqual(['2027-01-22', '2027-02-12', '2027-03-05']);
     });
 });
 
@@ -90,6 +89,18 @@ describe('kit (Andy, 10 Dec 2026: optional, player price for everyone)', () => {
         expect(kitLines(k).map((l) => [l.key, l.size, l.qty, l.totalCents])).toEqual([
             ['shirt', '28', 2, 5990], ['shirt', 'S (38)', 1, 2995], ['jacket', 'M', 1, 4900],
         ]);
+    });
+    it('Early Bird pay in full includes one shirt, one shorts and one cap, and nothing else does', () => {
+        const get = (id: string, now: string) => plansFor({ member: true, now: new Date(now) }).find((p) => p.id === id);
+        const full = get('full', '2026-12-31T12:00:00Z');
+        const kit = { lines: [], free: { shirt: '28', shorts: 'S' } };
+        expect(freeKitLines(kit, full).map((l) => [l.key, l.size, l.qty, l.totalCents])).toEqual([['shirt', '28', 1, 0], ['shorts', 'S', 1, 0], ['cap', null, 1, 0]]);
+        expect(freeKitErrors({ lines: [], free: { shirt: '28' } }, full).kit).toBeTruthy();
+        expect(kitSummary(freeKitLines(kit, full))).toMatch(/^Included with pay in full: 1 × training shirt \(size 28\)/);
+        for (const p of [get('instalments', '2026-12-31T12:00:00Z'), get('full', '2027-01-02T00:00:00Z')]) {
+            expect(freeKitLines(kit, p)).toEqual([]);
+            expect(freeKitErrors({}, p)).toEqual({});
+        }
     });
     it('can be left for later, but any line ordered needs a size and a sensible quantity', () => {
         expect(kitErrors({})).toEqual({});

@@ -62,7 +62,7 @@ export const COVER = [
     'The Royals coaches',
     'Safety and supervision: players travel and stay with Academy coaches the whole time',
     'What’s included: flights, 13 nights, meals, coaching',
-    'Prices and payment plans. Early Bird ends 31 December',
+    Date.now() < Date.parse(EARLY_BIRD_ENDS) ? 'Prices and payment plans. Early Bird ends 31 December' : 'Prices and payment plans',
     'How to book',
 ];
 
