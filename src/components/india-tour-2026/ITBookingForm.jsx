@@ -427,7 +427,7 @@ const ITBookingForm = ({ onTrack }) => {
                         <label className="flex items-start gap-3 cursor-pointer">
                             <input type="checkbox" className="mt-1 w-5 h-5 accent-rr-pink shrink-0" checked={claimed} onChange={(e) => { setClaimed(e.target.checked); setErrors((x) => ({ ...x, member: undefined })); }} />
                             <span className="text-sm text-rr-charcoal font-medium leading-relaxed">
-                                {firstName === 'the player' ? 'The player has' : `${firstName} has`} been in the <b>T20 Elite Program</b> or <b>Power Game Pre-Season</b>, or is a currently paid-up <b>Performance Squads</b> member. Members save $500.
+                                {firstName === 'the player' ? 'The player' : firstName} did the <b>Elite Program</b>, <b>Power Game Pre-Season</b> or the <b>Nagpur High Performance Camp</b> in 2026, or is in one of our <b>Performance Squads</b> now. Members save $500.
                             </span>
                         </label>
                         {claimed && (

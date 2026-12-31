@@ -201,7 +201,7 @@ const EliteForm = () => {
                 <p className="text-xs font-black uppercase tracking-[0.28em] text-rr-pink">Sign up</p>
                 <h2 className="mt-4 text-4xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-6xl">{CTA}</h2>
                 <p className="mt-4 max-w-xl text-base font-semibold text-white/80">
-                    {member ? `${MEMBER_LABEL}: ${money(MEMBER_PRICE * 100)} for current and previous Royals Academy participants (${money(PRICE * 100)} after 31 December). ` : earlyBirdLive() ? 'Early bird offer: the 2026 price of $2,995 for 2027. ' : ''}Pay in full and get a free cap, training shirt and shorts, or secure your spot for $499 and pay the rest monthly to June. For participants aged {MIN_AGE} to {MAX_AGE} who meet the program&apos;s playing standard.
+                    {member ? `${MEMBER_LABEL}: ${money(MEMBER_PRICE * 100)} for Royals Academy members (${money(PRICE * 100)} after 31 December). ` : earlyBirdLive() ? 'Early bird offer: the 2026 price of $2,995 for 2027. ' : ''}Pay in full and get a free cap, training shirt and shorts, or secure your spot for $499 and pay the rest monthly to June. For participants aged {MIN_AGE} to {MAX_AGE} who meet the program&apos;s playing standard.
                 </p>
 
                 <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1fr_360px]">
@@ -316,7 +316,7 @@ const EliteForm = () => {
                                 <p className="mt-1 text-xs font-medium text-rr-charcoal">{MEMBER_DEFINITION}</p>
                                 <div className="mt-3">
                                     <Label htmlFor="ep_member_program">Royals Academy program done *</Label>
-                                    <input id="ep_member_program" value={f.member_program} onChange={set('member_program')} placeholder="e.g. Elite Program 2026, Junior Royals Term 4" className={input(errors.member_program)} />
+                                    <input id="ep_member_program" value={f.member_program} onChange={set('member_program')} placeholder="e.g. Elite Program 2026, Performance Squad" className={input(errors.member_program)} />
                                     <Err msg={errors.member_program} />
                                 </div>
                             </div>

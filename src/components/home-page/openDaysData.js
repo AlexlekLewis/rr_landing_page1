@@ -69,7 +69,7 @@ export const ANNOUNCEMENTS = [
         name: 'Elite Program 2027',
         // Leads with the deposit offer while it runs (Andy, 15 Dec 2026); figures from eliteProgram2027.js.
         tag: [depositLive() && `Secure your spot for $${DEPOSIT.toLocaleString('en-AU')}`, 'Players 10 to 25 · 12 weeks from 13 April', earlyBirdLive() && 'early bird until 31 Dec'].filter(Boolean).join(' · '),
-        detail: 'Ravenhall, Mickleham & Hallam · 2027 at the 2026 price of $2,995 until 31 Dec · Royals Academy members $2,599',
+        detail: `Ravenhall, Mickleham & Hallam · ${earlyBirdLive() ? '2027 at the 2026 price of $2,995 until 31 Dec · Royals Academy members $2,599' : '$2,995, in full or on the monthly plan'}`,
         href: ELITE_ROUTE,
         badge: 'Secure your place',
     },

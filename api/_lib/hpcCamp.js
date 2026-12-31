@@ -30,10 +30,10 @@ export const baseFor = (req) => {
 };
 
 // ---- Membership -----------------------------------------------------------------
-// Members (Andy, 1 Dec 2026): attended the T20 Elite Program or Power Game Pre-Season,
-// and/or a currently paid-up Performance Squads member. Withdrawn/removed players don't count.
+// Members (Andy, 30 Dec 2026): did the 2026 Elite Program, Power Game Pre-Season or Nagpur camp (every
+// 2026 Nagpur camper is also in one of the programs below), or is in a Performance Squad now. Withdrawn or removed players don't count.
 const PROGRAM_LABELS = {
-    elite_12week: 'T20 Elite Program',
+    elite_12week: 'Elite Program',
     power_game: 'Power Game Pre-Season',
     performance_squads: 'Performance Squads',
 };

@@ -8,7 +8,7 @@ export const bookNowCopy = (now = new Date()) => {
     if (now < new Date(EARLY_BIRD_ENDS)) {
         return {
             badge: 'Early Bird ends 31 December',
-            body: `Secure your spot for as little as $${DEPOSIT.toLocaleString('en-AU')} today and lock in the Early Bird price. The rest comes off your card on 22 January, 12 February and 5 March, or pay in full now. The price is the same.`,
+            body: `Secure your spot for as little as $${DEPOSIT.toLocaleString('en-AU')} today and lock in the Early Bird price. We email you a secure link for each later payment, due 22 January, 12 February and 5 March. Or pay in full now. The price is the same.`,
         };
     }
     return { badge: null, body: 'Book your place now and pay securely online in a few minutes.' };

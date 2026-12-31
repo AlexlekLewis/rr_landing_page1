@@ -71,7 +71,7 @@ const ITPricing = () => {
                     </div>
                 </div>
                 <p className="mt-2 text-xs text-rr-charcoal/75 font-medium">
-                    Members: players who have been in the T20 Elite Program or Power Game Pre-Season, or are paid-up Performance Squads members. Checked when you book.
+                    Members are players who did the Elite Program, Power Game Pre-Season or the Nagpur High Performance Camp in 2026, or who are in one of our Performance Squads now. Checked when you book.
                 </p>
 
                 {/* The options: both prices on every card */}

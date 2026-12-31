@@ -24,6 +24,7 @@ import { ACTIVE_CENTRES as SQUAD_CENTRES, MIN_AGE as PS_MIN, MAX_AGE as PS_MAX, 
 import { CENTRES as PC_CENTRES, COACHES as PC_COACHES, HERO as PC_HERO, FORMATS as PC_FORMATS } from '../premium-coaching/premiumCoachingData';
 import { PROGRAM as ELITE, ENTRY as ELITE_ENTRY, INSIDE as ELITE_INSIDE, HERO as ELITE_HERO, CTA as ELITE_CTA, OFFER as ELITE_OFFER, offerLive as eliteOfferLive } from '../elite-program/eliteData';
 import { VENUES as ELITE_VENUES, PRICE as ELITE_PRICE, DEPOSIT as ELITE_DEPOSIT, isOpen as eliteOpen, ROUTE as ELITE_ROUTE } from '../../lib/eliteProgram2027';
+import { EARLY_BIRD_ENDS as CAMP_EARLY_BIRD_ENDS } from '../../lib/hpcCamp2027';
 import { money as eliteMoney } from '../elite-program/eliteData';
 import { HPC_CAMP_SLIDE, SLIDE_PHOTO } from '../home-v2/homeV2Data';
 import { bookingHref } from '../../lib/centreParam';
@@ -210,7 +211,7 @@ const hpcCamp = () => ({
     key: 'tours',
     route: '/tours',
     name: HPC_CAMP_SLIDE.title,
-    status: 'Now booking · Early Bird',
+    status: Date.now() < Date.parse(CAMP_EARLY_BIRD_ENDS) ? 'Now booking · Early Bird' : 'Now booking',
     open: true,
     ages: null,
     forLine: 'Open to players from every centre.',

@@ -130,7 +130,7 @@ export function faq(now = new Date()) {
             a: price
                 ? [
                     `From ${price.from} for Academy members paying in full${early ? ' at the Early Bird price' : ''}. Everyone else from ${price.everyoneElse}. Members save $500 on every option.${early ? ` Secure your spot for as little as ${money(DEPOSIT * 100)} today and keep the Early Bird price.` : ''}`,
-                    'Members are players who have been in the T20 Elite Program or Power Game Pre-Season, or who are currently paid-up Performance Squads members.',
+                    'Members are players who did the Elite Program, Power Game Pre-Season or the Nagpur High Performance Camp in 2026, or who are in one of our Performance Squads now.',
                 ]
                 : ['Bookings for this camp have closed.'],
             link: price ? { href: PRICES_HREF, label: 'See every price' } : null,
