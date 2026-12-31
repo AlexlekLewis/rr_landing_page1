@@ -9,7 +9,6 @@ import { track as pixel } from '../../lib/metaPixel';
 import { validateCallBooking, fmtCallLong, CALL_MAX, CALLER, programOf } from '../../lib/hpcCallBooking';
 import { openSessions, fmtSessionLabel } from '../../lib/hpcInfoNight';
 import { SMS_NUMBER, SMS_DISPLAY } from '../../lib/academyContact';
-import { earlyBirdLive } from '../../lib/eliteProgram2027';
 
 // /tours/call: "Book a 15-minute call with Andy" (Andy, 10 Dec 2026).
 // The customer only sees the times that are free (weekdays, times clear in Andy's diary, 3 calls a day,
@@ -318,7 +317,7 @@ const ITCallPage = ({ program = 'hpc' }) => {
                             className={`group rounded-3xl border-2 border-slate-200 hover:border-rr-pink p-6 transition-colors ${elite ? 'sm:col-span-2' : ''}`}>
                             <p className="text-[11px] font-black text-rr-pink uppercase tracking-[0.25em]">Ready now?</p>
                             <p className="mt-2 text-xl font-black text-rr-dark uppercase tracking-tight leading-tight">{elite ? 'Secure your spot for $499' : 'Secure your place'}</p>
-                            <p className="mt-2 text-sm text-rr-charcoal/80 font-medium">{elite ? `${earlyBirdLive() ? 'Early bird: the 2026 price of $2,995, held for 2027, until midnight 31 December.' : '$2,995 for the 12 weeks.'} Pay the rest monthly up to June, at the same price as paying in full.` : 'Nagpur, 27 March – 10 April 2027. Payment plans available.'}</p>
+                            <p className="mt-2 text-sm text-rr-charcoal/80 font-medium">{elite ? 'Early bird: the 2026 price of $2,995, held for 2027, until midnight 31 December. Pay the rest monthly up to June.' : 'Nagpur, 27 March – 10 April 2027. Payment plans available.'}</p>
                             <span className="mt-4 inline-flex items-center gap-2 border-2 border-rr-dark text-rr-dark font-black uppercase tracking-widest text-xs px-5 py-3 rounded-full group-hover:border-rr-pink group-hover:text-rr-pink transition-colors">Book now →</span>
                         </a>
                         <p className="sm:col-span-2 text-center text-sm text-rr-charcoal/70 font-medium flex items-center justify-center gap-2">

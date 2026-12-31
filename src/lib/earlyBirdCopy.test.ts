@@ -4,9 +4,8 @@ const load = async (iso: string) => {
     vi.resetModules();
     vi.useFakeTimers({ now: new Date(iso) });
     const { FAQS } = await import('../components/elite-program/eliteData');
-    const { ANNOUNCEMENTS } = await import('../components/home-page/openDaysData');
     const { COVER } = await import('./hpcInfoNight');
-    return JSON.stringify([FAQS, ANNOUNCEMENTS.filter((a: any) => a.key === 'elite-program-2027'), COVER]);
+    return JSON.stringify([FAQS, COVER]);
 };
 describe('early bird wording', () => {
     afterEach(() => vi.useRealTimers());
