@@ -1,6 +1,6 @@
 import React from 'react';
 
-// Scrolling marquee promo banner for the Early Bird offer — sits at the very top of the page.
+// Scrolling marquee promo banner — sits at the very top of the page.
 const PromoBanner = () => {
     const item = (
         <span className="inline-flex items-center gap-3 px-8">

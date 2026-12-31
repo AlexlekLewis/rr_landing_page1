@@ -553,7 +553,7 @@ export default function ExpressSignup({ config }) {
             <div className="text-[11px] font-black uppercase tracking-widest text-rr-pink mb-3">Playing uniform</div>
             {giftOffer && (
               <div className="mb-3 rounded-lg bg-green-500/10 border border-green-500/30 px-3 py-2 text-[12px] text-green-200 leading-relaxed">
-                Your early-bird offer includes a <span className="font-bold">free shirt + shorts</span>. Pick your sizes below and they’re added at no charge. Anything extra you need is added at the usual price.
+                Your offer includes a <span className="font-bold">free shirt + shorts</span>. Pick your sizes below and they’re added at no charge. Anything extra you need is added at the usual price.
               </div>
             )}
             {fullRide && (
@@ -589,7 +589,7 @@ export default function ExpressSignup({ config }) {
                       <span className="block text-sm font-bold text-white truncate">{u.label}</span>
                       <span className="block text-[11px]">
                         {isFreeKit(u.key)
-                          ? <span className="text-green-300 font-bold">Free{fullRide ? '' : ' · early-bird gift'}</span>
+                          ? <span className="text-green-300 font-bold">Free{fullRide ? '' : ' · gift'}</span>
                           : <span className="text-white/40">{fmtAud(u.priceCents)}</span>}
                         <span className="text-white/40">{u.oneSize ? ' · one size' : ''}</span>
                       </span>

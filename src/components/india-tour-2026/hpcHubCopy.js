@@ -148,14 +148,14 @@ export function faq(now = new Date()) {
             source: 'src/lib/hpcCamp2027.js plansFor(); ITTerms.jsx (Later payments)',
         },
         {
-            id: 'early-bird',
-            q: 'When does the Early Bird end?',
+            id: 'bookings-close',
+            q: early ? 'When does the Early Bird end?' : 'When do bookings close?',
             a: early
                 ? [
                     'At 11:59pm on 31 December 2026, Melbourne time. From 1 January 2027 every price goes up $500 and the $499 option is no longer offered.',
                     'Bookings close at 11:59pm on 5 March 2027.',
                 ]
-                : ['The Early Bird ended on 31 December 2026. Bookings close at 11:59pm on 5 March 2027, Melbourne time.'],
+                : ['At 11:59pm on 5 March 2027, Melbourne time.'],
             source: 'ITTerms.jsx (Early Bird; Bookings close); src/lib/hpcCamp2027.js EARLY_BIRD_ENDS, BOOKINGS_CLOSE',
         },
         {
