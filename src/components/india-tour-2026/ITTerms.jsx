@@ -53,17 +53,17 @@ const ITTerms = () => {
                     <p className="font-medium mb-10">Nagpur, India · {TOUR_DATES_LABEL}. All prices are in Australian dollars.</p>
 
                     <h2 className="text-xl font-black text-rr-dark uppercase tracking-tight mb-4">Prices</h2>
-                    <PriceTable title="Early Bird: book by 11:59pm, 31 December 2026 (Melbourne time)" rows={PRICE_TABLE.early} />
-                    <p className="font-medium mb-8"><b>From 1 January 2027:</b> all prices increase by at least $500. The current price is always shown on the booking form before you pay.</p>
+                    <PriceTable title="Prices from 1 January 2027" rows={PRICE_TABLE.later} />
+                    <p className="font-medium mb-8">The current price is always shown on the booking form before you pay.</p>
 
                     <h2 className="text-xl font-black text-rr-dark uppercase tracking-tight mb-4">Terms</h2>
                     <ol className="list-decimal pl-5 space-y-4 leading-relaxed font-medium">
-                        <li><b>Early Bird.</b> Early Bird prices end at 11:59pm on 31 December 2026 (Melbourne time). From 1 January 2027 all tour prices increase by at least $500, and the $499 option is no longer offered. The price shown when you book is the price you pay.</li>
+                        <li><b>Your price.</b> The price shown when you book is the price you pay.</li>
                         <li><b>Member pricing.</b> Member prices are for players who did the Elite Program, Power Game Pre-Season or the Nagpur High Performance Camp in 2026, or who are in one of our Performance Squads now. Membership is checked against our records using the player’s name exactly as it appears in the player portal (and date of birth where we hold one).</li>
                         <li><b>Price and refunds.</b> The price is fixed at the time of booking. Payments are non-refundable, except where the law requires otherwise.</li>
                         <li><b>Later payments.</b> If you choose to pay in more than one payment, we email you a secure payment link for each remaining payment before the date shown. They must be paid by those dates. You can pay the balance sooner: email info@rramelbourne.com. If a payment fails, we will contact you to arrange it.</li>
                         <li><b>What’s included.</b> Return flights, 13 nights’ accommodation at the Rajasthan Royals High Performance Centre, meals, and daily coaching and training at the centre.</li>
-                        <li><b>Royals training kit (required).</b> Players must wear Royals training kit every day on tour. We recommend 3 training shirts, 2 training shorts and 1 cap. Kit does not have to be paid for when booking: it can be added to the booking, or paid for later, before the tour. Everyone pays the player price (shirt {money(k.member.shirt)}, shorts {money(k.member.shorts)}, cap {money(k.member.cap)}, pants {money(k.member.pants)}, fleece jacket {money(k.member.jacket)}). Kit added to a booking is paid with the first payment. Bookings paid in full by 11:59pm on 31 December 2026 include 1 training shirt, 1 training shorts and 1 cap; any other kit is extra.</li>
+                        <li><b>Royals training kit (required).</b> Players must wear Royals training kit every day on tour. We recommend 3 training shirts, 2 training shorts and 1 cap. Kit does not have to be paid for when booking: it can be added to the booking, or paid for later, before the tour. Everyone pays the player price (shirt {money(k.member.shirt)}, shorts {money(k.member.shorts)}, cap {money(k.member.cap)}, pants {money(k.member.pants)}, fleece jacket {money(k.member.jacket)}). Kit added to a booking is paid with the first payment.</li>
                         <li><b>Insurance (compulsory).</b> Every player must hold travel insurance that covers playing cricket.</li>
                         <li><b>Players bring</b> whites, spikes and their own cricket gear.</li>
                         <li><b>Age and supervision.</b> Players must be 12 or older on 27 March 2027. Players travel with Academy coaches; parents do not travel with the tour.</li>

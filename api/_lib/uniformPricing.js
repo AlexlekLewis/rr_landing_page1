@@ -71,7 +71,7 @@ export function buildUniformLineItems(uniformItems, freeKeys = []) {
     lineItems.push({
       price_data: {
         currency: 'aud',
-        product_data: { name: isGift ? `${cat.label} — early-bird gift` : cat.label, description: `Size: ${size}` },
+        product_data: { name: isGift ? `${cat.label} — gift` : cat.label, description: `Size: ${size}` },
         unit_amount: unitAmount,
       },
       quantity: 1,

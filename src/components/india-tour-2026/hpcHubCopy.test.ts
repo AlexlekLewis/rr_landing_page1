@@ -40,7 +40,9 @@ describe('faq', () => {
         expect(text(DEC)).toContain('Pay over time (Early Bird only)');
         expect(text(JAN)).toContain('From $6,989 for Academy members paying in full.');
         expect(text(JAN)).not.toContain('Pay over time');
-        expect(text(JAN)).toContain('The Early Bird ended on 31 December 2026');
+        expect(text(JAN)).toContain('When do bookings close?');
+        expect(text(JAN)).not.toMatch(/early[ -]?bird/i);
+        expect(text(APR)).not.toMatch(/early[ -]?bird/i);
     });
 
     it('answers who travels from the terms', () => {
