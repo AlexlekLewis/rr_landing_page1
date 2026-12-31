@@ -8,7 +8,7 @@ import { EMPTY_CONSENTS, consentErrors, consentColumns } from '../../lib/governa
 import { getAttribution } from '../../lib/attribution';
 import {
     plansFor, priceTier, kitErrors, kitLines, freeKitErrors, FREE_KIT_LABEL, kitTotalCents, money, headline, dueLabel,
-    SHIRT_SIZES, SHORTS_SIZE_LABELS, EMPTY_KIT, KIT_PRICES, TERMS_ROUTE, EARLY_BIRD_ENDS, REFUND_NOTE,
+    SHIRT_SIZES, SHORTS_SIZE_LABELS, EMPTY_KIT, KIT_PRICES, TERMS_ROUTE, EARLY_BIRD_ENDS,
 } from '../../lib/hpcCamp2027';
 
 // HPC Camp 2027 booking (Andy, 2 Dec 2026: "start selling"). One form, one payment:
@@ -400,7 +400,6 @@ const ITBookingForm = ({ onTrack }) => {
                                 );
                             })}
                         </div>
-                        {tier === 'early' && !testKey && <p className={`${helper} !mt-3`} data-refund-note>{REFUND_NOTE}</p>}
                         <Err>{errors.plan}</Err>
                     </div>
                     {continueBtn('pay')}
@@ -490,7 +489,7 @@ const ITBookingForm = ({ onTrack }) => {
                             <label className="flex items-start gap-3 cursor-pointer">
                                 <input type="checkbox" className="mt-0.5 w-5 h-5 accent-rr-pink shrink-0" checked={tourTerms} onChange={(e) => { setTourTerms(e.target.checked); setErrors((x) => ({ ...x, accept_tour_terms: undefined })); }} />
                                 <span className="text-sm text-rr-charcoal font-medium leading-relaxed">
-                                    I agree to the <a href={TERMS_ROUTE} target="_blank" rel="noopener noreferrer" className="text-rr-pink hover:underline font-bold">tour terms and conditions</a>, including the refund terms, the price is fixed when I book, travel insurance covering cricket is compulsory, and any later payments are due by the dates shown.
+                                    I agree to the <a href={TERMS_ROUTE} target="_blank" rel="noopener noreferrer" className="text-rr-pink hover:underline font-bold">tour terms and conditions</a>, including that payments are non-refundable (except where the law requires), the price is fixed when I book, travel insurance covering cricket is compulsory, and any later payments are due by the dates shown.
                                 </span>
                             </label>
                             <Err>{errors.accept_tour_terms}</Err>

@@ -124,7 +124,7 @@ export function buildStripeSession({ booking, plan, kit, base, attribution = {} 
         cancel_url: `${base}${ROUTE}?cancelled=1#register`,
         allow_promotion_codes: false,
         custom_text: {
-            submit: { message: `By paying you agree to the tour terms (rramelbourne.com${TERMS_ROUTE}). Refunds are as set out in those terms.` },
+            submit: { message: `By paying you agree to the tour terms (rramelbourne.com${TERMS_ROUTE}). Payments are non-refundable except where the law requires.` },
         },
     };
     if (!later.length) {
@@ -155,7 +155,7 @@ export function buildStripeSession({ booking, plan, kit, base, attribution = {} 
                 message:
                     `Today you pay ${money(plan.schedule[0].cents)}${kit.length ? ' plus kit' : ''}. Still to pay: ` +
                     `${later.map((x) => `${money(x.cents)} by ${dueLabel(x.due)}`).join(', ')}. We’ll email you a secure payment link before each date. ` +
-                    `By paying you agree to the tour terms (rramelbourne.com${TERMS_ROUTE}); refunds are as set out in those terms.`,
+                    `By paying you agree to the tour terms (rramelbourne.com${TERMS_ROUTE}); payments are non-refundable except where the law requires.`,
             },
         },
     };

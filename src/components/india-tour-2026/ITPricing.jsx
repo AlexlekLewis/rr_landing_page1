@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Plane, BedDouble, Utensils, Target } from 'lucide-react';
 import ITRegisterButton from './ITRegisterButton';
-import { plansFor, priceTier, money, headline, dueLabel, recommendedKitCents, TERMS_ROUTE, DEPOSIT, PLAN_LABELS, REFUND_NOTE, FREE_KIT_LABEL } from '../../lib/hpcCamp2027';
+import { plansFor, priceTier, money, headline, dueLabel, recommendedKitCents, TERMS_ROUTE, DEPOSIT, PLAN_LABELS, FREE_KIT_LABEL } from '../../lib/hpcCamp2027';
 
 // ---------------------------------------------------------------------------
 // What it costs (Andy, 2 Dec 2026: "on mobile it's a jumble ... find a better way").
@@ -150,7 +150,7 @@ const ITPricing = () => {
                 <div className="mt-8 flex flex-col items-center gap-3 text-center">
                     <ITRegisterButton label={hasDeposit ? `Secure my spot for ${money(DEPOSIT * 100)}` : 'Book Now'} id="pricing-book" />
                     <p className="text-xs text-rr-charcoal/75 font-medium">
-                        <Link to={TERMS_ROUTE} className="text-rr-pink font-bold hover:underline">Terms and conditions apply.</Link> {tier === 'early' ? REFUND_NOTE : 'Payments are non-refundable except where the law requires.'} Optional day tours are extra.
+                        <Link to={TERMS_ROUTE} className="text-rr-pink font-bold hover:underline">Terms and conditions apply.</Link> Payments are non-refundable except where the law requires. Optional day tours are extra.
                     </p>
                 </div>
             </div>

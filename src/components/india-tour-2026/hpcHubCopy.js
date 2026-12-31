@@ -17,7 +17,7 @@
 // ---------------------------------------------------------------------------
 
 import {
-    plansFor, priceTier, headline, money, dueLabel, KIT_PRICES, DEPOSIT, REFUND_NOTE, TERMS_ROUTE, TOUR_DATES_LABEL,
+    plansFor, priceTier, headline, money, dueLabel, KIT_PRICES, DEPOSIT, TERMS_ROUTE, TOUR_DATES_LABEL,
 } from '../../lib/hpcCamp2027.js';
 import { SMS_DISPLAY, INFO_EMAIL } from '../../lib/academyContact.js';
 
@@ -161,7 +161,7 @@ export function faq(now = new Date()) {
         {
             id: 'refunds',
             q: 'What if we can’t go after booking?',
-            a: [`The price is fixed when you book. ${early ? REFUND_NOTE : 'Payments are non-refundable, except where the law requires otherwise. If we can’t run the camp, you get a full refund.'} The full tour terms are on one page.`],
+            a: ['The price is fixed when you book. Payments are non-refundable, except where the law requires otherwise. The full tour terms are on one page.'],
             link: { href: TERMS_ROUTE, label: 'Read the tour terms' },
             source: 'ITTerms.jsx (Price and refunds)',
         },
