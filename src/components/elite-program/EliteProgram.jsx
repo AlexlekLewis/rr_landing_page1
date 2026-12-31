@@ -6,7 +6,7 @@ import PartnerStack from '../power-game/PartnerStack';
 import StickyCTA from '../performance-squads/StickyCTA';
 import usePageAnalytics from '../../hooks/usePageAnalytics';
 import EliteForm from './EliteForm';
-import { plansFor, planFor, instalmentLine, INSTALMENT_EXTRA, DEPOSIT, money as centsMoney, MEMBER_LABEL, MEMBER_DEFINITION, MEMBER_PRICE, PRICE, COACHING_HOURS, perHour, VENUES, PREFERENCE_RULE } from '../../lib/eliteProgram2027';
+import { plansFor, planFor, instalmentLine, DEPOSIT, money as centsMoney, MEMBER_LABEL, MEMBER_DEFINITION, MEMBER_PRICE, PRICE, COACHING_HOURS, perHour, VENUES, PREFERENCE_RULE } from '../../lib/eliteProgram2027';
 import { SMS_NUMBER, SMS_DISPLAY } from '../../lib/academyContact';
 import useMember from './useMember';
 import Tbc from './ui';
@@ -98,7 +98,7 @@ const EarlyBirdBar = () => {
             </p>
             <p className="mt-2 text-base font-black leading-snug text-white sm:text-lg">Elite Program 2027 · 12 weeks from Tuesday 13 April · ages 10 to 25</p>
             <p className="mt-1 text-sm font-medium leading-snug text-white/85">
-                {centsMoney(full * 100)} paid in full, with a free cap, training shirt and shorts. Or secure your spot for {centsMoney(DEPOSIT * 100)} and pay the rest monthly to June ({centsMoney((full + INSTALMENT_EXTRA) * 100)} in total).{member ? ` Then ${centsMoney(PRICE * 100)} from 1 January.` : ''}<Tbc />
+                {centsMoney(full * 100)} paid in full, with a free cap, training shirt and shorts. Or secure your spot for {centsMoney(DEPOSIT * 100)} and pay the rest monthly to June (same price, {centsMoney(full * 100)} in total).{member ? ` Then ${centsMoney(PRICE * 100)} from 1 January.` : ''}<Tbc />
             </p>
             <div className="mt-3 flex flex-col items-stretch justify-center gap-2 sm:flex-row sm:items-center">
                 <button type="button" data-cta="quick-start-secure" onClick={toForm} className="rounded-full bg-rr-pink px-6 py-3 text-sm font-black uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-rr-pink">Secure your spot for {centsMoney(DEPOSIT * 100)}</button>
@@ -614,7 +614,7 @@ const Price = () => {
                             <p className="mt-1 text-xs font-semibold text-white/85">
                                 {p.id === 'full'
                                     ? <>One payment. <b className="text-rr-light-pink">Free cap, training shirt and shorts.</b></>
-                                    : <>{centsMoney(p.schedule[0].cents)} deposit today, {instalmentLine(p)}. Includes ${INSTALMENT_EXTRA} for paying by instalments.</>}
+                                    : <>{centsMoney(p.schedule[0].cents)} deposit today, {instalmentLine(p)}. Same price as paying in full.</>}
                             </p>
                         </div>
                     ))}

@@ -10,7 +10,7 @@ import { REP_GROUPS, CLUB_GROUPS, clearsFloor } from '../power-game/apply/levels
 import { MEMBER_DEFINITION,
     plansFor, isOpen, earlyBirdLive, money, dueLabel, instalmentLine, VENUES, venueName, weekdaysFor, weekendOptionsFor, weekendKey, preferenceLine, PREFERENCE_PROMISE, PREFERENCE_RULE, PROGRAM_NAME,
     MEMBER_PRICE, MEMBER_LABEL, PRICE,
-    SHIRT_SIZE_LABELS, SHORTS_SIZE_LABELS, INSTALMENT_EXTRA, MIN_AGE, MAX_AGE, isAdult, STANDARD,
+    SHIRT_SIZE_LABELS, SHORTS_SIZE_LABELS, MIN_AGE, MAX_AGE, isAdult, STANDARD,
 } from '../../lib/eliteProgram2027';
 import { HEARD, CTA } from './eliteData';
 import { centreFromUrl, scrollToFormSoon } from '../../lib/centreParam';
@@ -304,7 +304,7 @@ const EliteForm = () => {
                                     {p.id === 'full' ? (
                                         <span className="mt-1 block text-xs font-medium text-rr-charcoal">{money(p.schedule[0].cents)} today. <b className="text-rr-pink">Free cap, training shirt and shorts.</b></span>
                                     ) : (
-                                        <span className="mt-1 block text-xs font-medium text-rr-charcoal">{money(p.schedule[0].cents)} deposit today, {instalmentLine(p)}. Includes ${INSTALMENT_EXTRA} for paying by instalments.</span>
+                                        <span className="mt-1 block text-xs font-medium text-rr-charcoal">{money(p.schedule[0].cents)} deposit today, {instalmentLine(p)}. Same price as paying in full.</span>
                                     )}
                                 </Choice>
                             ))}

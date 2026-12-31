@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
-import { PROGRAM_NAME, TOUR_DATES_LABEL, ROUTE, PRICE_TABLE, PLAN_LABELS, KIT_PRICES, DEPOSIT, money, dueLabel } from '../../lib/hpcCamp2027';
+import { PROGRAM_NAME, TOUR_DATES_LABEL, ROUTE, PRICE_TABLE, PLAN_LABELS, KIT_PRICES, REFUND_NOTE, money, dueLabel } from '../../lib/hpcCamp2027';
 import { PLAYER_CODE_URL, PARENT_CODE_URL } from '../../lib/governance';
 
 // /tours/terms — the tour terms families agree to when booking (Andy, 2 Dec 2026).
@@ -60,7 +60,7 @@ const ITTerms = () => {
                     <ol className="list-decimal pl-5 space-y-4 leading-relaxed font-medium">
                         <li><b>Early Bird.</b> Early Bird prices end at 11:59pm on 31 December 2026 (Melbourne time). From 1 January 2027 all tour prices increase by at least $500, and the $499 option is no longer offered. The price shown when you book is the price you pay.</li>
                         <li><b>Member pricing.</b> Member prices are for players who have been in the T20 Elite Program or Power Game Pre-Season, or who are currently paid-up Performance Squads members. Membership is checked against our records using the player’s name exactly as it appears in the player portal (and date of birth where we hold one).</li>
-                        <li><b>Price and refunds.</b> The price is fixed at the time of booking. If you withdraw, the {money(DEPOSIT * 100)} paid at booking is non-refundable, and the payment due on 22 January 2027 is non-refundable once flights are booked. All other payments are non-refundable. If we can’t run the camp, we refund everything you have paid us for it. Nothing here limits your rights under the Australian Consumer Law.</li>
+                        <li><b>Price and refunds.</b> The price is fixed at the time of booking. For Early Bird bookings, however you pay: {REFUND_NOTE} For bookings made from 1 January 2027, payments are non-refundable, unless we can’t run the camp, when you get a full refund. For this camp, these refund terms apply instead of the ones in the Academy’s general Terms &amp; Conditions. Nothing here limits your rights under the Australian Consumer Law.</li>
                         <li><b>Later payments.</b> If you choose to pay in more than one payment, we email you a secure payment link for each remaining payment before the date shown. They must be paid by those dates. You can pay the balance sooner: email info@rramelbourne.com. If a payment fails, we will contact you to arrange it.</li>
                         <li><b>What’s included.</b> Return flights, 13 nights’ accommodation at the Rajasthan Royals High Performance Centre, meals, and daily coaching and training at the centre.</li>
                         <li><b>Royals training kit (required).</b> Players must wear Royals training kit every day on tour. We recommend 3 training shirts, 2 training shorts and 1 cap. Kit does not have to be paid for when booking: it can be added to the booking, or paid for later, before the tour. Everyone pays the player price (shirt {money(k.member.shirt)}, shorts {money(k.member.shorts)}, cap {money(k.member.cap)}, pants {money(k.member.pants)}, fleece jacket {money(k.member.jacket)}). Kit added to a booking is paid with the first payment. Bookings paid in full by 11:59pm on 31 December 2026 include 1 training shirt, 1 training shorts and 1 cap; any other kit is extra.</li>

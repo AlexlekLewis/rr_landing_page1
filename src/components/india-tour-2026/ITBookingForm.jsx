@@ -490,7 +490,7 @@ const ITBookingForm = ({ onTrack }) => {
                             <label className="flex items-start gap-3 cursor-pointer">
                                 <input type="checkbox" className="mt-0.5 w-5 h-5 accent-rr-pink shrink-0" checked={tourTerms} onChange={(e) => { setTourTerms(e.target.checked); setErrors((x) => ({ ...x, accept_tour_terms: undefined })); }} />
                                 <span className="text-sm text-rr-charcoal font-medium leading-relaxed">
-                                    I agree to the <a href={TERMS_ROUTE} target="_blank" rel="noopener noreferrer" className="text-rr-pink hover:underline font-bold">tour terms and conditions</a>, including the refund terms, the price is fixed when I book, travel insurance covering cricket is compulsory, and later payments are taken from my card on the dates shown.
+                                    I agree to the <a href={TERMS_ROUTE} target="_blank" rel="noopener noreferrer" className="text-rr-pink hover:underline font-bold">tour terms and conditions</a>, including the refund terms, the price is fixed when I book, travel insurance covering cricket is compulsory, and any later payments are due by the dates shown.
                                 </span>
                             </label>
                             <Err>{errors.accept_tour_terms}</Err>

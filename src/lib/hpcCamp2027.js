@@ -58,7 +58,7 @@ export const DEPOSIT = 499; // 'secure your spot for $499' (Andy, 16 Dec 2026)
 const BASE = { full: 6489, half: 6999 };
 
 // Shown wherever people choose how to pay, and in the tour terms.
-export const REFUND_NOTE = `If you withdraw, the $${DEPOSIT} is non-refundable, and the payment on 22 January is non-refundable once flights are booked. If we can’t run the camp, you get a full refund.`;
+export const REFUND_NOTE = `If you withdraw before 22 January 2027, you get a full refund. From 22 January, $2,500 is non-refundable once flights are booked, and we refund the rest. If we can’t run the camp, you get a full refund.`;
 
 export const PLAN_LABELS = {
     full: 'Pay in full',

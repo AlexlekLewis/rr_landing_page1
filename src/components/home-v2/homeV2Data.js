@@ -19,7 +19,7 @@ import { PROGRAMS as HERO_PROGRAMS } from '../home-page/HomeHero';
 import { coaches as LEADERS_TOP } from '../home-page/HomeCoaches';
 import { DIRECTOR } from '../coaches/coachData';
 import { PRODUCTS } from '../academy-shop/shopConfig';
-import { DEPOSIT, PRICE, INSTALMENT_EXTRA, ROUTE as ELITE_ROUTE, plansFor } from '../../lib/eliteProgram2027';
+import { DEPOSIT, PRICE, ROUTE as ELITE_ROUTE, plansFor } from '../../lib/eliteProgram2027';
 
 // ELITE DEPOSIT OFFER as the lead message at the top of the home page (Andy, 15 Dec 2026, via the Elite
 // Program session: "if people see $500 ... that needs to be almost like the hero thing at the top of the
@@ -82,7 +82,7 @@ export const ELITE_DEPOSIT_SLIDE = {
     stamp: money(DEPOSIT),
     stampSub: 'secures your spot',
     line: `Ages 10 to 25 · 12 weeks from 13 April 2027 · ${money(DEPOSIT)} today, the rest monthly to June`,
-    fine: `Program ${money(PRICE)} paid in full, or ${money(PRICE + INSTALMENT_EXTRA)} on the monthly plan.`,
+    fine: `Program ${money(PRICE)}, the same price in full or on the monthly plan.`,
     href: ELITE_ROUTE,
     cta: 'Secure Your Spot',
     ctaId: 'home-banner-elite-deposit',
