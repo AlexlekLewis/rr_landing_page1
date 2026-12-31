@@ -16,8 +16,8 @@ import { LOCATIONS_SEO } from '../components/locations/venues.js';
 export const SITE = {
   name: 'Rajasthan Royals Academy Melbourne',
   baseUrl: 'https://rramelbourne.com',
-  // TODO: replace with a dedicated 1200x630 social share image; using the logo as a safe default.
-  defaultOgImage: '/assets/MELBOURNE_OFFICIAL.png',
+  // 1200x630 share cards, one per main page (public/assets/share). Made by scripts/share-cards.cjs.
+  defaultOgImage: '/assets/share/academy.jpg',
   locale: 'en_AU',
 };
 
@@ -178,30 +178,47 @@ export const PAGE_SEO = {
   // scripts/prerender-seo.mjs so shared links get a preview card.
   // HPC Camp 2027 free info nights (Zoom). Meta ads land here; indexable.
   '/tours/info-night': {
+    ogImage: '/assets/share/info-night.jpg',
     title: 'Free Info Night | HPC Camp 2027 | Rajasthan Royals Academy Melbourne',
     description:
       'For players aged 12 to 24 and their parents: a free 45-minute online info night with Andy Crook and Alex Lewis about the Rajasthan Royals High Performance Centre Camp in Nagpur, 27 March – 10 April 2027. Bring your questions.',
   },
+  // The camp page sets its own title in the browser (IndiaTour2026.jsx); this is what a shared link shows.
+  '/tours': {
+    ogImage: '/assets/share/camp.jpg',
+    title: 'Rajasthan Royals High Performance Centre Camp, 27 March – 10 April 2027 | Rajasthan Royals Academy Melbourne',
+    description:
+      'Two weeks at the home of the Royals in Nagpur, India, 27 March to 10 April 2027. For players aged 12 to 24. Now booking.',
+  },
   '/tours/call': {
+    ogImage: '/assets/share/camp.jpg',
     title: 'Book a Call with Andy | HPC Camp 2027 | Rajasthan Royals Academy Melbourne',
     description:
       'Prefer a quick chat? Pick a time and Andy Crook, Academy Director, will call you for 15 minutes about the Rajasthan Royals High Performance Centre Camp in Nagpur, 27 March – 10 April 2027.',
   },
   '/junior-royals': {
+    ogImage: '/assets/share/junior-royals.jpg',
     title: 'Junior Cricket Coaching Melbourne | Rajasthan Royals',
     description:
-      'Junior Royals: weekly cricket coaching in Melbourne for ages 7–12, 5–7pm, Mondays at Mickleham and Wednesdays at Cranbourne North. Join any week, $44.95 a week incl. GST.',
+      'Junior Royals: weekly cricket coaching in Melbourne for boys and girls aged 7 to 12. Register your interest for 2027 and be the first to know when sessions open at your centre.',
   },
   // Elite Program 2027 (Andy, 4 Dec 2026). The closed 2026 Power Game page keeps /PGP2026.
   '/elite-royals': {
+    ogImage: '/assets/share/elite.jpg',
     title: 'Elite Program 2027 | Rajasthan Royals Academy Melbourne',
     description:
       'Designed to create modern all-format players. Rajasthan Royals Academy Melbourne Elite Program 2027: 360 power hitting, skills, fielding and match smarts. Starts April 2027.',
+  },
+  '/elite-royals/call': {
+    ogImage: '/assets/share/elite.jpg',
+    title: 'Book a Call with Andy | Elite Program 2027 | Rajasthan Royals Academy Melbourne',
+    description: 'Prefer a quick chat? Pick a time and Andy Crook, Academy Director, will call you for 15 minutes about the Elite Program 2027.',
   },
   '/elite-royals/confirmed': { title: 'You\'re in | Elite Program 2027', noindex: true },
   '/PGP2026': { ...ELITE },
   // Royals Private Coaching: public from 23 Nov 2026 (Andy: live, on the home page, in the nav).
   '/private-coaching': {
+    ogImage: '/assets/share/private-coaching.jpg',
     title: 'Private Cricket Coaching | Rajasthan Royals Academy',
     description:
       '1-to-1 and training partner cricket coaching with Royals Academy coaches and tech: Match Centre, bowling maps, heat maps. Cranbourne North, Hallam, Mickleham, Ravenhall.',
@@ -212,6 +229,7 @@ export const PAGE_SEO = {
   // Each coach's own page (Andy, 22 Nov 2026), and their private coach page (noindex).
   ...Object.fromEntries(COACHES.flatMap((c) => [
     [`/private-coaching-${c.slug}`, {
+      ogImage: '/assets/share/private-coaching.jpg',
       title: `${c.name} | Private Cricket Coaching | Rajasthan Royals Academy`,
       description: `Private cricket coaching with ${c.name}, Rajasthan Royals Academy coach${c.centres.length ? ` at ${c.centres.map((x) => ({ 'cranbourne-north': 'Cranbourne North', hallam: 'Hallam', mickleham: 'Mickleham', ravenhall: 'Ravenhall' }[x] || x)).join(' and ')}` : ''}. 1-to-1 and training partner sessions with Royals coaching tech.`,
     }],

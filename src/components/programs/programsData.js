@@ -11,6 +11,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { PROGRAMS_DROPDOWN } from '../Navbar';
+import { priceTier } from '../../lib/hpcCamp2027';
 import { ANNOUNCEMENTS } from '../home-page/openDaysData';
 import { SLIDE_PHOTO, HPC_CAMP_SLIDE } from '../home-v2/homeV2Data';
 
@@ -29,7 +30,7 @@ const EXTRA = {
         name: 'High Performance Camp · India',
         line: HPC_CAMP_SLIDE.line,
         // Dates per /tours (Andy, 1 Dec 2026): arrive 27 March, depart 10 April 2027.
-        detail: 'Two weeks at the home of the Royals, 27 March to 10 April 2027. Now booking: Early Bird prices until 31 December 2026.',
+        detail: `Two weeks at the home of the Royals, 27 March to 10 April 2027. Now booking${priceTier() === 'early' ? ': Early Bird prices until 31 December 2026' : ''}.`,
         src: HPC_CAMP_SLIDE.src,
         alt: HPC_CAMP_SLIDE.alt,
         cta: 'Book Now',

@@ -13,7 +13,7 @@ import { WELCOME_SLIDE, PROGRAM_SLIDES, LEADERS, TEAM, ROYALS_WAY, STORE, ELITE_
 // The home page sections in the rajasthanroyals.com layout (Andy's mock-up, 16 Nov 2026).
 // Markup and class names follow the mock-up; styles are in homeV2.css (all under .rrh).
 
-const INSTAGRAM = 'https://www.instagram.com/rramelbourne?igsh=MXA3OGx4b3JocTdvcA%3D%3D&utm_source=qr';
+const INSTAGRAM = 'https://www.instagram.com/rramelbourne/';
 const FACEBOOK = 'https://www.facebook.com/share/1HsxoaRXWP/?mibextid=wwXIfr';
 const EMAIL = 'info@rramelbourne.com';
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;

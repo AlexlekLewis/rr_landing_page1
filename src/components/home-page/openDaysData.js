@@ -51,6 +51,8 @@ const POWER_LEAGUE_NOV = {
 // The Elite deposit plan is on offer until bookings close (eliteProgram2027.js).
 const depositLive = () => plansFor(new Date()).some((p) => p.id === 'instalments');
 
+const SPIN_CLUB_BACK = Date.parse('2027-01-27T00:00:00+11:00');
+
 export const ANNOUNCEMENTS = [
     ...(Date.now() < POWER_LEAGUE_NOV_ENDS ? [POWER_LEAGUE_NOV] : []),
     // Power League open invitation, Sun 25 Oct 2026 (Alex, 19 Oct 2026: "make sure
@@ -69,7 +71,7 @@ export const ANNOUNCEMENTS = [
         name: 'Elite Program 2027',
         // Leads with the deposit offer while it runs (Andy, 15 Dec 2026); figures from eliteProgram2027.js.
         tag: [depositLive() && `Secure your spot for $${DEPOSIT.toLocaleString('en-AU')}`, 'Players 10 to 25 · 12 weeks from 13 April', earlyBirdLive() && 'early bird until 31 Dec'].filter(Boolean).join(' · '),
-        detail: 'Ravenhall, Mickleham & Hallam · 2027 at the 2026 price of $2,995 until 31 Dec · Royals Academy members $2,599',
+        detail: ['Ravenhall, Mickleham & Hallam', earlyBirdLive() && '2027 at the 2026 price of $2,995 until 31 Dec · Royals Academy members $2,599'].filter(Boolean).join(' · '),
         href: ELITE_ROUTE,
         badge: 'Secure your place',
     },
@@ -89,8 +91,8 @@ export const ANNOUNCEMENTS = [
         key: 'spin-club',
         name: 'Spin Club',
         // Weekly subscription since 27 Nov 2026 (spin-club/scOptions.js).
-        // REVIEW 18 DEC 2026 — the Christmas break starts; back Wed 27 Jan.
-        tag: 'Spin bowlers 10 to 25 · every Wednesday, 6:00–7:30pm · $60 a week',
+        // On its Christmas break until Wed 27 Jan 2027, then the line goes back by itself.
+        tag: `Spin bowlers 10 to 25 · ${Date.now() < SPIN_CLUB_BACK ? 'back Wednesday 27 January' : 'every Wednesday'}, 6:00–7:30pm · $60 a week`,
         detail: 'Mickleham & Cranbourne North · a weekly subscription holds your spot, $60 incl. GST',
         href: '/spin-club',
         badge: 'Hold your spot',
@@ -98,10 +100,10 @@ export const ANNOUNCEMENTS = [
     {
         key: 'junior-royals-t4',
         name: 'Junior Royals',
-        // REVIEW 16 Dec 2026 — last Term 4 session. Facts: junior-royals-t3/jrTerm4Data.js.
-        tag: 'Ages 7–12 · weekly coaching, 5:00pm – 7:00pm: Mondays at Mickleham, Wednesdays at Cranbourne North',
-        detail: 'Join any week · $44.95 a week incl. GST · last sessions before Christmas: Mon 14 Dec (Mickleham), Wed 16 Dec (Cranbourne North)',
+        // Register interest for 2027 (Andy, 15 Dec 2026), same as the page's own banner.
+        tag: 'Weekly coaching for boys and girls aged 7 to 12 · register your interest for 2027',
+        detail: 'Be the first to know when 2027 sessions open at your centre · free to register',
         href: '/junior-royals',
-        badge: 'Book now',
+        badge: 'Register interest',
     },
 ];

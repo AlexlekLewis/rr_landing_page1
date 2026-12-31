@@ -14,7 +14,7 @@ import { getCopy, useReadingMode } from './itCopy';
 const META_DESCRIPTION =
     'Rajasthan Royals High Performance Centre Camp. A Rajasthan Royals Academy ' +
     'Melbourne tour to the Rajasthan Royals High Performance Centre in Nagpur, India, from 27 March ' +
-    'to 10 April 2027. Two weeks during the IPL season. Now booking: Early Bird prices until 31 December 2026.';
+    'to 10 April 2027. Two weeks during the IPL season. Now booking.';
 
 const IndiaTour2026 = () => {
     const { trackEvent } = usePageAnalytics('/tours', {

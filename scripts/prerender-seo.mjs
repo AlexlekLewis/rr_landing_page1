@@ -44,7 +44,12 @@ const NEWS_ROUTES = ['/news', ...NEWS_STORIES.map((n) => `/news/${n.slug}`)];
 // centre's own title, description and address.
 const { LOCATION_ROUTES } = await import('../src/components/locations/venues.js');
 
-const ROUTES = [...NEWS_ROUTES, ...LOCATION_ROUTES, '/programs', '/performance-squads', '/performance-squads-open-trial', '/sid-juniors', '/elite-royals', '/junior-royals', '/spin-club', '/power-league', '/lower-plenty-junior-royals-day', '/tours/info-night'];
+// Every other public page (31 Dec 2026): before this, a link to the India camp, private coaching,
+// a coach or the shop had no picture or title when shared on WhatsApp or Facebook.
+const { COACHES } = await import('../src/components/premium-coaching/premiumCoachingData.js');
+const PUBLIC_ROUTES = ['/tours', '/tours/call', '/elite-royals/call', '/private-coaching', ...COACHES.map((c) => `/private-coaching-${c.slug}`), '/coaches', '/academy-shop', '/careers', '/reviews', '/privacy-policy', '/terms-conditions'];
+
+const ROUTES = [...NEWS_ROUTES, ...LOCATION_ROUTES, ...PUBLIC_ROUTES, '/programs', '/performance-squads', '/performance-squads-open-trial', '/sid-juniors', '/elite-royals', '/junior-royals', '/spin-club', '/power-league', '/lower-plenty-junior-royals-day', '/tours/info-night'];
 
 const escapeAttr = (s) =>
     String(s)
@@ -106,6 +111,20 @@ async function main() {
         console.error('prerender-seo: dist/index.html not found — run vite build first.');
         process.exit(1);
     }
+
+    // HOME. dist/index.html is also what Vercel serves for every address without its own file, so it
+    // gets the share picture, title and description only: no canonical, robots or og:url, which would
+    // tell Google that those other pages are the home page.
+    const home = headFor('/', PAGE_SEO['/'], SITE, DEFAULT_SEO)
+        .split('\n')
+        .filter((l) => !/rel="canonical"|name="robots"|property="og:url"/.test(l))
+        .join('\n');
+    await writeFile(
+        join(DIST, 'index.html'),
+        shell.replace(/\s*<title>[\s\S]*?<\/title>/i, '').replace('</head>', `${home}\n</head>`),
+        'utf8',
+    );
+    console.log('prerender-seo: wrote dist/index.html (home share card)');
 
     // Invitation-list pages are shared on social media, so each needs its own
     // share preview. They come from the campaign list, not from ROUTES above.
