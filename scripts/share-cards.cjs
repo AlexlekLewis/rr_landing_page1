@@ -14,7 +14,7 @@ const CARDS = [
     ['info-night', 'Free, online, 45 minutes', 'India Camp Info Night', 'assets/home/hpc-camp-team-talk.jpg', '10% 50%'],
     ['elite', '12 weeks from 13 April', 'Elite Program 2027', 'assets/elite-program/hero-power-swing.webp', '42% 20%'],
     ['junior-royals', 'Boys and girls, 7 to 12', 'Junior Royals', 'assets/community-coaches.jpg', '50% 45%'],
-    ['private-coaching', 'Your own Royals coach', 'Private Coaching', 'assets/home/private-coaching-sid-batter-melbourne.jpg', '45% 50%'],
+    ['private-coaching', '1-to-1 Academy coaching', 'Private Coaching', 'assets/home/private-coaching-sid-batter-melbourne.jpg', '45% 50%'],
 ];
 
 (async () => {
