@@ -351,7 +351,7 @@ export const FAQS = [
     },
     {
         q: 'How do I get into a squad?',
-        a: 'Through a trial. Players in our T20 Elite and Pre-Season Programs are also eligible for selection. Trial dates are listed under Trial Dates on this page as soon as they are set. If there is no trial open for your age, register your interest and we will let you know as soon as the next one opens.',
+        a: 'Through a trial. Players in our Elite and Pre-Season Programs are also eligible for selection. Trial dates are listed under Trial Dates on this page as soon as they are set. If there is no trial open for your age, register your interest and we will let you know as soon as the next one opens.',
     },
     {
         q: 'When is the next trial?',

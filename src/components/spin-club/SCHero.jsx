@@ -76,9 +76,6 @@ const SCHero = () => (
                         Spinners aged {PROGRAM.ages}
                     </span>
                     <span className="border-2 border-white/35 text-white text-xs md:text-sm font-black uppercase tracking-widest rounded-full px-4 py-2">
-                        Places are limited
-                    </span>
-                    <span className="border-2 border-white/35 text-white text-xs md:text-sm font-black uppercase tracking-widest rounded-full px-4 py-2">
                         Every type of spin
                     </span>
                 </div>

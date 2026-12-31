@@ -78,7 +78,7 @@ const Footer = () => {
                         </p>
                         <div className="flex items-center gap-4 mt-5">
                             <a
-                                href="https://www.instagram.com/rramelbourne?igsh=MXA3OGx4b3JocTdvcA%3D%3D&utm_source=qr"
+                                href="https://www.instagram.com/rramelbourne/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="text-white/80 hover:text-white transition-colors hover:scale-110 transform duration-200"

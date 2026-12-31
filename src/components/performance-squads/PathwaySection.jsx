@@ -10,7 +10,7 @@ const PathwaySection = () => (
             <SectionHeading
                 eyebrow="The Pathway"
                 title="Trial. Get Selected. Compete."
-                sub="Performance Squad players earn their place at a trial and through their performances. Players in our T20 Elite and Pre-Season Programs are also eligible for squad and match selection."
+                sub="Performance Squad players earn their place at a trial and through their performances. Players in our Elite and Pre-Season Programs are also eligible for squad and match selection."
             />
             <div className="grid sm:grid-cols-3 gap-5 mb-14">
                 {[

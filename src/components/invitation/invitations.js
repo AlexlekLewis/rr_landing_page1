@@ -33,7 +33,7 @@ export const RAVENHALL = {
     seo: {
         title: "Exclusive Opening Session | Rajasthan Royals Academy, Melbourne's West",
         description:
-            "The Rajasthan Royals Academy is opening in Ravenhall, Melbourne's West. Register for the invitation list for the exclusive opening coaching session. Places are limited.",
+            "The Rajasthan Royals Academy is opening in Ravenhall, Melbourne's West. Register for the invitation list for the exclusive opening coaching session.",
         ogImage: '/assets/invitation/ravenhall-coming-soon.jpg',
     },
 
@@ -51,7 +51,7 @@ export const RAVENHALL = {
         title: ['Exclusive', 'Opening Session'],
         lead:
             "The Rajasthan Royals Academy is opening in Ravenhall, in Melbourne's West, in conjunction with M9 Sports Centre. The opening coaching sessions are by invitation. Register your details to go on the invitation list.",
-        footnote: 'No payment to register · Places are limited · Dates not set yet',
+        footnote: 'No payment to register · Dates not set yet',
     },
 
     cta: 'Register for the Invitation List',
