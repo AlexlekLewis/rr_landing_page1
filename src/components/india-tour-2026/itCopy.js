@@ -20,6 +20,12 @@
 // ---------------------------------------------------------------------------
 
 import { useEffect, useState } from 'react';
+import { priceTier } from '../../lib/hpcCamp2027';
+
+// Shown only while the Early Bird runs, so nothing on /tours advertises it after 31 December 2026.
+const EARLY = priceTier() === 'early';
+const EARLY_LINE_SHORT = EARLY ? ' Early Bird prices until 31 December 2026.' : '';
+const EARLY_LINE = EARLY ? ' Early Bird prices end 31 December 2026; from 1 January, prices go up by at least $500.' : '';
 
 // The upcoming tour to the Rajasthan Royals High Performance Centre in Nagpur.
 // Exact dates are NOT set, so the tour is named by its window and never by a date.
@@ -275,7 +281,7 @@ const STANDARD = {
         eligibility: 'For players aged 12 and over. Parents do not travel: players travel with Academy coaches.',
         photoTag: 'Nagpur · September 2026',
         toursNote:
-            `Arrive ${TOUR_ARRIVE}, depart ${TOUR_DEPART}. Early Bird prices until 31 December 2026.`,
+            `Arrive ${TOUR_ARRIVE}, depart ${TOUR_DEPART}.${EARLY_LINE_SHORT}`,
         lead:
             'This is an incredible opportunity to build your skillset in the Rajasthan Royals ' +
             'environment during the IPL season. ' +
@@ -297,7 +303,7 @@ const STANDARD = {
             'Once the clock runs out we close the list and write to everyone who registered.',
         ctaAfterCoaches: {
             heading: 'Book Your Place',
-            body: `${TOUR_DATES}. Early Bird prices end 31 December 2026; from 1 January, prices go up by at least $500. Academy members save $500.`,
+            body: `${TOUR_DATES}.${EARLY_LINE} Academy members save $500.`,
         },
         ctaAfterPricing: {
             heading: 'Ready to put your player forward?',
@@ -494,7 +500,7 @@ const SIMPLE = {
         eligibility: 'For players aged 12 and over. Parents do not travel: players travel with Academy coaches.',
         photoTag: 'Nagpur · September 2026',
         toursNote:
-            `Arrive ${TOUR_ARRIVE}, leave ${TOUR_DEPART}. Early Bird prices until 31 December 2026.`,
+            `Arrive ${TOUR_ARRIVE}, leave ${TOUR_DEPART}.${EARLY_LINE_SHORT}`,
         lead:
             'This is an incredible opportunity to build your skillset in the Rajasthan Royals ' +
             'environment during the IPL season. ' +
@@ -516,7 +522,7 @@ const SIMPLE = {
             'When the clock hits zero we shut the list and write to everyone who signed up.',
         ctaAfterCoaches: {
             heading: 'Book Your Place',
-            body: `${TOUR_DATES}. Early Bird prices end 31 December 2026; from 1 January, prices go up by at least $500. Academy members save $500.`,
+            body: `${TOUR_DATES}.${EARLY_LINE} Academy members save $500.`,
         },
         ctaAfterPricing: {
             heading: 'Want a spot?',
