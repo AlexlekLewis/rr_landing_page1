@@ -290,8 +290,8 @@ function App() {
         <Route path="/elite-feedback" element={<ProgramFeedback />} />
 
         {/* Spin Club — Wednesday-night spin program at Mickleham (North) and Cranbourne
-            North (South). Expression-of-interest page only: the form writes to
-            `applications` with program_type 'Spin Club' and takes no payment.
+            North (South). Register interest only (Andy, 1 Jan 2027): the form
+            writes to `upcoming_program_interest` and takes no payment.
             ANNOUNCED 26 Sep 2026: in the nav, the home-page modal and the sitemap. */}
         <Route path="/spin-club" element={<SpinClub />} />
         <Route path="/power-league" element={<PowerLeague />} />

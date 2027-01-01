@@ -1,15 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { PROGRAM, START_DATE, FOUNDER, HEADLINE, PRICES } from './scOptions';
+import { PROGRAM, FOUNDER, HEADLINE, CHRISTMAS_BREAK, onBreak } from './scOptions';
 
 const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
 // Analytics, 9 Oct 2026: two thirds of visitors saw the hero and never scrolled.
-// So the headline is now the problem a spinner recognises, not the product name,
-// and the price has moved down to the pricing section where the value is explained.
+// So the headline is now the problem a spinner recognises, not the product name.
 const FACTS = [
     { title: `Ages ${PROGRAM.ages}`, detail: 'Spin bowlers only, at every standard of cricket' },
-    { title: 'Every Wednesday', detail: `${PROGRAM.time}, from ${START_DATE.replace('Wednesday ', '')}. ${PRICES[0].headline} a week holds your spot` },
+    { title: 'Every Wednesday', detail: onBreak() ? `${PROGRAM.time}, back on ${CHRISTMAS_BREAK.backOn}` : PROGRAM.time },
     { title: 'Two centres', detail: 'Mickleham in the north, Cranbourne North in the south-east' },
 ];
 
@@ -49,8 +48,9 @@ const SCHero = () => (
                 </h1>
 
                 <p className="text-lg md:text-2xl text-white font-bold leading-snug max-w-2xl mb-6">
-                    That is the hardest part of spin, and most spinners work it out alone in the
-                    car on the way home. Spin Club is where you work it out with other spinners.
+                    You can bowl well and still go for runs. That is the hardest part of spin, and
+                    most spinners work it out alone in the car on the way home. Spin Club
+                    is where you work it out with other spinners.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 mb-10">
@@ -58,7 +58,7 @@ const SCHero = () => (
                         onClick={() => scrollTo('apply')}
                         className="group bg-rr-pink hover:bg-rr-light-pink text-white font-bold uppercase tracking-widest px-8 py-4 rounded-full transition-all duration-300 flex items-center justify-center gap-3"
                     >
-                        Hold your spot
+                        Register your interest
                         <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                         </svg>

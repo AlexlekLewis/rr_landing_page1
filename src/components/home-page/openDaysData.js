@@ -24,7 +24,7 @@
 // ORDER = nearest real deadline first. Review dates:
 //   Power League       — 26 Oct 2026, the day after the game (drops out at 9pm Tue 20 Oct)
 //   Performance Squads — when the next intake has dates, put them in the tag
-//   Spin Club          — 17 Dec 2026, the start of the Christmas break (back 27 Jan)
+//   Spin Club          — register interest only (Andy, 1 Jan 2027)
 //   Junior Royals T4   — 16 Dec 2026, the last Term 4 session
 //
 // Each item links via a full-page <a href> so the global Meta Pixel PageView
@@ -50,8 +50,6 @@ const POWER_LEAGUE_NOV = {
 
 // The Elite deposit plan is on offer until bookings close (eliteProgram2027.js).
 const depositLive = () => plansFor(new Date()).some((p) => p.id === 'instalments');
-
-const SPIN_CLUB_BACK = Date.parse('2027-01-27T00:00:00+11:00');
 
 export const ANNOUNCEMENTS = [
     ...(Date.now() < POWER_LEAGUE_NOV_ENDS ? [POWER_LEAGUE_NOV] : []),
@@ -90,12 +88,11 @@ export const ANNOUNCEMENTS = [
     {
         key: 'spin-club',
         name: 'Spin Club',
-        // Weekly subscription since 27 Nov 2026 (spin-club/scOptions.js).
-        // On its Christmas break until Wed 27 Jan 2027, then the line goes back by itself.
-        tag: `Spin bowlers 10 to 25 · ${Date.now() < SPIN_CLUB_BACK ? 'back Wednesday 27 January' : 'every Wednesday'}, 6:00–7:30pm · $60 a week`,
-        detail: 'Mickleham & Cranbourne North · a weekly subscription holds your spot, $60 incl. GST',
+        // Register interest only, no price (Andy, 1 Jan 2027).
+        tag: 'Spin bowlers 10 to 25 · register your interest',
+        detail: 'Mickleham & Cranbourne North · be the first to know when places open · free to register',
         href: '/spin-club',
-        badge: 'Hold your spot',
+        badge: 'Register interest',
     },
     {
         key: 'junior-royals-t4',

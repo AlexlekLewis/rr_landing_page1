@@ -82,15 +82,13 @@ const PC_NAV = [
 //                        (Alex, 16 Oct 2026). The row hides itself when
 //                        registrations close, Fri 23 Oct 9:00pm (lpJrDayOpen).
 //                        REVIEW 26 OCT 2026: pull the row and its import.
-//   Spin Club          — every Wednesday, weekly subscription, $60 incl. GST
-//                        (Alex, 27 Nov 2026; spin-club/scOptions.js).
-//                        REVIEW 18 DEC 2026: Christmas break until 27 Jan.
+//   Spin Club          — register interest only (Andy, 1 Jan 2027).
 export const PROGRAMS_DROPDOWN = [
     // Elite Program 2027 (Andy, 9 Dec 2026: "make this discoverable now on home page"). The page
     // now renders this Navbar. The badge switches itself after the early bird (31 Dec 2026).
     { label: 'Elite Program 2027 · ages 10-25', route: ELITE_ROUTE, badge: earlyBirdLive() ? 'Early bird until 31 Dec' : 'Starts 13 April 2027', badgeColor: 'bg-rr-pink' },
     ...(lpJrDayOpen() ? [{ label: LP_JR_DAY_ROW.navLabel, route: LP_JR_DAY_ROUTE, badge: LP_JR_DAY_ROW.navBadge, badgeColor: 'bg-rr-pink' }] : []),
-    { label: 'Spin Club · Spinners 10-25', route: '/spin-club', badge: 'Wednesdays · $60 a week', badgeColor: 'bg-rr-pink' },
+    { label: 'Spin Club · Spinners 10-25', route: '/spin-club', badge: 'Register Your Interest', badgeColor: 'bg-green-500' },
     // REVIEW 16 Dec 2026 — last Term 4 session; the badge is wrong after that.
     // Holiday camp (/junior-royals-holiday) taken off every promo surface 5 Oct 2026
     // (Alex): that camp finished 2 Oct. The page stays at its address for old links.

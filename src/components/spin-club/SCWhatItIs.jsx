@@ -22,7 +22,7 @@ const SCWhatItIs = () => (
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-14 mb-16">
                 <div className="lg:col-span-3">
                     <p className="text-base md:text-lg text-rr-dark/70 font-medium leading-relaxed mb-5">
-                        In season is the trickiest time to be a spinner. You can bowl beautifully and
+                        The season is the trickiest time to be a spinner. You can bowl beautifully and
                         still go for runs. You can bowl average and take five. Most spinners are left
                         to sort that out on their own, in the car on the way home.
                     </p>
@@ -112,7 +112,7 @@ const SCWhatItIs = () => (
                 </div>
                 <p className="text-[13px] text-white/50 font-medium mt-6">
                     {PROGRAM.time} on a {PROGRAM.day} night. {PROGRAM.sessionLength} on the floor,
-                    every week, paused over the Christmas break.
+                    every week.
                 </p>
             </div>
         </div>

@@ -19,7 +19,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { JR_T4, GROUPS, PRICE as JR_PRICE, nextSession, sessionLong, bookingOpen as jrOpen } from '../junior-royals-t3/jrTerm4Data';
-import { PROGRAM as SC, CLUBS as SPIN_CLUBS, PRICES as SC_PRICES, INCLUDED as SC_INCLUDED, CHRISTMAS_BREAK as SC_BREAK, upcomingNights } from '../spin-club/scOptions';
+import { PROGRAM as SC, CLUBS as SPIN_CLUBS, INCLUDED as SC_INCLUDED, CHRISTMAS_BREAK as SC_BREAK, onBreak as scOnBreak, upcomingNights } from '../spin-club/scOptions';
 import { ACTIVE_CENTRES as SQUAD_CENTRES, MIN_AGE as PS_MIN, MAX_AGE as PS_MAX, MEMBERSHIP, MEMBER_INCLUDES, money as psMoney } from '../performance-squads/data';
 import { CENTRES as PC_CENTRES, COACHES as PC_COACHES, HERO as PC_HERO, FORMATS as PC_FORMATS } from '../premium-coaching/premiumCoachingData';
 import { PROGRAM as ELITE, ENTRY as ELITE_ENTRY, INSIDE as ELITE_INSIDE, HERO as ELITE_HERO, CTA as ELITE_CTA, OFFER as ELITE_OFFER, offerLive as eliteOfferLive } from '../elite-program/eliteData';
@@ -73,13 +73,12 @@ const spinClub = (slug, now) => {
     const club = SPIN_CLUBS.find((c) => suburbSlug(c.suburb) === slug);
     const nights = upcomingNights(now);
     if (!club || !nights.length) return null;
-    const price = SC_PRICES[0];
     return {
         key: 'spin-club',
         seoName: 'Spin Club',
         route: '/spin-club',
         name: club.name,
-        status: `Next night: Wednesday ${nights[0].label}`,
+        status: 'Register your interest',
         open: true,
         ages: { min: 10, max: 25 },
         forLine: `Spin bowlers aged ${SC.ages}, every type of spin, any standard.`,
@@ -87,13 +86,11 @@ const spinClub = (slug, now) => {
         facts: [
             { k: 'Ages', v: SC.ages },
             { k: 'When', v: `Every ${SC.day}, ${SC.time}` },
-            { k: 'Price', v: `${price.headline} ${price.unit}, incl. GST` },
             { k: 'Coach', v: `${club.coach.name}, ${club.coach.role.split(' — ')[0]}` },
-            { k: 'Next night', v: `Wednesday ${nights[0].label}` },
         ],
         included: SC_INCLUDED.map(([head]) => head),
-        note: SC_BREAK.line,
-        cta: { label: `Join ${club.name}`, href: bookingHref('/spin-club', slug, 'apply') },
+        note: scOnBreak(now) ? SC_BREAK.line : undefined,
+        cta: { label: 'Register Your Interest', href: bookingHref('/spin-club', slug, 'apply') },
         more: { label: 'Full Spin Club details', href: '/spin-club' },
         src: club.coach.photo,
         alt: `${club.coach.name}, ${club.coach.role}`,

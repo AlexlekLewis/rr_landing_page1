@@ -13,16 +13,13 @@ export const PROGRAM = {
     ages: '10 to 25',
 };
 
-// ── WEEKLY SUBSCRIPTION (Alex, 27 Nov 2026) ─────────────────────────────────
-// The first block (8 Wednesdays, 7 Oct – 25 Nov 2026) is finished. From here
-// Spin Club runs every Wednesday as a weekly subscription that holds your spot,
-// paused over the Christmas break.
+// ── REGISTER YOUR INTEREST (Andy, 1 Jan 2027) ───────────────────────────────
+// Not on sale: no price and no payment on the page, only the site's register-your-interest
+// form. This replaces the $60 weekly subscription (Alex, 27 Nov 2026). The Stripe webhook still
+// records that subscription (api/_lib/spinClubSubscription.js), so nobody already on it is affected.
 //
-// Dates confirmed by Alex, 27 Nov 2026: three Wednesdays before
-// Christmas, the break, then back on 27 January. scOptions.test.ts checks every
-// date is a Wednesday (the first draft's 3/10/17 Dec were Thursdays). Change
-// them here and nowhere else — the hero, dates strip, form and break line all
-// read this.
+// Dates confirmed by Alex, 27 Nov 2026. scOptions.test.ts checks every date is a Wednesday.
+// The break line and the centre pages read this.
 export const NIGHT_DATES = [
     { label: '2 December', iso: '2026-12-02' },
     { label: '9 December', iso: '2026-12-09' },
@@ -37,15 +34,16 @@ export const NIGHT_DATES = [
     { label: '17 March', iso: '2027-03-17' },
     { label: '24 March', iso: '2027-03-24' },
 ];
-export const NIGHTS = NIGHT_DATES.map((n) => n.label);
-export const START_DATE = `Wednesday ${NIGHT_DATES[0].label}`;
 export const CHRISTMAS_BREAK = {
     lastNight: 'Wednesday 16 December',
     backOn: 'Wednesday 27 January',
-    line: 'Paused over the Christmas break \u2014 after Wednesday 16 December, nothing is charged until Wednesday 27 January.',
+    line: 'On the Christmas break. Back on Wednesday 27 January.',
 };
 
-// Upcoming nights only, so the form never offers a Wednesday that has passed.
+// True until the first night back, so the break line goes by itself.
+export const onBreak = (now = new Date()) => now < new Date('2027-01-27T00:00:00+11:00');
+
+// Upcoming nights only, so nothing shows a Wednesday that has passed.
 export const upcomingNights = (now = new Date()) => {
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     return NIGHT_DATES.filter((n) => {
@@ -118,7 +116,7 @@ export const PILLARS = [
         points: [
             'Building a plan for a batter before you bowl',
             'Executing it when the game is moving',
-            'Setting a field, and knowing why each one is there',
+            'Setting a field, and knowing why each fielder is there',
             'How the field changes between T20, one-day and two-day cricket',
         ],
     },
@@ -136,47 +134,6 @@ export const EVERY_SPIN = {
     long: 'Both centres take every type of spin \u2014 off spin, leg spin, left-arm orthodox, left-arm wrist spin, and anyone still working out what it is they bowl. Your Royal Spin Coach bowls one of them. They coach all of them.',
 };
 
-// Price (Alex, 27 Nov 2026): "$60 per night" for everyone, as a weekly
-// subscription. GST-INCLUSIVE — $60 is the total payable; ex-GST $54.55.
-// Performance Squad members pay the same; there is no separate squad rate.
-export const GST_NOTE = 'Every price on this page includes GST.';
-
-export const PRICES = [
-    {
-        key: 'weekly',
-        question: 'Weekly subscription',
-        headline: '$60',
-        unit: 'a week, for the 1.5-hour Wednesday session',
-        exGst: '$54.55 plus GST',
-        perNight: 'Your spot is held every Wednesday, for as long as you want it.',
-        who: 'Open to any spin bowler aged 10 to 25.',
-        feature: true,
-    },
-];
-
-// The terms a parent needs before they subscribe. Every line is also in the
-// form's tick-box, so nobody can say they were not told.
-// "Email info@ to stop" confirmed by Alex, 27 Nov 2026.
-export const SUBSCRIPTION_TERMS = [
-    ['$60 every week', 'Charged on Wednesdays. It holds your spot, so it is charged whether or not you make it that night.'],
-    ['Paused over Christmas', 'After Wednesday 16 December, nothing is charged until Wednesday 27 January.'],
-    ['Stop any time', 'Email info@rramelbourne.com before a Wednesday and that week is not charged.'],
-];
-
-// The weekly subscription link (Alex's Stripe, 27 Nov 2026): product "Spin
-// Club — Weekly Subscription", A$60.00 a week, GST included, asks for the
-// player's name and the centre. The form appends client_reference_id (its own
-// applications.id) and prefilled_email, so the webhook files the payment
-// against this exact sign-up. Re-check the product if the price ever changes.
-export const STRIPE_SUBSCRIPTION_LINK = 'https://buy.stripe.com/cNibJ1eU14yh91q47x9Zm12';
-
-export const subscriptionCheckoutUrl = (applicationId, email) => {
-    const url = new URL(STRIPE_SUBSCRIPTION_LINK);
-    if (applicationId) url.searchParams.set('client_reference_id', applicationId);
-    if (email) url.searchParams.set('prefilled_email', email);
-    return url.toString();
-};
-
 export const SQUAD_NOTE = {
     joiners: 'Not in a Performance Squad, and want to be?',
     linkLabel: 'See the Performance Squads',
@@ -187,24 +144,4 @@ export const INCLUDED = [
     ['1.5 hours, every Wednesday', 'The same night and the same time, every week.'],
     ['A Royal Spin Coach', 'Callum Stow at Mickleham, Harkirat Bajwa at Cranbourne North.'],
     ['Small groups', 'One lane for every three bowlers, so you bowl most of the night.'],
-];
-
-export const HOW_PAYING_WORKS = [
-    ['Tell us who you are', 'Pick your centre and your first Wednesday. It takes a minute.'],
-    ['Start your subscription', '$60 a week, charged on Wednesdays. The payment button comes up as soon as you have signed up.'],
-    ['Turn up and bowl', 'Your spot is held every week. We will have a lane and a coach ready for you.'],
-];
-
-export const SPIN_TYPES = [
-    'Off spin',
-    'Leg spin',
-    'Left-arm orthodox',
-    'Left-arm wrist spin',
-    'I bowl some spin, not sure what it is called',
-];
-
-export const SQUAD_STATUS = [
-    'Yes — I am in a Performance Squad',
-    'No',
-    'Not sure',
 ];

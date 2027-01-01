@@ -23,7 +23,7 @@ export const PROGRAMS = [
     // Elite Program 2027 (Andy, 9 Dec 2026). Its banner photo: SLIDE_PHOTO in home-v2/homeV2Data.js.
     { label: 'Elite Program 2027', route: ELITE_ROUTE, badge: earlyBirdLive() ? 'Ages 10 to 25 · 12 weeks from 13 April · early bird to 31 Dec' : 'Ages 10 to 25 · 12 weeks from 13 April 2027', badgeColor: 'bg-rr-pink' },
     { label: 'Private Coaching', route: '/private-coaching', badge: '1-to-1 and training partner sessions · enquire now', badgeColor: 'bg-rr-pink' }, // Andy, 23 Nov 2026
-    { label: 'Spin Club', route: '/spin-club', badge: 'Spin bowlers 10 to 25 · Wednesdays, $60 a week', badgeColor: 'bg-rr-pink' },
+    { label: 'Spin Club', route: '/spin-club', badge: 'Spin bowlers 10 to 25 · register your interest', badgeColor: 'bg-green-500' },
     { label: 'Performance Squads', route: '/performance-squads', badge: 'Register your interest · next intake', badgeColor: 'bg-green-500' },
     { label: 'Junior Royals', route: '/junior-royals', badge: 'Join any week', badgeColor: 'bg-green-500' },
 ];

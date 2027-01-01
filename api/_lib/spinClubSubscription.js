@@ -21,7 +21,8 @@
 // ============================================================
 
 // The live link (Alex's Stripe, created 27 Nov 2026). Source of truth for the
-// URL is STRIPE_SUBSCRIPTION_LINK in src/components/spin-club/scOptions.js.
+// URL https://buy.stripe.com/cNibJ1eU14yh91q47x9Zm12. Off the website since 1 Jan 2027 (Andy:
+// register interest only); kept here so an existing subscription is still recorded.
 export const SPIN_CLUB_SUBSCRIPTION_PLINK = 'plink_1UgKIGIo52UEA50y8aHnHHXg';
 
 export const SPIN_CLUB_PROGRAM = {
