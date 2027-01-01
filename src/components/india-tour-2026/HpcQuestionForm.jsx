@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { signupFetch } from '../../lib/journey';
 import { Link } from 'react-router-dom';
 import { Check, Loader2, Send } from 'lucide-react';
 import { getAttribution } from '../../lib/attribution';
@@ -84,7 +85,7 @@ const HpcQuestionForm = ({ onTrack }) => {
         track('form_submit', { role: f.role });
         try {
             const a = getAttribution();
-            const r = await fetch('/api/hpc-question', {
+            const r = await signupFetch('/api/hpc-question', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

@@ -23,7 +23,7 @@ const PrivacyPolicy = () => {
                     </Link>
                     <h1 className="text-4xl md:text-5xl font-black uppercase tracking-wide">Privacy Policy</h1>
                     <p className="text-white/90 mt-4 text-sm font-semibold">Rajasthan Royals Academy Melbourne: website, Player Portal and DNA app</p>
-                    <p className="text-white/70 mt-4 text-sm">Version 2.0 · Last updated 10 December 2026</p>
+                    <p className="text-white/70 mt-4 text-sm">Version 2.1 · Last updated 1 January 2027</p>
                 </div>
             </div>
 
@@ -88,6 +88,7 @@ const PrivacyPolicy = () => {
                     <li><strong>To run programs:</strong> registrations, rosters, attendance, make-up sessions, uniforms, payments, coach rosters and pay, and tours.</li>
                     <li><strong>To contact families</strong> about training times, changes and payments.</li>
                     <li><strong>To tell parents and adult players about Academy programs</strong>, where they have not opted out (section 10).</li>
+                    <li><strong>To learn how people find us:</strong> when someone registers, enquires or pays, we keep the website visits that led to it with their details (section 10).</li>
                     <li><strong>To meet legal duties:</strong> child safety, tax, workplace safety and record keeping.</li>
                     </ul>
                     <p className="text-rr-dark/80 leading-relaxed mb-4">We never sell personal information.</p>
@@ -202,6 +203,7 @@ const PrivacyPolicy = () => {
                     <h2 className="text-2xl font-bold uppercase tracking-wide text-rr-navy mb-4">10. Advertising, cookies and marketing messages</h2>
                     <ul className="list-disc pl-6 space-y-2 text-rr-dark/80 mb-4">
                     <li><strong>The website</strong> uses the Meta Pixel (Facebook and Instagram). It records the pages you view, the ad that brought you, and your device and internet address, so we can measure our ads and show them to people who have visited. Our systems also tell Meta and Google when a sign-up comes from one of their ads.</li>
+                    <li><strong>How you found us.</strong> Your browser keeps a short history of your visits to our website: the ad, link or search site that brought you, and the pages you saw. If you register, enquire or pay, we save that history with your email address, and your answer if you tell us how you heard about us, so we know which of our efforts work. If you never do, it stays in your browser. We do not share it with advertisers.</li>
                     <li><strong>Matching.</strong> We may send a parent's or adult player's email and phone number to Meta and Google in scrambled (hashed) form, so they can show or stop showing our ads to that person. We never send the details of players under 18.</li>
                     <li><strong>The Player Portal and DNA app</strong> carry no advertising or advertising trackers. The DNA app kept its own count of which screens were used, to improve it.</li>
                     <li><strong>Marketing emails</strong> go to parents and adult players, and every one has an unsubscribe link. Messages about a program you are enrolled in (times, changes, payments) are part of the program.</li>
@@ -247,7 +249,7 @@ const PrivacyPolicy = () => {
                     
                     <section>
                     <h2 className="text-2xl font-bold uppercase tracking-wide text-rr-navy mb-4">15. Changes to this policy</h2>
-                    <p className="text-rr-dark/80 leading-relaxed mb-4">We update this policy when what we do changes. The version number and date are at the top. Version 2.0 (10 December 2026) added the Player Portal and the DNA app's records, section 7 on software and AI (including how our staff use Claude and ChatGPT), and section 9 on overseas handling.</p>
+                    <p className="text-rr-dark/80 leading-relaxed mb-4">We update this policy when what we do changes. The version number and date are at the top. Version 2.0 (10 December 2026) added the Player Portal and the DNA app's records, section 7 on software and AI (including how our staff use Claude and ChatGPT), and section 9 on overseas handling. Version 2.1 (1 January 2027) added how we record the way people find us (sections 4 and 10).</p>
                     </section>
                     
                 </div>

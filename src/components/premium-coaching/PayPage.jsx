@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
+import { signupFetch } from '../../lib/journey';
 import { useLocation } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
 import GovernanceConsents from '../shared/GovernanceConsents';
 import TrainingShirtStep from '../shared/TrainingShirtStep';
+import HeardQuestion from '../shared/HeardQuestion';
 import { EMPTY_CONSENTS, consentErrors, consentColumns } from '../../lib/governance';
 import { EMPTY_SHIRT, shirtError, needsShirt, TRAINING_SHIRT } from '../../lib/kit/trainingShirt';
 import { money } from './premiumCoachingData';
@@ -27,6 +29,7 @@ const PayPage = () => {
     const [shirt, setShirt] = useState(EMPTY_SHIRT);
     const [consents, setConsents] = useState(EMPTY_CONSENTS);
     const [errors, setErrors] = useState({});
+    const [heard, setHeard] = useState('');
     const [busy, setBusy] = useState(false);
     const [failed, setFailed] = useState('');
 
@@ -66,7 +69,7 @@ const PayPage = () => {
             }));
         } catch { /* optional */ }
         try {
-            const r = await fetch('/api/private-coaching-pay', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ b, ...form, shirt, consents: consentColumns(consents) }) }); // the four columns, checked and saved by the API
+            const r = await signupFetch('/api/private-coaching-pay', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ b, ...form, heard, shirt, consents: consentColumns(consents) }) }); // the four columns, checked and saved by the API
             const out = await r.json().catch(() => ({}));
             if (r.ok && out.url) { window.location.assign(out.url); return; }
             if (out.errors) setErrors(out.errors);
@@ -122,6 +125,10 @@ const PayPage = () => {
                 </div>
                 <div id="f-shirt"><TrainingShirtStep value={shirt} onChange={setShirt} playerName={form.player_first_name} playerAge={form.player_age} error={errors.shirt} /></div>
                 <GovernanceConsents value={consents} onChange={setConsents} errors={errors} adult={adult} />
+            </div>
+
+            <div className="bg-white rounded-3xl p-5 sm:p-7">
+                <HeardQuestion value={heard} onChange={setHeard} labelClass="block text-xs font-black text-rr-dark uppercase tracking-widest mb-2" inputClass={input()} />
             </div>
 
             <div className="rounded-3xl bg-rr-dark text-white p-5 sm:p-7" data-summary>

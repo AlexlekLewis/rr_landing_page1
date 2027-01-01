@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
+import { signupFetch } from '../../lib/journey';
 import { Link } from 'react-router-dom';
 import { Check, Loader2, CalendarPlus, ArrowLeft } from 'lucide-react';
 import { getAttribution } from '../../lib/attribution';
@@ -194,7 +195,7 @@ const ITInfoNightForm = ({ onTrack, onDone, now, scrollTargetId = 'register' }) 
         track('form_submit', { session: f.session_id });
         try {
             const a = getAttribution();
-            const r = await fetch('/api/hpc-info-night-register', {
+            const r = await signupFetch('/api/hpc-info-night-register', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

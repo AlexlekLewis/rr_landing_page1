@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { signupFetch } from '../../lib/journey';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ShoppingBag, Plus, Minus, Trash2, Truck, MapPin } from 'lucide-react';
 import { useCart } from './CartContext';
@@ -97,7 +98,7 @@ const CartDrawer = () => {
       if (pickupVenue) localStorage.setItem('shop_pickup_venue', pickupVenue);
 
       // Call Vercel serverless function to create Stripe Checkout Session
-      const response = await fetch('/api/create-checkout-session', {
+      const response = await signupFetch('/api/create-checkout-session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

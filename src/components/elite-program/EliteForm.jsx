@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { signupFetch } from '../../lib/journey';
 import { Check } from 'lucide-react';
 import GovernanceConsents from '../shared/GovernanceConsents';
 import TrainingShirtStep from '../shared/TrainingShirtStep';
@@ -117,7 +118,7 @@ const EliteForm = () => {
         try {
             try { window.fbq?.('track', 'InitiateCheckout', { content_name: PROGRAM_NAME, value: dueToday / 100, currency: 'AUD' }); } catch { /* never blocks */ }
             const a = getAttribution();
-            const r = await fetch('/api/elite-program-book', {
+            const r = await signupFetch('/api/elite-program-book', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

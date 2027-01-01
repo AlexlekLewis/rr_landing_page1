@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { signupFetch } from '../../lib/journey';
 import { motion } from 'framer-motion';
 import { Ruler, Check, Loader2, Lock, ChevronDown, Pencil } from 'lucide-react';
 import DateOfBirthInput from '../DateOfBirthInput';
 import GovernanceConsents from '../shared/GovernanceConsents';
 import ITKitOrder from './ITKitOrder';
+import HeardQuestion from '../shared/HeardQuestion';
 import { EMPTY_CONSENTS, consentErrors, consentColumns } from '../../lib/governance';
 import { getAttribution } from '../../lib/attribution';
 import {
@@ -123,6 +125,7 @@ const ITBookingForm = ({ onTrack }) => {
     const [claimed, setClaimed] = useState(false);
     const [member, setMember] = useState({ state: 'idle' }); // idle | checking | yes | no | error
     const [planId, setPlanId] = useState('');
+    const [heard, setHeard] = useState('');
     const [errors, setErrors] = useState({});
     const [busy, setBusy] = useState(false);
     const [formError, setFormError] = useState('');
@@ -246,11 +249,12 @@ const ITBookingForm = ({ onTrack }) => {
         track('form_submit', { plan: plan.id, member: isMember });
         try {
             if (!testKey) try { window.fbq?.('track', 'InitiateCheckout', { content_name: 'HPC Camp 2027', value: (plan.schedule[0].cents + kitCents) / 100, currency: 'AUD' }); } catch { /* never blocks */ }
-            const r = await fetch('/api/hpc-camp-book', {
+            const r = await signupFetch('/api/hpc-camp-book', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     ...f,
+                    heard,
                     member_claimed: claimed,
                     plan: plan.id,
                     kit,
@@ -478,6 +482,7 @@ const ITBookingForm = ({ onTrack }) => {
                                 <Field id="hpc-phone" title="Mobile" type="tel" value={f.phone} onChange={set('phone')} error={errors.phone} autoComplete="tel" placeholder="0412 345 678" />
                             </div>
                             <p className={helper}>Players travel with Academy coaches; parents do not travel on the tour.</p>
+                            <HeardQuestion value={heard} onChange={setHeard} labelClass={label} inputClass={inputCls()} />
                         </div>
                     {continueBtn('parent')}
                     </Step>
