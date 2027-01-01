@@ -5,11 +5,11 @@ import PartnerStack from '../power-game/PartnerStack';
 import SCHero from './SCHero';
 import SCWhatItIs from './SCWhatItIs';
 import SCClubs from './SCClubs';
-import SCPricing from './SCPricing';
-import SCForm from './SCForm';
+import SCIncluded from './SCIncluded';
+import SCInterest from './SCInterest';
 import usePageAnalytics from '../../hooks/usePageAnalytics';
 
-const SECTIONS = ['hero', 'what-it-is', 'clubs', 'pricing', 'apply'];
+const SECTIONS = ['hero', 'what-it-is', 'clubs', 'included', 'apply'];
 
 // Anchored sections sit under a fixed navbar — offset them so a jumped-to
 // heading lands below the bar instead of behind it.
@@ -36,11 +36,11 @@ const SpinClub = () => {
                 <div id="clubs" className={ANCHOR}>
                     <SCClubs />
                 </div>
-                <div id="pricing" className={ANCHOR}>
-                    <SCPricing />
+                <div id="included" className={ANCHOR}>
+                    <SCIncluded />
                 </div>
                 <div id="apply" className={ANCHOR}>
-                    <SCForm />
+                    <SCInterest />
                 </div>
             </main>
             <PartnerStack />

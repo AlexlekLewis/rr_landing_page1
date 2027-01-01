@@ -65,11 +65,11 @@ export const PAGE_SEO = {
   '/spin-club': {
     title: 'Spin Bowling Coaching Melbourne | Royals Spin Club',
     description:
-      'A Wednesday night club for spin bowlers aged 10 to 25, at Mickleham and Cranbourne North. Run by Rajasthan Royals Academy Melbourne. $60 a week holds your spot.',
+      'A Wednesday night club for spin bowlers aged 10 to 25, at Mickleham and Cranbourne North. Run by Rajasthan Royals Academy Melbourne. Register your interest.',
     // A shared link is how most people meet this page — off a poster QR, or
     // forwarded in WhatsApp. The logo told them nothing, so this card carries
-    // the headline, the price and both coaches.
-    ogImage: '/assets/spin-club-og.png',
+    // the headline and both coaches.
+    ogImage: '/assets/spin-club-og-2027.png',
     // First structured data on the site. Every value here is also on the page;
     // if one changes in scOptions.js, change it here too.
     jsonLd: {
@@ -91,15 +91,6 @@ export const PAGE_SEO = {
         suggestedMinAge: 10,
         suggestedMaxAge: 25,
       },
-      offers: {
-        '@type': 'Offer',
-        price: '60.00',
-        priceCurrency: 'AUD',
-        category: 'Weekly subscription',
-        description: 'A weekly subscription: one 1.5-hour Wednesday session each week, $60 a week, GST included.',
-        url: 'https://rramelbourne.com/spin-club',
-        availability: 'https://schema.org/InStock',
-      },
       hasCourseInstance: [
         {
           '@type': 'CourseInstance',
@@ -110,7 +101,7 @@ export const PAGE_SEO = {
             '@type': 'Schedule',
             repeatFrequency: 'P1W',
             byDay: 'https://schema.org/Wednesday',
-            startDate: '2026-12-02',
+            startDate: '2027-01-27',
             startTime: '18:00',
             endTime: '19:30',
             scheduleTimezone: 'Australia/Melbourne',
@@ -135,7 +126,7 @@ export const PAGE_SEO = {
             '@type': 'Schedule',
             repeatFrequency: 'P1W',
             byDay: 'https://schema.org/Wednesday',
-            startDate: '2026-12-02',
+            startDate: '2027-01-27',
             startTime: '18:00',
             endTime: '19:30',
             scheduleTimezone: 'Australia/Melbourne',

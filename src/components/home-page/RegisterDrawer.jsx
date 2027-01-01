@@ -25,7 +25,7 @@ const GENDER_OPTIONS = ['Male Cricket', 'Female Cricket', 'No Preference'];
 const PROGRAMS = [
     ...(lpJrDayOpen() ? [{ label: LP_JR_DAY_ROW.heroLabel, route: LP_JR_DAY_ROUTE, urgency: LP_JR_DAY_ROW.drawerUrgency }] : []),
     { label: 'Elite Program 2027', route: ELITE_ROUTE, urgency: earlyBirdLive() ? 'Ages 10 to 25 — 12 weeks from Tue 13 April 2027. Early bird: 2027 at the 2026 price until 31 Dec' : 'Ages 10 to 25 — 12 weeks from Tue 13 April 2027' },
-    { label: 'Spin Club', route: '/spin-club', urgency: 'Spin bowlers 10 to 25 — every Wednesday at Mickleham and Cranbourne North, $60 a week incl. GST' },
+    { label: 'Spin Club', route: '/spin-club', urgency: 'Spin bowlers 10 to 25 — register your interest at Mickleham or Cranbourne North' },
     { label: 'Performance Squads', route: '/performance-squads', urgency: 'Register your interest for the next intake' },
     { label: 'Junior Royals', route: '/junior-royals', urgency: 'Join any week — Mondays at Mickleham, Wednesdays at Cranbourne North, 5–7pm, $44.95 a week incl. GST' },
 ];
