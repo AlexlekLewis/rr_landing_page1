@@ -1,9 +1,11 @@
 import React, { useMemo, useState } from 'react';
+import { signupFetch } from '../../../lib/journey';
 import { ArrowRight, Check, Loader2, UserRound, Minus, Plus, X } from 'lucide-react';
 import { Label, FieldError, Chevron, inputClass, selectClass, scrollTo } from '../shared';
 import { Eyebrow } from './welcomeShared';
 import { REGIONS, WELCOME } from './welcomeConfig';
 import usePrices, { fmt } from './usePrices';
+import HeardQuestion from '../../shared/HeardQuestion';
 import { TOPS_SIZES, SHORTS_SIZES, PANTS_SIZES, JACKET_SIZES } from '../../academy-shop/sizeData';
 import SizeGuide from '../../academy-shop/SizeGuide';
 import { getAttribution } from '../../../lib/attribution';
@@ -110,17 +112,20 @@ const WelcomeKitForm = ({ player: confirmed, onChangePlayer, onFound }) => {
         return Object.keys(next).length === 0;
     };
 
+    const [heard, setHeard] = useState('');
+
     const submit = async () => {
         if (!validate()) return;
         setBusy(true);
         setFailed('');
         try {
             const region = REGIONS.find((r) => r.slug === player.region);
-            const res = await fetch('/api/performance-squad-checkout', {
+            const res = await signupFetch('/api/performance-squad-checkout', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     attribution: getAttribution(),
+                    heard,
                     registration_id: confirmed?.registration_id || null,
                     has_own_kit: ownKit,
                     player: {
@@ -320,6 +325,10 @@ const WelcomeKitForm = ({ player: confirmed, onChangePlayer, onFound }) => {
                         <FieldError msg={errors.player} />
                     </div>
                 )}
+            </div>
+
+            <div className="mt-7 pt-6 border-t border-white/10">
+                <HeardQuestion value={heard} onChange={setHeard} labelClass="block text-white/70 text-xs font-bold uppercase tracking-wider mb-1.5 text-left" inputClass={selectClass({}, '')} />
             </div>
 
             <div className="mt-7 pt-6 border-t border-white/10">

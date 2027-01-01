@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { signupFetch } from '../../lib/journey';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Phone, Clock, Check, Loader2, ArrowLeft, CalendarDays, MessageSquare } from 'lucide-react';
 import usePageAnalytics from '../../hooks/usePageAnalytics';
@@ -91,7 +92,7 @@ const ITCallPage = ({ program = 'hpc' }) => {
         trackEvent('form_submit', { form: `${pr.key}-call`, slot: f.slot_start });
         try {
             const a = getAttribution();
-            const r = await fetch('/api/hpc-call-book', {
+            const r = await signupFetch('/api/hpc-call-book', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

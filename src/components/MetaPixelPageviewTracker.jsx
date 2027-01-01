@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { track } from '../lib/metaPixel'
 import { captureAttribution } from '../lib/attribution'
+import { trackJourney } from '../lib/journey'
 
 // Last route a PageView was counted for. Module-level, so StrictMode's double
 // effect run can't count a route twice.
@@ -21,6 +22,7 @@ export default function MetaPixelPageviewTracker() {
     if (route === lastRoute) return
     lastRoute = route
     captureAttribution()
+    trackJourney()
     track('PageView')
   }, [location.pathname, location.search])
 
