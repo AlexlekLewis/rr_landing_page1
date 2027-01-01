@@ -20,7 +20,7 @@ const SCIncluded = () => (
                 <p className="text-base font-black text-rr-dark uppercase tracking-wide mb-2">{SQUAD_NOTE.joiners}</p>
                 <p className="text-[14px] text-rr-dark/65 font-medium leading-relaxed mb-5">
                     Performance Squads are our season-long training groups. Spin Club sits
-                    alongside them, it does not replace them.
+                    alongside them and does not replace them.
                 </p>
                 <a href={SQUAD_NOTE.href} className="text-rr-blue hover:text-rr-pink font-black uppercase tracking-widest text-sm transition-colors duration-300">
                     {SQUAD_NOTE.linkLabel} &rarr;

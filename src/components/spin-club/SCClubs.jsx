@@ -14,7 +14,7 @@ const SCClubs = () => (
                 Both clubs run on the same night at the same time, and both are open to spin bowlers
                 aged {PROGRAM.ages} at any standard. <strong className="text-rr-dark">Each centre
                 takes a limited number of places.</strong> The Royal Spin Coach named below mentors that
-                centre&rsquo;s group and picks it, and both centres are overseen by{' '}
+                centre&rsquo;s group, and both centres are overseen by{' '}
                 <strong className="text-rr-dark">Alex Lewis</strong>, Academy Head Coach and a
                 specialist spin bowling coach, who built the program.
             </p>

@@ -48,8 +48,9 @@ const SCHero = () => (
                 </h1>
 
                 <p className="text-lg md:text-2xl text-white font-bold leading-snug max-w-2xl mb-6">
-                    That is the hardest part of spin, and most spinners work it out alone in the
-                    car on the way home. Spin Club is where you work it out with other spinners.
+                    You can bowl well and still go for runs. That is the hardest part of spin, and
+                    most spinners work it out alone in the car on the way home. Spin Club
+                    is where you work it out with other spinners.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 mb-10">

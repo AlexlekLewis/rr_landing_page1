@@ -116,7 +116,7 @@ export const PILLARS = [
         points: [
             'Building a plan for a batter before you bowl',
             'Executing it when the game is moving',
-            'Setting a field, and knowing why each one is there',
+            'Setting a field, and knowing why each fielder is there',
             'How the field changes between T20, one-day and two-day cricket',
         ],
     },
