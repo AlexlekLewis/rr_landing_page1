@@ -6,7 +6,7 @@ import PartnerStack from '../power-game/PartnerStack';
 import NewsCard from './NewsCard';
 import { CoachsCornerShelf } from './CoachsCorner';
 import { useStories } from './news';
-import { inTopic, liveTopics } from './topics';
+import { hasShelf, inTopic, isCoachsCorner, liveTopics } from './topics';
 import usePageAnalytics from '../../hooks/usePageAnalytics';
 
 // /news: every story, newest first. The newest is the big featured card, then the Coach's Corner
@@ -42,7 +42,9 @@ const NewsPage = () => {
     const show = topics.some((t) => t.id === params.get('show')) ? params.get('show') : null;
     // Only `show` changes, so campaign tags in the link (utm_...) are kept.
     const choose = (id) => setParams((p) => { if (id) p.set('show', id); else p.delete('show'); return p; }, { replace: true, preventScrollReset: true });
-    const [lead, ...rest] = inTopic(stories, show);
+    // On "Everything", Coach's Corner has its own shelf, so its pieces aren't listed twice.
+    const shelf = !show && hasShelf(stories);
+    const [lead, ...rest] = shelf ? stories.filter((s) => !isCoachsCorner(s)) : inTopic(stories, show);
 
     return (
         <div className="min-h-screen bg-white text-rr-dark font-sans flex flex-col selection:bg-rr-pink selection:text-white relative">
@@ -69,7 +71,7 @@ const NewsPage = () => {
                         <Grid stories={show ? rest : rest.slice(0, 3)} />
                     </div>
                 </section>
-                {!show && <CoachsCornerShelf stories={stories} onShowAll={() => { choose('coachs-corner'); window.scrollTo(0, 0); }} />}
+                {shelf && <CoachsCornerShelf stories={stories} onShowAll={() => { choose('coachs-corner'); window.scrollTo(0, 0); }} />}
                 <section className="py-12 md:py-16">
                     <div className="max-w-6xl mx-auto px-6 space-y-6">
                         {!show && <Grid stories={rest.slice(3)} />}

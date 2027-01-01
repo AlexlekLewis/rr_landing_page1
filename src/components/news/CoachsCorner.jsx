@@ -10,7 +10,7 @@ import { isCoachsCorner } from './topics';
 
 /** The lesson in short: numbered points above the article. */
 export const LessonPoints = ({ points }) => (
-    <section aria-label="The lesson in short" className="mb-8 rounded-2xl bg-rr-dark text-white p-5 md:p-7">
+    <section aria-label="The lesson in short" className="mb-8 rounded-2xl bg-rr-navy text-white p-5 md:p-7">
         <h2 className="mb-4 text-[11px] font-black uppercase tracking-[0.2em] text-white/70">The lesson in short</h2>
         <ol className="grid gap-4 sm:grid-cols-2">
             {points.map((p, i) => (
@@ -30,7 +30,7 @@ export const LessonPoints = ({ points }) => (
 export const CoachByline = ({ coach }) => {
     const inner = (
         <>
-            <img src={coach.img} alt="" className="w-14 h-14 rounded-full object-cover bg-slate-200" style={{ objectPosition: coach.pos || '50% 20%' }} />
+            <img src={coach.img} alt="" className="w-14 h-14 shrink-0 rounded-full object-cover bg-slate-200" style={{ objectPosition: coach.pos || '50% 20%' }} />
             <span>
                 <b className="block font-black text-rr-dark">{coach.name}</b>
                 <span className="block text-sm text-rr-charcoal/80">{coach.role}</span>
@@ -42,12 +42,11 @@ export const CoachByline = ({ coach }) => {
         : <div className="mb-6 flex items-center gap-3">{inner}</div>;
 };
 
-/** The newest Coach's Corner pieces, on /news. Hidden until there are two. */
+/** The newest Coach's Corner pieces, on /news. Shown when hasShelf() says so (topics.js). */
 export const CoachsCornerShelf = ({ stories, onShowAll }) => {
     const items = stories.filter(isCoachsCorner).slice(0, 3);
-    if (items.length < 2) return null;
     return (
-        <section id="coachs-corner" className="bg-rr-dark text-white py-12 md:py-16 scroll-mt-24">
+        <section id="coachs-corner" className="bg-rr-navy text-white py-12 md:py-16 scroll-mt-24">
             <div className="max-w-6xl mx-auto px-6">
                 <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
                     <div>

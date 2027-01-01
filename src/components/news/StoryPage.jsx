@@ -23,7 +23,8 @@ const StoryVideo = ({ story }) => (
     <figure className="my-8">
         <p className="mb-3 text-[11px] font-black uppercase tracking-[0.16em] text-rr-charcoal/60">Watch</p>
         <video src={story.video.src} poster={story.video.poster} controls playsInline preload="metadata"
-            className={`${story.video.vertical ? 'mx-auto block w-full max-w-sm aspect-[9/16]' : 'w-full aspect-video'} rounded-2xl bg-black`} aria-label={story.video.title || story.title} />
+            className={`${story.video.vertical ? 'mx-auto block w-full max-w-sm' : 'w-full aspect-video'} rounded-2xl bg-black`}
+            style={story.video.vertical ? { aspectRatio: story.video.aspect || '9/16' } : undefined} aria-label={story.video.title || story.title} />
         {(story.video.title || story.video.caption) && (
             <figcaption className="mt-3">
                 {story.video.title && <span className="block text-sm font-black uppercase tracking-wide text-rr-dark">{story.video.title}</span>}

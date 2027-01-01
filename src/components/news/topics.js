@@ -20,3 +20,6 @@ export const inTopic = (stories, id) => (TOPICS.some((t) => t.id === id) ? stori
 export const liveTopics = (stories) => TOPICS.filter((t) => inTopic(stories, t.id).length > 0);
 
 export const isCoachsCorner = (story) => story.brand === COACHS_CORNER;
+
+/** Coach's Corner gets its own shelf on /news once there are two pieces. */
+export const hasShelf = (stories) => stories.filter(isCoachsCorner).length >= 2;
