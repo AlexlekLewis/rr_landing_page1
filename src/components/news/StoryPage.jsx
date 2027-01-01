@@ -8,6 +8,7 @@ import NotFound from '../NotFound';
 import ShareBar from './ShareBar';
 import HomeNews from './HomeNews';
 import { ProgramsCta } from './NewsPage';
+import { CoachByline, LessonPoints } from './CoachsCorner';
 import { useStories } from './news';
 import usePageAnalytics from '../../hooks/usePageAnalytics';
 
@@ -15,6 +16,22 @@ import usePageAnalytics from '../../hooks/usePageAnalytics';
 // on the Power Cricket site: photo or video, label and date, headline, share buttons, the
 // story, its photos, share again, then "More news".
 const SECTIONS = ['story', 'more', 'programs'];
+
+const Para = ({ children }) => <p className="mb-4 text-base md:text-[17px] leading-relaxed text-rr-charcoal">{children}</p>;
+
+const StoryVideo = ({ story }) => (
+    <figure className="my-8">
+        <p className="mb-3 text-[11px] font-black uppercase tracking-[0.16em] text-rr-charcoal/60">Watch</p>
+        <video src={story.video.src} poster={story.video.poster} controls playsInline preload="metadata"
+            className={`${story.video.vertical ? 'mx-auto block w-full max-w-sm aspect-[9/16]' : 'w-full aspect-video'} rounded-2xl bg-black`} aria-label={story.video.title || story.title} />
+        {(story.video.title || story.video.caption) && (
+            <figcaption className="mt-3">
+                {story.video.title && <span className="block text-sm font-black uppercase tracking-wide text-rr-dark">{story.video.title}</span>}
+                {story.video.caption && <span className="block text-sm text-rr-charcoal/70">{story.video.caption}</span>}
+            </figcaption>
+        )}
+    </figure>
+);
 
 const StoryPage = () => {
     const { slug } = useParams();
@@ -52,23 +69,13 @@ const StoryPage = () => {
                                 </p>
                                 <h1 className={`text-2xl md:text-4xl font-black text-rr-dark leading-tight ${story.subtitle ? 'mb-3' : 'mb-6'}`}>{story.title}</h1>
                                 {story.subtitle && <h2 className="text-lg md:text-2xl font-bold text-rr-pink leading-snug mb-6">{story.subtitle}</h2>}
+                                {story.coach && <CoachByline coach={story.coach} />}
                                 <div className="mb-8"><ShareBar story={story} /></div>
-                                {story.body.map((p, i) => (
-                                    <p key={i} className="mb-4 text-base md:text-[17px] leading-relaxed text-rr-charcoal">{p}</p>
-                                ))}
-                                {story.video && (
-                                    <figure className="my-8">
-                                        <p className="mb-3 text-[11px] font-black uppercase tracking-[0.16em] text-rr-charcoal/60">Watch</p>
-                                        <video src={story.video.src} poster={story.video.poster} controls playsInline preload="metadata"
-                                            className={`${story.video.vertical ? 'mx-auto block w-full max-w-sm aspect-[9/16]' : 'w-full aspect-video'} rounded-2xl bg-black`} aria-label={story.video.title || story.title} />
-                                        {(story.video.title || story.video.caption) && (
-                                            <figcaption className="mt-3">
-                                                {story.video.title && <span className="block text-sm font-black uppercase tracking-wide text-rr-dark">{story.video.title}</span>}
-                                                {story.video.caption && <span className="block text-sm text-rr-charcoal/70">{story.video.caption}</span>}
-                                            </figcaption>
-                                        )}
-                                    </figure>
-                                )}
+                                {story.points?.length > 0 && <LessonPoints points={story.points} />}
+                                {/* Coach's Corner: the film comes right after the opening paragraph. */}
+                                {story.body.slice(0, story.points ? 1 : undefined).map((p, i) => <Para key={i}>{p}</Para>)}
+                                {story.video && <StoryVideo story={story} />}
+                                {story.points && story.body.slice(1).map((p, i) => <Para key={i}>{p}</Para>)}
                                 {story.gallery.length > 0 && (
                                     <div className="my-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
                                         {story.gallery.map((g) => (

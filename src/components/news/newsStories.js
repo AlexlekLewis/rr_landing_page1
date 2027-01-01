@@ -20,6 +20,8 @@
 //   gallery       optional extra photos shown under the story
 //   video         optional { src, poster, title, caption, vertical }: an MP4 in public/assets/news/,
 //                 shown as a "Watch" player under the story (16:9, or 9:16 with vertical: true)
+//   coach, points Coach's Corner stories only (brand 'Coach’s Corner'): who is teaching, and the
+//                 lesson in two to four numbered points. See CoachsCorner.jsx.
 //   cta           optional { label, href } button to the program the story is about
 //   source        optional { name, note }: where a story was pulled in from
 //   sites         where it appears: ['rra-melbourne'] (this site, the default if left out),

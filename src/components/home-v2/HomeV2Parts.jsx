@@ -7,6 +7,7 @@ import { faqs } from '../home-page/HomeFAQ';
 import { VENUES, LOCATIONS_ROUTE } from '../locations/venues';
 import { PROGRAMS as FOOTER_PROGRAMS, ACADEMY as FOOTER_ACADEMY, COMPANY as FOOTER_COMPANY } from '../Footer';
 import { useStories, storyPath } from '../news/news';
+import { isCoachsCorner } from '../news/topics';
 import { useWeekendWrap } from '../news/weekendWrap';
 import { WELCOME_SLIDE, PROGRAM_SLIDES, LEADERS, TEAM, ROYALS_WAY, STORE, ELITE_DEPOSIT_SLIDE, ELITE_DEPOSIT_LIVE } from './homeV2Data';
 
@@ -276,28 +277,37 @@ export const Banner = ({ onRegister }) => {
 };
 
 /* ── News strip (News & features stories, in the mock-up's card style) ─── */
+const NewsRow = ({ id, title, href, cta, stories }) => (
+    <section className="strip" id={id}>
+        <div className="wrap">
+            <div className="strip-head"><h2>{title}</h2><Link className="more" to={href} data-cta={cta}>View More</Link></div>
+            <div className="row c3">
+                {stories.map((s) => (
+                    <Link key={s.id} className="ncard" to={storyPath(s.id)} data-cta={`home-news-${s.id}`}>
+                        {s.image && <img src={s.image} alt="" loading="lazy" />}
+                        <span className="grad" />
+                        <span className="nt">
+                            <h3>{s.title}</h3>
+                            <span className="nmeta"><span><CalendarDays />{s.date}</span><Share2 /></span>
+                        </span>
+                    </Link>
+                ))}
+            </div>
+        </div>
+    </section>
+);
+
 export const NewsStrip = () => {
     const { stories } = useStories();
-    const picked = stories.slice(0, 3);
-    if (picked.length === 0) return null;
+    // Coach's Corner gets its own row (Andy, 2 Jan 2027) once there are enough pieces to fill it.
+    const corner = stories.filter(isCoachsCorner).slice(0, 3);
+    const split = corner.length === 3;
+    const picked = (split ? stories.filter((s) => !isCoachsCorner(s)) : stories).slice(0, 3);
     return (
-        <section className="strip" id="news">
-            <div className="wrap">
-                <div className="strip-head"><h2>NEWS</h2><Link className="more" to="/news" data-cta="home-news-more">View More</Link></div>
-                <div className={`row c3`}>
-                    {picked.map((s) => (
-                        <Link key={s.id} className="ncard" to={storyPath(s.id)} data-cta={`home-news-${s.id}`}>
-                            {s.image && <img src={s.image} alt="" loading="lazy" />}
-                            <span className="grad" />
-                            <span className="nt">
-                                <h3>{s.title}</h3>
-                                <span className="nmeta"><span><CalendarDays />{s.date}</span><Share2 /></span>
-                            </span>
-                        </Link>
-                    ))}
-                </div>
-            </div>
-        </section>
+        <>
+            {picked.length > 0 && <NewsRow id="news" title="NEWS" href="/news" cta="home-news-more" stories={picked} />}
+            {split && <NewsRow id="coachs-corner" title="COACH’S CORNER" href="/news?show=coachs-corner" cta="home-coachs-corner-more" stories={corner} />}
+        </>
     );
 };
 
